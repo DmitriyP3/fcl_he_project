@@ -1,0 +1,10 @@
+{
+ "status": "POST HOC, after the eighth review (01.12 night), which asked whether the DP result of the hybrid depends on the single budget eps = 8; committed with the queue before any run at the new budgets",
+ "fixed_at": "2026-12-01 22:49",
+ "design": "experiments/hybrid_privacy.py --design full (corrected attack, commit ef8af5d), the same settings (blood_n1000, blood_n150_noniid, path_n150_noniid), seeds 81-83, delta 1e-5, half of eps on the two sums and the rest on DP-SGD as before, DP-SGD rounds/batches/lr from dp_config.json as before; new budgets eps = 1, 16, 32, 64; no DP and eps 8 are the corrected runs of hybrid_privacy_full_noisefix.json (copied into hybrid_privacy_full_eps.json, their keys are skipped)",
+ "then": "experiments/hybrid_personal.py (rule unchanged, protocol c8dcf20) at every budget",
+ "reported": "for every budget: worst AUC of the eight attacks with its permutation p, FAA of the hybrid (validation-free mixture), FAA of the clinic alone, FAA of the personal choice; whatever the outcome",
+ "question": "at which budget, if any, does the exchange give a gain over working alone again, and how much leakage does it then allow",
+ "seen_before": "all results at no DP and eps 8; the noise multipliers at the new budgets (accounting only, no runs)",
+ "queue": "local/paper/queue_hybrid_privacy_eps.sh"
+}
