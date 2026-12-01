@@ -18,6 +18,14 @@ prompt_privacy.py --design holdout). Scores of the attacker:
   combined     the mean of the standardised updates, frozen_lev and prompt_lev scores (no labels needed)
 Reported: AUC and TPR at 1 % FPR of every score and the worst of them.
 
+--design full (post hoc, after the review of 01.12): the last task of every clinic stays whole, so the decrypted
+sum holds all its images (members); non-members are validation images of the same classes (class-matched, never
+used in training or released). A permutation test gives the p-value of the worst of the eight AUCs under no
+signal (labels member / non-member permuted, the maximum over the scores taken in every permutation). Both
+designs also report method 2 by ridge regression from the (noisy) frozen sums, the rule of this project for
+method 2 under DP, and the clinic alone without any exchange (LDA and ridge on its own frozen features, no DP
+needed because nothing leaves the clinic).
+
 Under DP (--eps): DP-SGD on the prompts with distributed noise (results/deep_prompts/dp_config.json) and Gaussian
 noise on both sums (deep_prompts.run_prompt_stream dp_sums, distributed); half of the budget goes to the two sums,
 the rest to the DP-SGD steps (RDP composition, core.dp_accountant). The classifier is the validation-free mixture
@@ -53,9 +61,9 @@ from deep_prompts import (  # noqa: E402
     val_rows,
 )
 from l2p_real import DEV, Backbone, _index_clients  # noqa: E402
-from prompt_privacy import holdout_split, losses, report, unit_grads  # noqa: E402
+from prompt_privacy import class_matched, holdout_split, losses, report, unit_grads  # noqa: E402
 
-from core.analytic import SENSITIVITY_LDA, feature_map  # noqa: E402
+from core.analytic import SENSITIVITY_LDA, feature_map, lda_weights  # noqa: E402
 from core.config import ExperimentConfig  # noqa: E402
 from core.dp_accountant import epsilon_composed, noise_for_epsilon, noise_for_epsilon_after  # noqa: E402
 
@@ -94,12 +102,59 @@ def std(x):
     return (x - x.mean()) / (x.std() + 1e-12)
 
 
+def auc_fast(score, lab):
+    """AUC by ranks (ties averaged)."""
+    from scipy.stats import rankdata
+    r = rankdata(score)
+    n1 = int(lab.sum())
+    n0 = len(lab) - n1
+    return (r[lab == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
+
+
+def worst_auc_perm(scores, lab, n_perm=1000, seed=0):
+    """p-value of the worst (maximum) AUC over several scores when the labels carry no signal, and the 95 %
+    quantile of that maximum under no signal."""
+    rng = np.random.default_rng(seed)
+    obs = max(auc_fast(x, lab) for x in scores)
+    null = np.empty(n_perm)
+    for b in range(n_perm):
+        p_ = rng.permutation(lab)
+        null[b] = max(auc_fast(x, p_) for x in scores)
+    return float((1 + (null >= obs - 1e-12).sum()) / (n_perm + 1)), float(np.quantile(null, 0.95))
+
+
+def local_faa(clients, n_tasks, data, flag, dump, K):
+    """Every clinic alone, no exchange: LDA and ridge (lambda 0.01) on its own unit-norm frozen features of
+    all tasks; FAA on the same test images as the dump."""
+    preds = {"lda": np.zeros(len(dump["test_y"]), dtype=int), "ridge": np.zeros(len(dump["test_y"]), dtype=int)}
+    Qtr, Qte = data[flag][4], data[flag][5]
+    for i, (cd, _) in enumerate(clients):
+        rows, ys = [], []
+        for t in range(n_tasks):
+            r_, y_ = cd_task(cd, t)
+            rows.append(r_)
+            ys.append(y_)
+        F = feature_map(Qtr[torch.cat(rows)].double().cpu().numpy())
+        Y = np.eye(K)[torch.cat(ys).cpu().numpy()]
+        G, C = F.T @ F, F.T @ Y
+        W, b = lda_weights(G, C, Y.sum(0))
+        Wr = np.linalg.solve(G + 1e-2 * np.eye(len(G)), C)
+        m = dump["test_clinic"] == i
+        Q = feature_map(Qte[torch.from_numpy(dump["test_row"][m].astype(np.int64)).to(DEV)].double().cpu().numpy())
+        preds["lda"][m] = (Q @ W + b).argmax(1)
+        preds["ridge"][m] = (Q @ Wr).argmax(1)
+    return {k: faa(dump, v) for k, v in preds.items()}
+
+
 def one_run(bb, s, seed, data, val, pilot, args, eps, dump_dir):
     flag = SETUPS[s]["flag"]
     lr, init, rounds = choose_config(pilot, s, "deep", "fed")[:3]
     clients = _index_clients(SETUPS[s], seed, args.tasks, data, incremental="data")
     T = args.tasks - 1
-    clients, held = holdout_split(clients, T, seed)
+    if args.design == "holdout":
+        clients, held = holdout_split(clients, T, seed)
+    else:
+        held = None
     vrows = val_rows(clients, val[flag][1], seed)
     n = len(clients)
     K = clients[0][0].n_classes_all
@@ -128,12 +183,20 @@ def one_run(bb, s, seed, data, val, pilot, args, eps, dump_dir):
         mem_rows.append(r_)
         mem_y.append(y_)
     mem_rows, mem_y = torch.cat(mem_rows), torch.cat(mem_y)
-    h_rows, h_y, _ = held
-    rows = torch.cat([mem_rows, torch.from_numpy(h_rows).to(DEV)])
-    y = torch.cat([mem_y, torch.from_numpy(h_y).to(DEV)])
-    is_mem = np.r_[np.ones(len(mem_rows)), np.zeros(len(h_rows))].astype(int)
     Itr = data[flag][0]
-    img = Itr[rows]
+    non = None
+    if held is not None:
+        h_rows, h_y, _ = held
+        rows = torch.cat([mem_rows, torch.from_numpy(h_rows).to(DEV)])
+        y = torch.cat([mem_y, torch.from_numpy(h_y).to(DEV)])
+        is_mem = np.r_[np.ones(len(mem_rows)), np.zeros(len(h_rows))].astype(int)
+        img = Itr[rows]
+    else:                         # whole task in the sum; non-members: class-matched unused validation images
+        non = class_matched(mem_y.cpu().numpy(), val[flag][1], np.random.default_rng(60_000 + seed))
+        non_t = torch.from_numpy(non).to(DEV)
+        y = torch.cat([mem_y, torch.from_numpy(val[flag][1][non]).to(DEV)])
+        is_mem = np.r_[np.ones(len(mem_rows)), np.zeros(len(non))].astype(int)
+        img = torch.cat([Itr[mem_rows], val[flag][0][non_t]])
     cfg = ExperimentConfig(seed=seed, n_tasks=args.tasks, protocol="cil")
     probe = _clinic(bb, clients[0][0], flag, data, val, cfg.pool, "deep", lr, seed)
     score = np.zeros(len(y))
@@ -160,8 +223,13 @@ def one_run(bb, s, seed, data, val, pilot, args, eps, dump_dir):
     probe.load(final)
     loss1 = losses(bb, probe, img, y)
     # features of the candidates: frozen and with the final prompts (those of the last task)
-    Qf = feature_map(data[flag][4][rows].double().cpu().numpy())
-    Pf = feature_map(probe.features(bb, rows).double().cpu().numpy())
+    if non is None:
+        Qf = feature_map(data[flag][4][rows].double().cpu().numpy())
+        Pf = feature_map(probe.features(bb, rows).double().cpu().numpy())
+    else:
+        Qf = feature_map(torch.cat([data[flag][4][mem_rows], val[flag][2][non_t]]).double().cpu().numpy())
+        Pf = feature_map(torch.cat([probe.features(bb, mem_rows), probe.features(bb, non_t, "val")])
+                         .double().cpu().numpy())
     ycand = y.cpu().numpy()
     m = is_mem == 1
     rng = np.random.default_rng(50_000 + seed)
@@ -169,19 +237,27 @@ def one_run(bb, s, seed, data, val, pilot, args, eps, dump_dir):
     lam = 1e-2 + 2.0 * sd * np.sqrt(Qf.shape[1])
     f_lev, f_loss = sums_scores(Qf, Qf[m], ycand[m], K, lam, sd, rng, ycand)
     p_lev, p_loss = sums_scores(Pf, Pf[m], ycand[m], K, lam, sd, rng, ycand)
+    raw = {"updates": score, "frozen_lev": f_lev, "frozen_loss": f_loss, "prompt_lev": p_lev,
+           "prompt_loss": p_loss, "model_loss": -loss1, "model_loss_drop": loss0 - loss1,
+           "combined": std(score) + std(f_lev) + std(p_lev)}
+    p_worst, null95 = worst_auc_perm(list(raw.values()), is_mem, seed=70_000 + seed)
     attacks = {"updates": report(score, is_mem), "frozen_lev": report(f_lev, is_mem),
                "frozen_loss": report(f_loss, is_mem), "prompt_lev": report(p_lev, is_mem),
                "prompt_loss": report(p_loss, is_mem), "model_loss": report(-loss1, is_mem),
                "model_loss_drop": report(loss0 - loss1, is_mem),
                "combined": report(std(score) + std(f_lev) + std(p_lev), is_mem)}
     out = {"FAA_head": res["FAA"], "lr": lr, "rounds": rounds, "members": int(m.sum()),
-           "non_members": int((~m).sum()), "attacks": attacks,
+           "non_members": int((~m).sum()), "attacks": attacks, "design": args.design,
+           "worst_auc_perm_p": p_worst, "worst_auc_null95": null95,
            "worst_auc": max(v["auc"] for v in attacks.values()),
            "worst_tpr1": max(v["tpr1"] for v in attacks.values()), **acct}
     lt = {k: log_softmax(dump[f"test_{k}"].astype(np.float64)) for k in ("ldaf", "head", "ldap")}
     out["FAA_lda_frozen"] = faa(dump, lt["ldaf"].argmax(1))
     out["FAA_lda_prompt"] = faa(dump, lt["ldap"].argmax(1))
     out["FAA_mixture"] = faa(dump, (lt["ldaf"] + 0.5 * (lt["head"] + lt["ldap"])).argmax(1))
+    out["FAA_ridge_frozen"] = faa(dump, dump["test_ridgef"].argmax(1))
+    loc = local_faa(clients, args.tasks, data, flag, dump, K)
+    out["FAA_local_lda"], out["FAA_local_ridge"] = loc["lda"], loc["ridge"]
     if dump_dir:
         os.makedirs(dump_dir, exist_ok=True)
         tag = "none" if eps is None else f"{eps:g}"
@@ -204,6 +280,9 @@ def main():
     ap.add_argument("--test-set", choices=["dev", "confirm"], default="confirm")
     ap.add_argument("--out", required=True)
     ap.add_argument("--dump", default=None, help="directory for the per-image scores")
+    ap.add_argument("--design", choices=["holdout", "full"], default="holdout",
+                    help="holdout: half of the last task held out (protocol of 01.12); full: whole task in the "
+                         "sum, non-members from unused validation images (post hoc)")
     args = ap.parse_args()
     import deep_prompts
     deep_prompts.TEST_SET = args.test_set
@@ -222,7 +301,8 @@ def main():
     for s in args.setups:
         for seed in args.seeds:
             for eps in [None] + list(args.eps):
-                key = f"{s}|hybrid_privacy|eps={'none' if eps is None else f'{eps:g}'}|seed={seed}|test={args.test_set}"
+                key = (f"{s}|hybrid_privacy|eps={'none' if eps is None else f'{eps:g}'}|seed={seed}"
+                       f"|test={args.test_set}" + ("" if args.design == "holdout" else f"|design={args.design}"))
                 if key in done:
                     continue
                 r = one_run(bb, s, seed, data, val, pilot, args, eps, args.dump)

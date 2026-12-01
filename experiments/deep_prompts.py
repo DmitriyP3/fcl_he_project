@@ -889,7 +889,8 @@ def run_prompt_stream(bb, clients, data, val, vrows, seed, mode, kind, lr, n_tas
     res.update(meter.summary())
     res.update(_validate(bb, cl, vrows, val, None if dp else sums))
     if dump is not None and with_sums:
-        dump.update(_scores(bb, cl, vrows, sums, sums_f if dp_sums is not None else None, s_ridge))
+        dump.update(_scores(bb, cl, vrows, sums, sums_f if dp_sums is not None else None, s_ridge,
+                            1e-2 + s_ridge * np.sqrt(n_tasks)))
     if dp:
         if not with_sums:
             res.pop("FAA_lda")
@@ -944,20 +945,22 @@ def _validate(bb, cl, vrows, val, sums=None):
 
 
 @torch.no_grad()
-def _scores(bb, cl, vrows, sums, sums_f=None, ridge=0.0):
+def _scores(bb, cl, vrows, sums, sums_f=None, ridge=0.0, ridge_reg=1e-2):
     """Scores of the trained head (logits) and of LDA on the prompt features (discriminants)
     for every test image of every clinic and task and every validation image of the clinic.
     Arrays: test_* over (clinic, task, row), val_* over (clinic, row). With sums_f (the hybrid under DP):
-    features are unit-normalised as in the noisy sums, and LDA from the frozen sums is added (*_ldaf)."""
+    features are unit-normalised as in the noisy sums, and LDA and ridge regression from the frozen sums are added
+    (*_ldaf, *_ridgef; ridge_reg = lambda of the ridge, which grows with the noise as in core.analytic)."""
     keys = ["test_y", "test_clinic", "test_task", "test_row", "test_head", "test_ldap",
             "val_y", "val_clinic", "val_row", "val_head", "val_ldap"]
     if sums_f is not None:
-        keys += ["test_ldaf", "val_ldaf"]
+        keys += ["test_ldaf", "val_ldaf", "test_ridgef", "val_ridgef"]
     out = {k: [] for k in keys}
     for i, c in enumerate(cl):
         W, bias = lda_weights(*sums[i], ridge=ridge)
         if sums_f is not None:
             Wf, bf = lda_weights(*sums_f[i], ridge=ridge)
+            Wr = np.linalg.solve(sums_f[i][0] + ridge_reg * np.eye(len(sums_f[i][0])), sums_f[i][1])
         parts = [("test", j, _rows(tk.X_test), np.asarray(tk.global_classes)[tk.y_test])
                  for j, tk in enumerate(c.cd.tasks)]
         parts.append(("val", -1, torch.from_numpy(vrows[i]).to(DEV), c.yval[vrows[i]]))
@@ -969,6 +972,7 @@ def _scores(bb, cl, vrows, sums, sums_f=None, ridge=0.0):
                 Fd = feature_map(Fd)
                 Q = feature_map(c.q[split][rows].double().cpu().numpy())
                 out[f"{split}_ldaf"].append((Q @ Wf + bf).astype(np.float32))
+                out[f"{split}_ridgef"].append((Q @ Wr).astype(np.float32))
             ldap = Fd @ W + bias
             out[f"{split}_y"].append(np.asarray(y, dtype=np.int16))
             out[f"{split}_clinic"].append(np.full(len(y), i, dtype=np.int16))
