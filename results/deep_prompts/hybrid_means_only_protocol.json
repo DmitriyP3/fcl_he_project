@@ -1,0 +1,9 @@
+{
+ "status": "POST HOC, after the eighth review and the DP tests (02.12 night): a different one-shot exchange that should leak less to a participating clinic without giving up the gain: only the class sums C and counts n are exchanged, the Gram matrix stays private; committed with the code before anything is computed",
+ "fixed_at": "2026-12-02 00:37",
+ "rule": "experiments/hybrid_means_only.py: LDA with class means from the sum of all clinics and the within-class covariance (shrinkage 0.1) from the clinic's own data; no DP, and DP at eps 8 on C and n only (sensitivity sqrt 2, noise distributed between the clinics, one release per task on disjoint images)",
+ "data": "the frozen features and test/validation rows of the stored runs (3 clinics: blood_n1000, blood_n150_noniid, path_n150_noniid; 10 clinics: blood_n150_noniid_c10, path_n150_noniid_c10), seeds 81-83; nothing is retrained",
+ "attack": "the last clinic, members = the others' last task, non-members = class-matched unused validation images (as hybrid_privacy.py --design full); scores f.C_y, max_k f.mu_k, cosine to mu_y from the others' released sums; worst AUC and permutation p",
+ "reported": "FAA of this LDA, of LDA alone and of LDA from the full sums; worst AUC with permutation p; whatever the outcome",
+ "seen_before": "all earlier results; nothing of this rule has been computed"
+}
