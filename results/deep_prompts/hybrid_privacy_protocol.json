@@ -1,0 +1,25 @@
+{
+ "status": "FIXED before any run of experiments/hybrid_privacy.py (committed to git with the code before the runs)",
+ "fixed_at": "2026-12-01 17:25 (local time), committed to git with experiments/hybrid_privacy.py before any run on seeds 81-83",
+ "profile": "v2",
+ "question": "How much does the hybrid as a whole leak to a participating clinic, which decrypts the sum of the other clinics' prompt updates and their one-shot sums on frozen and on prompted features, and what does DP for all of it cost in accuracy?",
+ "design": "experiments/hybrid_privacy.py: random inclusion (half of the last-task images of every victim clinic train, the other half are the non-members of the same clinic, task and class mix; prompt_privacy.py --design holdout); attacker = the last clinic; scores: updates, frozen_lev, frozen_loss, prompt_lev, prompt_loss, model_loss, model_loss_drop, combined (mean of standardised updates, frozen_lev, prompt_lev); AUC and TPR at 1 % FPR; worst = maximum over the scores",
+ "dp": "epsilon 8, delta 1e-5 per image: half to the two one-shot sums (Gaussian, distributed noise, unit-norm features, sensitivity sqrt 3 with the class counts), the rest to DP-SGD on the prompts (distributed noise, rounds / steps / learning rate from results/deep_prompts/dp_config.json); RDP composition (core.dp_accountant); classifier = the validation-free mixture of the paper, so no validation statistics are released",
+ "reference": "the same pipeline without noise (eps none)",
+ "settings": [
+  "blood_n1000",
+  "blood_n150_noniid",
+  "path_n150_noniid"
+ ],
+ "seeds": [
+  81,
+  82,
+  83
+ ],
+ "test_set": "confirm (test images of the first confirmation; FAA here is descriptive)",
+ "reported": "per setting, mean over seeds: AUC / TPR of every score and the worst; FAA of the head (method 1), of LDA from the frozen sums (method 2), of the mixture (the hybrid), with and without DP; the accounted epsilon",
+ "claims": "none fixed in advance beyond reporting: this is a measurement of an unmeasured quantity",
+ "reporting": "whatever the outcome",
+ "queue": "local/paper/queue_hybrid_privacy.sh",
+ "small_check_before_fixing": "development seed 1, development test images, blood_n150_noniid and blood_n1000 (not a result): it found that the leverage score had the wrong sign (members have the LOWER f^T (G + lam I)^-1 f, Sherman-Morrison); fixed before this protocol. Its numbers were seen: without DP worst AUC 1.000 in both settings; with eps 8 worst AUC 0.53-0.55, FAA of the mixture 0.28 (150 non-IID) and 0.76 (1000)."
+}

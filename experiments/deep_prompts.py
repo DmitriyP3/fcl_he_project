@@ -56,7 +56,14 @@ import torch.nn.functional as Fn  # noqa: E402
 from l2p_real import DEV, Backbone, _feature_clients, _index_clients, _rows, load_images, to_input  # noqa: E402
 
 from core.align import run_aligned_fcl  # noqa: E402
-from core.analytic import feature_map, lda_weights, pack, run_analytic_fcl, unpack  # noqa: E402
+from core.analytic import (  # noqa: E402
+    SENSITIVITY_LDA,
+    feature_map,
+    lda_weights,
+    pack,
+    run_analytic_fcl,
+    unpack,
+)
 from core.config import ExperimentConfig, TrainConfig  # noqa: E402
 from core.crypto import Aggregator  # noqa: E402
 from core.metrics import summarize  # noqa: E402
@@ -662,7 +669,7 @@ def _make_aggregator(cfg, crypto, n):
 
 def run_prompt_stream(bb, clients, data, val, vrows, seed, mode, kind, lr, n_tasks, rounds, batches,
                       batch, crypto="plaintext", log=None, adjust=None, local_epochs=0.0, dp=None,
-                      hook=None, init=None, keep_state=False, dump=None, n_tok=5):
+                      hook=None, init=None, keep_state=False, dump=None, n_tok=5, dp_sums=None):
     """Prompts and head trained task after task when every task holds all classes.
 
     mode fed: prompts and head are averaged every round; local: no exchange.
@@ -695,6 +702,12 @@ def run_prompt_stream(bb, clients, data, val, vrows, seed, mode, kind, lr, n_tas
                   parameter vectors before local training and after it (before averaging).
     dump          a dict that receives, after the last task, the scores of the head and of
                   LDA on the prompt features for every test and validation image (see _scores).
+    dp_sums       with dp: noise multiplier z of the one-shot sums, which are then exchanged under DP too
+                  (the hybrid under DP): every task, each clinic sends the sums of its unit-norm prompt
+                  features and, separately, of its unit-norm frozen features (G, C and class counts, L2
+                  sensitivity sqrt 3) with Gaussian noise z * sqrt 3 / sqrt(n - 1) (distributed noise, as
+                  the DP-SGD steps); LDA gets a ridge of 2 sigma sqrt(d). The dump then also holds LDA from the
+                  frozen sums (test_ldaf). None (default): unchanged behaviour.
     """
     cfg = ExperimentConfig(seed=seed, n_tasks=n_tasks, protocol="cil")
     torch.manual_seed(seed)
@@ -708,6 +721,14 @@ def run_prompt_stream(bb, clients, data, val, vrows, seed, mode, kind, lr, n_tas
     agg_sums = _make_aggregator(cfg, crypto, len(cl))
     K, d = cl[0].cd.n_classes_all, cfg.pool.D
     sums = [[np.zeros((d, d)), np.zeros((d, K)), np.zeros(K)] for _ in cl]
+    sums_f = [[np.zeros((d, d)), np.zeros((d, K)), np.zeros(K)] for _ in cl]     # frozen features (dp_sums)
+    with_sums = not dp or dp_sums is not None
+    s_ridge = 0.0
+    if dp_sums is not None:
+        if mode != "fed" or len(cl) < 3:
+            raise ValueError("dp_sums: distributed noise needs the exchange and at least 3 clinics")
+        s_ridge = 2.0 * dp_sums * SENSITIVITY_LDA * np.sqrt(d)    # noise of the others' sum, seen by a participant
+        g_dp = np.random.default_rng(seed * 1000 + 717)
     R, R_lda = np.zeros((n_tasks, n_tasks)), np.zeros((n_tasks, n_tasks))
     if adjust == "relative" and mode != "fed":
         raise ValueError("relative logit adjustment needs the exchange (mode fed)")
@@ -810,19 +831,35 @@ def run_prompt_stream(bb, clients, data, val, vrows, seed, mode, kind, lr, n_tas
                 avg = agg.aggregate([c.state() - b for c, b in zip(cl, before)])
                 for c, b in zip(cl, before):
                     c.load(b + avg)
-        new = []
-        for c, (rows, y, _) in zip(cl, prep) if not dp else ():
+        new, new_f = [], []
+        for c, (rows, y, _) in zip(cl, prep) if with_sums else ():
             F = c.features(bb, rows).double().cpu().numpy()
+            if dp_sums is not None:
+                F = feature_map(F)                 # unit norm bounds the sensitivity
+                Ff = feature_map(c.q["train"][rows].double().cpu().numpy())
             Y = np.zeros((len(F), K))
             Y[np.arange(len(F)), y.cpu().numpy()] = 1.0
             new.append((F.T @ F, F.T @ Y, Y.sum(0)))
-        if mode == "fed" and not dp:            # one exchange of the sums per task, as in method 2
-            tot = agg_sums.aggregate([np.concatenate([pack(G, C), N]) for G, C, N in new]) * len(cl)
+            if dp_sums is not None:
+                new_f.append((Ff.T @ Ff, Ff.T @ Y, Y.sum(0)))
+
+        def exchange(stats):
+            vecs = [np.concatenate([pack(G, C), N]) for G, C, N in stats]
+            if dp_sums is not None:
+                sd = dp_sums * SENSITIVITY_LDA / np.sqrt(len(cl) - 1)
+                vecs = [v + g_dp.normal(0.0, sd, v.shape) for v in vecs]
+            tot = agg_sums.aggregate(vecs) * len(cl)
             G, C = unpack(tot[:-K], d, K)
-            new = [(G, C, tot[-K:])] * len(cl)
-        for i in range(len(cl) if not dp else 0):
+            return [(G, C, tot[-K:])] * len(cl)
+        if mode == "fed" and with_sums:         # one exchange of the sums per task, as in method 2
+            new = exchange(new)
+            if dp_sums is not None:
+                new_f = exchange(new_f)
+        for i in range(len(cl) if with_sums else 0):
             for j in range(3):
                 sums[i][j] += new[i][j]
+                if dp_sums is not None:
+                    sums_f[i][j] += new_f[i][j]
         for j in range(t + 1):
             acc, acc_lda = [], []
             for i, c in enumerate(cl):
@@ -830,9 +867,12 @@ def run_prompt_stream(bb, clients, data, val, vrows, seed, mode, kind, lr, n_tas
                 y = np.asarray(tk.global_classes)[tk.y_test]
                 F = c.features(bb, _rows(tk.X_test), "test")
                 acc.append(float((c.predict(F) == y).mean()))
-                if not dp:
-                    W, bias = lda_weights(*sums[i])
-                    acc_lda.append(float(((F.double().cpu().numpy() @ W + bias).argmax(1) == y).mean()))
+                if with_sums:
+                    W, bias = lda_weights(*sums[i], ridge=s_ridge)
+                    Fn_ = F.double().cpu().numpy()
+                    if dp_sums is not None:
+                        Fn_ = feature_map(Fn_)
+                    acc_lda.append(float(((Fn_ @ W + bias).argmax(1) == y).mean()))
             R[t, j], R_lda[t, j] = float(np.mean(acc)), float(np.mean(acc_lda)) if acc_lda else 0.0
         if log:
             log(f"    task {t}: head {R[t, :t + 1].mean():.3f}  lda {R_lda[t, :t + 1].mean():.3f}")
@@ -848,12 +888,15 @@ def run_prompt_stream(bb, clients, data, val, vrows, seed, mode, kind, lr, n_tas
                 "seconds": time.time() - t0, "backend": agg.backend_name()})
     res.update(meter.summary())
     res.update(_validate(bb, cl, vrows, val, None if dp else sums))
-    if dump is not None and not dp:
-        dump.update(_scores(bb, cl, vrows, sums))
+    if dump is not None and with_sums:
+        dump.update(_scores(bb, cl, vrows, sums, sums_f if dp_sums is not None else None, s_ridge))
     if dp:
-        res.pop("FAA_lda")
-        res.pop("lda_after_task")
+        if not with_sums:
+            res.pop("FAA_lda")
+            res.pop("lda_after_task")
         res["dp"] = {"clip": dp[0], "noise_multiplier": dp[1]}
+        if dp_sums is not None:
+            res["dp"]["sums_noise_multiplier"] = dp_sums
     if keep_state:
         res["_state"] = cl[0].state()
     if mode == "fed":
@@ -901,21 +944,32 @@ def _validate(bb, cl, vrows, val, sums=None):
 
 
 @torch.no_grad()
-def _scores(bb, cl, vrows, sums):
+def _scores(bb, cl, vrows, sums, sums_f=None, ridge=0.0):
     """Scores of the trained head (logits) and of LDA on the prompt features (discriminants)
     for every test image of every clinic and task and every validation image of the clinic.
-    Arrays: test_* over (clinic, task, row), val_* over (clinic, row)."""
-    out = {k: [] for k in ("test_y", "test_clinic", "test_task", "test_row", "test_head", "test_ldap",
-                           "val_y", "val_clinic", "val_row", "val_head", "val_ldap")}
+    Arrays: test_* over (clinic, task, row), val_* over (clinic, row). With sums_f (the hybrid under DP):
+    features are unit-normalised as in the noisy sums, and LDA from the frozen sums is added (*_ldaf)."""
+    keys = ["test_y", "test_clinic", "test_task", "test_row", "test_head", "test_ldap",
+            "val_y", "val_clinic", "val_row", "val_head", "val_ldap"]
+    if sums_f is not None:
+        keys += ["test_ldaf", "val_ldaf"]
+    out = {k: [] for k in keys}
     for i, c in enumerate(cl):
-        W, bias = lda_weights(*sums[i])
+        W, bias = lda_weights(*sums[i], ridge=ridge)
+        if sums_f is not None:
+            Wf, bf = lda_weights(*sums_f[i], ridge=ridge)
         parts = [("test", j, _rows(tk.X_test), np.asarray(tk.global_classes)[tk.y_test])
                  for j, tk in enumerate(c.cd.tasks)]
         parts.append(("val", -1, torch.from_numpy(vrows[i]).to(DEV), c.yval[vrows[i]]))
         for split, j, rows, y in parts:
             F = c.features(bb, rows, split)
             head = (F @ c.W.T * c.scale + c.b).float().cpu().numpy()
-            ldap = F.double().cpu().numpy() @ W + bias
+            Fd = F.double().cpu().numpy()
+            if sums_f is not None:
+                Fd = feature_map(Fd)
+                Q = feature_map(c.q[split][rows].double().cpu().numpy())
+                out[f"{split}_ldaf"].append((Q @ Wf + bf).astype(np.float32))
+            ldap = Fd @ W + bias
             out[f"{split}_y"].append(np.asarray(y, dtype=np.int16))
             out[f"{split}_clinic"].append(np.full(len(y), i, dtype=np.int16))
             out[f"{split}_row"].append(rows.cpu().numpy().astype(np.int32))
