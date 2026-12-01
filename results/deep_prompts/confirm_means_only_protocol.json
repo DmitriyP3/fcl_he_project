@@ -1,0 +1,15 @@
+{
+ "status": "CONFIRMATION of the means-only one-shot exchange, after review 8; fixed and committed before any run on its test images",
+ "fixed_at": "2026-12-02 01:03",
+ "rule": "experiments/confirm_means_only.py: every clinic sends only C and n; LDA with the class means of all clinics and its own within-class covariance (shrinkage 0.1); references LDA alone and LDA from the full sums, on the same clinics and test images; no encryption effect (method 2 is exact under CKKS, Section 4.6) and no DP",
+ "data": "TissueMNIST, OrganAMNIST, OrganCMNIST, OrganSMNIST; three clinics of 150 skewed images, ten clinics of 150 skewed images, three clinics of 1000 images; three tasks; seeds 91-100; 1200 fresh test images per dataset (fifth pick, outside every earlier pick); training and validation pools as in the earlier confirmations",
+ "primary": {
+  "P1": "means-only LDA vs LDA alone, pooled over the settings with clinics of 150 images (3 and 10 clinics): difference > 0",
+  "P2": "means-only LDA vs LDA alone, clinics of 1000 images: difference > 0"
+ },
+ "test": "paired FAA difference, bootstrap over seeds and test images (Poisson weights per test image of a dataset), 5000 resamples, two-sided p, Holm over P1-P2; supported if Holm p < 0.05 and the difference > 0",
+ "secondary": "means-only vs full sums; full sums vs alone",
+ "leakage": "descriptive, no hypothesis: worst AUC of the attack of the last clinic on the others' last-task class sums (three scores) and on their last-task full sums (leverage, ridge loss), permutation p, number of runs with p < 0.05; expected to depend on the images per class in a task",
+ "seen_before": "a code check on OrganCMNIST (development seeds 1-2, the fourth confirmation's test images, already seen): means-only +19.9 pp over alone with clinics of 150, +2.0 with 1000; class-sum attack AUC 0.62-0.66 with three clinics of 150, 0.53 with ten, 0.50-0.52 with clinics of 1000; full-sum attack 0.97-1.00. Earlier post hoc results on BloodMNIST and PathMNIST (hybrid_means_only.json, attack corrected in amendment 1)",
+ "command": "python experiments/confirm_means_only.py --out results/deep_prompts/confirm_means_only.json"
+}

@@ -1,0 +1,7 @@
+{
+ "amends": "hybrid_means_only_protocol.json (commit fa9b376)",
+ "fixed_at": "2026-12-02 01:03",
+ "error": "the attack used the others' class sums over all tasks; a participant decrypts the sum of every task separately, so the last task's sum (which holds the members) must be attacked alone. Found in the code check of the fresh confirmation (02.12 ~01:05), where per-task sums gave AUC 0.62-0.66 with three clinics of 150 OrganC images. The earlier attack numbers (hybrid_means_only.json) were too favourable to the protocol.",
+ "change": "attack on the others' last-task sums, with the same per-release noise under DP; accuracy unchanged; rerun to hybrid_means_only_fix.json",
+ "seen_before": "the results of hybrid_means_only.json"
+}

@@ -123,7 +123,6 @@ def main():
             yn = val[fl][1][non]
             Fc, yc = np.concatenate([Fm, Fn]), np.concatenate([ym, yn])
             lab = np.r_[np.ones(len(Fm)), np.zeros(len(Fn))].astype(int)
-            att = n - 1
             for eps in [None] + list(a.eps):
                 rng = np.random.default_rng(90_000 + seed)
                 noisy = []
@@ -146,8 +145,18 @@ def main():
                     pred_a[m] = (F_ @ W + b).argmax(1)
                     W, b = lda(Gt, Ct, Nt, Ct, Nt)
                     pred_f[m] = (F_ @ W + b).argmax(1)
-                # the attacker sees the others' released class sums
-                oth = tot - noisy[att]
+                # the attacker decrypts the sum of every task separately and attacks the others' sums of the last
+                # task, which holds the members (until 02.12 01:05 the attack used the sums over all tasks, which
+                # dilutes the members and favours the protocol)
+                rng_a = np.random.default_rng(91_000 + seed)
+                oth = np.zeros(K * Qtr.shape[1] + K)
+                for j in range(n - 1):
+                    Yl = np.eye(K)[last[j][1]]
+                    v = np.concatenate([(last[j][0].T @ Yl).reshape(-1), Yl.sum(0)])
+                    if eps is not None:
+                        z = noise_for_epsilon(1.0, 1, a.delta, eps)
+                        v = v + rng_a.normal(0.0, z * np.sqrt(2.0) / np.sqrt(n - 1), v.shape)
+                    oth = oth + v
                 C_x, N_x = oth[:-K].reshape(-1, K), np.maximum(oth[-K:], 1.0)
                 mu = C_x / N_x[None, :]
                 s_lab = (Fc * C_x[:, yc].T).sum(1)
