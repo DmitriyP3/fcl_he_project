@@ -1,0 +1,230 @@
+{
+ "blood_n150_noniid_c10|hybrid_personal|eps=none|seed=81|test=confirm|design=full": {
+  "FAA_personal": 0.9726277303746257,
+  "w": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.75,
+   1.0,
+   1.0,
+   0.75,
+   1.0
+  ],
+  "FAA_mixture": 0.9800019712201855,
+  "FAA_local_lda": 0.8205081993372946,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n150_noniid_c10|hybrid_personal|eps=8|seed=81|test=confirm|design=full": {
+  "FAA_personal": 0.8222574225826739,
+  "w": [
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75
+  ],
+  "FAA_mixture": 0.553753297100429,
+  "FAA_local_lda": 0.8205081993372946,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n150_noniid_c10|hybrid_personal|eps=none|seed=82|test=confirm|design=full": {
+  "FAA_personal": 0.9720025719730038,
+  "w": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.75,
+   1.0,
+   1.0
+  ],
+  "FAA_mixture": 0.9750021120216272,
+  "FAA_local_lda": 0.8053804924295759,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n150_noniid_c10|hybrid_personal|eps=8|seed=82|test=confirm|design=full": {
+  "FAA_personal": 0.8077558127528558,
+  "w": [
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75
+  ],
+  "FAA_mixture": 0.6887560661954513,
+  "FAA_local_lda": 0.8053804924295759,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n150_noniid_c10|hybrid_personal|eps=none|seed=83|test=confirm|design=full": {
+  "FAA_personal": 0.9610003473102232,
+  "w": [
+   1.0,
+   1.0,
+   0.75,
+   1.0,
+   1.0,
+   1.0,
+   0.75,
+   1.0,
+   1.0,
+   0.75
+  ],
+  "FAA_mixture": 0.9799996245294886,
+  "FAA_local_lda": 0.7845062093435835,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n150_noniid_c10|hybrid_personal|eps=8|seed=83|test=confirm|design=full": {
+  "FAA_personal": 0.786633719129284,
+  "w": [
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75
+  ],
+  "FAA_mixture": 0.6162574038091485,
+  "FAA_local_lda": 0.7845062093435835,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid_c10|hybrid_personal|eps=none|seed=81|test=confirm|design=full": {
+  "FAA_personal": 0.9159969211418058,
+  "w": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.75,
+   1.0,
+   0.75,
+   0.75,
+   1.0
+  ],
+  "FAA_mixture": 0.9512498474651045,
+  "FAA_local_lda": 0.7298649244834933,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid_c10|hybrid_personal|eps=8|seed=81|test=confirm|design=full": {
+  "FAA_personal": 0.7179892615433714,
+  "w": [
+   0.75,
+   0.75,
+   0.75,
+   1.0,
+   0.75,
+   0.75,
+   1.0,
+   0.75,
+   0.75,
+   1.0
+  ],
+  "FAA_mixture": 0.7149864361277725,
+  "FAA_local_lda": 0.7298649244834933,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid_c10|hybrid_personal|eps=none|seed=82|test=confirm|design=full": {
+  "FAA_personal": 0.9081270592210865,
+  "w": [
+   1.0,
+   0.75,
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   0.75,
+   1.0
+  ],
+  "FAA_mixture": 0.9412520064205457,
+  "FAA_local_lda": 0.7345052706673049,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid_c10|hybrid_personal|eps=8|seed=82|test=confirm|design=full": {
+  "FAA_personal": 0.7210033510743148,
+  "w": [
+   0.75,
+   0.75,
+   0.75,
+   1.0,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   1.0
+  ],
+  "FAA_mixture": 0.7000065707339509,
+  "FAA_local_lda": 0.7345052706673049,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid_c10|hybrid_personal|eps=none|seed=83|test=confirm|design=full": {
+  "FAA_personal": 0.9096209625186561,
+  "w": [
+   0.25,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.75,
+   0.75,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "FAA_mixture": 0.9462462335614317,
+  "FAA_local_lda": 0.733373696413318,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid_c10|hybrid_personal|eps=8|seed=83|test=confirm|design=full": {
+  "FAA_personal": 0.7283719598622024,
+  "w": [
+   0.75,
+   0.75,
+   1.0,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75,
+   0.75
+  ],
+  "FAA_mixture": 0.6225000704007208,
+  "FAA_local_lda": 0.733373696413318,
+  "check_local_lda": true,
+  "check_mixture": true
+ }
+}

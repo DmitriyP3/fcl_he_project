@@ -1,0 +1,7 @@
+{
+ "amends": "lorabig_protocol.json (commit c1afd6d)",
+ "fixed_at": "2026-12-02 00:22",
+ "why": "the queue was stopped during its pilot to run the DP tests first (one GPU job at a time); since then experiments/deep_prompts.py gained the dump of the noisy shares under DP (dp_sums only), which does not touch the LoRA runs, and experiments/l2p_real.py takes the number of clinics from the setup (default 3, unchanged)",
+ "change": "none to the design; the pilot resumes from pilot_lorabig.json (runs already finished are kept, as deep_prompts.py resumes by key); queue local/paper/queue_lorabig2.sh is queue_lorabig.sh with this file's hash check",
+ "seen_before": "the finished pilot runs were not looked at"
+}
