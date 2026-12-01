@@ -43,9 +43,9 @@ def faa(d, pred):
 
 
 def main():
-    import torch
     import deep_prompts
     import hybrid_privacy  # noqa: F401  (registers the setups with more clinics)
+    import torch
     from deep_prompts import SETUPS, cd_task, load_split
     from l2p_real import DEV, Backbone, _index_clients
 

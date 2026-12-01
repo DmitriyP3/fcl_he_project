@@ -83,8 +83,8 @@ def personal(d, own_test, own_val):
 
 def main():
     import deep_prompts
-    import torch
     import hybrid_privacy  # noqa: F401  (registers the setups with more clinics, "<setup>_c10")
+    import torch
     from deep_prompts import SETUPS, cd_task, load_split
     from l2p_real import DEV, Backbone, _index_clients
     from prompt_privacy import holdout_split
