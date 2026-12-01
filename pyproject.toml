@@ -1,0 +1,22 @@
+# Tool settings only; dependencies are listed in requirements*.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["local", "data", "results", ".tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "E731",   # small lambdas are used as local helpers
+    "E741",   # single-letter names follow the paper's notation (l, I)
+    "B905",   # zip() without strict=
+    "UP031",  # %-formatting in a few log lines
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["core", "apps", "tests"]

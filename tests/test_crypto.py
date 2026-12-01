@@ -1,10 +1,10 @@
-"""Юнит-тесты гомоморфной агрегации CKKS (сервер без секретного ключа)."""
+"""CKKS aggregation; the server has no secret key."""
 import numpy as np
 import pytest
 
 pytest.importorskip("tenseal")
 from core.config import ExperimentConfig  # noqa: E402
-from core.crypto import Aggregator        # noqa: E402
+from core.crypto import Aggregator  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -25,7 +25,11 @@ def test_server_has_no_secret_key(ckks):
 
 
 def test_pool_fits_in_three_ciphertexts(ckks):
-    # 11 520 чисел пула при 4096 слотах на шифртекст -> 3 шифртекста
+    # profile v1: 11 520 pool values at 4096 slots per ciphertext -> 3 ciphertexts; profile v2 (384-d
+    # features): 23 040 values -> 6; in general ceil(values / 4096)
     rng = np.random.default_rng(2)
-    ckks.aggregate([rng.normal(size=ExperimentConfig().pool.total_floats) for _ in range(3)])
-    assert ckks.stats.ciphertexts_per_client_per_round == 3
+    n = ExperimentConfig().pool.total_floats
+    ckks.aggregate([rng.normal(size=n) for _ in range(3)])
+    assert ckks.stats.ciphertexts_per_client_per_round == -(-n // 4096)
+    if n == 11_520:
+        assert ckks.stats.ciphertexts_per_client_per_round == 3

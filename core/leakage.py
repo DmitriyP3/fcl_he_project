@@ -1,32 +1,20 @@
-"""
-leakage.py — продольная (временная) утечка в федеративном непрерывном обучении.
+"""Temporal leakage in federated continual learning.
 
-Угроза, специфичная для FCL: честный, но любопытный сервер ничего не
-подделывает, а только наблюдает ПОСЛЕДОВАТЕЛЬНОСТЬ того, что присылает
-клиника. По ней он пытается узнать:
-  1) КОГДА клиника начала осваивать новую задачу (новую группу диагнозов);
-  2) КАКУЮ задачу клиника решает сейчас (кластеры наблюдений = задачи?).
+An honest-but-curious observer sees only the sequence of what a clinic sends
+and tries to recover the task schedule: which rounds belong to the same task.
 
-Обе вещи — чувствительная информация медицинской организации: новые
-направления диагностики, вспышки, изменение профиля пациентов.
-
-Метрики:
-  change_point_auc  — AUC обнаружения смены задачи оконным детектором
-                      (среднее до против среднего после; 0.5 = угадывание);
-  task_id_accuracy  — точность восстановления номера задачи кластеризацией
-                      без меток (k-средних) с наилучшим сопоставлением.
-Для task_id_accuracy считается эмпирический уровень угадывания:
-та же процедура на перемешанных по времени наблюдениях.
+    task_id_accuracy  unsupervised recovery of the task sequence (k-means with
+                      the best label matching); chance level is estimated by
+                      the same procedure on time-shuffled observations
+    change_point_auc  sliding-window change detector (auxiliary)
 """
 from __future__ import annotations
 
 import itertools
-from typing import Dict, List
 
 import numpy as np
 
 
-# ------------------------------------------------------------------
 def _rankdata(x: np.ndarray) -> np.ndarray:
     order = np.argsort(x, kind="mergesort")
     ranks = np.empty(len(x), dtype=np.float64)
@@ -42,7 +30,6 @@ def _rankdata(x: np.ndarray) -> np.ndarray:
 
 
 def auc_score(scores: np.ndarray, labels: np.ndarray) -> float:
-    """AUC = P(score положительного > score отрицательного) + 0.5*P(равенства)."""
     s = np.round(np.asarray(scores, dtype=np.float64), 12)
     y = np.asarray(labels).astype(bool)
     n1, n0 = int(y.sum()), int((~y).sum())
@@ -57,18 +44,11 @@ def _unit(F: np.ndarray) -> np.ndarray:
     return F / (np.linalg.norm(F, axis=1, keepdims=True) + 1e-12)
 
 
-# ------------------------------------------------------------------
-#  1. Обнаружение смены задачи
-# ------------------------------------------------------------------
 def change_point_scores(F: np.ndarray, task_seq: np.ndarray, w: int = 3):
-    """
-    Оконный детектор смены режима (стандартная идея скользящих окон):
-    оценка раунда r = 1 - cos(среднее F[r-w:r], среднее F[r:r+w]).
-    Метка 1, если в раунде r началась новая задача. Раунды ближе w к
-    реальной смене исключаются (зона допуска — стандартная практика оценки
-    детекторов смены режима: их окно частично захватывает смену).
-    Сравниваются средние за несколько раундов, поэтому случайные колебания
-    отдельных раундов (выборка пакетов) почти не влияют на оценку.
+    """Score of round r: 1 - cos(mean F[r-w:r], mean F[r:r+w]).
+
+    Label 1 where a new task starts; rounds closer than w to a real switch are
+    excluded because the windows overlap the switch.
     """
     U = _unit(F)
     t = np.asarray(task_seq)
@@ -82,7 +62,7 @@ def change_point_scores(F: np.ndarray, task_seq: np.ndarray, w: int = 3):
         if r in switches:
             lab = 1
         elif min([abs(r - sw) for sw in switches] or [R]) < w:
-            continue      # зона допуска: окно захватывает реальную смену
+            continue
         else:
             lab = 0
         scores.append(1.0 - cos)
@@ -90,9 +70,6 @@ def change_point_scores(F: np.ndarray, task_seq: np.ndarray, w: int = 3):
     return np.array(scores), np.array(labels)
 
 
-# ------------------------------------------------------------------
-#  2. Определение задачи кластеризацией без меток
-# ------------------------------------------------------------------
 def _kmeans(X: np.ndarray, k: int, rng: np.random.Generator,
             n_init: int = 10, iters: int = 50) -> np.ndarray:
     best_lab, best_inertia = None, np.inf
@@ -121,11 +98,7 @@ def _best_match_accuracy(pred: np.ndarray, true: np.ndarray, k: int) -> float:
 
 
 def smooth_sequence(F: np.ndarray, w: int) -> np.ndarray:
-    """
-    Скользящее среднее по w соседним раундам (окно по центру, у краёв —
-    укороченное). Независимый от раунда к раунду шум гасится примерно в
-    sqrt(w) раз, а сигнал задачи, который держится много раундов, остаётся.
-    """
+    """Centered moving average over w rounds (shorter window at the edges)."""
     F = np.asarray(F, dtype=np.float64)
     if w <= 1:
         return F
@@ -141,11 +114,10 @@ def smooth_sequence(F: np.ndarray, w: int) -> np.ndarray:
 def task_id_accuracy(F: np.ndarray, task_seq: np.ndarray,
                      rng: np.random.Generator, shuffle: bool = False,
                      smooth: int = 0) -> float:
-    """
-    smooth > 1 — атакующий с усреднением по smooth соседним раундам.
-    Уровень угадывания (shuffle=True) считается так: раунды перемешиваются
-    ДО усреднения. Иначе гладкость усреднённого ряда сама по себе создала бы
-    ложную «утечку» на сплошных блоках задач.
+    """smooth > 1 models an observer averaging over neighbouring rounds.
+
+    For the chance level the rounds are shuffled BEFORE smoothing; otherwise
+    smoothing alone would create spurious structure on contiguous task blocks.
     """
     F = np.asarray(F, dtype=np.float64)
     y = np.asarray(task_seq)
@@ -159,12 +131,9 @@ def task_id_accuracy(F: np.ndarray, task_seq: np.ndarray,
     return _best_match_accuracy(lab, y, k)
 
 
-# ------------------------------------------------------------------
-#  Сводка по одному уровню наблюдения
-# ------------------------------------------------------------------
-def sequence_excess(seqs: List[np.ndarray], tasks: List[np.ndarray],
+def sequence_excess(seqs: list[np.ndarray], tasks: list[np.ndarray],
                     seed: int = 0, n_perm: int = 30, smooth: int = 0) -> np.ndarray:
-    """Превышение над уровнем угадывания для КАЖДОЙ последовательности."""
+    """Excess over chance for every sequence."""
     rng = np.random.default_rng(seed)
     out = []
     for F, t in zip(seqs, tasks):
@@ -176,11 +145,7 @@ def sequence_excess(seqs: List[np.ndarray], tasks: List[np.ndarray],
 
 
 def paired_difference(d: np.ndarray, seed: int = 0, n_boot: int = 4000):
-    """
-    Среднее парных разностей с 95% ДИ (бутстрэп) и p-значением парного
-    перестановочного теста со сменой знака (H0: разность симметрична вокруг 0;
-    альтернатива: разность > 0).
-    """
+    """Mean of paired differences, bootstrap 95% CI and one-sided sign-flip p-value."""
     rng = np.random.default_rng(seed)
     d = np.asarray(d, dtype=np.float64)
     n = len(d)
@@ -192,23 +157,10 @@ def paired_difference(d: np.ndarray, seed: int = 0, n_boot: int = 4000):
     return float(d.mean()), float(lo), float(hi), float(p)
 
 
-def evaluate_sequences(seqs: List[np.ndarray], tasks: List[np.ndarray],
+def evaluate_sequences(seqs: list[np.ndarray], tasks: list[np.ndarray],
                        seed: int = 0, n_perm: int = 30,
-                       n_boot: int = 2000, smooth: int = 0) -> Dict[str, float]:
-    """
-    Оценка утечки по набору последовательностей наблюдений
-    (по одной на клинику и seed) со статистикой:
-
-      task_id_acc        — средняя точность восстановления задачи;
-      task_id_acc_chance — средний уровень угадывания: та же процедура на
-                           n_perm случайных перестановках наблюдений по времени;
-      excess             — превышение над уровнем угадывания;
-      excess_ci_lo/hi    — 95% доверительный интервал превышения
-                           (бутстрэп по последовательностям);
-      p_value            — перестановочный тест: вероятность получить такую
-                           точность, если утечки нет (Монте-Карло);
-      change_point_auc   — вспомогательная метрика (шумная, выводов не делать).
-    """
+                       n_boot: int = 2000, smooth: int = 0) -> dict[str, float]:
+    """Leakage statistics over a set of observation sequences (one per client and seed)."""
     rng = np.random.default_rng(seed)
     acc, null = [], []
     all_s, all_l = [], []
@@ -220,15 +172,13 @@ def evaluate_sequences(seqs: List[np.ndarray], tasks: List[np.ndarray],
         all_s.append(s_)
         all_l.append(l_)
     acc = np.array(acc)
-    null = np.array(null)                      # [последовательности, n_perm]
+    null = np.array(null)
     excess_i = acc - null.mean(axis=1)
 
-    # бутстрэп доверительного интервала среднего превышения
     n = len(excess_i)
     boots = np.array([excess_i[rng.integers(0, n, n)].mean() for _ in range(n_boot)])
     lo, hi = np.percentile(boots, [2.5, 97.5])
 
-    # перестановочный тест для средней точности
     T = acc.mean()
     picks = null[np.arange(n)[None, :], rng.integers(0, n_perm, (n_boot, n))]
     T_null = picks.mean(axis=1)

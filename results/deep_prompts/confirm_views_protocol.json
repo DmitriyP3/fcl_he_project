@@ -1,0 +1,26 @@
+{
+ "status": "FIXED before any run on these test images (views_fresh) and before the small check",
+ "fixed_at": "2026-12-01T05:27",
+ "profile": "v2",
+ "question": "Does the one-shot encrypted exchange still add accuracy to an iterative encrypted unit when the tasks bring a real shift of the images (domain-incremental: the same 11 organs on abdominal CT seen in another plane in every task), not only new portions of one distribution?",
+ "why": "Reviewers noted that the new-patient tasks are random portions of one distribution, so the earlier confirmations show no robustness to a shift between tasks. OrganAMNIST, OrganCMNIST and OrganSMNIST are the same CT volumes (LiTS) cut in the axial, coronal and sagittal planes with the same 11 labels.",
+ "development": "results/deep_prompts/views_dev.json and scores_views_dev (development seeds 1-2, development test images, plaintext; forward order only): learning rate chosen by mean validation accuracy over the grid - prompts 0.01 (both sizes; grid 0.003/0.01/0.03 and 0.001/0.003/0.01), LoRA 0.003 for clinics of 1000 and 0.001 for clinics of 150 (grids as for prompts), whole network 1e-4 (pilot). Mean FAA, clinics of 1000 / 150 (skewed): method 2 (LDA) 77.7 / 60.5 %, prompts 77.1 / 61.2 -> hybrid 81.4 / 64.4, LoRA 79.2 / 60.8 -> hybrid over LoRA 82.5 / 66.8, whole network 74.5 / 55.6. Earlier CPU proxy on frozen features (scratchpad, 5 seeds, both orders): method 2 is order-invariant (it is the same sum), a gradient head with 15 rounds forgets 8-10 pp. The reverse order was never run on the GPU before this file.",
+ "frozen": {
+  "setups": "organviews_n1000, organviews_n150_noniid (axial -> coronal -> sagittal) and organviewsrev_n1000, organviewsrev_n150_noniid (sagittal -> coronal -> axial); 3 clinics; each clinic gets n/3 images of each plane, the same Dirichlet class mix (alpha 0.3 for the skewed setting) in every plane; task t is tested on the test images of plane t",
+  "test_images": "--test-set views_fresh: per plane 800 test images outside the development pick and outside the first and second confirmatory picks of the same split (rng 3); never used",
+  "validation": "as in development (20 % of the clinic size from the official validation split of each plane, no --val-by-group)",
+  "rule": "mix-r2 exactly as in experiments/hybrid_rules.py",
+  "learning_rates": "prompts 0.01; LoRA 0.003 (1000) and 0.001 (150 skewed); 5 rounds per task",
+  "encryption": "threshold CKKS (Lattigo) with signed updates for prompts, LoRA and both hybrids; method-2 variants in plaintext (encryption leaves them unchanged)",
+  "seeds": "51-55 (never used)"
+ },
+ "small_check": "after this file is fixed: seed 1, organviewsrev_n150_noniid, prompts under threshold CKKS on views_fresh, written to logs/_views_c_small (not read except its exit code); only crash fixes may follow, recorded as an amendment",
+ "hypotheses": {
+  "V1": "hybrid over prompts vs prompts alone",
+  "V2": "hybrid over LoRA vs LoRA",
+  "V3": "hybrid over prompts vs the best of the six method-2 variants chosen per setting on the test images (hindsight, favours method 2)"
+ },
+ "analysis": "experiments/confirm_stats.py --hypotheses views --seeds 51-55 --n-boot 5000; bootstrap over seeds and test images, Holm over V1-V3; supported if Holm p < 0.05 with the hybrid better; 'under both orders' additionally needs the hybrid ahead in both orders (the 'dataset' column groups organviews and organviewsrev). The two orders share the test images but get independent image weights in the bootstrap, so the pooled interval is somewhat too narrow; per-setting intervals are exact in this respect. Secondary without claims: hybrid over LoRA vs best method 2, hybrid over prompts vs LoRA, the two hybrids, hybrid vs LDA, validation-free fixed mixtures, method 2 vs each unit; forgetting from the stored R matrices.",
+ "queue": "local/paper/queue_views_confirm.sh (after queue_tt1_confirm.sh; one GPU job at a time)",
+ "reporting": "whatever the outcome"
+}

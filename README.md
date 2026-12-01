@@ -1,115 +1,210 @@
-# Федеративное непрерывное обучение с гомоморфным шифрованием
+# Homomorphic encryption for federated continual learning on medical images
 
-Экспериментальная установка к магистерской диссертации «Разработка и
-исследование методов применения гомоморфного шифрования для защиты
-медицинских данных в цифровых системах» (Satbayev University, 7M06101).
+Clinics learn a sequence of diagnostic tasks together. Images never leave a
+clinic; the aggregation server only adds CKKS ciphertexts and never holds a
+secret key. The code compares two choices of *what* to encrypt:
 
-Три клиники по очереди осваивают новые диагностические задачи, обучая одну
-общую модель. Снимки не покидают клиники; общий пул подсказок L2P (11 520
-чисел) шифруется CKKS, сервер складывает шифртексты без секретного ключа.
+- **Method 1, prompt-pool exchange.** Clinics share updates of an L2P-style
+  prompt pool (11 520 values, 3 ciphertexts per round, tens of rounds per task).
+- **Method 2, sufficient statistics.** Clinics share the sums
+  `G = Σ f fᵀ` and `C = Σ f yᵀ` of frozen ViT-Tiny features (about 20 000
+  values, 5–6 ciphertexts, one exchange per task) and solve the ridge system
+  `W = (G + λI)⁻¹ C` after decryption. The result equals training on the pooled
+  data of all clinics and tasks and does not depend on the task order. The same
+  sums plus the class counts also give LDA with equal class priors, which is
+  more accurate on small, imbalanced clinics.
+- **Method 1 with deep prompts and the hybrid, for new patients with the same
+  diagnoses** (`experiments/deep_prompts.py`). When every task is a new portion
+  of images of all classes, clinics exchange deep prompts (VPT-deep: 5 tokens in
+  each of the 12 blocks, 11 520 values, the size of the L2P pool) and a cosine
+  head every round. The hybrid then runs method 2 on the prompt-adapted features
+  and keeps method 1 only if it beats method 2 on the clinics' validation images
+  by more than one standard error (counts added through the same encrypted
+  aggregator). Learning rate, head initialisation and number of rounds are
+  chosen by a pilot seed on validation images; the test split takes no part.
+  When every task brings new classes, prompts do not help and method 2 with LDA
+  is used.
+- **Earlier hybrid.** A real L2P pool trained on the first task only, then
+  method 2 on the prompt-adapted features (`l2p_real.py --hybrid`).
 
-## Структура
+Method 2 also runs under threshold CKKS (Lattigo multiparty): every clinic
+holds a share of the secret key, decryption needs `t` of `N` shares, and the
+clinic updates are signed so that the server cannot substitute or replay them.
+
+## Repository layout
 
 ```
-core/                    ядро (только NumPy + TenSEAL)
-  config.py              все параметры: пул, обучение, CKKS, DP-SGD, протокол
-  data.py                признаки -> клиники -> последовательные задачи
-  pool.py                пул подсказок L2P и модель клиники, шаг DP-SGD
-  crypto.py              агрегация: открытая или CKKS (сервер без секретного ключа)
-  federation.py          главный цикл: задачи -> раунды -> оценка
-  metrics.py             итоговая точность, забывание, нормализация обновлений
-  attack.py              атака определения членства
-  leakage.py             утечка расписания задач по последовательности обновлений
-  dp_accountant.py       учёт приватности (ε, δ) для DP-SGD
-run_experiment.py        все эксперименты (сценарии ниже)
-compare_temporal.py      утечка задачи: основной прогон против контроля
-comm_compare.py          реальные размеры шифртекстов: пул / вся модель / признаки
-system.py                система: обучение, сохранение модели, диагноз по снимку
-scripts/prepare_features.py   признаки ViT-Tiny из снимков MedMNIST
-tests/                   автоматические тесты (pytest)
-.github/workflows/ci.yml непрерывная интеграция (GitHub Actions)
+core/                     library code (NumPy + TenSEAL only)
+  config.py               all parameters: pool, training, CKKS, DP-SGD, protocol
+  data.py                 features -> clinics -> sequential tasks
+  datasets.py             federations (MedMNIST subsets per clinic)
+  pool.py                 method 1: simplified prompt pool, clinic model, DP-SGD step
+  federation.py           method 1: tasks -> rounds -> evaluation
+  crypto.py               plaintext or CKKS aggregation; the server has no secret key
+  analytic.py             method 2: statistics, packing, DP, FCL loop, participant attack
+  align.py                gradient-trained head with classifier alignment (iterative exchange)
+  he_files.py             CKKS over files for separate processes (npz, no pickle)
+  mhe.py                  threshold CKKS: wrapper around the Go program in mhe/
+  metrics.py              average accuracy, forgetting, BWT, update clipping
+  attack.py               membership inference against prompt updates
+  leakage.py              task-schedule leakage, permutation test, bootstrap
+  dp_accountant.py        (eps, delta) accounting via RDP
+mhe/                      threshold CKKS (Go, Lattigo v6): key shares, decryption
+                          shares, t-of-N, Ed25519-signed updates
+apps/
+  clinic_tool.py          method 2 as a tool: clinics and server as separate processes
+  system.py               method 1 as a system: train, save the model, diagnose an image
+  featurizer.py           image -> frozen ViT-Tiny feature
+experiments/
+  run_experiment.py       method 1: all scenarios
+  run_analytic.py         method 2: all parts (A-H, L, S, T)
+  ablation_pool.py        is the shared pool needed? (fed / local / frozen / zero)
+  l2p_real.py             full L2P with prompts inside ViT-Tiny (GPU); --hybrid, --classifiers, --aligned
+  deep_prompts.py         method 1 with deep prompts and the hybrid, new patients per task (GPU);
+                          baselines LoRA / whole network / L2P pool, CKKS and threshold CKKS
+  prompt_privacy.py       membership inference against deep-prompt updates; DP-SGD
+  compare_temporal.py     task-schedule leakage: main run vs. control
+  comm_compare.py         ciphertext sizes: pool vs. whole model vs. features
+  bench_server.py         aggregation server load test
+scripts/                  feature extraction, dataset preparation, figures, checks
+tests/                    pytest: unit, regression, integration, end-to-end
+run_all.py                every experiment in one command
+smoke_test.py             the whole pipeline on small synthetic data
 ```
 
-## Установка
+## Installation
 
-Требования: Python 3.12, Git. Проверено: Windows 11 (полный прогон),
-Ubuntu (тесты в CI).
+Python 3.11 or 3.12.
 
 ```bash
-git clone <адрес репозитория>
-cd <папка репозитория>
 python -m venv .venv
-# Windows: .venv\Scripts\activate      Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements.txt      # for a CUDA build of torch see pytorch.org
+python scripts/build_mhe.py          # threshold CKKS; downloads Go into .tools/ if needed
+python scripts/check_setup.py
 ```
 
-Для видеокарты torch ставится по инструкции pytorch.org.
+`requirements-lock.txt` pins the exact environment used for the reported
+numbers. `core/` and `tests/` need only NumPy and TenSEAL; torch, timm and
+medmnist are used to turn images into features and for full L2P.
 
-## Воспроизведение результатов
+## Data
 
-Данные и результаты в репозиторий не входят — они воспроизводятся командами.
-
-1. Признаки из снимков MedMNIST (скачиваются автоматически):
+Features are 192-d CLS tokens of a frozen, ImageNet-pretrained ViT-Tiny
+(`vit_tiny_patch16_224`, timm).
 
 ```bash
-python scripts/prepare_features.py --federation primary --mode real
-python scripts/prepare_features.py --federation external --mode real   # для сценария external
+python scripts/prepare_features.py --federation primary  --mode real
+python scripts/prepare_features.py --federation external --mode real
 ```
 
-2. Эксперименты:
+| Data | Used for | Source |
+|---|---|---|
+| MedMNIST v2 (PathMNIST, PneumoniaMNIST, BloodMNIST, DermaMNIST, OrganAMNIST, TissueMNIST) | main experiments | https://medmnist.com |
+| Kather et al. 2016, colorectal histology, 8 classes, 10 slides (CC BY 4.0) | independent check of method 2, split by slide | https://zenodo.org/records/53169 |
+| NLM malaria cell images, 200 patients (public domain) | independent check of method 2, split by patient | https://lhncbc.nlm.nih.gov/LHC-research/LHC-projects/image-processing/malaria-datasheet.html |
+| CRC-VAL-HE-7K, COVID-19 Radiography Database | native-resolution images (not independent of MedMNIST) | `python scripts/prepare_external_cohort.py --list` |
+
+Independent datasets are unpacked into `data/independent/` and processed with
+`python scripts/prepare_independent.py`. Train and test are split by slide or
+patient, so no group appears in both.
+
+## Reproducing the results
 
 ```bash
-python run_experiment.py --scenario crypto --protocol cil --seeds 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
-python run_experiment.py --scenario sensitivity --protocol cil --seeds 1 2 3 4 5
-python run_experiment.py --scenario attack --seeds 1 2 3 4 5 --targets 400
-python run_experiment.py --scenario temporal --protocol cil --seeds 1 2 3 --out results/temporal_cil
-python run_experiment.py --scenario temporal --protocol cil --control --seeds 1 2 3 --out results/temporal_cil_control
-python compare_temporal.py --main results/temporal_cil/temporal_observations.npz --control results/temporal_cil_control/temporal_observations.npz
-python comm_compare.py
+python run_all.py                    # everything, a few hours (GPU used for L2P)
+python run_all.py --skip-l2p         # without the GPU part
+python run_all.py --quick            # rehearsal in minutes; numbers are not for reporting
 ```
 
-Результаты сохраняются в `results/` в формате JSON вместе с параметрами
-запуска, поэтому любой результат можно повторить той же командой.
-
-| Сценарий | Вопрос |
-|---|---|
-| `crypto` | меняет ли CKKS точность и забывание? |
-| `sensitivity` | во сколько раз нужно усилить погрешность CKKS, чтобы эффект появился? |
-| `attack` | что на самом деле защищает от атаки определения членства? |
-| `temporal` | узнают ли сервер и клиника-участник по последовательности обновлений, какие диагнозы изучает клиника? |
-| `temporal --control` + `compare_temporal.py` | отделяет утечку задачи от естественного дрейфа обучения |
-| `dpsgd` | формальная гарантия (ε, δ) для каждого пациента и её цена в точности |
-| `aggregation` | помогает ли взвешивание по использованию ячеек пула? |
-| `defense` | портит ли нормализация обновлений точность? |
-| `external` | воспроизводятся ли выводы на второй федерации? |
-| `single` | один прогон для отладки |
-
-Ключевые флаги: `--protocol til|cil` (номер задачи известен / неизвестен),
-`--crypto plaintext|ckks`, `--defense none|global|percomponent|dp`,
-`--seeds`, `--tasks`, `--rounds`, `--out`.
-
-3. Система «снимок → диагноз»:
+Results are written to `results/` as JSON, logs to `logs/`, figures to
+`figures/`. Individual experiments:
 
 ```bash
-python system.py train                                   # 3 клиники, CKKS + DP-SGD -> models/fcl_system.npz
-python system.py selftest                                # путь предсказания совпадает с путём обучения
-python system.py predict --clinic blood --image cell.jpg # диагноз по снимку
+python experiments/run_experiment.py --scenario crypto --protocol cil --seeds 1 2 3
+python experiments/run_analytic.py --parts A B T
+python experiments/ablation_pool.py --part single
+python experiments/l2p_real.py --hybrid --modes fed local --seeds 1 2 3 4 5
+python experiments/deep_prompts.py --seeds 0 --lrs 0.001 0.003 0.01 --out results/deep_prompts/pilot.json
+python experiments/deep_prompts.py --pilot results/deep_prompts/pilot.json --seeds 1 2 3 4 5
 ```
 
-## Тесты и непрерывная интеграция
+Method 1 scenarios: `single`, `crypto`, `sensitivity`, `attack`, `defense`,
+`external`, `temporal`, `aggregation`, `dpsgd`. Method 2 parts: A (clinics of
+different specialties), B (one specialty; plaintext vs. CKKS; independent
+data), C (DP cost), E (number of clinics), F (CKKS error margin), G (membership
+inference by a participating clinic), H (five tasks, sensitivity to λ),
+L (ridge and LDA from the sums against the gradient-trained head with and
+without classifier alignment), S (large scale), T (threshold CKKS).
+
+Plaintext CPU experiments are deterministic for a given seed; CKKS adds small
+random encryption noise, so encrypted runs may differ in the last digits. GPU training in
+`l2p_real.py` is not bit-exact between runs; differences stay within the
+spread over seeds.
+
+## Method 2 as a tool
+
+`apps/clinic_tool.py` runs clinics and the server as separate processes that
+exchange files. Any image collection with one sub-folder per class works.
 
 ```bash
-pip install -r requirements-ci.txt
-pytest -v
+python apps/clinic_tool.py init      --dir cons --classes ADI BACK DEB LYM MUC MUS NORM STR TUM
+python apps/clinic_tool.py keygen    --dir cons
+python apps/clinic_tool.py features  --dir cons --images path/to/clinicA --out A.npz
+python apps/clinic_tool.py encrypt   --dir cons --state stateA --features A.npz --out updA.npz
+python apps/clinic_tool.py aggregate --dir cons --updates updA.npz updB.npz updC.npz --out sum.npz
+python apps/clinic_tool.py apply     --dir cons --state stateA --sum sum.npz
+python apps/clinic_tool.py predict   --dir cons --state stateA --image scan.png
 ```
 
-Тесты в папке `tests/` (14 штук):
+Threshold mode: `init --scheme threshold --parties N [--threshold-t t]`; see
+`python apps/clinic_tool.py --help`.
 
-- `test_metrics.py` — итоговая точность, забывание и нормализация обновлений;
-- `test_crypto.py` — шифрованное усреднение совпадает с открытым, у сервера нет секретного ключа, пул занимает 3 шифртекста;
-- `test_dp_accountant.py` — счётчик приватности совпадает с эталонными значениями;
-- `test_pool.py` — выбор ячеек пула и регрессионный тест шага DP-SGD;
-- `test_integration.py` — сквозной прогон: признаки → обучение с CKKS → файл результатов.
+## Tests
 
-CI (GitHub Actions, `.github/workflows/ci.yml`) запускает все тесты при каждой
-отправке кода в ветку `main` и при каждом pull request.
+```bash
+python -m pytest -v
+python smoke_test.py
+```
+
+The tests cover: equality of method 2 with pooled training and its independence
+of the task order; identical results under CKKS; absence of the secret key on
+the server; LDA from the sums against LDA on pooled data; classifier
+alignment of the gradient head; the threshold scheme (exact sum, no decryption without a share,
+3-of-5 with two clinics offline, rejection of substituted or replayed
+ciphertexts); the privacy accountant against reference values; a regression
+test of the DP-SGD step; and end-to-end runs of `clinic_tool.py` as separate
+processes. CI runs lint, the tests on Linux and Windows, and the smoke test.
+
+## Threat model and limitations
+
+- The server sees only ciphertexts. A participating clinic decrypts the sum and
+  therefore sees the sum of the other clinics' contributions; only differential
+  privacy protects against it, at a cost in accuracy that is large for small
+  clinics.
+- With the single-key CKKS mode (method 1 and the default mode of method 2) all
+  clinics share one secret key. The threshold mode removes the shared key for
+  method 2 only. Signatures prevent substitution and replay by the server but
+  not denial of service or collusion of `t` clinics; signing keys are assumed to
+  be exchanged authentically when the consortium is created.
+- `core/pool.py` is a simplified prompt pool (prompts are added to the CLS
+  feature), not full L2P; full L2P is in `experiments/l2p_real.py`.
+- The iterative method forgets because its head is trained task by task.
+  `core/align.py` repairs this with classifier alignment (SLCA) on class
+  statistics that stay inside the clinic; the membership and schedule attacks
+  were measured for pool updates, not for the head updates exchanged there.
+- Deep prompts (`deep_prompts.py`) need 15 encrypted exchanges per task against
+  one for method 2, and validation images in every clinic for the hybrid's
+  choice; with small clinics this choice rests on few images. Under CKKS the
+  accuracy of method 1 is close to, but not identical with, the plaintext run:
+  training amplifies the encryption error. The threshold mode of method 1 is a
+  simulation of the key shares on one machine.
+- Method 2 is a linear classifier on a frozen backbone; its accuracy is bounded
+  by the features. The analytic classifier itself is known (AFL, AFCL); this
+  work studies its combination with HE and DP, the CKKS error and the leakage
+  to participants.
+- Federation helps clinics of the same specialty, not clinics of different ones.
+- Clinics are simulated on one machine; `clinic_tool.py` uses separate
+  processes and files but no network.
+- MedMNIST images are 28×28 upscaled to 224. The two independent datasets come
+  from one laboratory each; this is not a clinical external validation.

@@ -1,0 +1,580 @@
+#!/usr/bin/env python3
+"""Method 2 as a tool: clinics and the server are separate processes that exchange files.
+
+Works with any image collection organised as one sub-folder per class.
+
+Coordinator (once)
+    init         consortium description: class list and parameters (public file)
+    keygen       keys: secret.ctx (clinics only) and public.ctx (server)
+Clinic
+    features     images -> frozen ViT-Tiny features (needs torch, timm)
+    encrypt      features -> statistics -> optional DP noise -> ciphertext file
+    apply        decrypt the aggregate and update the local model
+    evaluate     accuracy on labelled features
+    predict      diagnosis for one image
+Server (no secret key)
+    aggregate    add the clinics' ciphertexts
+
+Example, three clinics, one task:
+
+    python apps/clinic_tool.py init     --dir cons --classes ADI BACK DEB LYM MUC MUS NORM STR TUM
+    python apps/clinic_tool.py keygen   --dir cons
+    python apps/clinic_tool.py features --dir cons --images path/to/clinicA --out A.npz
+    python apps/clinic_tool.py encrypt  --dir cons --state stateA --features A.npz --out updA.npz
+    ... the same for clinics B and C ...
+    python apps/clinic_tool.py aggregate --dir cons --updates updA.npz updB.npz updC.npz --out sum.npz
+    python apps/clinic_tool.py apply    --dir cons --state stateA --sum sum.npz
+    python apps/clinic_tool.py predict  --dir cons --state stateA --image scan.png
+
+Threshold mode (--scheme threshold, needs `python scripts/build_mhe.py`): every clinic
+holds a key share and nobody holds the full secret key.
+
+    python apps/clinic_tool.py init        --dir cons --classes ... --scheme threshold --parties 3
+    python apps/clinic_tool.py keyshare    --dir cons --state stateA --party 0      # every clinic
+    python apps/clinic_tool.py combinekeys --dir cons
+    python apps/clinic_tool.py encrypt     --dir cons --state stateA --features A.npz --out updA.npz
+    python apps/clinic_tool.py decshare    --dir cons --state stateA --updates updA.npz updB.npz updC.npz --out shA.npz
+    python apps/clinic_tool.py apply       --dir cons --state stateA --updates updA.npz updB.npz updC.npz \\
+                                           --shares shA.npz shB.npz shC.npz
+
+Each clinic adds all updates itself and issues a decryption share only for that
+sum, after checking signatures, the set of clinics and the round number. With
+--threshold-t t any t clinics can decrypt: after combinekeys every clinic runs
+tshare, then tcombine, and a round needs updates and shares of t clinics
+(decshare ... --active 0 2 3).
+
+The server only sees ciphertexts. After decryption a clinic knows the sum of the
+others' statistics; only DP noise (--dp-eps) limits what it can infer from it.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import time
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from core import he_files as hf  # noqa: E402
+from core import mhe  # noqa: E402
+from core.analytic import SENSITIVITY, client_stats, feature_map, pack, packed_size, solve, unpack  # noqa: E402
+from core.dp_accountant import epsilon, noise_for_epsilon  # noqa: E402
+from core.profile import BACKBONE, FEATURE_DIM  # noqa: E402
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+IMG_EXT = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp")
+
+
+def _cons(a):
+    p = os.path.join(a.dir, "consortium.json")
+    if not os.path.exists(p):
+        raise SystemExit(f"{p} not found: run  clinic_tool.py init --dir {a.dir} --classes ...")
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _read(path):
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def _row_hashes(F):
+    return [hashlib.sha256(np.ascontiguousarray(r, dtype=np.float32).tobytes()).hexdigest()
+            for r in F]
+
+
+def _threshold(cons):
+    return cons.get("scheme") == "threshold"
+
+
+def _t(cons):
+    return cons.get("threshold_t") or cons["parties"]
+
+
+def cmd_init(a):
+    if len(set(a.classes)) != len(a.classes) or len(a.classes) < 2:
+        raise SystemExit("at least two distinct class names are required")
+    os.makedirs(a.dir, exist_ok=True)
+    if a.scheme == "threshold":
+        if a.parties < 2:
+            raise SystemExit("threshold mode: --parties (at least 2) is required")
+        t = a.threshold_t or a.parties
+        if not 2 <= t <= a.parties:
+            raise SystemExit("--threshold-t must be between 2 and the number of clinics")
+        print("  " + mhe.run("setup", "-dir", a.dir, "-parties", a.parties, "-threshold", t))
+    cons = {"classes": a.classes, "feature_dim": a.dim, "lam": a.lam, "scheme": a.scheme,
+            "parties": a.parties if a.scheme == "threshold" else None,
+            "threshold_t": (a.threshold_t or a.parties) if a.scheme == "threshold" else None,
+            "backbone": f"{BACKBONE} (timm, frozen)", "channels": a.channels,
+            "downscale_to_28": bool(a.downscale28),
+            "created": time.strftime("%Y-%m-%d %H:%M:%S")}
+    with open(os.path.join(a.dir, "consortium.json"), "w", encoding="utf-8") as f:
+        json.dump(cons, f, indent=2, ensure_ascii=False)
+    print(f"consortium: {len(a.classes)} classes, {a.dim}-d features, "
+          f"{packed_size(a.dim, len(a.classes))} statistics -> {a.dir}/consortium.json")
+
+
+def cmd_keygen(a):
+    if _threshold(_cons(a)):
+        raise SystemExit("threshold mode has no shared key: every clinic runs keyshare, then combinekeys")
+    sec, pub = hf.make_contexts()
+    for name, blob in (("secret.ctx", sec), ("public.ctx", pub)):
+        with open(os.path.join(a.dir, name), "wb") as f:
+            f.write(blob)
+    print(f"keys: {a.dir}/secret.ctx for the clinics only, {a.dir}/public.ctx for the server")
+
+
+def cmd_keyshare(a):
+    if not _threshold(_cons(a)):
+        raise SystemExit("keyshare is for --scheme threshold; use keygen otherwise")
+    print(mhe.run("keyshare", "-dir", a.dir, "-state", a.state, "-party", a.party))
+    print(mhe.run("signkey", "-dir", a.dir, "-state", a.state, "-party", a.party))
+    with open(os.path.join(a.state, "party.txt"), "w") as f:
+        f.write(str(a.party))
+
+
+def cmd_combinekeys(a):
+    if not _threshold(_cons(a)):
+        raise SystemExit("combinekeys is for --scheme threshold")
+    print(mhe.run("combinekeys", "-dir", a.dir))
+
+
+def cmd_tshare(a):
+    cons = _cons(a)
+    if not _threshold(cons) or _t(cons) >= cons["parties"]:
+        raise SystemExit("tshare is needed only when --threshold-t is below the number of clinics")
+    print(mhe.run("tsharegen", "-dir", a.dir, "-state", a.state))
+
+
+def cmd_tcombine(a):
+    cons = _cons(a)
+    if not _threshold(cons) or _t(cons) >= cons["parties"]:
+        raise SystemExit("tcombine is needed only when --threshold-t is below the number of clinics")
+    print(mhe.run("tsharecombine", "-dir", a.dir, "-state", a.state))
+
+
+def _party(a):
+    p = os.path.join(a.state, "party.txt")
+    if not os.path.exists(p):
+        raise SystemExit(f"no clinic index in {a.state}: run keyshare first")
+    return int(open(p).read().strip())
+
+
+def _sig_context(party, rnd):
+    return f"update|party={party}|round={rnd}"
+
+
+def _mhe_sum(a, tmp, update_files, cons, verify=True):
+    """Verify the clinics' updates and add them.
+
+    Every update must carry a valid signature of the clinic it claims to come from,
+    the clinics must be distinct and the round must be the same, so a server cannot
+    substitute, duplicate or replay ciphertexts. A sum over fewer than t clinics is
+    refused because it would reveal individual contributions.
+    Returns (sum file, metas, sum digest, round, update digests).
+    """
+    n, t = cons["parties"], _t(cons)
+    if t == n and len(update_files) != n:
+        raise SystemExit(f"updates of ALL {n} clinics are required, got {len(update_files)}")
+    if not t <= len(update_files) <= n:
+        raise SystemExit(f"updates of at least {t} of {n} clinics are required, got {len(update_files)}")
+    cts, metas, hashes, parties, rounds = [], [], [], set(), set()
+    for i, f in enumerate(update_files):
+        blobs, meta = hf.load_update(f)
+        if meta.get("scheme") != "threshold" or len(blobs) != 2:
+            raise SystemExit(f"{f}: not a threshold-mode update")
+        path = os.path.join(tmp, f"u{i}.ct")
+        with open(path, "wb") as fh:
+            fh.write(blobs[0])
+        if verify:
+            sig = os.path.join(tmp, f"u{i}.sig")
+            with open(sig, "wb") as fh:
+                fh.write(blobs[1])
+            try:
+                mhe.run("verify", "-dir", a.dir, "-party", meta["party"], "-in", path,
+                        "-context", _sig_context(meta["party"], meta["round"]), "-sig", sig)
+            except RuntimeError as e:
+                raise SystemExit(f"{f}: {e}") from e
+        if meta["party"] in parties:
+            raise SystemExit(f"two updates from clinic {meta['party']}")
+        parties.add(meta["party"])
+        rounds.add(meta["round"])
+        hashes.append(hashlib.sha256(blobs[0]).hexdigest())
+        cts.append(path)
+        metas.append(meta)
+    if not parties <= set(range(n)) or (t == n and parties != set(range(n))):
+        raise SystemExit("an update of some consortium clinic is missing")
+    if len(rounds) != 1:
+        raise SystemExit(f"updates belong to different rounds: {sorted(rounds)}")
+    if len({(m["n_floats"], m["feature_dim"], m["n_classes"]) for m in metas}) != 1:
+        raise SystemExit("incompatible updates (different sizes)")
+    out = os.path.join(tmp, "sum.ct")
+    mhe.run("add", "-dir", a.dir, "-out", out, *cts)
+    return out, metas, hashlib.sha256(_read(out)).hexdigest(), rounds.pop(), hashes
+
+
+def cmd_decshare(a):
+    cons = _cons(a)
+    if not _threshold(cons):
+        raise SystemExit("decshare is for --scheme threshold")
+    model = _load_model(a, cons)
+    own = os.path.join(a.state, "last_update.txt")
+    own_round, own_hash = (open(own).read().split() if os.path.exists(own) else (0, ""))
+    n, t = cons["parties"], _t(cons)
+    extra = []
+    if t < n:
+        if not a.active or len(set(a.active)) != t:
+            raise SystemExit(f"{t}-of-{n} scheme: --active must list exactly {t} clinics")
+        extra = ["-active", ",".join(str(x) for x in sorted(set(a.active)))]
+    with tempfile.TemporaryDirectory() as tmp:
+        sum_ct, _, digest, rnd, hashes = _mhe_sum(a, tmp, a.updates, cons)
+        if rnd != model["rounds"] + 1:
+            raise SystemExit(f"the updates are from round {rnd}, this clinic is at round "
+                             f"{model['rounds'] + 1}; old ciphertexts are not decrypted")
+        if int(own_round) == rnd and own_hash not in hashes:
+            raise SystemExit("this clinic's own update is not in the sum; no share issued")
+        if int(own_round) != rnd and t == n:
+            raise SystemExit("this clinic has not sent an update in the current round (encrypt)")
+        mark = os.path.join(a.state, f"share_round_{rnd}.txt")
+        if os.path.exists(mark) and open(mark).read().strip() != digest:
+            raise SystemExit("a share for a DIFFERENT sum was already issued in this round")
+        with open(mark, "w") as fh:
+            fh.write(digest)
+        sh = os.path.join(tmp, "share.bin")
+        mhe.run("decshare", "-dir", a.dir, "-state", a.state, "-in", sum_ct, "-out", sh, *extra)
+        hf.save_update(a.out, [_read(sh)], {"scheme": "threshold", "sum_sha256": digest,
+                                            "created": time.strftime("%Y-%m-%d %H:%M:%S")})
+    print(f"decryption share for the sum of {len(a.updates)} clinics -> {a.out} "
+          f"({os.path.getsize(a.out) / 1024 ** 2:.2f} MB)")
+
+
+def cmd_features(a):
+    from PIL import Image
+
+    from apps.featurizer import Featurizer
+    cons = _cons(a)
+    classes = cons["classes"]
+    paths, labels, skipped = [], [], []
+    for sub in sorted(os.listdir(a.images)):
+        d = os.path.join(a.images, sub)
+        if not os.path.isdir(d):
+            continue
+        if sub not in classes:
+            skipped.append(sub)
+            continue
+        files = sorted(f for f in os.listdir(d) if f.lower().endswith(IMG_EXT))
+        if a.shard:
+            i, n = (int(x) for x in a.shard.split("/"))
+            files = files[i - 1::n]
+        if a.limit:
+            files = files[:a.limit]
+        paths += [os.path.join(d, f) for f in files]
+        labels += [classes.index(sub)] * len(files)
+    if skipped:
+        print(f"  skipped sub-folders that are not consortium classes: {skipped}")
+    if not paths:
+        raise SystemExit("no images found: expected sub-folders named after the consortium classes")
+    fz = Featurizer()
+    ch = cons["channels"]
+    imgs = []
+    for p in paths:
+        with Image.open(p) as im:
+            imgs.append(fz.to_medmnist(im, ch, downscale=cons["downscale_to_28"]).copy())
+    F = fz.features(imgs, ch)
+    np.savez_compressed(a.out, X=F, y=np.asarray(labels, dtype=np.int64),
+                        classes=np.asarray(classes))
+    cnt = np.bincount(labels, minlength=len(classes))
+    print(f"features: {len(paths)} images -> {a.out}; per class: "
+          + ", ".join(f"{c}={n}" for c, n in zip(classes, cnt)))
+
+
+def _load_features(path, cons):
+    with np.load(path, allow_pickle=False) as d:
+        X, y = d["X"], d["y"].astype(np.int64)
+        if "classes" in d.files and [str(c) for c in d["classes"]] != cons["classes"]:
+            raise SystemExit("the classes in the feature file differ from the consortium classes")
+    if X.ndim != 2 or X.shape[1] != cons["feature_dim"]:
+        raise SystemExit(f"expected {cons['feature_dim']}-d features, got {X.shape}")
+    if len(y) and (y.min() < 0 or y.max() >= len(cons["classes"])):
+        raise SystemExit("label outside the consortium classes")
+    if not np.all(np.isfinite(X)):
+        raise SystemExit("NaN or Inf in the features")
+    return X, y
+
+
+def cmd_encrypt(a):
+    cons = _cons(a)
+    d, K = cons["feature_dim"], len(cons["classes"])
+    os.makedirs(a.state, exist_ok=True)
+    # Every image enters the statistics once: resending it would bias the sums
+    # and break the DP accounting.
+    ledger = os.path.join(a.state, "submitted.txt")
+    seen = set(open(ledger).read().split()) if os.path.exists(ledger) else set()
+    if a.empty:
+        F, y, new_h = np.zeros((0, d)), np.zeros(0, dtype=np.int64), []
+    else:
+        X, y = _load_features(a.features, cons)
+        h = _row_hashes(X)
+        keep = np.array([x not in seen for x in h], dtype=bool)
+        first = {}
+        for i, x in enumerate(h):
+            if keep[i] and x in first:
+                keep[i] = False
+            first.setdefault(x, i)
+        if (~keep).sum():
+            print(f"  {int((~keep).sum())} images were submitted before and are skipped")
+        F, y, new_h = feature_map(X[keep]), y[keep], [x for x, k in zip(h, keep) if k]
+    v = pack(*client_stats(F, y, K))
+    meta = {"n_floats": int(len(v)), "feature_dim": d, "n_classes": K, "dp": None,
+            "created": time.strftime("%Y-%m-%d %H:%M:%S")}
+    if a.dp_eps:
+        z = noise_for_epsilon(1.0, 1, a.dp_delta, a.dp_eps)
+        sigma = z * SENSITIVITY
+        v = v + np.random.default_rng().normal(0.0, sigma, v.shape)
+        meta["dp"] = {"eps": epsilon(1.0, z, 1, a.dp_delta)[0], "delta": a.dp_delta, "sigma": sigma}
+    meta["scheme"] = cons.get("scheme", "single")
+    if _threshold(cons):
+        meta["party"] = _party(a)
+        meta["round"] = _load_model(a, cons)["rounds"] + 1
+        with tempfile.TemporaryDirectory() as tmp:
+            mhe.write_vec(os.path.join(tmp, "v.f64"), v)
+            mhe.run("encrypt", "-dir", a.dir, "-in", os.path.join(tmp, "v.f64"),
+                    "-out", os.path.join(tmp, "v.ct"))
+            mhe.run("sign", "-state", a.state, "-in", os.path.join(tmp, "v.ct"),
+                    "-context", _sig_context(meta["party"], meta["round"]),
+                    "-out", os.path.join(tmp, "v.sig"))
+            blobs = [_read(os.path.join(tmp, "v.ct")), _read(os.path.join(tmp, "v.sig"))]
+        with open(os.path.join(a.state, "last_update.txt"), "w") as fh:
+            fh.write(f"{meta['round']} {hashlib.sha256(blobs[0]).hexdigest()}")
+        n_ct = -(-len(v) // 4096)
+    else:
+        ctx = hf.load_context(_read(os.path.join(a.dir, "public.ctx")))
+        blobs = hf.encrypt_vector(ctx, v)
+        n_ct = len(blobs)
+    hf.save_update(a.out, blobs, meta)
+    with open(ledger, "a") as f:
+        f.write("".join(x + "\n" for x in new_h))
+    print(f"encrypted: {len(y)} images, {len(v)} values, {n_ct} ciphertexts, "
+          f"{os.path.getsize(a.out) / 1024 ** 2:.2f} MB -> {a.out}"
+          + (f"; DP: eps = {meta['dp']['eps']:.2f}, sigma = {meta['dp']['sigma']:.2f}" if meta["dp"] else ""))
+
+
+def cmd_aggregate(a):
+    cons = _cons(a)
+    if _threshold(cons):
+        with tempfile.TemporaryDirectory() as tmp:
+            sum_ct, metas, _, _, _ = _mhe_sum(a, tmp, a.updates, cons)
+            hf.save_update(a.out, [_read(sum_ct)], dict(metas[0], n_clinics=len(metas),
+                                                        dp=[m["dp"] for m in metas]))
+        print(f"server: added {len(a.updates)} updates, no keys on the server -> {a.out}")
+        return
+    ctx = hf.load_context(_read(os.path.join(a.dir, "public.ctx")))
+    if hf.has_secret_key(ctx):
+        raise SystemExit("the server context contains a secret key")
+    ups, metas = zip(*(hf.load_update(p) for p in a.updates))
+    if len({(m["n_floats"], m["feature_dim"], m["n_classes"]) for m in metas}) != 1:
+        raise SystemExit("incompatible updates (different sizes)")
+    t0 = time.perf_counter()
+    total = hf.add_ciphertexts(ctx, list(ups))
+    meta = dict(metas[0], n_clinics=len(ups), created=time.strftime("%Y-%m-%d %H:%M:%S"),
+                dp=[m["dp"] for m in metas])
+    hf.save_update(a.out, total, meta)
+    print(f"server: added {len(ups)} updates of {len(total)} ciphertexts in "
+          f"{(time.perf_counter() - t0) * 1000:.0f} ms, server holds no secret key -> {a.out}")
+
+
+def _model_path(a):
+    return os.path.join(a.state, "model.npz")
+
+
+def _load_model(a, cons):
+    p = _model_path(a)
+    d, K = cons["feature_dim"], len(cons["classes"])
+    if not os.path.exists(p):
+        return {"G": np.zeros((d, d)), "C": np.zeros((d, K)), "rounds": 0, "noise_var": 0.0,
+                "applied": []}
+    with np.load(p, allow_pickle=False) as m:
+        return {"G": m["G"], "C": m["C"], "rounds": int(m["rounds"]),
+                "noise_var": float(m["noise_var"]),
+                "applied": [str(x) for x in m["applied"]]}
+
+
+def _lam_eff(model, cons):
+    # regularisation covering the spectrum of the accumulated DP noise
+    return cons["lam"] + 2.0 * np.sqrt(model["noise_var"] * cons["feature_dim"])
+
+
+def cmd_apply(a):
+    cons = _cons(a)
+    d, K = cons["feature_dim"], len(cons["classes"])
+    os.makedirs(a.state, exist_ok=True)
+    model = _load_model(a, cons)
+    dup = "this sum was already applied; applying it again would double the statistics"
+    if _threshold(cons):
+        if not a.updates or not a.shares:
+            raise SystemExit("threshold mode: apply --updates <updates> --shares <decryption shares>")
+        with tempfile.TemporaryDirectory() as tmp:
+            sum_ct, metas, digest, rnd, _ = _mhe_sum(a, tmp, a.updates, cons)
+            if digest in model["applied"] or rnd != model["rounds"] + 1:
+                raise SystemExit(dup if digest in model["applied"] else
+                                 f"updates of round {rnd}, the model expects round {model['rounds'] + 1}")
+            if len(a.shares) != _t(cons):
+                raise SystemExit(f"exactly {_t(cons)} decryption shares are required, got {len(a.shares)}")
+            files = []
+            for i, f in enumerate(a.shares):
+                bl, sm = hf.load_update(f)
+                if sm.get("sum_sha256") != digest:
+                    raise SystemExit(f"{f}: share issued for a different sum")
+                files.append(os.path.join(tmp, f"s{i}.bin"))
+                with open(files[-1], "wb") as fh:
+                    fh.write(bl[0])
+            mhe.run("combinedec", "-dir", a.dir, "-in", sum_ct, "-out", os.path.join(tmp, "v.f64"), *files)
+            v = mhe.read_vec(os.path.join(tmp, "v.f64"))
+        meta = dict(metas[0], dp=[m["dp"] for m in metas])
+    else:
+        if not a.sum:
+            raise SystemExit("apply --sum <file from the server> is required")
+        ctx = hf.load_context(_read(os.path.join(a.dir, "secret.ctx")))
+        blobs, meta = hf.load_update(a.sum)
+        digest = hashlib.sha256(b"".join(blobs)).hexdigest()
+        if digest in model["applied"]:
+            raise SystemExit(dup)
+        v = hf.decrypt_vector(ctx, blobs, meta["n_floats"])
+    dG, dC = unpack(v, d, K)
+    model["G"] += dG
+    model["C"] += dC
+    model["rounds"] += 1
+    model["noise_var"] += sum(m["sigma"] ** 2 for m in (meta.get("dp") or []) if m)
+    model["applied"].append(digest)
+    np.savez_compressed(_model_path(a), G=model["G"], C=model["C"], rounds=model["rounds"],
+                        noise_var=model["noise_var"], applied=np.asarray(model["applied"]))
+    n = float(np.trace(model["G"]))
+    print(f"model updated: {model['rounds']} exchanges, ~{n:.0f} images in the statistics, "
+          f"lambda = {_lam_eff(model, cons):.3g} -> {_model_path(a)}")
+
+
+def _weights(a, cons):
+    model = _load_model(a, cons)
+    if model["rounds"] == 0:
+        raise SystemExit("the model is empty: run apply first")
+    known = np.nonzero(np.abs(model["C"]).sum(0) > 1e-9)[0]     # classes seen so far
+    W = solve(model["G"], model["C"][:, known], _lam_eff(model, cons))
+    return W, known
+
+
+def cmd_evaluate(a):
+    cons = _cons(a)
+    X, y = _load_features(a.features, cons)
+    W, known = _weights(a, cons)
+    pred = known[np.argmax(feature_map(X) @ W, axis=1)]
+    acc = float((pred == y).mean())
+    per = {cons["classes"][c]: float((pred[y == c] == c).mean()) for c in sorted(set(y.tolist()))}
+    print(f"accuracy: {acc:.4f} on {len(y)} images ({len(known)} classes in the model)")
+    for k, v in per.items():
+        print(f"    {k:<30} {v:.3f}")
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as f:
+            json.dump({"accuracy": acc, "n": int(len(y)), "per_class": per}, f, indent=2,
+                      ensure_ascii=False)
+    return acc
+
+
+def cmd_predict(a):
+    from PIL import Image
+
+    from apps.featurizer import Featurizer
+    cons = _cons(a)
+    W, known = _weights(a, cons)
+    fz = Featurizer()
+    with Image.open(a.image) as im:
+        F = fz.features([fz.to_medmnist(im, cons["channels"], downscale=cons["downscale_to_28"]).copy()],
+                        cons["channels"])
+    s = (feature_map(F) @ W)[0]
+    order = np.argsort(-s)
+    print(f"Image: {os.path.basename(a.image)}")
+    for r, k in enumerate(order[:3]):
+        print(f"  {r + 1}. {cons['classes'][known[k]]:<30} score {s[k]:+.3f}")
+    print("  (ridge-regression scores, not probabilities)")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def add(name, state=False):
+        p = sub.add_parser(name)
+        p.add_argument("--dir", required=True, help="consortium directory (shared public files)")
+        if state:
+            p.add_argument("--state", required=True, help="private directory of the clinic")
+        return p
+
+    p = add("init")
+    p.add_argument("--classes", nargs="+", required=True)
+    p.add_argument("--dim", type=int, default=FEATURE_DIM, help="CLS size of the backbone (core/profile.py)")
+    p.add_argument("--lam", type=float, default=1e-2)
+    p.add_argument("--channels", type=int, choices=[1, 3], default=3)
+    p.add_argument("--scheme", choices=["single", "threshold"], default="single",
+                   help="single: clinics share one secret key; threshold: every clinic holds a share")
+    p.add_argument("--parties", type=int, default=0, help="number of clinics (threshold mode)")
+    p.add_argument("--threshold-t", type=int, default=0,
+                   help="clinics needed to decrypt (default: all)")
+    p.add_argument("--downscale28", action="store_true",
+                   help="downscale images to 28x28 as in MedMNIST")
+    add("keygen")
+    p = add("keyshare", state=True)
+    p.add_argument("--party", type=int, required=True, help="clinic index 0..N-1")
+    add("combinekeys")
+    add("tshare", state=True)
+    add("tcombine", state=True)
+    p = add("decshare", state=True)
+    p.add_argument("--updates", nargs="+", required=True, help="updates of this round")
+    p.add_argument("--active", nargs="+", type=int, default=None,
+                   help="clinics taking part in decryption (with --threshold-t)")
+    p.add_argument("--out", required=True)
+    p = add("features")
+    p.add_argument("--images", required=True, help="folder with one sub-folder per class")
+    p.add_argument("--out", required=True)
+    p.add_argument("--limit", type=int, default=0, help="at most N images per class")
+    p.add_argument("--shard", default=None, help="i/n: take the i-th of n disjoint parts")
+    p = add("encrypt", state=True)
+    p.add_argument("--features")
+    p.add_argument("--out", required=True)
+    p.add_argument("--dp-eps", type=float, default=None)
+    p.add_argument("--dp-delta", type=float, default=1e-5)
+    p.add_argument("--empty", action="store_true",
+                   help="no new images: send an encryption of zeros")
+    p = add("aggregate")
+    p.add_argument("--updates", nargs="+", required=True)
+    p.add_argument("--out", required=True)
+    p = add("apply", state=True)
+    p.add_argument("--sum", help="aggregate from the server (single-key mode)")
+    p.add_argument("--updates", nargs="+", help="updates of the round (threshold mode)")
+    p.add_argument("--shares", nargs="+", help="decryption shares (threshold mode)")
+    p = add("evaluate", state=True)
+    p.add_argument("--features", required=True)
+    p.add_argument("--json", default=None)
+    p = add("predict", state=True)
+    p.add_argument("--image", required=True)
+    a = ap.parse_args()
+    if a.cmd == "encrypt" and not a.empty and not a.features:
+        ap.error("encrypt: --features or --empty is required")
+    {"init": cmd_init, "keygen": cmd_keygen, "keyshare": cmd_keyshare,
+     "combinekeys": cmd_combinekeys, "tshare": cmd_tshare, "tcombine": cmd_tcombine,
+     "decshare": cmd_decshare, "features": cmd_features, "encrypt": cmd_encrypt,
+     "aggregate": cmd_aggregate, "apply": cmd_apply, "evaluate": cmd_evaluate,
+     "predict": cmd_predict}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()

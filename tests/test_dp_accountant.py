@@ -1,12 +1,12 @@
-"""Юнит-тесты счётчика приватности DP-SGD."""
+"""Privacy accountant for DP-SGD."""
 import pytest
 
 from core.dp_accountant import epsilon, noise_for_epsilon
 
 
 @pytest.mark.parametrize("q, z, steps, expected", [
-    (0.064, 1.0, 150, 6.1181),          # эталон: библиотека Google dp_accounting
-    (256 / 60000, 1.1, 14062, 2.5970),  # классический пример DP-SGD на MNIST
+    (0.064, 1.0, 150, 6.1181),          # reference: Google dp_accounting
+    (256 / 60000, 1.1, 14062, 2.5970),  # classic DP-SGD on MNIST
 ])
 def test_epsilon_matches_reference(q, z, steps, expected):
     eps, _ = epsilon(q, z, steps, 1e-5)

@@ -1,0 +1,21 @@
+{
+ "status": "FIXED before any run of prompts trained in the first task only on these test images",
+ "fixed_at": "2026-12-01T03:44",
+ "profile": "v2",
+ "question": "Can the iterative encrypted exchange of the hybrid run only in the first task (prompts trained and exchanged in task 1, then fixed; every later task adds only the one-shot sums of method 2 on the fixed features), cutting rounds, client GPU training and iterative traffic about threefold for three tasks, without losing accuracy?",
+ "prior_art": "Adapting the body in the first session and freezing it with an LDA head is First Session Adaptation (Panos et al., ICCV 2023), centralised and unencrypted; here it is the federated encrypted hybrid with the mixing rule mix-r2.",
+ "development": "results/deep_prompts/tt_dev.json and late_dev.json (development seeds 1-2, development test images, 10 settings): hybrid with prompts trained in task 1 only -0.30 pp against the hybrid trained in every task (3 of 10 settings better, worst -1.94), the prompts alone -7.2 pp; training 2.95x faster, iterative traffic 3x less. Alternatives rejected on the same data: prompts in the last 4 blocks (-1.28 pp), last 2 blocks (-1.74 pp), LoRA trained in task 1 only (-0.74 pp).",
+ "frozen": "experiments/deep_prompts.py --train-tasks 1; everything else as in the confirmations (rule mix-r2, learning rate from pilot.json, 5 rounds in task 1, validation 20 %, --val-by-group, threshold CKKS with signed updates)",
+ "data": {
+  "part_A": "third-confirmation test images: OCTMNIST 1000/400/150 non-IID, PneumoniaMNIST 400/150 non-IID; seeds 41-50; compared with the stored runs of that confirmation",
+  "part_B": "second-confirmation test images: BloodMNIST, PathMNIST, OrganAMNIST, TissueMNIST, 1000/400/150 non-IID; seeds 31-33; compared with the stored runs of that confirmation"
+ },
+ "hypotheses": {
+  "T1": "hybrid with prompts trained in task 1 only vs the hybrid trained in every task: non-inferiority with margin 1 pp (lower end of the 95 % interval of the pooled difference above -1 pp)",
+  "T2": "hybrid with prompts trained in task 1 only vs prompts alone trained in every task: more accurate (lower end above 0)",
+  "T3": "hybrid with prompts trained in task 1 only vs encrypted LoRA trained in every task: reported with the same margin, no claim unless met"
+ },
+ "analysis": "experiments/confirm_stats.py --hypotheses tt1 (bootstrap over seeds and test images, 5000 replicates), parts A and B separately and pooled; dataset level reported; measured training seconds, rounds and ciphertexts per clinic and task",
+ "queue": "local/paper/queue_tt1_confirm.sh",
+ "reporting": "whatever the outcome"
+}

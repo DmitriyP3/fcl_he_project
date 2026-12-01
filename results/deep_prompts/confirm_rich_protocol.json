@@ -1,0 +1,23 @@
+{
+ "status": "FIXED before any computation with these features on these test images",
+ "fixed_at": "2026-11-30T20:36",
+ "profile": "v2 (ViT-Small, MedMNIST+ 224x224)",
+ "question": "Can the one-shot encrypted exchange of method 2 reach the accuracy of the iterative encrypted LoRA exchange if its sums are built from richer frozen features of the same network?",
+ "development": "Chosen on development data only (scratchpad richfeat.py, 30.11 ~20:30): pooled LDA on the development train (3000) and development test (800) picks of BloodMNIST, PathMNIST, OrganAMNIST, DermaMNIST, TissueMNIST; 7 feature variants. Mean accuracy: [CLS] of block 12 (current) 81.4 %, 'rich' 84.8 % (292 ciphertexts), [CLS] of blocks 6, 9, 12 84.3 % (165 ciphertexts); LoRA on the same development data (federated, 5 rounds, seeds 1-3) 85.1 %. Rich features were never computed on the confirmatory test images before this file.",
+ "frozen": {
+  "rich_features": "for every image: [CLS] token and mean of the patch tokens after the final LayerNorm, taken after transformer block 9 and after block 12 of the frozen ViT-Small (4 x 384); each part L2-normalised, concatenated, L2-normalised again (1536-d)",
+  "variant_B": "[CLS] after blocks 6, 9, 12 (final LayerNorm applied), same normalisation (1152-d) - secondary",
+  "classifier": "method 2 exactly as in the paper: LDA from the encrypted sums (core/analytic.run_analytic_fcl, classifier lda, shrinkage 0.1, label_space shared), one exchange per task; nothing tuned",
+  "splits": "the clinics, tasks and seeds of the second confirmation (experiments/deep_prompts.py make_clients with the same setups and seeds; 3 tasks); training images unchanged"
+ },
+ "data": {
+  "part_1": "second confirmation: BloodMNIST, PathMNIST, OrganAMNIST, TissueMNIST; clinics of 1000, 400, 150 (skewed); seeds 31-40; its 1600 test images per dataset; compared per image with the stored scores of encrypted LoRA, prompts and the whole network (results/deep_prompts/scores_confirm2)",
+  "part_2": "third confirmation (OCTMNIST, PneumoniaMNIST, 5 settings, seeds 41-50) once its runs are complete, with the same features and analysis"
+ },
+ "hypotheses": {
+  "M1": "rich method 2 (one exchange per task) vs encrypted LoRA (5 rounds): non-inferiority with margin 1 pp - supported if the lower end of the 95 % bootstrap interval of the pooled difference is above -1 pp; 'more accurate' if above 0",
+  "M2": "rich method 2 vs method 2 on the current features (LDA on [CLS] of block 12): more accurate - supported if the lower end is above 0"
+ },
+ "analysis": "experiments/confirm_stats.py compare(): bootstrap over seeds and test images (Poisson(1) weights shared by the sizes of a dataset), 5000 replicates; pooled over the 12 settings; dataset level reported (difference averaged over sizes, how many of 4 datasets). Secondary, without claims: rich vs prompts (method 1 head), vs the hybrid, vs the whole network, vs LoRA trained on training + validation images; variant B vs LoRA; per size regime; ciphertexts per clinic and task. An encryption check: rich method 2 under CKKS (TenSEAL) for 2 settings x 2 seeds must give the plaintext result.",
+ "reporting": "whatever the outcome, reported in the paper"
+}
