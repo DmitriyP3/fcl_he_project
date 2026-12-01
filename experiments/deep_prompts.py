@@ -731,6 +731,7 @@ def run_prompt_stream(bb, clients, data, val, vrows, seed, mode, kind, lr, n_tas
     sums = [[np.zeros((d, d)), np.zeros((d, K)), np.zeros(K)] for _ in cl]
     sums_f = [[np.zeros((d, d)), np.zeros((d, K)), np.zeros(K)] for _ in cl]     # frozen features (dp_sums)
     with_sums = not dp or dp_sums is not None
+    own_noisy_f = [None]          # every clinic's noisy share of the frozen sums, summed over tasks (dump only)
     s_ridge = 0.0
     if dp_sums is not None:
         if mode != "fed" or len(cl) < 3:
@@ -851,18 +852,20 @@ def run_prompt_stream(bb, clients, data, val, vrows, seed, mode, kind, lr, n_tas
             if dp_sums is not None:
                 new_f.append((Ff.T @ Ff, Ff.T @ Y, Y.sum(0)))
 
-        def exchange(stats):
+        def exchange(stats, keep=None):
             vecs = [np.concatenate([pack(G, C), N]) for G, C, N in stats]
             if dp_sums is not None:
                 sd = dp_sums * SENSITIVITY_LDA / np.sqrt(len(cl) - 1)
                 vecs = [v + g_dp.normal(0.0, sd, v.shape) for v in vecs]
+                if keep is not None:
+                    keep[0] = vecs if keep[0] is None else [a + b for a, b in zip(keep[0], vecs)]
             tot = agg_sums.aggregate(vecs) * len(cl)
             G, C = unpack(tot[:-K], d, K)
             return [(G, C, tot[-K:])] * len(cl)
         if mode == "fed" and with_sums:         # one exchange of the sums per task, as in method 2
             new = exchange(new)
             if dp_sums is not None:
-                new_f = exchange(new_f)
+                new_f = exchange(new_f, keep=own_noisy_f)
         for i in range(len(cl) if with_sums else 0):
             for j in range(3):
                 sums[i][j] += new[i][j]
@@ -896,6 +899,8 @@ def run_prompt_stream(bb, clients, data, val, vrows, seed, mode, kind, lr, n_tas
                 "seconds": time.time() - t0, "backend": agg.backend_name()})
     res.update(meter.summary())
     res.update(_validate(bb, cl, vrows, val, None if dp else sums))
+    if dump is not None and dp_sums is not None and own_noisy_f[0] is not None:
+        dump["dp_own_noisy_frozen_sums"] = np.stack(own_noisy_f[0]).astype(np.float32)
     if dump is not None and with_sums:
         dump.update(_scores(bb, cl, vrows, sums, sums_f if dp_sums is not None else None, s_ridge,
                             1e-2 + s_ridge * np.sqrt(n_tasks)))

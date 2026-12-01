@@ -1,0 +1,9 @@
+{
+ "status": "POST HOC, after the eighth review and the eps sweep (01.12 night): the two remaining ways to make the exchange pay under DP; committed with the code before the runs",
+ "fixed_at": "2026-12-01 23:38",
+ "test_1_more_clinics": "the hybrid with ten clinics of 150 skewed images (BloodMNIST, PathMNIST; setups <setup>_c10, experiments/l2p_real.py uses setup['clinics']), the same design, seeds 81-83, no DP and eps 8; then the personal choice (hybrid_personal.py, rule unchanged)",
+ "test_2_tuned_one_shot": "experiments/hybrid_dp_tuned.py on runs that keep every clinic's noisy share of the frozen sums (deep_prompts dumps dp_own_noisy_frozen_sums; noise draws unchanged): every clinic mixes its own exact statistics with the others' noisy sum, beta in (0, .25, .5, .75, 1), ridge with lambda_0 in (1e-3..10) plus beta * 2 sigma sqrt(d), or prototypes from C, chosen on its own validation images; for the three-clinic settings (eps 8, rerun with the shares kept) and the ten-clinic ones",
+ "reported": "FAA of the tuned one-shot part, of the clinic alone (LDA; ridge with lambda chosen on validation), of the hybrid and of the personal choice, and the worst AUC, whatever the outcome",
+ "seen_before": "all eps-sweep results; one check run (blood_n150_noniid_c10, seed 81): eps 8 hybrid 55.4 %, alone 82.1 %, tuned one-shot part 79.8 % (every clinic chose beta 0), prototypes at beta 1 45.3 %, ridge at beta 1 27.0 %; method 2 alone under DP with ten clinics of 150 PathMNIST images (earlier results, analytic_results.json part E) is above working alone with prototypes",
+ "queue": "local/paper/queue_hybrid_dp_more.sh"
+}

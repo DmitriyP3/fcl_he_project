@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -149,9 +150,20 @@ def local_faa(clients, n_tasks, data, flag, dump, K):
     return {k: faa(dump, v) for k, v in preds.items()}
 
 
+def base_setup(s):
+    """"blood_n150_noniid_c10" -> ("blood_n150_noniid", 10); a setup without suffix has its own clinics (3)."""
+    m = re.fullmatch(r"(.+)_c(\d+)", s)
+    return (m.group(1), int(m.group(2))) if m else (s, None)
+
+
+for _s in list(SETUPS):
+    if not re.search(r"_c\d+$", _s) and SETUPS[_s].get("kind") == "single":
+        SETUPS[_s + "_c10"] = dict(SETUPS[_s], clinics=10)
+
+
 def one_run(bb, s, seed, data, val, pilot, args, eps, dump_dir):
     flag = SETUPS[s]["flag"]
-    lr, init, rounds = choose_config(pilot, s, "deep", "fed")[:3]
+    lr, init, rounds = choose_config(pilot, base_setup(s)[0], "deep", "fed")[:3]
     clients = _index_clients(SETUPS[s], seed, args.tasks, data, incremental="data")
     T = args.tasks - 1
     if args.design == "holdout":
@@ -165,7 +177,7 @@ def one_run(bb, s, seed, data, val, pilot, args, eps, dump_dir):
     batches = args.batches
     if eps is not None:
         cfgs = json.load(open(args.dp_config, encoding="utf-8"))
-        c_ = cfgs.get(s.split("_", 1)[1]) or cfgs["n1000"]
+        c_ = cfgs.get(base_setup(s)[0].split("_", 1)[1]) or cfgs["n1000"]
         rounds, batches, lr = c_["rounds"], c_["batches"], c_["lr"]
         n_task = min(len(t.y_train) for cd, _ in clients for t in cd.tasks)
         q = min(1.0, args.batch / n_task)

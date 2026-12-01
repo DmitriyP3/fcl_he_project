@@ -227,7 +227,7 @@ def _index_clients(setup, seed, n_tasks, data, incremental="auto"):
         return out
     flag = setup["flag"]
     _, ytr, _, yte = data[flag][:4]
-    cds = build_single_specialty(None, flag, seed, 3, setup["n"], n_tasks, setup["alpha"],
+    cds = build_single_specialty(None, flag, seed, setup.get("clinics", 3), setup["n"], n_tasks, setup["alpha"],
                                  arrays=(np.arange(len(ytr))[:, None], ytr,
                                          np.arange(len(yte))[:, None], yte), incremental=incremental)
     return [(cd, flag) for cd in cds]
