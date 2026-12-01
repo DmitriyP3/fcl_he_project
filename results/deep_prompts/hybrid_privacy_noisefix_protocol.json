@@ -1,0 +1,9 @@
+{
+ "status": "CORRECTION after the seventh review (01.12 night): the attack of hybrid_privacy.py simulated the noise of the others' decrypted sum with standard deviation noise_sd on every entry of G; in the real exchange pack() scales the off-diagonal entries by sqrt 2 before the noise and unpack() divides them back, so off the diagonal the noise is noise_sd / sqrt 2. The simulation gave the attacker too much noise (in favour of DP). Fixed in sums_scores; committed with this file before the runs.",
+ "fixed_at": "2026-12-01 22:13",
+ "what_changes": "only the scores frozen_lev, frozen_loss, prompt_lev, prompt_loss and combined under DP (eps 8); without DP noise_sd = 0 and nothing changes; training, FAA and the dumps are unchanged (checked: blood_n150_noniid seed 81 reproduces FAA exactly)",
+ "seen_before": "all results of hybrid_privacy.json and hybrid_privacy_full.json; one check run (blood_n150_noniid, seed 81, design full): worst AUC under DP 0.542 instead of 0.529",
+ "runs": "both designs, the same settings, seeds 81-83 and eps as before; new output files *_noisefix.json; the old files are kept",
+ "reported": "the paper reports the corrected numbers and says that the earlier ones had a simulation error",
+ "queue": "local/paper/queue_hybrid_privacy_noisefix.sh"
+}

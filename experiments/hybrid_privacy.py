@@ -87,8 +87,11 @@ def sums_scores(F, members_F, y_members, K, lam, noise_sd, rng, y_cand):
     Y = np.eye(K)[y_members]
     G, C = members_F.T @ members_F, members_F.T @ Y
     if noise_sd > 0:
+        # symmetric noise, as unpacked from the packed vector: pack() scales the off-diagonal entries of G by
+        # sqrt 2 before the noise is added and unpack() divides them back, so off the diagonal the noise is
+        # noise_sd / sqrt 2 (until 01.12 evening the attack used noise_sd there, too much noise for the attacker)
         E = rng.normal(0.0, noise_sd, (d, d))
-        G = G + (np.triu(E) + np.triu(E, 1).T)           # symmetric noise, as unpacked from the packed vector
+        G = G + np.diag(np.diag(E)) + (np.triu(E, 1) + np.triu(E, 1).T) / np.sqrt(2.0)
         C = C + rng.normal(0.0, noise_sd, C.shape)
     A_inv = np.linalg.inv(G + lam * np.eye(d))
     # f^T (G + lam I)^-1 f is LOWER for a member: by Sherman-Morrison it is h / (1 + h) of the value h the
