@@ -1013,7 +1013,8 @@ def stream_baselines(fc, Qval, yval, vrows, seed, n_tasks, head_lr, rounds, batc
         Wc = centre_lda_weights(ccfg, fc, centres)
         if Wc is not None:
             Wd["ldac"] = Wc
-        if TEST_SET in ("confirm2", "fresh", "views_fresh"):        # plaintext: method 2 under CKKS gives the same result
+        # plaintext: method 2 under CKKS gives the same result
+        if TEST_SET in ("confirm2", "fresh", "views_fresh"):
             Wd.update(method2_variants(cfg, fc, Qval, yval, vrows, val_ok)[1])
         return {"_W": Wd}
     for m in ("local", "fed"):

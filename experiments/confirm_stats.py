@@ -197,7 +197,8 @@ PRIMARY_TT = {
         (("deep+tt1", "mix-r2"), ("lora", "head")),
 }
 SECONDARY_TT = {
-    "prompts alone trained in task 1 only vs prompts alone trained in every task": (("deep+tt1", "head"), ("deep", "head")),
+    "prompts alone trained in task 1 only vs prompts alone trained in every task":
+        (("deep+tt1", "head"), ("deep", "head")),
     "hybrid, prompts trained in task 1 only vs LDA (method 2)": (("deep+tt1", "mix-r2"), ("deep", "lda")),
 }
 # results/deep_prompts/confirm_views_protocol.json: CT planes (domain-incremental), the add-on under a shift

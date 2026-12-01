@@ -4,7 +4,8 @@
 experiments/confirm_stats.py (seeds and test images).
 
     python experiments/rich_stats.py --scores results/deep_prompts/scores_confirm2 \
-        --rich results/deep_prompts/scores_rich_confirm2 --seeds 31-40 --out results/deep_prompts/confirm_rich_stats.json
+        --rich results/deep_prompts/scores_rich_confirm2 --seeds 31-40 \
+        --out results/deep_prompts/confirm_rich_stats.json
 """
 from __future__ import annotations
 
@@ -66,7 +67,7 @@ def main():
         if sub:
             res[f"by_size_{size}"] = CS.compare(sub, PRIMARY, args.n_boot, seed=23)
     for part in ("primary", "secondary"):
-        for k, v in res[part].items():                       # dataset level: mean over the sizes of a dataset
+        for v in res[part].values():                         # dataset level: mean over the sizes of a dataset
             by_ds = {}
             for s, x in v["per_setting"].items():
                 by_ds.setdefault(s.split("_")[0], []).append(x["diff_pp"])

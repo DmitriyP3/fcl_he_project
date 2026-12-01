@@ -25,6 +25,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "experiments"))
 
 import rich_method2 as RM  # noqa: E402
+
 from core.analytic import membership_attack  # noqa: E402
 
 POOLS = {"dev": ["bloodmnist", "pathmnist", "organamnist", "dermamnist", "tissuemnist"],

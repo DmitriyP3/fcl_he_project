@@ -6,7 +6,8 @@ are recomputed from the weights of experiments/rich_method2.py (same clinics, ta
 validation images; the rule is then applied unchanged. With the current features ("cls12") this reproduces the
 stored scores of method 2 - checked for every run.
 
-    python experiments/rich_hybrid.py --scores results/deep_prompts/scores_dev --rich results/deep_prompts/scores_rich_dev \
+    python experiments/rich_hybrid.py --scores results/deep_prompts/scores_dev \
+        --rich results/deep_prompts/scores_rich_dev \
         --features data/features_rich_v2 --test-set dev --crypto plaintext --seeds 1-3 --out-dir DIR
 """
 from __future__ import annotations
@@ -22,10 +23,12 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from core.analytic import feature_map  # noqa: E402
 from rich_method2 import KINDS  # noqa: E402
 
-RX = re.compile(r"^(?P<setup>.+?)_stream_(?P<tag>[a-z0-9+]+)_fed_lr_[0-9.e-]+_(?P<crypto>\w+?)_seed_(?P<seed>\d+)\.npz$")
+from core.analytic import feature_map  # noqa: E402
+
+RX = re.compile(r"^(?P<setup>.+?)_stream_(?P<tag>[a-z0-9+]+)_fed_lr_[0-9.e-]+_"
+                r"(?P<crypto>\w+?)_seed_(?P<seed>\d+)\.npz$")
 
 
 def combine(z, split, kind):
@@ -89,7 +92,8 @@ def main():
         bad = int((chk["test_lda"].argmax(1) != d["test_lda"].argmax(1)).sum())
         bad_v = int((chk["val_lda"].argmax(1) != d["val_lda"].argmax(1)).sum())
         if bad > 0.03 * len(d["test_y"]) or bad_v > 0.03 * len(d["val_y"]):     # a real mismatch, not a near-tie
-            raise SystemExit(f"{os.path.basename(f)}: current-feature LDA differs on {bad} test / {bad_v} validation images")
+            raise SystemExit(f"{os.path.basename(f)}: current-feature LDA differs on {bad} test / "
+                             f"{bad_v} validation images")
         worst = max(worst, (bad + bad_v) / (len(d["test_y"]) + len(d["val_y"])))
         d2 = with_rich(d, r, z, "rich")
         # the hybrid with method 2 recomputed on the same CPU features (current and rich) is stored as well, so that
@@ -98,7 +102,8 @@ def main():
         np.savez_compressed(os.path.join(args.out_dir, os.path.basename(f)), **d2)
         n += 1
     print(f"{n} runs written to {args.out_dir} (method 2 on rich features); current-feature check passed for all, "
-          f"largest share of images whose current-feature LDA answer differs from the stored GPU run {100 * worst:.2f} %")
+          "largest share of images whose current-feature LDA answer differs from the stored GPU run "
+          f"{100 * worst:.2f} %")
 
 
 if __name__ == "__main__":

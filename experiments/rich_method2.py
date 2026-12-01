@@ -30,9 +30,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import deep_prompts as DP  # noqa: E402
 import torch  # noqa: E402
 
-import deep_prompts as DP  # noqa: E402
 from core.analytic import feature_map, run_analytic_fcl  # noqa: E402
 from core.config import ExperimentConfig  # noqa: E402
 
@@ -66,6 +66,7 @@ def features_of(flag: str, test_set: str, cache_dir: str, device: str):
     z = dict(np.load(path)) if os.path.exists(path) else {}
     if not z or "yva" not in z:
         import timm
+
         from core.profile import BACKBONE
         model = timm.create_model(BACKBONE, pretrained=True, num_classes=0).eval().to(device)
         Itr, ytr, Ite, yte, Iva, yva, _ = DP.load_split(flag)
@@ -111,8 +112,8 @@ def main():
         if flag not in feats:
             t0 = time.time()
             feats[flag] = features_of(flag, args.test_set, args.cache, args.device)
-            print(f"[features] {flag}: {len(feats[flag][1])} train, {len(feats[flag][3])} test ({time.time() - t0:.0f} s)",
-                  flush=True)
+            print(f"[features] {flag}: {len(feats[flag][1])} train, {len(feats[flag][3])} test "
+                  f"({time.time() - t0:.0f} s)", flush=True)
         Ftr, ytr, Fte, yte, _, _ = feats[flag]
         for seed in args.seeds:
             key = f"{s}|rich|{args.crypto}|seed={seed}"
