@@ -1,0 +1,10 @@
+{
+ "status": "POST HOC, after the eighth review (01.12 night), which called LoRA of rank 4 on qkv only a modest baseline; committed with the code before the pilot and the runs",
+ "fixed_at": "2026-12-01 22:55",
+ "baseline": "lorabig (experiments/deep_prompts.py): LoRA of rank 16 on every linear layer of every block (qkv, attention projection, MLP fc1 and fc2), alpha 8, cosine head; 1 182 728 values per exchange for 8 classes (289 ciphertexts) against 76 808 (19) for LoRA of rank 4",
+ "pilot": "seed 0, the five development datasets with clinics of 1000 and 150 skewed images, plaintext, learning rates 0.003 and 0.01 (the two rates the pilot chose for LoRA of rank 4; 0.001 dropped for time), choice by the same rule as every gradient baseline (best mean validation accuracy of the head or LDA on its features); pilot.json itself is not changed",
+ "runs": "the fourth confirmation's settings (OrganCMNIST, OrganSMNIST, clinics of 1000 and 150 skewed images), its test images, seeds 61-63 (of its 61-66, for time), plaintext (the hybrid over prompts and LoRA of rank 4 are that confirmation's threshold runs), with the hybrid built on it",
+ "comparisons": "experiments/posthoc_lorabig.py: hybrid over prompts vs strong LoRA; hybrid over strong LoRA vs strong LoRA; strong LoRA vs LoRA; hybrid over strong LoRA vs best method 2 (hindsight); same bootstrap as the confirmations; all reported whatever the outcome",
+ "seen_before": "all results of the fourth confirmation; one code check (blood_n150_noniid, development seed 0, lr 0.003, development test images): head FAA 0.934, validation 0.956",
+ "queue": "local/paper/queue_lorabig.sh (after local/paper/queue_hybrid_privacy_eps.sh, in local/paper/queue_review8.sh)"
+}

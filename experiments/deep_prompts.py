@@ -558,6 +558,14 @@ class TunedClinic(PromptClinic):
                 blk.attn.qkv = LoRALinear(blk.attn.qkv, rank, g)
             self.m.to(DEV)
             body = [p for n, p in self.m.named_parameters() if n.endswith((".A", ".B"))]
+        elif kind == "lorabig":        # a stronger LoRA (post hoc, review 8): rank 16 on every linear layer of a block
+            for blk in self.m.blocks:
+                blk.attn.qkv = LoRALinear(blk.attn.qkv, 16, g)
+                blk.attn.proj = LoRALinear(blk.attn.proj, 16, g)
+                blk.mlp.fc1 = LoRALinear(blk.mlp.fc1, 16, g)
+                blk.mlp.fc2 = LoRALinear(blk.mlp.fc2, 16, g)
+            self.m.to(DEV)
+            body = [p for n, p in self.m.named_parameters() if n.endswith((".A", ".B"))]
         else:
             body = list(self.m.parameters())
         for p in self.m.parameters():
@@ -610,7 +618,7 @@ def _clinic(bb, cd, flag, data, val, pcfg, kind, lr, seed, n_tok=5):
                 EARLY[(flag, split, PROMPT_BLOCKS)] = early_tokens(bb, u8.to(DEV), 12 - PROMPT_BLOCKS)
             images[split] = EARLY[(flag, split, PROMPT_BLOCKS)]
     queries = {"train": Qtr, "test": Qte, "val": Qval}
-    if kind in ("full", "lora"):
+    if kind in ("full", "lora", "lorabig"):
         c = TunedClinic(bb, cd, images, queries, pcfg, kind, lr, seed)
     else:
         c = PromptClinic(cd, images, queries, pcfg, kind, lr, seed, n_tok=n_tok)
@@ -1221,7 +1229,7 @@ def main():
     ap.add_argument("--setups", nargs="+", default=DEFAULT_SETUPS, choices=list(SETUPS))
     ap.add_argument("--modes", nargs="+", default=["fed", "local", "joint"],
                     choices=["fed", "local", "joint"])
-    ap.add_argument("--kinds", nargs="+", default=["deep"], choices=["deep", "pool", "lora", "full"])
+    ap.add_argument("--kinds", nargs="+", default=["deep"], choices=["deep", "pool", "lora", "lorabig", "full"])
     ap.add_argument("--lrs", type=float, nargs="+", default=None,
                     help="learning rates to run (a pilot); without it --pilot chooses one")
     ap.add_argument("--pilot", default=None, help="pilot results: the learning rate is chosen from them")
@@ -1391,7 +1399,7 @@ def main():
                             f"+tt{args.train_tasks}" if args.train_tasks is not None else "") + (
                             "+tv" if args.train_on_val else "")
                         key = f"{s}|stream|{tag}|{mode}|lr={lr:g}|{args.crypto}|seed={seed}"
-                        want_dump = bool(args.dump and kind in ("deep", "lora", "full") and mode == "fed")
+                        want_dump = bool(args.dump and kind in ("deep", "lora", "lorabig", "full") and mode == "fed")
                         dump_path = (os.path.join(args.dump, re.sub(r"[|=]", "_", key) + ".npz")
                                      if want_dump else None)
                         if key in done and (dump_path is None or os.path.exists(dump_path)):
