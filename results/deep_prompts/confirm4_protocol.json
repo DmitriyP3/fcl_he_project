@@ -1,0 +1,35 @@
+{
+ "status": "FIXED before any run of this confirmation (committed to git before the queue starts)",
+ "fixed_at": "2026-12-01T10:39",
+ "profile": "v2",
+ "question": "On two MedMNIST datasets never used in the new-patient scenario, does the hybrid add accuracy to prompts and to LoRA, does it beat the best variant of method 2 and a fairly trained whole network (15 rounds), and is the 3-round hybrid more accurate than the prompts alone with 15 rounds?",
+ "data": "OrganCMNIST and OrganSMNIST (coronal and sagittal CT planes of the same volumes as OrganAMNIST, which is a development dataset; they were used only as tasks of the CT-planes scenario, never as new-patient datasets). Test set fresh4: 1600 test images per dataset outside the development, first and second confirmatory and CT-planes picks (experiments/deep_prompts.py _fresh4_pick, rng 4). Training and validation images as in the other confirmations.",
+ "settings": [
+  "organc_n1000",
+  "organc_n150_noniid",
+  "organs_n1000",
+  "organs_n150_noniid"
+ ],
+ "seeds": "61-66",
+ "frozen": "rule mix-r2, learning rates by experiments/deep_prompts.py choose_config from results/deep_prompts/pilot.json (--pilot), --val-by-group, 3 tasks; nothing is tuned on these datasets",
+ "runs": {
+  "deep": "5 rounds, threshold CKKS with signed updates",
+  "lora": "5 rounds, threshold CKKS",
+  "deep+r3": "3 rounds, threshold CKKS",
+  "deep+r15": "15 rounds, plaintext (reference)",
+  "full+r15": "whole network, 15 rounds, plaintext (reference; an encrypted whole network is impractical)"
+ },
+ "hypotheses_primary_holm": {
+  "F1": "hybrid over prompts vs prompts alone: more accurate",
+  "F2": "hybrid with 3 rounds vs prompts alone with 15 rounds: more accurate",
+  "F3": "hybrid over prompts vs the best of six method-2 variants chosen in hindsight: more accurate",
+  "F4": "hybrid over LoRA vs LoRA: more accurate",
+  "F5": "hybrid over prompts (5 rounds) vs the whole network trained with 15 rounds: more accurate"
+ },
+ "criterion": "a hypothesis is supported if the Holm-adjusted p < 0.05 and the pooled difference > 0; it generalises over the datasets if the mean difference is positive in both datasets",
+ "secondary": "hybrid 3 vs 15 rounds (non-inferiority, margin 1 pp: lower end of the 95 % interval above -1); hybrid 3 vs 5 rounds; validation-free mixture vs prompts alone (5 rounds and 3 vs 15 rounds); hybrid vs LoRA; hybrid vs LDA; hybrid over LoRA vs whole network 15 rounds - reported without claims; the hybrid vs the iterative unit with a head against forgetting (LDA from statistics of its own features accumulated over the tasks, as SLCA / RanPAC heads), for prompts and LoRA - reported without claims",
+ "analysis": "experiments/confirm_stats.py (bootstrap over seeds and test images, one Poisson(1) weight per test image shared by the settings of a dataset, 5000 replicates; Holm over the primary family), --hypotheses fresh4 (PRIMARY_F4, SECONDARY_F4)",
+ "seen_before_fixing": "a small check (development seed 1, OrganSMNIST 150 non-IID, prompts, threshold) ran on these test images to test the code; a dry run of the statistics code on it printed F1 +3.0 pp and F3 +0.2 pp for that one run, which the author saw; the hypotheses and settings above had been written before",
+ "queue": "local/paper/queue_confirm4_sites.sh",
+ "reporting": "whatever the outcome"
+}

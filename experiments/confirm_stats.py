@@ -216,6 +216,30 @@ SECONDARY_V = {
     "fixed mixture over LoRA vs LoRA": (("lora", "fixed-mix"), ("lora", "head")),
     "method 2 (LDA) vs prompts alone": (("deep", "lda"), ("deep", "head")),
     "method 2 (LDA) vs LoRA": (("lora", "lda"), ("lora", "head")),
+    # added 01.12 for the shift between institutions (before its runs): the iterative unit with a head against
+    # forgetting - LDA from statistics of its own features accumulated over the tasks (as SLCA / RanPAC heads)
+    "hybrid over prompts vs prompts with a statistics (LDA) head": (("deep", "mix-r2"), ("deep", "ldap")),
+    "hybrid over LoRA vs LoRA with a statistics (LDA) head": (("lora", "mix-r2"), ("lora", "ldap")),
+}
+# results/deep_prompts/confirm4_protocol.json: fourth confirmation (OrganCMNIST, OrganSMNIST as new-patient datasets)
+PRIMARY_F4 = {
+    "F1 hybrid over prompts vs prompts alone": (("deep", "mix-r2"), ("deep", "head")),
+    "F2 hybrid over prompts, 3 rounds vs prompts alone, 15 rounds": (("deep+r3", "mix-r2"), ("deep+r15", "head")),
+    "F3 hybrid over prompts vs best method 2 (hindsight)": (("deep", "mix-r2"), ("deep", "m2-best")),
+    "F4 hybrid over LoRA vs LoRA": (("lora", "mix-r2"), ("lora", "head")),
+    "F5 hybrid over prompts vs the whole network, 15 rounds": (("deep", "mix-r2"), ("full+r15", "head")),
+}
+SECONDARY_F4 = {
+    "hybrid, 3 rounds vs the hybrid, 15 rounds (non-inferiority 1 pp)": (("deep+r3", "mix-r2"), ("deep+r15", "mix-r2")),
+    "hybrid, 3 rounds vs the hybrid, 5 rounds": (("deep+r3", "mix-r2"), ("deep", "mix-r2")),
+    "fixed mixture over prompts vs prompts alone": (("deep", "fixed-mix"), ("deep", "head")),
+    "fixed mixture over prompts, 3 rounds vs prompts alone, 15 rounds": (("deep+r3", "fixed-mix"),
+                                                                         ("deep+r15", "head")),
+    "hybrid over prompts vs LoRA": (("deep", "mix-r2"), ("lora", "head")),
+    "hybrid over prompts vs LDA": (("deep", "mix-r2"), ("deep", "lda")),
+    "hybrid over LoRA vs the whole network, 15 rounds": (("lora", "mix-r2"), ("full+r15", "head")),
+    "hybrid over prompts vs prompts with a statistics (LDA) head": (("deep", "mix-r2"), ("deep", "ldap")),
+    "hybrid over LoRA vs LoRA with a statistics (LDA) head": (("lora", "mix-r2"), ("lora", "ldap")),
 }
 # amendment 6 of confirm3: the add-on without validation images (own Holm family N1-N3)
 NOVAL3 = {
@@ -252,14 +276,16 @@ def main():
     ap.add_argument("--exclude", nargs="*", default=[], help="settings to leave out (regex)")
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--hypotheses", choices=["confirm2", "confirm3", "tt1", "views"], default="confirm2",
+    ap.add_argument("--hypotheses", choices=["confirm2", "confirm3", "tt1", "views", "fresh4"], default="confirm2",
                     help="confirm3: the add-on hypotheses of the third confirmation (PRIMARY3, SECONDARY3)")
     args = ap.parse_args()
     global PRIMARY, SECONDARY, POSTHOC
     if args.hypotheses == "confirm3":
         PRIMARY, SECONDARY, POSTHOC = PRIMARY3, SECONDARY3, POSTHOC3
-    elif args.hypotheses == "views":
+    elif args.hypotheses == "views":          # also the shift between institutions (confirm_sites_protocol.json)
         PRIMARY, SECONDARY, POSTHOC = PRIMARY_V, SECONDARY_V, {}
+    elif args.hypotheses == "fresh4":
+        PRIMARY, SECONDARY, POSTHOC = PRIMARY_F4, SECONDARY_F4, {}
     elif args.hypotheses == "tt1":
         PRIMARY, SECONDARY, POSTHOC = PRIMARY_TT, SECONDARY_TT, {}
     crypto = dict(x.split("=") for x in args.crypto.split(","))

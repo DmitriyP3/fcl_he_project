@@ -95,6 +95,20 @@ for _f in VIEWS:
     for _size, (_n, _alpha) in SIZES.items():
         SETUPS[f"{_f}_{_size}"] = {"kind": "views", "flag": _f, "n": _n, "alpha": _alpha}
 VIEW_OF = {}         # flag -> (plane of every training, test and validation image)
+# a shift between institutions as tasks: the same classes from one hospital per task (task 1 = the first centre of
+# the order, task 2 = the second); every clinic gets n/2 images of each centre; tested on the test images of every
+# centre seen so far. Built from the two-centre data of experiments/multicentre.py.
+SITES = {"bloodsites": ("blood2c", (0, 1)), "bloodsitesrev": ("blood2c", (1, 0)),
+         "histosites": ("histo2c", (0, 1)), "histositesrev": ("histo2c", (1, 0))}
+for _f in SITES:
+    for _size, (_n, _alpha) in SIZES.items():
+        if _size != "n400":
+            SETUPS[f"{_f}_{_size}"] = {"kind": "views", "flag": _f, "n": _n, "alpha": _alpha}
+# fourth confirmation (--test-set fresh4): the coronal and sagittal CT datasets as new-patient datasets of their own
+FRESH4 = {"organc": "organcmnist", "organs": "organsmnist"}
+for _short, _flag in FRESH4.items():
+    for _size, (_n, _alpha) in SIZES.items():
+        SETUPS[f"{_short}_{_size}"] = {"kind": "single", "flag": _flag, "n": _n, "alpha": _alpha}
 # --prompt-blocks k < 12: deep prompts only in the last k transformer blocks; the output of the first 12 - k frozen
 # blocks is computed once per image and kept on the GPU (float16), so training runs through k blocks only.
 # k = 12 (default) takes the original code path unchanged.
@@ -110,6 +124,8 @@ TRAIN_TASKS = None
 # never used in this scenario (the usual pick of their test split)
 TEST_SET = "dev"
 N_TEST2 = 1600       # images of the "confirm2" test set (--n-test)
+# test sets for which the reference variants of method 2 (method2_variants) are computed
+VARIANT_SETS = ("confirm2", "fresh", "views_fresh", "sites_fresh", "sites_dev", "fresh4")
 
 
 def _confirm_pick(n_all: int, n_dev: int, n_test: int, dev_pick=None) -> np.ndarray:
@@ -150,6 +166,19 @@ def _views_fresh_pick(n_all: int, n_test: int) -> np.ndarray:
     if len(rest) < n_test:
         raise SystemExit(f"views_fresh: only {len(rest)} unused test images left, {n_test} wanted")
     return np.sort(np.random.default_rng(3).choice(rest, n_test, replace=False))
+
+
+def _fresh4_pick(n_all: int, n_test: int) -> np.ndarray:
+    """Test positions of the fourth confirmation: outside every earlier pick of the same split (development,
+    first and second confirmatory, CT-planes confirmation)."""
+    used = np.union1d(np.random.default_rng(0).choice(n_all, min(800, n_all), replace=False),
+                      _confirm_pick(n_all, 800, 800))
+    used = np.union1d(used, _confirm2_pick(n_all, 1600))
+    used = np.union1d(used, _views_fresh_pick(n_all, 800))
+    rest = np.setdiff1d(np.arange(n_all), used)
+    if len(rest) < n_test:
+        raise SystemExit(f"fresh4: only {len(rest)} unused test images left, {n_test} wanted")
+    return np.sort(np.random.default_rng(4).choice(rest, n_test, replace=False))
 
 
 def _medmnist_confirm2_test(flag: str, n_test: int):
@@ -213,6 +242,22 @@ def load_split(flag: str, n_train: int = 3000, n_test: int = 800, n_val: int = 8
         raise SystemExit(f"fresh: {flag} was used in this scenario before")
     if TEST_SET != "fresh" and flag in FRESH.values():
         raise SystemExit(f"{flag} is reserved for --test-set fresh")
+    if (TEST_SET == "fresh4") != (flag in FRESH4.values()):
+        raise SystemExit(f"{flag}: --test-set fresh4 is only for {sorted(FRESH4.values())} and they only for it")
+    if (TEST_SET in ("sites_fresh", "sites_dev")) != (flag in SITES):
+        raise SystemExit(f"{flag}: --test-set sites_fresh / sites_dev go with the setups of SITES only")
+    if flag in SITES:
+        import multicentre
+        base, order = SITES[flag]
+        if TEST_SET == "sites_fresh":       # unused held-out images: after the development and confirmatory parts
+            if base != "blood2c":
+                raise SystemExit(f"{flag}: no unused test images (use --test-set sites_dev)")
+            n_te, part = 400, 4             # positions 1600-2000 of the shuffled held-out images of every centre
+        else:
+            n_te, part = n_test, 0          # the development test images of the two-centre experiments
+        *arrays, centres = multicentre.load(base, 2000, n_te, 400, test_part=part)
+        VIEW_OF[flag] = tuple(np.where(c == order[0], 0, 1).astype(np.int16) for c in centres)
+        return (*arrays, None)
     if flag in INDEPENDENT:
         return load_independent(flag, n_train, n_test, n_val)
     if flag in MULTI:
@@ -235,6 +280,12 @@ def load_split(flag: str, n_train: int = 3000, n_test: int = 800, n_val: int = 8
                               for k in (1, 3, 5))
         return (*(np.concatenate([p[k] for p in parts]) for k in range(6)), None)
     Itr, ytr, Ite, yte, Ival, yval = load_images(flag, n_train, n_test, n_val)
+    if TEST_SET == "fresh4":
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import medmnist_images as MI
+        ds, n_all = MI.medmnist_split(flag, "test")
+        idx = _fresh4_pick(n_all, N_TEST2)
+        Ite, yte = MI.images(flag, "test", idx, ds), ds.labels[idx].astype(np.int64).ravel()
     if TEST_SET == "confirm":
         Ite, yte = _medmnist_confirm_test(flag, n_test)
     elif TEST_SET == "confirm2":
@@ -272,8 +323,9 @@ def _view_clients(setup: dict, seed: int, n_tasks: int, data, n_clinics: int = 3
     flag = setup["flag"]
     _, ytr, _, yte = data[flag][:4]
     v_tr, v_te, _ = VIEW_OF[flag]
-    if n_tasks != len(VIEWS[flag]):
-        raise SystemExit(f"{flag}: one task per plane, --tasks {len(VIEWS[flag])}")
+    n_planes = len(VIEWS[flag]) if flag in VIEWS else len(SITES[flag][1])
+    if n_tasks != n_planes:
+        raise SystemExit(f"{flag}: one task per plane / centre, --tasks {n_planes}")
     rng = np.random.default_rng(seed)
     K = int(max(ytr.max(), yte.max())) + 1
     m = setup["n"] // n_tasks
@@ -1014,7 +1066,7 @@ def stream_baselines(fc, Qval, yval, vrows, seed, n_tasks, head_lr, rounds, batc
         if Wc is not None:
             Wd["ldac"] = Wc
         # plaintext: method 2 under CKKS gives the same result
-        if TEST_SET in ("confirm2", "fresh", "views_fresh"):
+        if TEST_SET in VARIANT_SETS:
             Wd.update(method2_variants(cfg, fc, Qval, yval, vrows, val_ok)[1])
         return {"_W": Wd}
     for m in ("local", "fed"):
@@ -1031,7 +1083,7 @@ def stream_baselines(fc, Qval, yval, vrows, seed, n_tasks, head_lr, rounds, batc
     Wc = centre_lda_weights(ccfg, fc, centres)
     if Wc is not None:
         out["_W"]["ldac"] = Wc
-    if TEST_SET in ("confirm2", "fresh", "views_fresh"):
+    if TEST_SET in VARIANT_SETS:
         f2, W2, ch2 = method2_variants(cfg, fc, Qval, yval, vrows, val_ok)   # plaintext, see above
         out.update(f2)
         out["_W"].update(W2)
@@ -1142,7 +1194,9 @@ def main():
                          "its tasks (the hybrid uses them for calibration; this gives a tuned network the same "
                          "labelled images). No hybrid is computed for such runs (its validation would be "
                          "training data)")
-    ap.add_argument("--test-set", choices=["dev", "confirm", "confirm2", "fresh", "views_fresh"], default="dev",
+    ap.add_argument("--test-set", default="dev",
+                    choices=["dev", "confirm", "confirm2", "fresh", "views_fresh", "sites_fresh", "sites_dev",
+                             "fresh4"],
                     help="confirm: test images never used during development (see TEST_SET)")
     ap.add_argument("--val-by-group", action="store_true",
                     help="validation images from other patients / slides / smears than the training images "
