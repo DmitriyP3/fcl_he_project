@@ -17,8 +17,11 @@
 //	tsharecombine -dir D -state S            (t < N only)
 //	encrypt       -dir D -in v.f64 -out c.ct
 //	add           -dir D -out s.ct a.ct b.ct ...
-//	decshare      -dir D -state S -in s.ct -out share.bin [-active 0,2,3]
-//	combinedec    -dir D -in s.ct -out v.f64 share0.bin share1.bin ...
+//	decshare      -dir D -state S -in s.ct -out share.bin [-active 0,2,3] [-seal]
+//	combinedec    -dir D [-state S] -in s.ct -out v.f64 share0.bin share1.bin ...
+//
+// With -seal a decryption share is sealed for every clinic, so the server that relays the shares
+// cannot combine them; combinedec then needs the state of the clinic that opens them.
 //	signkey       -dir D -state S -party i
 //	sign          -state S -in f -context c -out sig
 //	verify        -dir D -party i -in f -context c -sig sig
@@ -109,9 +112,16 @@ func writeCts(path string, nFloats uint64, cts []*rlwe.Ciphertext) {
 	check(os.WriteFile(path, buf.Bytes(), 0o644))
 }
 
+// sealedMark in the length field marks a file of decryption shares sealed for every clinic.
+const sealedMark = ^uint64(0)
+
 func readBlobs(path string) (uint64, [][]byte) {
 	data, err := os.ReadFile(path)
 	check(err)
+	return parseBlobs(data, path)
+}
+
+func parseBlobs(data []byte, path string) (uint64, [][]byte) {
 	r := bytes.NewReader(data)
 	var n uint64
 	var cnt uint32
@@ -145,6 +155,10 @@ func readCts(path string) (uint64, []*rlwe.Ciphertext) {
 }
 
 func writeBlobs(path string, n uint64, blobs [][]byte) {
+	check(os.WriteFile(path, blobBytes(n, blobs), 0o644))
+}
+
+func blobBytes(n uint64, blobs [][]byte) []byte {
 	var buf bytes.Buffer
 	check(binary.Write(&buf, binary.LittleEndian, n))
 	check(binary.Write(&buf, binary.LittleEndian, uint32(len(blobs))))
@@ -152,7 +166,7 @@ func writeBlobs(path string, n uint64, blobs [][]byte) {
 		check(binary.Write(&buf, binary.LittleEndian, uint64(len(b))))
 		buf.Write(b)
 	}
-	check(os.WriteFile(path, buf.Bytes(), 0o644))
+	return buf.Bytes()
 }
 
 func readFloats(path string) []float64 {
@@ -351,6 +365,8 @@ func cmdDecShare(args []string) {
 	in := fs.String("in", "", "")
 	out := fs.String("out", "", "")
 	active := fs.String("active", "", "comma-separated clinics taking part in decryption (t-of-N only)")
+	sealIt := fs.Bool("seal", false, "seal the share for every clinic (X25519 + AES-GCM), so that whoever relays "+
+		"it (the server) cannot combine the shares")
 	check(fs.Parse(args))
 	c, p := loadConfig(*dir)
 	sk := rlwe.NewSecretKey(p)
@@ -391,8 +407,20 @@ func cmdDecShare(args []string) {
 		blobs[i], err = sh.MarshalBinary()
 		check(err)
 	}
-	writeBlobs(*out, n, blobs)
-	fmt.Printf("decryption share for %d ciphertexts\n", len(cts))
+	if !*sealIt {
+		writeBlobs(*out, n, blobs)
+		fmt.Printf("decryption share for %d ciphertexts\n", len(cts))
+		return
+	}
+	plain := blobBytes(n, blobs)
+	sealed := make([][]byte, c.Parties)
+	for q := 0; q < c.Parties; q++ {
+		pub, err := os.ReadFile(filepath.Join(*dir, fmt.Sprintf("mhe_box_%d.pub", q)))
+		check(err)
+		sealed[q] = seal(pub, plain)
+	}
+	writeBlobs(*out, sealedMark, sealed)
+	fmt.Printf("decryption share for %d ciphertexts, sealed for %d clinics\n", len(cts), c.Parties)
 }
 
 func cmdCombineDec(args []string) {
@@ -401,6 +429,7 @@ func cmdCombineDec(args []string) {
 	in := fs.String("in", "", "")
 	out := fs.String("out", "", "")
 	allowPartial := fs.Bool("allow-partial", false, "testing only: combine an incomplete set of shares")
+	state := fs.String("state", "", "private directory of the clinic that opens sealed shares")
 	check(fs.Parse(args))
 	shares := fs.Args()
 	c, p := loadConfig(*dir)
@@ -417,6 +446,18 @@ func cmdCombineDec(args []string) {
 	all := make([][][]byte, len(shares))
 	for i, f := range shares {
 		m, bl := readBlobs(f)
+		if m == sealedMark {
+			if *state == "" {
+				die("%s is sealed for the clinics: only a clinic can open it (-state)", f)
+			}
+			own := ownParty(*state)
+			if own >= len(bl) {
+				die("%s has no copy for clinic %d", f, own)
+			}
+			key, err := os.ReadFile(filepath.Join(*state, "mhe_box.key"))
+			check(err)
+			m, bl = parseBlobs(open(key, bl[own]), f)
+		}
 		if m != n || len(bl) != len(cts) {
 			die("share %s does not match this ciphertext", f)
 		}

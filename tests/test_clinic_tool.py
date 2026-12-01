@@ -139,6 +139,21 @@ def test_threshold_mode_no_party_holds_the_key(tmp_path):
         assert tool("decshare", "--dir", cons, "--state", tmp_path / f"s{c}", "--updates", *ups,
                     "--out", sh)[0] == 0
         shares.append(sh)
+    # the shares are sealed for the clinics: the server, which relays them and can add the updates itself,
+    # cannot combine them without a clinic's private state
+    from core import he_files as hf
+    from core import mhe
+    cts = []
+    for i, u in enumerate(ups):
+        cts.append(tmp_path / f"srv{i}.ct")
+        cts[-1].write_bytes(hf.load_update(u)[0][0])
+    mhe.run("add", "-dir", cons, "-out", tmp_path / "srv_sum.ct", *cts)
+    raw = []
+    for i, sh in enumerate(shares):
+        raw.append(tmp_path / f"srv_sh{i}.bin")
+        raw[-1].write_bytes(hf.load_update(sh)[0][0])
+    with pytest.raises(RuntimeError, match="sealed"):
+        mhe.run("combinedec", "-dir", cons, "-in", tmp_path / "srv_sum.ct", "-out", tmp_path / "srv.f64", *raw)
     # no share is issued for an incomplete set, i.e. for another clinic's single update
     rc, out = tool("decshare", "--dir", cons, "--state", tmp_path / "s0", "--updates", ups[1],
                    "--out", tmp_path / "x.npz")

@@ -43,8 +43,10 @@ sum, after checking signatures, the set of clinics and the round number. With
 tshare, then tcombine, and a round needs updates and shares of t clinics
 (decshare ... --active 0 2 3).
 
-The server only sees ciphertexts. After decryption a clinic knows the sum of the
-others' statistics; only DP noise (--dp-eps) limits what it can infer from it.
+Decryption shares are sealed for every clinic (X25519 + AES-GCM), so they can travel
+through the server, which cannot combine them. The server only sees ciphertexts. After
+decryption a clinic knows the sum of the others' statistics; only DP noise (--dp-eps)
+limits what it can infer from it.
 """
 from __future__ import annotations
 
@@ -251,7 +253,8 @@ def cmd_decshare(a):
         with open(mark, "w") as fh:
             fh.write(digest)
         sh = os.path.join(tmp, "share.bin")
-        mhe.run("decshare", "-dir", a.dir, "-state", a.state, "-in", sum_ct, "-out", sh, *extra)
+        # sealed for every clinic: the server that relays the shares cannot combine them
+        mhe.run("decshare", "-dir", a.dir, "-state", a.state, "-in", sum_ct, "-out", sh, "-seal", *extra)
         hf.save_update(a.out, [_read(sh)], {"scheme": "threshold", "sum_sha256": digest,
                                             "created": time.strftime("%Y-%m-%d %H:%M:%S")})
     print(f"decryption share for the sum of {len(a.updates)} clinics -> {a.out} "
@@ -438,7 +441,8 @@ def cmd_apply(a):
                 files.append(os.path.join(tmp, f"s{i}.bin"))
                 with open(files[-1], "wb") as fh:
                     fh.write(bl[0])
-            mhe.run("combinedec", "-dir", a.dir, "-in", sum_ct, "-out", os.path.join(tmp, "v.f64"), *files)
+            mhe.run("combinedec", "-dir", a.dir, "-state", a.state, "-in", sum_ct, "-out",
+                    os.path.join(tmp, "v.f64"), *files)
             v = mhe.read_vec(os.path.join(tmp, "v.f64"))
         meta = dict(metas[0], dp=[m["dp"] for m in metas])
     else:
