@@ -296,3 +296,54 @@ def test_fault_tolerance_three_of_five(tmp_path):
     for c in (0, 4):
         m = np.load(st[c] / "model.npz")
         np.testing.assert_allclose(solve(m["G"], m["C"], 1e-2), solve(G, C, 1e-2), atol=1e-5)
+
+
+def test_server_cannot_substitute_a_box_key(tmp_path):
+    """Box keys are signed by their clinic: a server that puts its own X25519 key in place of a clinic's
+    gets nothing sealed for it (neither decryption shares nor Shamir shares)."""
+    from core import mhe
+    if not mhe.available():
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    cons = tmp_path / "cons"
+    assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
+                "--parties", 3, "--threshold-t", 2)[0] == 0
+    st = [tmp_path / f"s{c}" for c in range(3)]
+    for c in range(3):
+        assert tool("keyshare", "--dir", cons, "--state", st[c], "--party", c)[0] == 0
+    assert tool("combinekeys", "--dir", cons)[0] == 0
+    for c in range(3):
+        assert (cons / f"mhe_box_{c}.sig").exists()
+    genuine = (cons / "mhe_box_1.pub").read_bytes()
+    fake = os.urandom(32)                                  # any 32 bytes are an X25519 public key
+    (cons / "mhe_box_1.pub").write_bytes(fake)
+    rc, out = tool("tshare", "--dir", cons, "--state", st[0])
+    assert rc != 0 and "INVALID box key of clinic 1" in out
+    assert not (cons / "mhe_tshare_0_to_1.bin").exists()
+    (cons / "mhe_box_1.pub").write_bytes(genuine)
+    for c in range(3):
+        assert tool("tshare", "--dir", cons, "--state", st[c])[0] == 0
+    for c in range(3):
+        assert tool("tcombine", "--dir", cons, "--state", st[c])[0] == 0
+    ups = []
+    for c in range(3):
+        X, y = _data(c + 1, 40)
+        f = tmp_path / f"f{c}.npz"
+        np.savez(f, X=X, y=y)
+        u = tmp_path / f"u{c}.npz"
+        assert tool("encrypt", "--dir", cons, "--state", st[c], "--features", f, "--out", u)[0] == 0
+        ups.append(u)
+    sh = tmp_path / "sh0.npz"
+    (cons / "mhe_box_2.pub").write_bytes(fake)            # substituted after the setup as well
+    rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", *ups, "--active", 0, 2,
+                   "--out", sh)
+    assert rc != 0 and "INVALID box key of clinic 2" in out and not sh.exists()
+    # a genuine key and signature of another clinic do not pass for clinic 2 either (the party is signed)
+    (cons / "mhe_box_2.pub").write_bytes((cons / "mhe_box_0.pub").read_bytes())
+    (cons / "mhe_box_2.sig").write_bytes((cons / "mhe_box_0.sig").read_bytes())
+    rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", *ups, "--active", 0, 2,
+                   "--out", sh)
+    assert rc != 0 and "INVALID box key of clinic 2" in out
+    (cons / "mhe_box_2.sig").unlink()                     # a missing signature is refused too
+    rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", *ups, "--active", 0, 2,
+                   "--out", sh)
+    assert rc != 0 and "INVALID box key of clinic 2" in out

@@ -6,7 +6,10 @@
 // flooding) and the shares are combined. With -threshold t < N any t clinics
 // can decrypt (Mouchet, Bertrand, Hubaux, 2022); the Shamir shares exchanged for
 // that are encrypted for their recipient (X25519 + AES-GCM). Ed25519 signatures
-// let clinics detect substituted or replayed updates.
+// let clinics detect substituted or replayed updates. Every clinic also signs its
+// box key (the X25519 key that shares are sealed for); a clinic that has a signing
+// key seals only for box keys whose signature it has verified, so a server that
+// substitutes a box key of its own is detected instead of receiving the shares.
 //
 // Commands:
 //
@@ -269,6 +272,7 @@ func cmdKeyshare(args []string) {
 	check(err)
 	check(os.WriteFile(filepath.Join(*state, "mhe_box.key"), box.Bytes(), 0o600))
 	check(os.WriteFile(filepath.Join(*dir, fmt.Sprintf("mhe_box_%d.pub", *party)), box.PublicKey().Bytes(), 0o644))
+	signBox(*dir, *state, *party)
 	fmt.Printf("clinic %d: secret-key share -> %s (keep private), public share %d bytes\n",
 		*party, skPath, len(sb))
 }
@@ -415,9 +419,7 @@ func cmdDecShare(args []string) {
 	plain := blobBytes(n, blobs)
 	sealed := make([][]byte, c.Parties)
 	for q := 0; q < c.Parties; q++ {
-		pub, err := os.ReadFile(filepath.Join(*dir, fmt.Sprintf("mhe_box_%d.pub", q)))
-		check(err)
-		sealed[q] = seal(pub, plain)
+		sealed[q] = seal(boxPub(*dir, *state, q), plain)
 	}
 	writeBlobs(*out, sealedMark, sealed)
 	fmt.Printf("decryption share for %d ciphertexts, sealed for %d clinics\n", len(cts), c.Parties)
@@ -589,10 +591,7 @@ func cmdTShareGen(args []string) {
 	poly, err := thr.GenShamirPolynomial(c.Threshold, sk)
 	check(err)
 	for j := 0; j < c.Parties; j++ {
-		pub, err := os.ReadFile(filepath.Join(*dir, fmt.Sprintf("mhe_box_%d.pub", j)))
-		if err != nil {
-			die("missing public key of clinic %d: run keyshare at every clinic first", j)
-		}
+		pub := boxPub(*dir, *state, j)
 		sh := thr.AllocateThresholdSecretShare()
 		thr.GenShamirSecretShare(multiparty.ShamirPublicPoint(j+1), poly, &sh)
 		raw, err := sh.MarshalBinary()
@@ -659,7 +658,50 @@ func cmdSignKey(args []string) {
 	check(os.MkdirAll(*state, 0o700))
 	check(os.WriteFile(kp, priv, 0o600))
 	check(os.WriteFile(filepath.Join(*dir, fmt.Sprintf("mhe_sig_%d.pub", *party)), pub, 0o644))
+	signBox(*dir, *state, *party)
 	fmt.Printf("clinic %d: signing key created\n", *party)
+}
+
+func boxContext(party int) string { return fmt.Sprintf("box|party=%d", party) }
+
+// signBox signs the clinic's box key once both the box key and the signing key exist
+// (keyshare and signkey may run in either order).
+func signBox(dir, state string, party int) {
+	priv, err := os.ReadFile(filepath.Join(state, "mhe_sig.key"))
+	if err != nil {
+		return
+	}
+	bp := filepath.Join(dir, fmt.Sprintf("mhe_box_%d.pub", party))
+	if _, err := os.Stat(bp); err != nil {
+		return
+	}
+	if len(priv) != ed25519.PrivateKeySize {
+		die("corrupted signing key")
+	}
+	check(os.WriteFile(filepath.Join(dir, fmt.Sprintf("mhe_box_%d.sig", party)),
+		ed25519.Sign(ed25519.PrivateKey(priv), sigMessage(bp, boxContext(party))), 0o644))
+}
+
+// boxPub returns the box key of clinic q. A clinic that has a signing key (a consortium with
+// signatures) accepts the box key only with a valid signature of clinic q.
+func boxPub(dir, state string, q int) []byte {
+	bp := filepath.Join(dir, fmt.Sprintf("mhe_box_%d.pub", q))
+	pub, err := os.ReadFile(bp)
+	if err != nil {
+		die("missing public key of clinic %d: run keyshare at every clinic first", q)
+	}
+	if _, err := os.Stat(filepath.Join(state, "mhe_sig.key")); err != nil {
+		return pub
+	}
+	vk, err := os.ReadFile(filepath.Join(dir, fmt.Sprintf("mhe_sig_%d.pub", q)))
+	if err != nil || len(vk) != ed25519.PublicKeySize {
+		die("box key of clinic %d cannot be checked: no verification key (run signkey at every clinic)", q)
+	}
+	sg, err := os.ReadFile(filepath.Join(dir, fmt.Sprintf("mhe_box_%d.sig", q)))
+	if err != nil || !ed25519.Verify(ed25519.PublicKey(vk), sigMessage(bp, boxContext(q)), sg) {
+		die("INVALID box key of clinic %d: not signed by that clinic; nothing is sealed for it", q)
+	}
+	return pub
 }
 
 func cmdSign(args []string) {

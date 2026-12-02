@@ -94,6 +94,9 @@ class ThresholdAggregator:
         for i in range(n_parties):
             run("keyshare", "-dir", self.dir, "-state", self._state(i), "-party", i)
         run("combinekeys", "-dir", self.dir)
+        if sign:      # signing keys first: they also sign the box keys that Shamir shares are sealed for
+            for i in range(n_parties):
+                run("signkey", "-dir", self.dir, "-state", self._state(i), "-party", i)
         if self.t < n_parties:
             for i in range(n_parties):
                 run("tsharegen", "-dir", self.dir, "-state", self._state(i))
@@ -105,9 +108,6 @@ class ThresholdAggregator:
         self.sign = sign
         self.round = 0
         self.verified = 0
-        if sign:
-            for i in range(n_parties):
-                run("signkey", "-dir", self.dir, "-state", self._state(i), "-party", i)
         self.keygen_ms = (time.perf_counter() - t0) * 1000
 
     @staticmethod
