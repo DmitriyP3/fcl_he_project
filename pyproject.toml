@@ -18,5 +18,10 @@ ignore = [
     "UP031",  # %-formatting in a few log lines
 ]
 
+[tool.ruff.lint.per-file-ignores]
+# frozen by the sha256 of their protocols (results/deep_prompts/*means_only*.sha256): rewrapping would break the hashes
+"experiments/confirm_means_only.py" = ["E501"]
+"experiments/hybrid_means_only.py" = ["E501"]
+
 [tool.ruff.lint.isort]
 known-first-party = ["core", "apps", "tests"]

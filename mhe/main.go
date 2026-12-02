@@ -28,6 +28,7 @@
 //
 // With -seal a decryption share is sealed for every clinic, so the server that relays the shares
 // cannot combine them; combinedec then needs the state of the clinic that opens them.
+//
 //	signkey       -dir D -state S -party i
 //	pin           -dir D -state S -fingerprints f0,f1,... | -trust-dir
 //	sign          -state S -in f -context c -out sig
