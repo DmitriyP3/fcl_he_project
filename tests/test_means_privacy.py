@@ -145,3 +145,46 @@ def test_inverse_variance_means_pool_without_noise_and_fall_back_to_own_under_hu
     C_o2[:, 2], N_o2[2] = 0.0, 0.0
     W5, b5 = M.iv_means_lda(G_o, C_o2, N_o2, C_x, N_x, 5.0)
     assert np.isfinite(b5[2])
+
+
+def test_fast_statistics_equal_the_preregistered_script(tmp_path):
+    """experiments/means_dp_stats_fast.py gives the output of experiments/means_dp_stats.py (same draws)."""
+    import json
+    import subprocess
+
+    rng = np.random.default_rng(5)
+    arrs, summ = {}, {"per_setting": {}}
+    for ds in ("tissue", "organc"):
+        for reg in ("n150_noniid_c30", "n150_noniid_c50"):
+            name = f"{ds}_{reg}"
+            att = {"auc_runs": [], "tpr1_runs": [], "runs_p_below_005": 0, "runs": 3}
+            for seed in (1, 2, 3):
+                n = 90
+                seg = np.sort(rng.integers(0, 6, n))
+                arrs[f"{name}|{seed}|seg"] = np.unique(seg, return_inverse=True)[1]
+                arrs[f"{name}|{seed}|rows"] = rng.integers(0, 40, n)
+                for v in ("alone", "means", "dp1_iv", "dp2_iv"):
+                    arrs[f"{name}|{seed}|c384|{v}"] = rng.random(n) < (0.5 + 0.1 * (v != "alone"))
+                att["auc_runs"].append(float(0.5 + 0.02 * rng.random()))
+                att["tpr1_runs"].append(0.01)
+            summ["per_setting"][name] = {"c384": {"attack": {"1": att, "2": att}}}
+    np.savez(tmp_path / "r.npz", **arrs)
+    (tmp_path / "s.json").write_text(json.dumps(summ))
+    outs = []
+    for script in ("means_dp_stats.py", "means_dp_stats_fast.py"):
+        out = tmp_path / (script + ".json")
+        subprocess.run([sys.executable, os.path.join(_ROOT, "experiments", script), "--runs", str(tmp_path / "r.npz"),
+                        "--summary", str(tmp_path / "s.json"), "--n-boot", "60", "--out", str(out)], check=True,
+                       capture_output=True)
+        outs.append(json.loads(out.read_text()))
+
+    def flat(x):
+        if isinstance(x, dict):
+            return [v for k in sorted(x) for v in flat(x[k])]
+        if isinstance(x, list):
+            return [v for y in x for v in flat(y)]
+        return [x]
+    a, b = flat(outs[0]), flat(outs[1])
+    assert len(a) == len(b) and len(a) > 50
+    for x, y in zip(a, b):
+        assert (abs(x - y) < 1e-12) if isinstance(x, float) else x == y
