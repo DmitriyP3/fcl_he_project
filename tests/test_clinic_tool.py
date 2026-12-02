@@ -19,6 +19,20 @@ def tool(*args):
     return r.returncode, r.stdout + r.stderr
 
 
+def _keyshares(cons, states):
+    """keyshare at every clinic, then pin with the fingerprints each one printed (exchanged out of band)."""
+    import re
+    fps = []
+    for c, st in enumerate(states):
+        rc, out = tool("keyshare", "--dir", cons, "--state", st, "--party", c)
+        assert rc == 0, out
+        fps.append(re.search(r"fingerprint ([0-9a-f]{16})", out).group(1))
+    for st in states:
+        rc, out = tool("pin", "--dir", cons, "--state", st, "--fingerprints", *fps)
+        assert rc == 0, out
+    return fps
+
+
 def _data(seed, n, d=16, K=3):
     rng = np.random.default_rng(seed)
     centers = np.random.default_rng(0).normal(size=(K, d))
@@ -120,8 +134,7 @@ def test_threshold_mode_no_party_holds_the_key(tmp_path):
                 "--scheme", "threshold", "--parties", 3)[0] == 0
     rc, out = tool("keygen", "--dir", cons)
     assert rc != 0                                           # no shared key in this mode
-    for c in range(3):
-        assert tool("keyshare", "--dir", cons, "--state", tmp_path / f"s{c}", "--party", c)[0] == 0
+    _keyshares(cons, [tmp_path / f"s{c}" for c in range(3)])
     assert tool("combinekeys", "--dir", cons)[0] == 0
     allX, ally, ups = [], [], []
     for c in range(3):
@@ -177,8 +190,7 @@ def _threshold_consortium(tmp_path, n=3):
     cons = tmp_path / "cons"
     tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16,
          "--scheme", "threshold", "--parties", n)
-    for c in range(n):
-        tool("keyshare", "--dir", cons, "--state", tmp_path / f"s{c}", "--party", c)
+    _keyshares(cons, [tmp_path / f"s{c}" for c in range(n)])
     tool("combinekeys", "--dir", cons)
     return cons
 
@@ -253,8 +265,7 @@ def test_fault_tolerance_three_of_five(tmp_path):
     assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
                 "--parties", 5, "--threshold-t", 3)[0] == 0
     st = [tmp_path / f"s{c}" for c in range(5)]
-    for c in range(5):
-        assert tool("keyshare", "--dir", cons, "--state", st[c], "--party", c)[0] == 0
+    _keyshares(cons, st)
     assert tool("combinekeys", "--dir", cons)[0] == 0
     for c in range(5):
         assert tool("tshare", "--dir", cons, "--state", st[c])[0] == 0
@@ -308,8 +319,7 @@ def test_server_cannot_substitute_a_box_key(tmp_path):
     assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
                 "--parties", 3, "--threshold-t", 2)[0] == 0
     st = [tmp_path / f"s{c}" for c in range(3)]
-    for c in range(3):
-        assert tool("keyshare", "--dir", cons, "--state", st[c], "--party", c)[0] == 0
+    _keyshares(cons, st)
     assert tool("combinekeys", "--dir", cons)[0] == 0
     for c in range(3):
         assert (cons / f"mhe_box_{c}.sig").exists()
@@ -347,3 +357,41 @@ def test_server_cannot_substitute_a_box_key(tmp_path):
     rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", *ups, "--active", 0, 2,
                    "--out", sh)
     assert rc != 0 and "INVALID box key of clinic 2" in out
+
+
+def test_server_cannot_substitute_all_keys_of_a_clinic(tmp_path):
+    """The attack of the tenth review: the server replaces a clinic's box key, the box-key signature AND its
+    verification key with keys of its own. Pinned verification keys (fingerprints exchanged out of band) catch it;
+    pinning with wrong fingerprints is refused."""
+    from core import mhe
+    if not mhe.available():
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    cons = tmp_path / "cons"
+    assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
+                "--parties", 3, "--threshold-t", 2)[0] == 0
+    st = [tmp_path / f"s{c}" for c in range(3)]
+    fps = _keyshares(cons, st)
+    assert tool("combinekeys", "--dir", cons)[0] == 0
+    # the server, which writes the shared folder, makes its own signing and box keys for clinic 1
+    srv_dir, srv_state = tmp_path / "srv", tmp_path / "srv_state"
+    srv_dir.mkdir()
+    for f in ("mhe_params.json",):
+        (srv_dir / f).write_bytes((cons / f).read_bytes())
+    mhe.run("keyshare", "-dir", srv_dir, "-state", srv_state, "-party", 1)
+    mhe.run("signkey", "-dir", srv_dir, "-state", srv_state, "-party", 1)
+    for f in ("mhe_box_1.pub", "mhe_box_1.sig", "mhe_sig_1.pub"):
+        (cons / f).write_bytes((srv_dir / f).read_bytes())
+    rc, out = tool("tshare", "--dir", cons, "--state", st[0])
+    assert rc != 0 and "INVALID verification key of clinic 1" in out
+    assert not (cons / "mhe_tshare_0_to_1.bin").exists()
+    # a clinic that pins now, with the genuine fingerprints, refuses the substituted folder
+    st3 = tmp_path / "late"
+    st3.mkdir()
+    for f in ("mhe_sig.key",):
+        (st3 / f).write_bytes((st[2] / f).read_bytes())
+    rc, out = tool("pin", "--dir", cons, "--state", st3, "--fingerprints", *fps)
+    assert rc != 0 and "INVALID verification key of clinic 1" in out
+    # pin without fingerprints is refused outside a simulation
+    rc, out = tool("pin", "--dir", cons, "--state", st3)
+    assert rc != 0 and "fingerprints" in out
+

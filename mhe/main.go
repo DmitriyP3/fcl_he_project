@@ -7,9 +7,12 @@
 // can decrypt (Mouchet, Bertrand, Hubaux, 2022); the Shamir shares exchanged for
 // that are encrypted for their recipient (X25519 + AES-GCM). Ed25519 signatures
 // let clinics detect substituted or replayed updates. Every clinic also signs its
-// box key (the X25519 key that shares are sealed for); a clinic that has a signing
-// key seals only for box keys whose signature it has verified, so a server that
-// substitutes a box key of its own is detected instead of receiving the shares.
+// box key (the X25519 key that shares are sealed for). The verification keys
+// themselves travel through the server's folder, so every clinic pins them: "pin" checks
+// them against fingerprints obtained outside the server's channel (for example read out
+// at registration) and stores them in the clinic's private state; afterwards a clinic
+// with a signing key uses only pinned keys, so a server that substitutes a box key, its
+// signature and the verification key together is detected.
 //
 // Commands:
 //
@@ -26,8 +29,9 @@
 // With -seal a decryption share is sealed for every clinic, so the server that relays the shares
 // cannot combine them; combinedec then needs the state of the clinic that opens them.
 //	signkey       -dir D -state S -party i
+//	pin           -dir D -state S -fingerprints f0,f1,... | -trust-dir
 //	sign          -state S -in f -context c -out sig
-//	verify        -dir D -party i -in f -context c -sig sig
+//	verify        -dir D [-state S] -party i -in f -context c -sig sig
 package main
 
 import (
@@ -659,7 +663,8 @@ func cmdSignKey(args []string) {
 	check(os.WriteFile(kp, priv, 0o600))
 	check(os.WriteFile(filepath.Join(*dir, fmt.Sprintf("mhe_sig_%d.pub", *party)), pub, 0o644))
 	signBox(*dir, *state, *party)
-	fmt.Printf("clinic %d: signing key created\n", *party)
+	fmt.Printf("clinic %d: signing key created, fingerprint %s (give it to the other clinics outside the "+
+		"server's channel)\n", *party, fingerprint(pub))
 }
 
 func boxContext(party int) string { return fmt.Sprintf("box|party=%d", party) }
@@ -693,13 +698,76 @@ func boxPub(dir, state string, q int) []byte {
 	if _, err := os.Stat(filepath.Join(state, "mhe_sig.key")); err != nil {
 		return pub
 	}
-	vk, err := os.ReadFile(filepath.Join(dir, fmt.Sprintf("mhe_sig_%d.pub", q)))
-	if err != nil || len(vk) != ed25519.PublicKeySize {
-		die("box key of clinic %d cannot be checked: no verification key (run signkey at every clinic)", q)
-	}
+	vk := pinnedKey(dir, state, q)
 	sg, err := os.ReadFile(filepath.Join(dir, fmt.Sprintf("mhe_box_%d.sig", q)))
 	if err != nil || !ed25519.Verify(ed25519.PublicKey(vk), sigMessage(bp, boxContext(q)), sg) {
 		die("INVALID box key of clinic %d: not signed by that clinic; nothing is sealed for it", q)
+	}
+	return pub
+}
+
+func fingerprint(pub []byte) string {
+	h := sha256.Sum256(pub)
+	return hex.EncodeToString(h[:8])
+}
+
+// cmdPin stores the verification keys of all clinics in the clinic's private state. The keys are read from the
+// shared folder and accepted only if their fingerprints equal the ones given with -fingerprints, which the clinics
+// exchange outside the server's channel; -trust-dir accepts the folder as it is (simulations on one machine only).
+func cmdPin(args []string) {
+	fs := flag.NewFlagSet("pin", flag.ExitOnError)
+	dir := fs.String("dir", "", "")
+	state := fs.String("state", "", "")
+	fps := fs.String("fingerprints", "", "comma-separated fingerprints of clinics 0..N-1, obtained out of band")
+	trust := fs.Bool("trust-dir", false, "accept the keys in the shared folder without fingerprints (simulation)")
+	check(fs.Parse(args))
+	c, _ := loadConfig(*dir)
+	var want []string
+	if *fps != "" {
+		want = strings.Split(*fps, ",")
+		if len(want) != c.Parties {
+			die("%d fingerprints given, %d clinics", len(want), c.Parties)
+		}
+	} else if !*trust {
+		die("pin needs -fingerprints (exchanged outside the server's channel) or, in a simulation, -trust-dir")
+	}
+	pins := make(map[string]string, c.Parties)
+	for q := 0; q < c.Parties; q++ {
+		pub, err := os.ReadFile(filepath.Join(*dir, fmt.Sprintf("mhe_sig_%d.pub", q)))
+		if err != nil || len(pub) != ed25519.PublicKeySize {
+			die("missing verification key of clinic %d: run signkey at every clinic first", q)
+		}
+		if want != nil && !strings.EqualFold(strings.TrimSpace(want[q]), fingerprint(pub)) {
+			die("INVALID verification key of clinic %d: fingerprint %s, expected %s", q, fingerprint(pub),
+				strings.TrimSpace(want[q]))
+		}
+		pins[strconv.Itoa(q)] = hex.EncodeToString(pub)
+	}
+	pp := filepath.Join(*state, "mhe_pins.json")
+	b, err := json.Marshal(pins)
+	check(err)
+	if old, err := os.ReadFile(pp); err == nil && !bytes.Equal(old, b) {
+		die("pinned keys already exist and differ: %s", pp)
+	}
+	check(os.WriteFile(pp, b, 0o600))
+	fmt.Printf("verification keys of %d clinics pinned\n", c.Parties)
+}
+
+// pinnedKey returns the pinned verification key of clinic q and checks that the shared folder still holds it.
+func pinnedKey(dir, state string, q int) []byte {
+	b, err := os.ReadFile(filepath.Join(state, "mhe_pins.json"))
+	if err != nil {
+		die("no pinned verification keys in %s: run pin after every clinic has run signkey", state)
+	}
+	var pins map[string]string
+	check(json.Unmarshal(b, &pins))
+	pub, err := hex.DecodeString(pins[strconv.Itoa(q)])
+	if err != nil || len(pub) != ed25519.PublicKeySize {
+		die("no pinned verification key of clinic %d", q)
+	}
+	cur, err := os.ReadFile(filepath.Join(dir, fmt.Sprintf("mhe_sig_%d.pub", q)))
+	if err == nil && !bytes.Equal(cur, pub) {
+		die("INVALID verification key of clinic %d in the shared folder: it differs from the pinned one", q)
 	}
 	return pub
 }
@@ -722,14 +790,21 @@ func cmdSign(args []string) {
 func cmdVerify(args []string) {
 	fs := flag.NewFlagSet("verify", flag.ExitOnError)
 	dir := fs.String("dir", "", "")
+	state := fs.String("state", "", "private directory of the verifying clinic (its pinned keys are used)")
 	party := fs.Int("party", -1, "")
 	in := fs.String("in", "", "")
 	context := fs.String("context", "", "")
 	sig := fs.String("sig", "", "")
 	check(fs.Parse(args))
-	pub, err := os.ReadFile(filepath.Join(*dir, fmt.Sprintf("mhe_sig_%d.pub", *party)))
-	if err != nil || len(pub) != ed25519.PublicKeySize {
-		die("missing verification key of clinic %d", *party)
+	var pub []byte
+	if *state != "" {
+		pub = pinnedKey(*dir, *state, *party)
+	} else {
+		var err error
+		pub, err = os.ReadFile(filepath.Join(*dir, fmt.Sprintf("mhe_sig_%d.pub", *party)))
+		if err != nil || len(pub) != ed25519.PublicKeySize {
+			die("missing verification key of clinic %d", *party)
+		}
 	}
 	sg, err := os.ReadFile(*sig)
 	check(err)
@@ -741,12 +816,13 @@ func cmdVerify(args []string) {
 
 func main() {
 	if len(os.Args) < 2 {
-		die("commands: setup keyshare combinekeys tsharegen tsharecombine encrypt add decshare combinedec signkey sign verify")
+		die("commands: setup keyshare combinekeys tsharegen tsharecombine encrypt add decshare combinedec signkey pin " +
+			"sign verify")
 	}
 	cmds := map[string]func([]string){
 		"setup": cmdSetup, "keyshare": cmdKeyshare, "combinekeys": cmdCombineKeys,
 		"encrypt": cmdEncrypt, "add": cmdAdd, "decshare": cmdDecShare, "combinedec": cmdCombineDec,
-		"signkey": cmdSignKey, "sign": cmdSign, "verify": cmdVerify,
+		"signkey": cmdSignKey, "pin": cmdPin, "sign": cmdSign, "verify": cmdVerify,
 		"tsharegen": cmdTShareGen, "tsharecombine": cmdTShareCombine,
 	}
 	f, ok := cmds[os.Args[1]]

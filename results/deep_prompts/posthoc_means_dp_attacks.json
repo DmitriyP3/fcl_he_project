@@ -1,0 +1,54 @@
+{
+ "note": "Post hoc (after review 10): every variant of the tracing attack of the shared-means confirmation, per run.",
+ "cells": {
+  "n150_noniid_c30": {
+   "w0.5": {
+    "auc_mean": 0.5131005753093701,
+    "auc_ci95_hi": 0.5152149954362933,
+    "tpr1_mean": 0.012855306666606997,
+    "runs": 40,
+    "criterion_met": true
+   },
+   "w0.1": {
+    "auc_mean": 0.5114350801800448,
+    "auc_ci95_hi": 0.5137169565295043,
+    "tpr1_mean": 0.012001472646946811,
+    "runs": 40,
+    "criterion_met": true
+   },
+   "plain": {
+    "auc_mean": 0.5191167917066282,
+    "auc_ci95_hi": 0.5219723556933492,
+    "tpr1_mean": 0.012990545558840202,
+    "runs": 40,
+    "criterion_met": true
+   }
+  },
+  "n150_noniid_c50": {
+   "w0.5": {
+    "auc_mean": 0.5209472040664426,
+    "auc_ci95_hi": 0.5234413633040789,
+    "tpr1_mean": 0.013307903419690648,
+    "runs": 40,
+    "criterion_met": true
+   },
+   "w0.1": {
+    "auc_mean": 0.5184959533334978,
+    "auc_ci95_hi": 0.5211199220052679,
+    "tpr1_mean": 0.012793664374412001,
+    "runs": 40,
+    "criterion_met": true
+   },
+   "plain": {
+    "auc_mean": 0.5288160874980014,
+    "auc_ci95_hi": 0.5313919292409102,
+    "tpr1_mean": 0.013397432541512443,
+    "runs": 40,
+    "criterion_met": false
+   }
+  }
+ },
+ "oracle_auc_bound": 0.5665730307369843,
+ "sigma_c": 4.217605799109415,
+ "reproduces_confirmation": true
+}

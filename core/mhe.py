@@ -97,6 +97,8 @@ class ThresholdAggregator:
         if sign:      # signing keys first: they also sign the box keys that Shamir shares are sealed for
             for i in range(n_parties):
                 run("signkey", "-dir", self.dir, "-state", self._state(i), "-party", i)
+            for i in range(n_parties):   # one machine: the folder is trusted at setup (clinic_tool needs fingerprints)
+                run("pin", "-dir", self.dir, "-state", self._state(i), "-trust-dir")
         if self.t < n_parties:
             for i in range(n_parties):
                 run("tsharegen", "-dir", self.dir, "-state", self._state(i))
@@ -166,7 +168,7 @@ class ThresholdAggregator:
         if len(cts) != self.n:
             raise RuntimeError(f"expected updates of {self.n} clinics, got {len(cts)}")
         for i, ct in enumerate(cts):
-            run("verify", "-dir", self.dir, "-party", i, "-in", ct,
+            run("verify", "-dir", self.dir, "-state", self._state(i), "-party", i, "-in", ct,
                 "-context", self.sig_context(i, self.round), "-sig", self._f(f"u{i}.sig"))
         run("add", "-dir", self.dir, "-out", self._f("check.ct"), *cts)
         with open(self._f("check.ct"), "rb") as a, open(self._f("sum.ct"), "rb") as b:

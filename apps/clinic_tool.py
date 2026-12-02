@@ -31,12 +31,16 @@ holds a key share and nobody holds the full secret key.
 
     python apps/clinic_tool.py init        --dir cons --classes ... --scheme threshold --parties 3
     python apps/clinic_tool.py keyshare    --dir cons --state stateA --party 0      # every clinic
+    python apps/clinic_tool.py pin         --dir cons --state stateA --fingerprints f0 f1 f2   # every clinic
     python apps/clinic_tool.py combinekeys --dir cons
     python apps/clinic_tool.py encrypt     --dir cons --state stateA --features A.npz --out updA.npz
     python apps/clinic_tool.py decshare    --dir cons --state stateA --updates updA.npz updB.npz updC.npz --out shA.npz
     python apps/clinic_tool.py apply       --dir cons --state stateA --updates updA.npz updB.npz updC.npz \\
                                            --shares shA.npz shB.npz shC.npz
 
+keyshare prints the fingerprint of the clinic's signing key; the clinics exchange the fingerprints outside the
+server's channel (at registration), and pin stores the verification keys in each clinic's state only if they match,
+so a server that substitutes keys in the shared folder is detected.
 Each clinic adds all updates itself and issues a decryption share only for that
 sum, after checking signatures, the set of clinics and the round number. With
 --threshold-t t any t clinics can decrypt: after combinekeys every clinic runs
@@ -145,6 +149,20 @@ def cmd_keyshare(a):
         f.write(str(a.party))
 
 
+def cmd_pin(a):
+    """Pin the verification keys of all clinics in this clinic's state, checked against fingerprints that the
+    clinics exchanged outside the server's channel (keyshare prints each clinic's own)."""
+    if not _threshold(_cons(a)):
+        raise SystemExit("pin is for --scheme threshold")
+    if a.fingerprints:
+        print(mhe.run("pin", "-dir", a.dir, "-state", a.state, "-fingerprints", ",".join(a.fingerprints)))
+    elif a.trust_dir:
+        print(mhe.run("pin", "-dir", a.dir, "-state", a.state, "-trust-dir"))
+    else:
+        raise SystemExit("pin needs --fingerprints of all clinics (obtained outside the server's channel); "
+                         "--trust-dir only for a simulation on one machine")
+
+
 def cmd_combinekeys(a):
     if not _threshold(_cons(a)):
         raise SystemExit("combinekeys is for --scheme threshold")
@@ -203,7 +221,8 @@ def _mhe_sum(a, tmp, update_files, cons, verify=True):
             with open(sig, "wb") as fh:
                 fh.write(blobs[1])
             try:
-                mhe.run("verify", "-dir", a.dir, "-party", meta["party"], "-in", path,
+                mhe.run("verify", "-dir", a.dir, *(["-state", a.state] if getattr(a, "state", None) else []),
+                        "-party", meta["party"], "-in", path,
                         "-context", _sig_context(meta["party"], meta["round"]), "-sig", sig)
             except RuntimeError as e:
                 raise SystemExit(f"{f}: {e}") from e
@@ -538,6 +557,10 @@ def main():
     add("keygen")
     p = add("keyshare", state=True)
     p.add_argument("--party", type=int, required=True, help="clinic index 0..N-1")
+    p = add("pin", state=True)
+    p.add_argument("--fingerprints", nargs="+", default=None,
+                   help="fingerprints of the verification keys of clinics 0..N-1, obtained out of band")
+    p.add_argument("--trust-dir", action="store_true", help="accept the shared folder as it is (simulation only)")
     add("combinekeys")
     add("tshare", state=True)
     add("tcombine", state=True)
@@ -574,7 +597,7 @@ def main():
     if a.cmd == "encrypt" and not a.empty and not a.features:
         ap.error("encrypt: --features or --empty is required")
     {"init": cmd_init, "keygen": cmd_keygen, "keyshare": cmd_keyshare,
-     "combinekeys": cmd_combinekeys, "tshare": cmd_tshare, "tcombine": cmd_tcombine,
+     "combinekeys": cmd_combinekeys, "pin": cmd_pin, "tshare": cmd_tshare, "tcombine": cmd_tcombine,
      "decshare": cmd_decshare, "features": cmd_features, "encrypt": cmd_encrypt,
      "aggregate": cmd_aggregate, "apply": cmd_apply, "evaluate": cmd_evaluate,
      "predict": cmd_predict}[a.cmd](a)
