@@ -1,0 +1,5 @@
+{
+ "_note": "Chosen 2026-11-25 by the DP pilot (seed 0, eps 8, development test images) on mean validation accuracy over blood and path; distributed noise beat local noise in all 4 settings",
+ "n1000": {"mode": "dist", "rounds": 5, "batches": 10, "lr": 0.03},
+ "n150_noniid": {"mode": "dist", "rounds": 5, "batches": 10, "lr": 0.03}
+}

@@ -1,0 +1,33 @@
+{
+  "folder": "data/external/covid_radiography",
+  "clinic": "astana_pneumoniamnist",
+  "n": 600,
+  "accuracy": 0.53,
+  "majority_rate": 0.5,
+  "per_class": {
+    "normal": 0.07,
+    "pneumonia": 0.99
+  },
+  "confusion_rows_true_cols_pred": [
+    [
+      21,
+      279
+    ],
+    [
+      3,
+      297
+    ]
+  ],
+  "downscale_to_224": true,
+  "limit_per_class": 300,
+  "model_meta": {
+    "FAA": 0.6218479220929187,
+    "dpsgd_z": 1.956172560157053,
+    "eps_per_patient": 3.999999999999997,
+    "test_acc": {
+      "almaty_pathmnist": 0.61875,
+      "astana_pneumoniamnist": 0.6378205128205128,
+      "karaganda_bloodmnist": 0.58375
+    }
+  }
+}

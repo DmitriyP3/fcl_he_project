@@ -1,0 +1,29 @@
+{
+  "image": "D:/Projects/fcl_he_project/data/internet_samples/Neutrophil_in_a_blood_smear/Neutrophil_in_a_blood_smear.jpg",
+  "clinic": "karaganda_bloodmnist",
+  "size": [
+    540,
+    428
+  ],
+  "top3": [
+    {
+      "class": "neutrophil",
+      "index": 6,
+      "p": 0.22685527466558406
+    },
+    {
+      "class": "eosinophil",
+      "index": 1,
+      "p": 0.20466745437004902
+    },
+    {
+      "class": "erythroblast",
+      "index": 2,
+      "p": 0.15476057647818592
+    }
+  ],
+  "expected": "neutrophil",
+  "note": "neutrophil among erythrocytes, 540x428",
+  "correct_top1": true,
+  "correct_top3": true
+}

@@ -1,0 +1,1612 @@
+{
+ "organviews_n150_noniid|stream-frozen|seed=51": {
+  "ridge_local": 0.3547222222222222,
+  "ridge_local_after_task": [
+   0.4533333333333333,
+   0.4079166666666667,
+   0.3547222222222222
+  ],
+  "ridge_local_val": 0.7473684210526316,
+  "ridge_local_val_ok": "11011001111010110111100111111111111111011011111011110011101110111110110011111011101011110101101",
+  "lda_local": 0.3709722222222222,
+  "lda_local_after_task": [
+   0.38458333333333333,
+   0.39729166666666665,
+   0.3709722222222222
+  ],
+  "lda_local_val": 0.7578947368421053,
+  "lda_local_val_ok": "11111001101010110111101111111111111111011011111011110011101110111001010111111011101011110111101",
+  "head_local": 0.32722222222222225,
+  "ridge_fed": 0.45083333333333336,
+  "ridge_fed_after_task": [
+   0.62125,
+   0.528125,
+   0.45083333333333336
+  ],
+  "ridge_fed_val": 0.6947368421052632,
+  "ridge_fed_val_ok": "00110011111010111111001011010001111111111110110011111111110110111011011010001111101010110101111",
+  "lda_fed": 0.5741666666666667,
+  "lda_fed_after_task": [
+   0.715,
+   0.639375,
+   0.5741666666666667
+  ],
+  "lda_fed_val": 0.7368421052631579,
+  "lda_fed_val_ok": "00110111111010111111001111011101111111111110110011111011110110111111000011111111101010110001111",
+  "head_fed": 0.4883333333333333,
+  "ridge_fed_tuned": 0.4725,
+  "ridge_fed_trval": 0.5020833333333333,
+  "lda_fed_tuned": 0.6195833333333333,
+  "lda_fed_trval": 0.6179166666666667,
+  "m2_chosen": {
+   "ridge_tuned": 1.0,
+   "lda_tuned": 0.6
+  },
+  "proto_fed": 0.525,
+  "ridge_fed_dp8": 0.17041666666666666,
+  "ridge_fed_dp8_dist": 0.18625,
+  "proto_fed_dp8_dist": 0.2070833333333333,
+  "proto_fed_dp8_dist_center_proj64": 0.31666666666666665,
+  "ridge_fed_dp3": 0.14125000000000001,
+  "ridge_fed_dp3_dist": 0.15291666666666667,
+  "proto_fed_dp3_dist": 0.14874999999999997,
+  "proto_fed_dp3_dist_center_proj64": 0.2504166666666667,
+  "crypto": "threshold"
+ },
+ "organviews_n150_noniid|stream|lora|fed|lr=0.003|threshold|seed=51": {
+  "FAA": 0.6862500000000001,
+  "Forgetting": -0.00500000000000006,
+  "BWT": 0.010625000000000051,
+  "LearningAcc": 0.6791666666666667,
+  "R": [
+   [
+    0.71,
+    0.0,
+    0.0
+   ],
+   [
+    0.72125,
+    0.7075,
+    0.0
+   ],
+   [
+    0.69625,
+    0.7425,
+    0.62
+   ]
+  ],
+  "FAA_lda": 0.6666666666666666,
+  "acc_after_task": [
+   0.71,
+   0.714375,
+   0.6862500000000001
+  ],
+  "lda_after_task": [
+   0.71875,
+   0.7137500000000001,
+   0.6666666666666666
+  ],
+  "mode": "fed",
+  "kind": "lora",
+  "lr": 0.003,
+  "seed": 51,
+  "floats_per_exchange": 77963,
+  "logit_adjust": "none",
+  "local_epochs": 0.0,
+  "init": "zero",
+  "exchanges_per_task": 5,
+  "seconds": 124.19246029853821,
+  "backend": "threshold-ckks-lattigo",
+  "train_seconds": 44.077179699990666,
+  "train_gpu_joules": 6823.847,
+  "val_acc": 0.8631578947368421,
+  "val_n": 95,
+  "val_ok": "01111111111010111111111110111101111111111110111011111111111111111111110010111011111011110111111",
+  "val_acc_lda": 0.8631578947368421,
+  "val_ok_lda": "01111111111110111111111110111101111111011100111011111111111111111111111010111011111011110111111",
+  "comm": {
+   "n_rounds": 15,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 675.6155776977539,
+   "encrypt_ms_per_round": 2097.199453335876,
+   "aggregate_ms_per_round": 114.61216666696903,
+   "decrypt_ms_per_round": 1353.4674866648857,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "comm_sums": {
+   "n_rounds": 3,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 135.12311553955078,
+   "encrypt_ms_per_round": 2145.1644000092833,
+   "aggregate_ms_per_round": 120.6377000004674,
+   "decrypt_ms_per_round": 1443.5809666659527,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "sums_floats": 78155,
+  "drift": {
+   "drift_abs_max": 7.68806642545243e-09,
+   "drift_l2_per_round": 4.496849417113229e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "drift_sums": {
+   "drift_abs_max": 7.2527124791998965e-09,
+   "drift_l2_per_round": 4.5102085056977565e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "server_has_secret_key": false,
+  "scheme": "3-of-3",
+  "signed_rounds_verified": 18,
+  "hybrid": {
+   "rule": "mix-r2",
+   "FAA": 0.6825,
+   "w": 0.7,
+   "m2": "lda",
+   "temps": {
+    "ridge": 4.0,
+    "lda": 0.125,
+    "ldac": 0.125,
+    "head": 1.0,
+    "ldap": 0.03125
+   },
+   "same_as_plaintext_sums": true,
+   "backend": "threshold-ckks-lattigo"
+  }
+ },
+ "organviews_n150_noniid|stream-frozen|seed=52": {
+  "ridge_local": 0.3855555555555556,
+  "ridge_local_after_task": [
+   0.47500000000000003,
+   0.41729166666666667,
+   0.3855555555555556
+  ],
+  "ridge_local_val": 0.71875,
+  "ridge_local_val_ok": "111111111011111100110101110010111111101111000111111111111101111000110011000111100111111011111000",
+  "lda_local": 0.4190277777777778,
+  "lda_local_after_task": [
+   0.48416666666666663,
+   0.43020833333333336,
+   0.4190277777777778
+  ],
+  "lda_local_val": 0.7708333333333334,
+  "lda_local_val_ok": "110111111011111100111101110111111111101111001111111111111101111100111011000111100111111011111000",
+  "head_local": 0.36972222222222223,
+  "ridge_fed": 0.48333333333333334,
+  "ridge_fed_after_task": [
+   0.63625,
+   0.56125,
+   0.48333333333333334
+  ],
+  "ridge_fed_val": 0.71875,
+  "ridge_fed_val_ok": "110111111111110110110100110010111111111111111101111111111000011111100011000111110111101100111000",
+  "lda_fed": 0.5979166666666668,
+  "lda_fed_after_task": [
+   0.6875,
+   0.640625,
+   0.5979166666666668
+  ],
+  "lda_fed_val": 0.8229166666666666,
+  "lda_fed_val_ok": "100111111111111110110101110011111111111111111111111111111111111111100111001111110111101100111100",
+  "head_fed": 0.5625000000000001,
+  "ridge_fed_tuned": 0.5466666666666667,
+  "ridge_fed_trval": 0.5016666666666666,
+  "lda_fed_tuned": 0.6316666666666667,
+  "lda_fed_trval": 0.625,
+  "m2_chosen": {
+   "ridge_tuned": 0.1,
+   "lda_tuned": 0.3
+  },
+  "proto_fed": 0.5800000000000001,
+  "ridge_fed_dp8": 0.17250000000000001,
+  "ridge_fed_dp8_dist": 0.1870833333333333,
+  "proto_fed_dp8_dist": 0.2041666666666667,
+  "proto_fed_dp8_dist_center_proj64": 0.37666666666666665,
+  "ridge_fed_dp3": 0.15916666666666665,
+  "ridge_fed_dp3_dist": 0.16208333333333333,
+  "proto_fed_dp3_dist": 0.14708333333333334,
+  "proto_fed_dp3_dist_center_proj64": 0.23791666666666667,
+  "crypto": "threshold"
+ },
+ "organviews_n150_noniid|stream|lora|fed|lr=0.003|threshold|seed=52": {
+  "FAA": 0.70125,
+  "Forgetting": -0.015625000000000056,
+  "BWT": 0.03937500000000005,
+  "LearningAcc": 0.6749999999999999,
+  "R": [
+   [
+    0.69375,
+    0.0,
+    0.0
+   ],
+   [
+    0.74125,
+    0.73375,
+    0.0
+   ],
+   [
+    0.755,
+    0.7512500000000001,
+    0.5975
+   ]
+  ],
+  "FAA_lda": 0.6808333333333333,
+  "acc_after_task": [
+   0.69375,
+   0.7375,
+   0.70125
+  ],
+  "lda_after_task": [
+   0.74625,
+   0.7350000000000001,
+   0.6808333333333333
+  ],
+  "mode": "fed",
+  "kind": "lora",
+  "lr": 0.003,
+  "seed": 52,
+  "floats_per_exchange": 77963,
+  "logit_adjust": "none",
+  "local_epochs": 0.0,
+  "init": "zero",
+  "exchanges_per_task": 5,
+  "seconds": 121.15651988983154,
+  "backend": "threshold-ckks-lattigo",
+  "train_seconds": 40.880422600050224,
+  "train_gpu_joules": 6859.886000000001,
+  "val_acc": 0.8020833333333334,
+  "val_n": 96,
+  "val_ok": "110111111111110101111101110101011111111111111111111101110111111101111011111100101011101111101100",
+  "val_acc_lda": 0.8229166666666666,
+  "val_ok_lda": "110111111111110110111101110101011111111111111111111111110111111101111011101100101011111111101110",
+  "comm": {
+   "n_rounds": 15,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 675.6155776977539,
+   "encrypt_ms_per_round": 2135.972680004003,
+   "aggregate_ms_per_round": 111.30418000005496,
+   "decrypt_ms_per_round": 1392.1302466653287,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "comm_sums": {
+   "n_rounds": 3,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 135.12311553955078,
+   "encrypt_ms_per_round": 2106.30593332462,
+   "aggregate_ms_per_round": 109.59666667622514,
+   "decrypt_ms_per_round": 1392.1466999939487,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "sums_floats": 78155,
+  "drift": {
+   "drift_abs_max": 8.17858265833582e-09,
+   "drift_l2_per_round": 4.506249825115273e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "drift_sums": {
+   "drift_abs_max": 7.83070552845544e-09,
+   "drift_l2_per_round": 4.506619950029222e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "server_has_secret_key": false,
+  "scheme": "3-of-3",
+  "signed_rounds_verified": 18,
+  "hybrid": {
+   "rule": "mix-r2",
+   "FAA": 0.6725,
+   "w": 0.5,
+   "m2": "lda",
+   "temps": {
+    "ridge": 8.0,
+    "lda": 0.25,
+    "ldac": 0.25,
+    "head": 1.0,
+    "ldap": 0.015625
+   },
+   "same_as_plaintext_sums": true,
+   "backend": "threshold-ckks-lattigo"
+  }
+ },
+ "organviews_n150_noniid|stream-frozen|seed=53": {
+  "ridge_local": 0.3836111111111111,
+  "ridge_local_after_task": [
+   0.42333333333333334,
+   0.41250000000000003,
+   0.3836111111111111
+  ],
+  "ridge_local_val": 0.7291666666666666,
+  "ridge_local_val_ok": "101110111111110101111011111001101111111010011001000111110110110111011011111010111101111111101101",
+  "lda_local": 0.40791666666666665,
+  "lda_local_after_task": [
+   0.39875,
+   0.41208333333333336,
+   0.40791666666666665
+  ],
+  "lda_local_val": 0.7604166666666666,
+  "lda_local_val_ok": "101110111111110101111011111001101111111010011011010111110110110111011011111010111111111111101101",
+  "head_local": 0.37458333333333327,
+  "ridge_fed": 0.4779166666666666,
+  "ridge_fed_after_task": [
+   0.61125,
+   0.5125,
+   0.4779166666666666
+  ],
+  "ridge_fed_val": 0.7395833333333334,
+  "ridge_fed_val_ok": "101111111111110101011011100010111111111100011111100110110010110111111111111110111011111111011000",
+  "lda_fed": 0.6066666666666667,
+  "lda_fed_after_task": [
+   0.65125,
+   0.61625,
+   0.6066666666666667
+  ],
+  "lda_fed_val": 0.8020833333333334,
+  "lda_fed_val_ok": "101111111111110101111111111011111111111100011111110110110010110111011111111110111011111111011100",
+  "head_fed": 0.5083333333333334,
+  "ridge_fed_tuned": 0.5204166666666666,
+  "ridge_fed_trval": 0.5241666666666667,
+  "lda_fed_tuned": 0.5837500000000001,
+  "lda_fed_trval": 0.6495833333333333,
+  "m2_chosen": {
+   "ridge_tuned": 0.1,
+   "lda_tuned": 0.03
+  },
+  "proto_fed": 0.5654166666666667,
+  "ridge_fed_dp8": 0.12166666666666666,
+  "ridge_fed_dp8_dist": 0.12500000000000003,
+  "proto_fed_dp8_dist": 0.16,
+  "proto_fed_dp8_dist_center_proj64": 0.34500000000000003,
+  "ridge_fed_dp3": 0.11958333333333333,
+  "ridge_fed_dp3_dist": 0.12083333333333333,
+  "proto_fed_dp3_dist": 0.11208333333333333,
+  "proto_fed_dp3_dist_center_proj64": 0.16375,
+  "crypto": "threshold"
+ },
+ "organviews_n150_noniid|stream|lora|fed|lr=0.003|threshold|seed=53": {
+  "FAA": 0.6237499999999999,
+  "Forgetting": 0.04500000000000004,
+  "BWT": -0.01687500000000003,
+  "LearningAcc": 0.635,
+  "R": [
+   [
+    0.6375,
+    0.0,
+    0.0
+   ],
+   [
+    0.69375,
+    0.685,
+    0.0
+   ],
+   [
+    0.6525,
+    0.63625,
+    0.5825
+   ]
+  ],
+  "FAA_lda": 0.6408333333333333,
+  "acc_after_task": [
+   0.6375,
+   0.6893750000000001,
+   0.6237499999999999
+  ],
+  "lda_after_task": [
+   0.7287500000000001,
+   0.708125,
+   0.6408333333333333
+  ],
+  "mode": "fed",
+  "kind": "lora",
+  "lr": 0.003,
+  "seed": 53,
+  "floats_per_exchange": 77963,
+  "logit_adjust": "none",
+  "local_epochs": 0.0,
+  "init": "zero",
+  "exchanges_per_task": 5,
+  "seconds": 118.74115777015686,
+  "backend": "threshold-ckks-lattigo",
+  "train_seconds": 39.78599340005894,
+  "train_gpu_joules": 6650.469,
+  "val_acc": 0.75,
+  "val_n": 96,
+  "val_ok": "101111111111110101111111110011101111111101001111111001011000100111011100111011111111111111101100",
+  "val_acc_lda": 0.8229166666666666,
+  "val_ok_lda": "101111111111110101111111111011111111111111011111111101110010101111011100111111111111111111001100",
+  "comm": {
+   "n_rounds": 15,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 675.6155776977539,
+   "encrypt_ms_per_round": 2121.788486671479,
+   "aggregate_ms_per_round": 108.06821999916185,
+   "decrypt_ms_per_round": 1371.022066664106,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "comm_sums": {
+   "n_rounds": 3,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 135.12311553955078,
+   "encrypt_ms_per_round": 2110.4473333301335,
+   "aggregate_ms_per_round": 108.55283333027425,
+   "decrypt_ms_per_round": 1352.3761333393243,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "sums_floats": 78155,
+  "drift": {
+   "drift_abs_max": 7.946504744808444e-09,
+   "drift_l2_per_round": 4.501837604052084e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "drift_sums": {
+   "drift_abs_max": 7.271426710753204e-09,
+   "drift_l2_per_round": 4.499857968369001e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "server_has_secret_key": false,
+  "scheme": "3-of-3",
+  "signed_rounds_verified": 18,
+  "hybrid": {
+   "rule": "mix-r2",
+   "FAA": 0.6516666666666667,
+   "w": 0.3,
+   "m2": "lda",
+   "temps": {
+    "ridge": 4.0,
+    "lda": 0.125,
+    "ldac": 0.125,
+    "head": 1.0,
+    "ldap": 0.015625
+   },
+   "same_as_plaintext_sums": true,
+   "backend": "threshold-ckks-lattigo"
+  }
+ },
+ "organviews_n150_noniid|stream-frozen|seed=54": {
+  "ridge_local": 0.4490277777777778,
+  "ridge_local_after_task": [
+   0.47291666666666665,
+   0.46291666666666664,
+   0.4490277777777778
+  ],
+  "ridge_local_val": 0.7755102040816326,
+  "ridge_local_val_ok": "11111010101011111111001101011111111101101101101111111111111000011110111110111111110111111100111011",
+  "lda_local": 0.47208333333333335,
+  "lda_local_after_task": [
+   0.4495833333333333,
+   0.46062499999999995,
+   0.47208333333333335
+  ],
+  "lda_local_val": 0.7959183673469388,
+  "lda_local_val_ok": "11111011101011111111001111011111111101101101111111111111111000011110011110111111110111111100111011",
+  "head_local": 0.42638888888888893,
+  "ridge_fed": 0.5770833333333333,
+  "ridge_fed_after_task": [
+   0.68125,
+   0.5925,
+   0.5770833333333333
+  ],
+  "ridge_fed_val": 0.7142857142857143,
+  "ridge_fed_val_ok": "11111010111011111101000100001111111111110101101111111111111110001111011110111111110111001101000010",
+  "lda_fed": 0.6825,
+  "lda_fed_after_task": [
+   0.70375,
+   0.68875,
+   0.6825
+  ],
+  "lda_fed_val": 0.8163265306122449,
+  "lda_fed_val_ok": "11111011111010111111001100111111111111111111101111111111111110011111111100111111111111111101000010",
+  "head_fed": 0.6083333333333333,
+  "ridge_fed_tuned": 0.6245833333333334,
+  "ridge_fed_trval": 0.5845833333333333,
+  "lda_fed_tuned": 0.6470833333333333,
+  "lda_fed_trval": 0.6925,
+  "m2_chosen": {
+   "ridge_tuned": 0.1,
+   "lda_tuned": 0.03
+  },
+  "proto_fed": 0.5912499999999999,
+  "ridge_fed_dp8": 0.16166666666666668,
+  "ridge_fed_dp8_dist": 0.17416666666666666,
+  "proto_fed_dp8_dist": 0.20958333333333334,
+  "proto_fed_dp8_dist_center_proj64": 0.4016666666666666,
+  "ridge_fed_dp3": 0.14625,
+  "ridge_fed_dp3_dist": 0.15,
+  "proto_fed_dp3_dist": 0.13958333333333334,
+  "proto_fed_dp3_dist_center_proj64": 0.215,
+  "crypto": "threshold"
+ },
+ "organviews_n150_noniid|stream|lora|fed|lr=0.003|threshold|seed=54": {
+  "FAA": 0.6999999999999998,
+  "Forgetting": 0.026875000000000093,
+  "BWT": -0.026875000000000093,
+  "LearningAcc": 0.7179166666666666,
+  "R": [
+   [
+    0.7525,
+    0.0,
+    0.0
+   ],
+   [
+    0.74375,
+    0.7275,
+    0.0
+   ],
+   [
+    0.7312499999999998,
+    0.695,
+    0.67375
+   ]
+  ],
+  "FAA_lda": 0.7108333333333333,
+  "acc_after_task": [
+   0.7525,
+   0.735625,
+   0.6999999999999998
+  ],
+  "lda_after_task": [
+   0.75875,
+   0.745625,
+   0.7108333333333333
+  ],
+  "mode": "fed",
+  "kind": "lora",
+  "lr": 0.003,
+  "seed": 54,
+  "floats_per_exchange": 77963,
+  "logit_adjust": "none",
+  "local_epochs": 0.0,
+  "init": "zero",
+  "exchanges_per_task": 5,
+  "seconds": 120.62156128883362,
+  "backend": "threshold-ckks-lattigo",
+  "train_seconds": 39.696528099972056,
+  "train_gpu_joules": 6649.392999999998,
+  "val_acc": 0.8469387755102041,
+  "val_n": 98,
+  "val_ok": "11111010111110111100101110111111111101111111111111111111111101011111111111111111011111111101010011",
+  "val_acc_lda": 0.826530612244898,
+  "val_ok_lda": "11111010111110111110101110111111111101111110101111111111111101011111111111111111010111111101010011",
+  "comm": {
+   "n_rounds": 15,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 675.6155776977539,
+   "encrypt_ms_per_round": 2172.366213340623,
+   "aggregate_ms_per_round": 117.22455999891584,
+   "decrypt_ms_per_round": 1398.9723800002441,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "comm_sums": {
+   "n_rounds": 3,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 135.12311553955078,
+   "encrypt_ms_per_round": 2102.662799996324,
+   "aggregate_ms_per_round": 118.65683334569137,
+   "decrypt_ms_per_round": 1381.472666670258,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "sums_floats": 78155,
+  "drift": {
+   "drift_abs_max": 7.928455995898087e-09,
+   "drift_l2_per_round": 4.499918365669557e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "drift_sums": {
+   "drift_abs_max": 7.85235215738922e-09,
+   "drift_l2_per_round": 4.5099841659394006e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "server_has_secret_key": false,
+  "scheme": "3-of-3",
+  "signed_rounds_verified": 18,
+  "hybrid": {
+   "rule": "mix-r2",
+   "FAA": 0.7433333333333333,
+   "w": 0.6,
+   "m2": "lda",
+   "temps": {
+    "ridge": 8.0,
+    "lda": 0.125,
+    "ldac": 0.125,
+    "head": 1.0,
+    "ldap": 0.015625
+   },
+   "same_as_plaintext_sums": true,
+   "backend": "threshold-ckks-lattigo"
+  }
+ },
+ "organviews_n150_noniid|stream-frozen|seed=55": {
+  "ridge_local": 0.3540277777777778,
+  "ridge_local_after_task": [
+   0.47333333333333333,
+   0.3979166666666667,
+   0.3540277777777778
+  ],
+  "ridge_local_val": 0.6808510638297872,
+  "ridge_local_val_ok": "0111011011011110111001101111110110111111010010101000110101111101111111011111101001011010111010",
+  "lda_local": 0.3734722222222222,
+  "lda_local_after_task": [
+   0.43624999999999997,
+   0.38708333333333333,
+   0.3734722222222222
+  ],
+  "lda_local_val": 0.7553191489361702,
+  "lda_local_val_ok": "0111011111111111111011101111110110111111010010111110110101111001111111111111101001011010111010",
+  "head_local": 0.3380555555555555,
+  "ridge_fed": 0.48708333333333337,
+  "ridge_fed_after_task": [
+   0.7075,
+   0.54,
+   0.48708333333333337
+  ],
+  "ridge_fed_val": 0.776595744680851,
+  "ridge_fed_val_ok": "0111111111011111111011111101110100111101111110001010110111111101111111111111111111011010011010",
+  "lda_fed": 0.6145833333333334,
+  "lda_fed_after_task": [
+   0.7275,
+   0.630625,
+   0.6145833333333334
+  ],
+  "lda_fed_val": 0.7978723404255319,
+  "lda_fed_val_ok": "0111111111011111111011110101110010111111111110101110111111111101111111111100111111011001111010",
+  "head_fed": 0.48500000000000004,
+  "ridge_fed_tuned": 0.48708333333333337,
+  "ridge_fed_trval": 0.5266666666666667,
+  "lda_fed_tuned": 0.6425,
+  "lda_fed_trval": 0.6391666666666667,
+  "m2_chosen": {
+   "ridge_tuned": 0.01,
+   "lda_tuned": 0.3
+  },
+  "proto_fed": 0.5537500000000001,
+  "ridge_fed_dp8": 0.20625000000000002,
+  "ridge_fed_dp8_dist": 0.23124999999999998,
+  "proto_fed_dp8_dist": 0.25375,
+  "proto_fed_dp8_dist_center_proj64": 0.30875,
+  "ridge_fed_dp3": 0.14833333333333334,
+  "ridge_fed_dp3_dist": 0.1691666666666667,
+  "proto_fed_dp3_dist": 0.18041666666666667,
+  "proto_fed_dp3_dist_center_proj64": 0.22166666666666668,
+  "crypto": "threshold"
+ },
+ "organviews_n150_noniid|stream|lora|fed|lr=0.003|threshold|seed=55": {
+  "FAA": 0.6666666666666666,
+  "Forgetting": 0.05124999999999996,
+  "BWT": -0.022499999999999964,
+  "LearningAcc": 0.6816666666666666,
+  "R": [
+   [
+    0.73875,
+    0.0,
+    0.0
+   ],
+   [
+    0.79625,
+    0.74125,
+    0.0
+   ],
+   [
+    0.7275,
+    0.7075,
+    0.565
+   ]
+  ],
+  "FAA_lda": 0.6649999999999999,
+  "acc_after_task": [
+   0.73875,
+   0.76875,
+   0.6666666666666666
+  ],
+  "lda_after_task": [
+   0.74625,
+   0.7599999999999999,
+   0.6649999999999999
+  ],
+  "mode": "fed",
+  "kind": "lora",
+  "lr": 0.003,
+  "seed": 55,
+  "floats_per_exchange": 77963,
+  "logit_adjust": "none",
+  "local_epochs": 0.0,
+  "init": "zero",
+  "exchanges_per_task": 5,
+  "seconds": 107.4998426437378,
+  "backend": "threshold-ckks-lattigo",
+  "train_seconds": 39.03122489992529,
+  "train_gpu_joules": 6538.656999999999,
+  "val_acc": 0.8723404255319149,
+  "val_n": 94,
+  "val_ok": "0111111111111111111011111101111010111101111111111111110111111101011111111111111111011011111011",
+  "val_acc_lda": 0.8936170212765957,
+  "val_ok_lda": "1111111111111111111111111101111010111101111111111111110111111101011111111111111111011011111011",
+  "comm": {
+   "n_rounds": 15,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 675.6155776977539,
+   "encrypt_ms_per_round": 1850.5614399987583,
+   "aggregate_ms_per_round": 98.67832000406149,
+   "decrypt_ms_per_round": 1222.9854933354848,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "comm_sums": {
+   "n_rounds": 3,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 135.12311553955078,
+   "encrypt_ms_per_round": 1836.4540000038687,
+   "aggregate_ms_per_round": 97.609733347781,
+   "decrypt_ms_per_round": 1212.0999666512944,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "sums_floats": 78155,
+  "drift": {
+   "drift_abs_max": 8.106849760936008e-09,
+   "drift_l2_per_round": 4.5039780213198894e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "drift_sums": {
+   "drift_abs_max": 8.150236208148698e-09,
+   "drift_l2_per_round": 4.513084953807671e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "server_has_secret_key": false,
+  "scheme": "3-of-3",
+  "signed_rounds_verified": 18,
+  "hybrid": {
+   "rule": "mix-r2",
+   "FAA": 0.675,
+   "w": 0.7,
+   "m2": "lda",
+   "temps": {
+    "ridge": 8.0,
+    "lda": 0.25,
+    "ldac": 0.25,
+    "head": 1.0,
+    "ldap": 0.015625
+   },
+   "same_as_plaintext_sums": true,
+   "backend": "threshold-ckks-lattigo"
+  }
+ },
+ "organviewsrev_n150_noniid|stream-frozen|seed=51": {
+  "ridge_local": 0.3580555555555555,
+  "ridge_local_after_task": [
+   0.28791666666666665,
+   0.3129166666666666,
+   0.3580555555555555
+  ],
+  "ridge_local_val": 0.7368421052631579,
+  "ridge_local_val_ok": "11111111100001111111010111101111110111111000011100111111110110111111111110110111000101101111001",
+  "lda_local": 0.37986111111111104,
+  "lda_local_after_task": [
+   0.26416666666666666,
+   0.31666666666666665,
+   0.37986111111111104
+  ],
+  "lda_local_val": 0.7578947368421053,
+  "lda_local_val_ok": "11111111110001011111010111101111110111111101111100111111010110111001111111110111010101101111001",
+  "head_local": 0.3980555555555556,
+  "ridge_fed": 0.44250000000000006,
+  "ridge_fed_after_task": [
+   0.3825,
+   0.37687499999999996,
+   0.44250000000000006
+  ],
+  "ridge_fed_val": 0.6947368421052632,
+  "ridge_fed_val_ok": "11111011110001011001011111100111111110011000110110100101110110111000111111101111011111101111011",
+  "lda_fed": 0.5933333333333334,
+  "lda_fed_after_task": [
+   0.43,
+   0.48875,
+   0.5933333333333334
+  ],
+  "lda_fed_val": 0.8105263157894737,
+  "lda_fed_val_ok": "11111111110001011101011111110111011111111000111110111111110110111111111111011111011111011111011",
+  "head_fed": 0.5683333333333334,
+  "ridge_fed_tuned": 0.46708333333333335,
+  "ridge_fed_trval": 0.5054166666666666,
+  "lda_fed_tuned": 0.5933333333333334,
+  "lda_fed_trval": 0.64875,
+  "m2_chosen": {
+   "ridge_tuned": 1.0,
+   "lda_tuned": 0.1
+  },
+  "proto_fed": 0.5666666666666665,
+  "ridge_fed_dp8": 0.17,
+  "ridge_fed_dp8_dist": 0.18958333333333333,
+  "proto_fed_dp8_dist": 0.21166666666666667,
+  "proto_fed_dp8_dist_center_proj64": 0.3120833333333333,
+  "ridge_fed_dp3": 0.14083333333333334,
+  "ridge_fed_dp3_dist": 0.15291666666666667,
+  "proto_fed_dp3_dist": 0.1475,
+  "proto_fed_dp3_dist_center_proj64": 0.2525,
+  "crypto": "threshold"
+ },
+ "organviewsrev_n150_noniid|stream|lora|fed|lr=0.003|threshold|seed=51": {
+  "FAA": 0.63625,
+  "Forgetting": -0.026874999999999982,
+  "BWT": 0.03812499999999994,
+  "LearningAcc": 0.6108333333333333,
+  "R": [
+   [
+    0.4937500000000001,
+    0.0,
+    0.0
+   ],
+   [
+    0.51625,
+    0.6125,
+    0.0
+   ],
+   [
+    0.5425,
+    0.64,
+    0.72625
+   ]
+  ],
+  "FAA_lda": 0.6549999999999999,
+  "acc_after_task": [
+   0.4937500000000001,
+   0.5643750000000001,
+   0.63625
+  ],
+  "lda_after_task": [
+   0.53,
+   0.575,
+   0.6549999999999999
+  ],
+  "mode": "fed",
+  "kind": "lora",
+  "lr": 0.003,
+  "seed": 51,
+  "floats_per_exchange": 77963,
+  "logit_adjust": "none",
+  "local_epochs": 0.0,
+  "init": "zero",
+  "exchanges_per_task": 5,
+  "seconds": 103.42355489730835,
+  "backend": "threshold-ckks-lattigo",
+  "train_seconds": 38.27075540009537,
+  "train_gpu_joules": 6562.0830000000005,
+  "val_acc": 0.8631578947368421,
+  "val_n": 95,
+  "val_ok": "10111111110011011101111111000111111111111001111111111111111110111011111111111111011111111111111",
+  "val_acc_lda": 0.8526315789473684,
+  "val_ok_lda": "11111111110011011101111111001111111111011011111111111011111110111111111011001111011111111111111",
+  "comm": {
+   "n_rounds": 15,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 675.6155776977539,
+   "encrypt_ms_per_round": 1773.667566666457,
+   "aggregate_ms_per_round": 95.61188666654441,
+   "decrypt_ms_per_round": 1185.987593336419,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "comm_sums": {
+   "n_rounds": 3,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 135.12311553955078,
+   "encrypt_ms_per_round": 1746.0235999994136,
+   "aggregate_ms_per_round": 93.95489999830413,
+   "decrypt_ms_per_round": 1182.9953999937668,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "sums_floats": 78155,
+  "drift": {
+   "drift_abs_max": 7.649567397268256e-09,
+   "drift_l2_per_round": 4.50420326891127e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "drift_sums": {
+   "drift_abs_max": 7.992652317767579e-09,
+   "drift_l2_per_round": 4.508255737273304e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "server_has_secret_key": false,
+  "scheme": "3-of-3",
+  "signed_rounds_verified": 18,
+  "hybrid": {
+   "rule": "mix-r2",
+   "FAA": 0.6533333333333333,
+   "w": 0.7,
+   "m2": "lda",
+   "temps": {
+    "ridge": 8.0,
+    "lda": 0.125,
+    "ldac": 0.125,
+    "head": 1.0,
+    "ldap": 0.03125
+   },
+   "same_as_plaintext_sums": true,
+   "backend": "threshold-ckks-lattigo"
+  }
+ },
+ "organviewsrev_n150_noniid|stream-frozen|seed=52": {
+  "ridge_local": 0.40222222222222226,
+  "ridge_local_after_task": [
+   0.33166666666666667,
+   0.3566666666666667,
+   0.40222222222222226
+  ],
+  "ridge_local_val": 0.7083333333333334,
+  "ridge_local_val_ok": "110111111001101111101110010111101100011111110110111111111111101101100000011111010111111011010110",
+  "lda_local": 0.4265277777777778,
+  "lda_local_after_task": [
+   0.32416666666666666,
+   0.3672916666666667,
+   0.4265277777777778
+  ],
+  "lda_local_val": 0.7395833333333334,
+  "lda_local_val_ok": "110111111011101111101101010111101100011111110110111111111111101101101001011111010111111011010110",
+  "head_local": 0.39597222222222217,
+  "ridge_fed": 0.5183333333333333,
+  "ridge_fed_after_task": [
+   0.43249999999999994,
+   0.453125,
+   0.5183333333333333
+  ],
+  "ridge_fed_val": 0.78125,
+  "ridge_fed_val_ok": "101011011011110111010111011111001111011111111110111111111101101100011110111111010111111111111110",
+  "lda_fed": 0.63375,
+  "lda_fed_after_task": [
+   0.49125,
+   0.5375,
+   0.63375
+  ],
+  "lda_fed_val": 0.8333333333333334,
+  "lda_fed_val_ok": "100011101111110111110111011111001111111101111111111111111101111110111111111111010111111111110110",
+  "head_fed": 0.5929166666666666,
+  "ridge_fed_tuned": 0.5808333333333334,
+  "ridge_fed_trval": 0.5441666666666666,
+  "lda_fed_tuned": 0.63375,
+  "lda_fed_trval": 0.655,
+  "m2_chosen": {
+   "ridge_tuned": 0.1,
+   "lda_tuned": 0.1
+  },
+  "proto_fed": 0.5458333333333334,
+  "ridge_fed_dp8": 0.17666666666666667,
+  "ridge_fed_dp8_dist": 0.19958333333333333,
+  "proto_fed_dp8_dist": 0.21541666666666667,
+  "proto_fed_dp8_dist_center_proj64": 0.38541666666666674,
+  "ridge_fed_dp3": 0.165,
+  "ridge_fed_dp3_dist": 0.1679166666666667,
+  "proto_fed_dp3_dist": 0.14,
+  "proto_fed_dp3_dist_center_proj64": 0.245,
+  "crypto": "threshold"
+ },
+ "organviewsrev_n150_noniid|stream|lora|fed|lr=0.003|threshold|seed=52": {
+  "FAA": 0.6741666666666668,
+  "Forgetting": -0.021875000000000033,
+  "BWT": 0.05437499999999998,
+  "LearningAcc": 0.6379166666666668,
+  "R": [
+   [
+    0.4937500000000001,
+    0.0,
+    0.0
+   ],
+   [
+    0.55875,
+    0.65125,
+    0.0
+   ],
+   [
+    0.57125,
+    0.6825,
+    0.7687500000000002
+   ]
+  ],
+  "FAA_lda": 0.6770833333333334,
+  "acc_after_task": [
+   0.4937500000000001,
+   0.605,
+   0.6741666666666668
+  ],
+  "lda_after_task": [
+   0.49625,
+   0.581875,
+   0.6770833333333334
+  ],
+  "mode": "fed",
+  "kind": "lora",
+  "lr": 0.003,
+  "seed": 52,
+  "floats_per_exchange": 77963,
+  "logit_adjust": "none",
+  "local_epochs": 0.0,
+  "init": "zero",
+  "exchanges_per_task": 5,
+  "seconds": 104.97525835037231,
+  "backend": "threshold-ckks-lattigo",
+  "train_seconds": 38.82909190002829,
+  "train_gpu_joules": 6736.378,
+  "val_acc": 0.78125,
+  "val_n": 96,
+  "val_ok": "100010111110010101100111111111000011111001111110111111111111111101111101111111110101111111111111",
+  "val_acc_lda": 0.7916666666666666,
+  "val_ok_lda": "110111111110010101100111111111000011111001111110111111111111111100101101111111110101111111111111",
+  "comm": {
+   "n_rounds": 15,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 675.6155776977539,
+   "encrypt_ms_per_round": 1766.9516666656516,
+   "aggregate_ms_per_round": 95.73667333267319,
+   "decrypt_ms_per_round": 1182.8478333346236,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "comm_sums": {
+   "n_rounds": 3,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 135.12311553955078,
+   "encrypt_ms_per_round": 1749.3802333289448,
+   "aggregate_ms_per_round": 96.03766667229745,
+   "decrypt_ms_per_round": 1192.845599987777,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "sums_floats": 78155,
+  "drift": {
+   "drift_abs_max": 8.369112020154695e-09,
+   "drift_l2_per_round": 4.5038203119921484e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "drift_sums": {
+   "drift_abs_max": 7.165643869933014e-09,
+   "drift_l2_per_round": 4.5075731235875523e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "server_has_secret_key": false,
+  "scheme": "3-of-3",
+  "signed_rounds_verified": 18,
+  "hybrid": {
+   "rule": "mix-r2",
+   "FAA": 0.6841666666666666,
+   "w": 0.3,
+   "m2": "lda",
+   "temps": {
+    "ridge": 8.0,
+    "lda": 0.125,
+    "ldac": 0.125,
+    "head": 1.0,
+    "ldap": 0.015625
+   },
+   "same_as_plaintext_sums": true,
+   "backend": "threshold-ckks-lattigo"
+  }
+ },
+ "organviewsrev_n150_noniid|stream-frozen|seed=53": {
+  "ridge_local": 0.3972222222222222,
+  "ridge_local_after_task": [
+   0.2975,
+   0.35562499999999997,
+   0.3972222222222222
+  ],
+  "ridge_local_val": 0.7083333333333334,
+  "ridge_local_val_ok": "111001110111111111111011111101011100101010111010011010010111011111101111011000111111101101110110",
+  "lda_local": 0.4093055555555556,
+  "lda_local_after_task": [
+   0.295,
+   0.3589583333333333,
+   0.4093055555555556
+  ],
+  "lda_local_val": 0.75,
+  "lda_local_val_ok": "111001110111111111111011111101111100101110111110011010010111011111101111011000111111101111110110",
+  "head_local": 0.4280555555555556,
+  "ridge_fed": 0.4870833333333333,
+  "ridge_fed_after_task": [
+   0.38625,
+   0.390625,
+   0.4870833333333333
+  ],
+  "ridge_fed_val": 0.7291666666666666,
+  "ridge_fed_val_ok": "111011110110011101111111110111011110111010110110111111010111001101110011011010111111001101111110",
+  "lda_fed": 0.5945833333333334,
+  "lda_fed_after_task": [
+   0.4575,
+   0.52,
+   0.5945833333333334
+  ],
+  "lda_fed_val": 0.7604166666666666,
+  "lda_fed_val_ok": "111011110111111101111011110101011110111010111111111011110111101101010011011010111111001111111110",
+  "head_fed": 0.5645833333333333,
+  "ridge_fed_tuned": 0.4870833333333333,
+  "ridge_fed_trval": 0.4970833333333333,
+  "lda_fed_tuned": 0.5670833333333333,
+  "lda_fed_trval": 0.6245833333333334,
+  "m2_chosen": {
+   "ridge_tuned": 0.01,
+   "lda_tuned": 0.03
+  },
+  "proto_fed": 0.5537500000000001,
+  "ridge_fed_dp8": 0.12125000000000001,
+  "ridge_fed_dp8_dist": 0.12625,
+  "proto_fed_dp8_dist": 0.15708333333333335,
+  "proto_fed_dp8_dist_center_proj64": 0.36166666666666664,
+  "ridge_fed_dp3": 0.11958333333333333,
+  "ridge_fed_dp3_dist": 0.12041666666666666,
+  "proto_fed_dp3_dist": 0.11291666666666667,
+  "proto_fed_dp3_dist_center_proj64": 0.16458333333333333,
+  "crypto": "threshold"
+ },
+ "organviewsrev_n150_noniid|stream|lora|fed|lr=0.003|threshold|seed=53": {
+  "FAA": 0.6683333333333333,
+  "Forgetting": -0.07312499999999994,
+  "BWT": 0.09749999999999995,
+  "LearningAcc": 0.6033333333333334,
+  "R": [
+   [
+    0.49125,
+    0.0,
+    0.0
+   ],
+   [
+    0.54,
+    0.6025,
+    0.0
+   ],
+   [
+    0.595,
+    0.69375,
+    0.71625
+   ]
+  ],
+  "FAA_lda": 0.6604166666666668,
+  "acc_after_task": [
+   0.49125,
+   0.57125,
+   0.6683333333333333
+  ],
+  "lda_after_task": [
+   0.49625,
+   0.5543750000000001,
+   0.6604166666666668
+  ],
+  "mode": "fed",
+  "kind": "lora",
+  "lr": 0.003,
+  "seed": 53,
+  "floats_per_exchange": 77963,
+  "logit_adjust": "none",
+  "local_epochs": 0.0,
+  "init": "zero",
+  "exchanges_per_task": 5,
+  "seconds": 102.95566606521606,
+  "backend": "threshold-ckks-lattigo",
+  "train_seconds": 37.91543180006556,
+  "train_gpu_joules": 6530.291,
+  "val_acc": 0.8125,
+  "val_n": 96,
+  "val_ok": "111011110111111111111011110111011110111011111111111111110111111001011011010001111111101111110111",
+  "val_acc_lda": 0.7708333333333334,
+  "val_ok_lda": "111011110111111111111011110111111110101011111110111111110111111001001001000001111111101111110111",
+  "comm": {
+   "n_rounds": 15,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 675.6155776977539,
+   "encrypt_ms_per_round": 1769.1251666692551,
+   "aggregate_ms_per_round": 95.31734666088596,
+   "decrypt_ms_per_round": 1184.5453999994788,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "comm_sums": {
+   "n_rounds": 3,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 135.12311553955078,
+   "encrypt_ms_per_round": 1749.0682999972098,
+   "aggregate_ms_per_round": 95.13263333550033,
+   "decrypt_ms_per_round": 1183.233700003863,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "sums_floats": 78155,
+  "drift": {
+   "drift_abs_max": 7.86356126047938e-09,
+   "drift_l2_per_round": 4.5003984811921523e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "drift_sums": {
+   "drift_abs_max": 7.1163595294354565e-09,
+   "drift_l2_per_round": 4.5053849378226976e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "server_has_secret_key": false,
+  "scheme": "3-of-3",
+  "signed_rounds_verified": 18,
+  "hybrid": {
+   "rule": "mix-r2",
+   "FAA": 0.6775,
+   "w": 0.6,
+   "m2": "lda",
+   "temps": {
+    "ridge": 8.0,
+    "lda": 0.125,
+    "ldac": 0.125,
+    "head": 1.0,
+    "ldap": 0.015625
+   },
+   "same_as_plaintext_sums": true,
+   "backend": "threshold-ckks-lattigo"
+  }
+ },
+ "organviewsrev_n150_noniid|stream-frozen|seed=54": {
+  "ridge_local": 0.465,
+  "ridge_local_after_task": [
+   0.39291666666666664,
+   0.41750000000000004,
+   0.465
+  ],
+  "ridge_local_val": 0.7653061224489796,
+  "ridge_local_val_ok": "11111011111110100011000111111101111111011110011111111111110100111010110001111111111101111111110011",
+  "lda_local": 0.48166666666666674,
+  "lda_local_after_task": [
+   0.39125000000000004,
+   0.4352083333333333,
+   0.48166666666666674
+  ],
+  "lda_local_val": 0.7755102040816326,
+  "lda_local_val_ok": "11111011111110100011000111111111111111111110010111111111110100111111110001111111110100111111110011",
+  "head_local": 0.4679166666666667,
+  "ridge_fed": 0.55375,
+  "ridge_fed_after_task": [
+   0.49,
+   0.483125,
+   0.55375
+  ],
+  "ridge_fed_val": 0.8061224489795918,
+  "ridge_fed_val_ok": "11111111111110100011110111111111111011111100111111110111100111111110010111101111111110110111110011",
+  "lda_fed": 0.6779166666666666,
+  "lda_fed_after_task": [
+   0.54625,
+   0.6018749999999999,
+   0.6779166666666666
+  ],
+  "lda_fed_val": 0.8877551020408163,
+  "lda_fed_val_ok": "11111111111110100011111111111111111111111100111111110111110111111110110111111111111111111111111011",
+  "head_fed": 0.5783333333333333,
+  "ridge_fed_tuned": 0.6216666666666666,
+  "ridge_fed_trval": 0.5870833333333333,
+  "lda_fed_tuned": 0.6875,
+  "lda_fed_trval": 0.6849999999999999,
+  "m2_chosen": {
+   "ridge_tuned": 0.1,
+   "lda_tuned": 0.6
+  },
+  "proto_fed": 0.5758333333333333,
+  "ridge_fed_dp8": 0.16291666666666668,
+  "ridge_fed_dp8_dist": 0.17375,
+  "proto_fed_dp8_dist": 0.21166666666666667,
+  "proto_fed_dp8_dist_center_proj64": 0.3829166666666666,
+  "ridge_fed_dp3": 0.14708333333333334,
+  "ridge_fed_dp3_dist": 0.15125,
+  "proto_fed_dp3_dist": 0.13583333333333333,
+  "proto_fed_dp3_dist_center_proj64": 0.20624999999999996,
+  "crypto": "threshold"
+ },
+ "organviewsrev_n150_noniid|stream|lora|fed|lr=0.003|threshold|seed=54": {
+  "FAA": 0.6954166666666667,
+  "Forgetting": -0.02625000000000005,
+  "BWT": 0.03562500000000002,
+  "LearningAcc": 0.6716666666666667,
+  "R": [
+   [
+    0.5775,
+    0.0,
+    0.0
+   ],
+   [
+    0.59625,
+    0.67875,
+    0.0
+   ],
+   [
+    0.6125,
+    0.715,
+    0.75875
+   ]
+  ],
+  "FAA_lda": 0.7033333333333333,
+  "acc_after_task": [
+   0.5775,
+   0.6375,
+   0.6954166666666667
+  ],
+  "lda_after_task": [
+   0.595,
+   0.6356250000000001,
+   0.7033333333333333
+  ],
+  "mode": "fed",
+  "kind": "lora",
+  "lr": 0.003,
+  "seed": 54,
+  "floats_per_exchange": 77963,
+  "logit_adjust": "none",
+  "local_epochs": 0.0,
+  "init": "zero",
+  "exchanges_per_task": 5,
+  "seconds": 103.37097406387329,
+  "backend": "threshold-ckks-lattigo",
+  "train_seconds": 38.4861588999629,
+  "train_gpu_joules": 6519.907,
+  "val_acc": 0.8571428571428571,
+  "val_n": 98,
+  "val_ok": "11111111111110100111110111111111011110111110111111111111110111111110110110111111111111110101111011",
+  "val_acc_lda": 0.8571428571428571,
+  "val_ok_lda": "11111111111111100111111111111111010111111110111111110111110111111110100110111111111111110101111011",
+  "comm": {
+   "n_rounds": 15,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 675.6155776977539,
+   "encrypt_ms_per_round": 1768.1718866728868,
+   "aggregate_ms_per_round": 95.28536666378689,
+   "decrypt_ms_per_round": 1181.5956133320772,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "comm_sums": {
+   "n_rounds": 3,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 135.12311553955078,
+   "encrypt_ms_per_round": 1754.6831999983017,
+   "aggregate_ms_per_round": 97.13706667146955,
+   "decrypt_ms_per_round": 1182.7957999970142,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "sums_floats": 78155,
+  "drift": {
+   "drift_abs_max": 8.514325494646258e-09,
+   "drift_l2_per_round": 4.5049719135022964e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "drift_sums": {
+   "drift_abs_max": 7.557471974617425e-09,
+   "drift_l2_per_round": 4.5088721367699377e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "server_has_secret_key": false,
+  "scheme": "3-of-3",
+  "signed_rounds_verified": 18,
+  "hybrid": {
+   "rule": "mix-r2",
+   "FAA": 0.7266666666666668,
+   "w": 0.6,
+   "m2": "lda",
+   "temps": {
+    "ridge": 8.0,
+    "lda": 0.125,
+    "ldac": 0.125,
+    "head": 1.0,
+    "ldap": 0.015625
+   },
+   "same_as_plaintext_sums": true,
+   "backend": "threshold-ckks-lattigo"
+  }
+ },
+ "organviewsrev_n150_noniid|stream-frozen|seed=55": {
+  "ridge_local": 0.3581944444444445,
+  "ridge_local_after_task": [
+   0.29458333333333336,
+   0.3147916666666667,
+   0.3581944444444445
+  ],
+  "ridge_local_val": 0.6808510638297872,
+  "ridge_local_val_ok": "0110101111101100100111100111110111110110010001110111101111111101111101111000100110110110111101",
+  "lda_local": 0.382638888888889,
+  "lda_local_after_task": [
+   0.28708333333333336,
+   0.32687499999999997,
+   0.382638888888889
+  ],
+  "lda_local_val": 0.723404255319149,
+  "lda_local_val_ok": "0110101111111100100111101111100111110110110001110111101111111101111101111000100110111111111101",
+  "head_local": 0.3934722222222222,
+  "ridge_fed": 0.47750000000000004,
+  "ridge_fed_after_task": [
+   0.4025,
+   0.40937499999999993,
+   0.47750000000000004
+  ],
+  "ridge_fed_val": 0.7659574468085106,
+  "ridge_fed_val_ok": "0101101111110101101111101011111111111111111001110011101111011111110111111000111010110111111110",
+  "lda_fed": 0.6116666666666667,
+  "lda_fed_after_task": [
+   0.47125,
+   0.54375,
+   0.6116666666666667
+  ],
+  "lda_fed_val": 0.8617021276595744,
+  "lda_fed_val_ok": "1111111111101111101111101011111111111111111001111111101111111111110111111000111110110111111111",
+  "head_fed": 0.59,
+  "ridge_fed_tuned": 0.525,
+  "ridge_fed_trval": 0.5220833333333333,
+  "lda_fed_tuned": 0.6116666666666667,
+  "lda_fed_trval": 0.6475000000000001,
+  "m2_chosen": {
+   "ridge_tuned": 0.1,
+   "lda_tuned": 0.1
+  },
+  "proto_fed": 0.5870833333333333,
+  "ridge_fed_dp8": 0.20541666666666666,
+  "ridge_fed_dp8_dist": 0.23,
+  "proto_fed_dp8_dist": 0.25375000000000003,
+  "proto_fed_dp8_dist_center_proj64": 0.35833333333333334,
+  "ridge_fed_dp3": 0.1475,
+  "ridge_fed_dp3_dist": 0.16749999999999998,
+  "proto_fed_dp3_dist": 0.1775,
+  "proto_fed_dp3_dist_center_proj64": 0.21875,
+  "crypto": "threshold"
+ },
+ "organviewsrev_n150_noniid|stream|lora|fed|lr=0.003|threshold|seed=55": {
+  "FAA": 0.6916666666666668,
+  "Forgetting": -0.09437499999999999,
+  "BWT": 0.10250000000000001,
+  "LearningAcc": 0.6233333333333334,
+  "R": [
+   [
+    0.49499999999999994,
+    0.0,
+    0.0
+   ],
+   [
+    0.51125,
+    0.58375,
+    0.0
+   ],
+   [
+    0.56875,
+    0.715,
+    0.7912500000000001
+   ]
+  ],
+  "FAA_lda": 0.6766666666666666,
+  "acc_after_task": [
+   0.49499999999999994,
+   0.5475,
+   0.6916666666666668
+  ],
+  "lda_after_task": [
+   0.4825,
+   0.5625,
+   0.6766666666666666
+  ],
+  "mode": "fed",
+  "kind": "lora",
+  "lr": 0.003,
+  "seed": 55,
+  "floats_per_exchange": 77963,
+  "logit_adjust": "none",
+  "local_epochs": 0.0,
+  "init": "zero",
+  "exchanges_per_task": 5,
+  "seconds": 103.65855813026428,
+  "backend": "threshold-ckks-lattigo",
+  "train_seconds": 38.39866149998852,
+  "train_gpu_joules": 6560.527,
+  "val_acc": 0.8936170212765957,
+  "val_n": 94,
+  "val_ok": "0111111111101101111111111111111111011111101111111111101111111111111101111100011111111111111111",
+  "val_acc_lda": 0.8829787234042553,
+  "val_ok_lda": "0111111111101101111111111111111111011111101111101111101111111111111101111100011111111111111111",
+  "comm": {
+   "n_rounds": 15,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 675.6155776977539,
+   "encrypt_ms_per_round": 1775.5912933323998,
+   "aggregate_ms_per_round": 96.91109333458978,
+   "decrypt_ms_per_round": 1188.0967466645718,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "comm_sums": {
+   "n_rounds": 3,
+   "bytes_per_round_total": 47228952.0,
+   "bytes_per_round_uploaded": 23614476.0,
+   "kb_per_round_total": 46122.0234375,
+   "mb_total": 135.12311553955078,
+   "encrypt_ms_per_round": 1756.701533323697,
+   "aggregate_ms_per_round": 96.43276667338796,
+   "decrypt_ms_per_round": 1182.8583666647319,
+   "ciphertexts_per_client_per_round": 20
+  },
+  "sums_floats": 78155,
+  "drift": {
+   "drift_abs_max": 8.36501401046269e-09,
+   "drift_l2_per_round": 4.502782387909771e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "drift_sums": {
+   "drift_abs_max": 7.59789605536687e-09,
+   "drift_l2_per_round": 4.4975232731974005e-07,
+   "error_amplify": 1.0,
+   "log_smudge": 64,
+   "log_scale": 100
+  },
+  "server_has_secret_key": false,
+  "scheme": "3-of-3",
+  "signed_rounds_verified": 18,
+  "hybrid": {
+   "rule": "mix-r2",
+   "FAA": 0.6983333333333334,
+   "w": 0.9,
+   "m2": "lda",
+   "temps": {
+    "ridge": 8.0,
+    "lda": 0.125,
+    "ldac": 0.125,
+    "head": 1.0,
+    "ldap": 0.015625
+   },
+   "same_as_plaintext_sums": true,
+   "backend": "threshold-ckks-lattigo"
+  }
+ }
+}

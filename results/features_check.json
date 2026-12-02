@@ -1,0 +1,398 @@
+{
+  "created": "2026-11-26 20:59:50",
+  "pairs": [
+    {
+      "work": "data/features_primary_v2.npz",
+      "rebuilt": "data/_rebuild/features_primary_v2.npz",
+      "same_keys": true,
+      "arrays": [
+        {
+          "key": "almaty_pathmnist_Xte",
+          "shape": [
+            800,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "almaty_pathmnist_Xtr",
+          "shape": [
+            3000,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "almaty_pathmnist_yte",
+          "shape": [
+            800
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "almaty_pathmnist_ytr",
+          "shape": [
+            3000
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "astana_pneumoniamnist_Xte",
+          "shape": [
+            624,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "astana_pneumoniamnist_Xtr",
+          "shape": [
+            3000,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "astana_pneumoniamnist_yte",
+          "shape": [
+            624
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "astana_pneumoniamnist_ytr",
+          "shape": [
+            3000
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "client_names",
+          "shape": [
+            3
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "federation",
+          "shape": [
+            1
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "karaganda_bloodmnist_Xte",
+          "shape": [
+            800,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "karaganda_bloodmnist_Xtr",
+          "shape": [
+            3000,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "karaganda_bloodmnist_yte",
+          "shape": [
+            800
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "karaganda_bloodmnist_ytr",
+          "shape": [
+            3000
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "mode",
+          "shape": [
+            1
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        }
+      ],
+      "all_bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "labels_equal": true,
+      "status": "bitwise identical"
+    },
+    {
+      "work": "data/features_external_v2.npz",
+      "rebuilt": "data/_rebuild/features_external_v2.npz",
+      "same_keys": true,
+      "arrays": [
+        {
+          "key": "client_names",
+          "shape": [
+            3
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_derma_Xte",
+          "shape": [
+            800,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_derma_Xtr",
+          "shape": [
+            3000,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_derma_yte",
+          "shape": [
+            800
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_derma_ytr",
+          "shape": [
+            3000
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_organ_Xte",
+          "shape": [
+            800,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_organ_Xtr",
+          "shape": [
+            3000,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_organ_yte",
+          "shape": [
+            800
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_organ_ytr",
+          "shape": [
+            3000
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_tissue_Xte",
+          "shape": [
+            800,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_tissue_Xtr",
+          "shape": [
+            3000,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_tissue_yte",
+          "shape": [
+            800
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_tissue_ytr",
+          "shape": [
+            3000
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "federation",
+          "shape": [
+            1
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "mode",
+          "shape": [
+            1
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        }
+      ],
+      "all_bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "labels_equal": true,
+      "status": "bitwise identical"
+    },
+    {
+      "work": "data/features_cohort_v2.npz",
+      "rebuilt": "data/_rebuild/features_cohort_v2.npz",
+      "same_keys": true,
+      "arrays": [
+        {
+          "key": "client_names",
+          "shape": [
+            2
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_histology_ext_Xte",
+          "shape": [
+            600,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_histology_ext_Xtr",
+          "shape": [
+            2000,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_histology_ext_yte",
+          "shape": [
+            600
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_histology_ext_ytr",
+          "shape": [
+            2000
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_xray_ext_Xte",
+          "shape": [
+            600,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_xray_ext_Xtr",
+          "shape": [
+            2000,
+            384
+          ],
+          "shape_equal": true,
+          "max_abs_diff": 0.0,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_xray_ext_yte",
+          "shape": [
+            600
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "clinic_xray_ext_ytr",
+          "shape": [
+            2000
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "federation",
+          "shape": [
+            1
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        },
+        {
+          "key": "mode",
+          "shape": [
+            1
+          ],
+          "shape_equal": true,
+          "bitwise_equal": true
+        }
+      ],
+      "all_bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "labels_equal": true,
+      "status": "bitwise identical"
+    }
+  ]
+}

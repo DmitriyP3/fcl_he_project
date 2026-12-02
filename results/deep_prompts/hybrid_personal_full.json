@@ -1,0 +1,218 @@
+{
+ "blood_n1000|hybrid_personal|eps=none|seed=81|test=confirm|design=full": {
+  "FAA_personal": 0.9849999530661859,
+  "w": [
+   1.0,
+   1.0,
+   0.75
+  ],
+  "FAA_mixture": 0.9849983886057215,
+  "FAA_local_lda": 0.9729160604382366,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n1000|hybrid_personal|eps=8|seed=81|test=confirm|design=full": {
+  "FAA_personal": 0.9716660565270855,
+  "w": [
+   0.5,
+   0.75,
+   0.25
+  ],
+  "FAA_mixture": 0.8837558941048002,
+  "FAA_local_lda": 0.9729160604382366,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n1000|hybrid_personal|eps=none|seed=82|test=confirm|design=full": {
+  "FAA_personal": 0.9787483690499658,
+  "w": [
+   1.0,
+   0.75,
+   0.25
+  ],
+  "FAA_mixture": 0.9825030741648129,
+  "FAA_local_lda": 0.9687514666816855,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n1000|hybrid_personal|eps=8|seed=82|test=confirm|design=full": {
+  "FAA_personal": 0.9687530311421502,
+  "w": [
+   0.75,
+   0.5,
+   0.25
+  ],
+  "FAA_mixture": 0.8487370110669933,
+  "FAA_local_lda": 0.9687514666816855,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n1000|hybrid_personal|eps=none|seed=83|test=confirm|design=full": {
+  "FAA_personal": 0.9804098260632856,
+  "w": [
+   0.75,
+   1.0,
+   0.25
+  ],
+  "FAA_mixture": 0.9824936874020257,
+  "FAA_local_lda": 0.9695743728860228,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n1000|hybrid_personal|eps=8|seed=83|test=confirm|design=full": {
+  "FAA_personal": 0.9687420799188984,
+  "w": [
+   0.75,
+   0.75,
+   0.5
+  ],
+  "FAA_mixture": 0.8699995932402791,
+  "FAA_local_lda": 0.9695743728860228,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n150_noniid|hybrid_personal|eps=none|seed=81|test=confirm|design=full": {
+  "FAA_personal": 0.9437482595377331,
+  "w": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "FAA_mixture": 0.9437482595377331,
+  "FAA_local_lda": 0.8370942962900384,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n150_noniid|hybrid_personal|eps=8|seed=81|test=confirm|design=full": {
+  "FAA_personal": 0.8312588587573804,
+  "w": [
+   0.75,
+   0.75,
+   0.75
+  ],
+  "FAA_mixture": 0.34374794664564035,
+  "FAA_local_lda": 0.8370942962900384,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n150_noniid|hybrid_personal|eps=none|seed=82|test=confirm|design=full": {
+  "FAA_personal": 0.9650014549482321,
+  "w": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "FAA_mixture": 0.9650014549482321,
+  "FAA_local_lda": 0.8146036126521046,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n150_noniid|hybrid_personal|eps=8|seed=82|test=confirm|design=full": {
+  "FAA_personal": 0.8141859017080778,
+  "w": [
+   0.75,
+   0.75,
+   0.75
+  ],
+  "FAA_mixture": 0.3512385833497602,
+  "FAA_local_lda": 0.8146036126521046,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n150_noniid|hybrid_personal|eps=none|seed=83|test=confirm|design=full": {
+  "FAA_personal": 0.9337482282485239,
+  "w": [
+   1.0,
+   1.0,
+   0.5
+  ],
+  "FAA_mixture": 0.9474951423502576,
+  "FAA_local_lda": 0.8375041849317425,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "blood_n150_noniid|hybrid_personal|eps=8|seed=83|test=confirm|design=full": {
+  "FAA_personal": 0.831257294296916,
+  "w": [
+   0.75,
+   0.75,
+   0.75
+  ],
+  "FAA_mixture": 0.3124806398017516,
+  "FAA_local_lda": 0.8375041849317425,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid|hybrid_personal|eps=none|seed=81|test=confirm|design=full": {
+  "FAA_personal": 0.8133332707549148,
+  "w": [
+   0.75,
+   0.75,
+   1.0
+  ],
+  "FAA_mixture": 0.8150056789914862,
+  "FAA_local_lda": 0.7508268173554985,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid|hybrid_personal|eps=8|seed=81|test=confirm|design=full": {
+  "FAA_personal": 0.750822123974105,
+  "w": [
+   0.75,
+   0.75,
+   0.75
+  ],
+  "FAA_mixture": 0.418705940882168,
+  "FAA_local_lda": 0.7508268173554985,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid|hybrid_personal|eps=none|seed=82|test=confirm|design=full": {
+  "FAA_personal": 0.8333286399519397,
+  "w": [
+   1.0,
+   0.5,
+   1.0
+  ],
+  "FAA_mixture": 0.8487432689088513,
+  "FAA_local_lda": 0.7412538837731031,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid|hybrid_personal|eps=8|seed=82|test=confirm|design=full": {
+  "FAA_personal": 0.7408393017500055,
+  "w": [
+   0.75,
+   0.75,
+   0.75
+  ],
+  "FAA_mixture": 0.5087515918385227,
+  "FAA_local_lda": 0.7412538837731031,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid|hybrid_personal|eps=none|seed=83|test=confirm|design=full": {
+  "FAA_personal": 0.8729110541647502,
+  "w": [
+   0.25,
+   1.0,
+   1.0
+  ],
+  "FAA_mixture": 0.9062481422031985,
+  "FAA_local_lda": 0.7499882665465161,
+  "check_local_lda": true,
+  "check_mixture": true
+ },
+ "path_n150_noniid|hybrid_personal|eps=8|seed=83|test=confirm|design=full": {
+  "FAA_personal": 0.7491544091189272,
+  "w": [
+   0.75,
+   0.75,
+   0.75
+  ],
+  "FAA_mixture": 0.5699767521174972,
+  "FAA_local_lda": 0.7499882665465161,
+  "check_local_lda": true,
+  "check_mixture": true
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "bloodmnist|vit_tiny_patch16_224|28": {
+  "dataset": "bloodmnist",
+  "backbone": "vit_tiny_patch16_224",
+  "image_size": 28,
+  "dim": 192,
+  "lda_acc": 0.8675,
+  "ms_per_image": 0.33343879381815594,
+  "params": 5524416,
+  "method2_ciphertexts": 5
+ },
+ "bloodmnist|vit_tiny_patch16_224|224": {
+  "dataset": "bloodmnist",
+  "backbone": "vit_tiny_patch16_224",
+  "image_size": 224,
+  "dim": 192,
+  "lda_acc": 0.95,
+  "ms_per_image": 0.22603901227315265,
+  "params": 5524416,
+  "method2_ciphertexts": 5
+ },
+ "bloodmnist|vit_small_patch16_224|224": {
+  "dataset": "bloodmnist",
+  "backbone": "vit_small_patch16_224",
+  "image_size": 224,
+  "dim": 384,
+  "lda_acc": 0.9625,
+  "ms_per_image": 0.44699788093566895,
+  "params": 21665664,
+  "method2_ciphertexts": 19
+ },
+ "bloodmnist|vit_base_patch16_224|224": {
+  "dataset": "bloodmnist",
+  "backbone": "vit_base_patch16_224",
+  "image_size": 224,
+  "dim": 768,
+  "lda_acc": 0.98,
+  "ms_per_image": 1.2774193286895752,
+  "params": 85798656,
+  "method2_ciphertexts": 74
+ },
+ "pathmnist|vit_tiny_patch16_224|28": {
+  "dataset": "pathmnist",
+  "backbone": "vit_tiny_patch16_224",
+  "image_size": 28,
+  "dim": 192,
+  "lda_acc": 0.86625,
+  "ms_per_image": 0.2892332077026367,
+  "params": 5524416,
+  "method2_ciphertexts": 5
+ },
+ "pathmnist|vit_tiny_patch16_224|224": {
+  "dataset": "pathmnist",
+  "backbone": "vit_tiny_patch16_224",
+  "image_size": 224,
+  "dim": 192,
+  "lda_acc": 0.9075,
+  "ms_per_image": 0.21785330772399902,
+  "params": 5524416,
+  "method2_ciphertexts": 5
+ },
+ "pathmnist|vit_small_patch16_224|224": {
+  "dataset": "pathmnist",
+  "backbone": "vit_small_patch16_224",
+  "image_size": 224,
+  "dim": 384,
+  "lda_acc": 0.93625,
+  "ms_per_image": 0.44510801633199054,
+  "params": 21665664,
+  "method2_ciphertexts": 19
+ },
+ "pathmnist|vit_base_patch16_224|224": {
+  "dataset": "pathmnist",
+  "backbone": "vit_base_patch16_224",
+  "image_size": 224,
+  "dim": 768,
+  "lda_acc": 0.95125,
+  "ms_per_image": 1.2736051082611084,
+  "params": 85798656,
+  "method2_ciphertexts": 74
+ },
+ "organamnist|vit_tiny_patch16_224|28": {
+  "dataset": "organamnist",
+  "backbone": "vit_tiny_patch16_224",
+  "image_size": 28,
+  "dim": 192,
+  "lda_acc": 0.8225,
+  "ms_per_image": 0.2948625882466634,
+  "params": 5524416,
+  "method2_ciphertexts": 6
+ },
+ "organamnist|vit_tiny_patch16_224|224": {
+  "dataset": "organamnist",
+  "backbone": "vit_tiny_patch16_224",
+  "image_size": 224,
+  "dim": 192,
+  "lda_acc": 0.865,
+  "ms_per_image": 0.2650454044342041,
+  "params": 5524416,
+  "method2_ciphertexts": 6
+ },
+ "organamnist|vit_small_patch16_224|224": {
+  "dataset": "organamnist",
+  "backbone": "vit_small_patch16_224",
+  "image_size": 224,
+  "dim": 384,
+  "lda_acc": 0.9075,
+  "ms_per_image": 0.44854815800984704,
+  "params": 21665664,
+  "method2_ciphertexts": 20
+ },
+ "organamnist|vit_base_patch16_224|224": {
+  "dataset": "organamnist",
+  "backbone": "vit_base_patch16_224",
+  "image_size": 224,
+  "dim": 768,
+  "lda_acc": 0.91875,
+  "ms_per_image": 1.2710073788960774,
+  "params": 85798656,
+  "method2_ciphertexts": 75
+ },
+ "dermamnist|vit_tiny_patch16_224|28": {
+  "dataset": "dermamnist",
+  "backbone": "vit_tiny_patch16_224",
+  "image_size": 28,
+  "dim": 192,
+  "lda_acc": 0.69125,
+  "ms_per_image": 0.2992286682128906,
+  "params": 5524416,
+  "method2_ciphertexts": 5
+ },
+ "dermamnist|vit_tiny_patch16_224|224": {
+  "dataset": "dermamnist",
+  "backbone": "vit_tiny_patch16_224",
+  "image_size": 224,
+  "dim": 192,
+  "lda_acc": 0.7275,
+  "ms_per_image": 0.30156612396240234,
+  "params": 5524416,
+  "method2_ciphertexts": 5
+ },
+ "dermamnist|vit_small_patch16_224|224": {
+  "dataset": "dermamnist",
+  "backbone": "vit_small_patch16_224",
+  "image_size": 224,
+  "dim": 384,
+  "lda_acc": 0.76375,
+  "ms_per_image": 0.44945716857910156,
+  "params": 21665664,
+  "method2_ciphertexts": 19
+ },
+ "dermamnist|vit_base_patch16_224|224": {
+  "dataset": "dermamnist",
+  "backbone": "vit_base_patch16_224",
+  "image_size": 224,
+  "dim": 768,
+  "lda_acc": 0.785,
+  "ms_per_image": 1.2757058938344321,
+  "params": 85798656,
+  "method2_ciphertexts": 74
+ },
+ "tissuemnist|vit_tiny_patch16_224|28": {
+  "dataset": "tissuemnist",
+  "backbone": "vit_tiny_patch16_224",
+  "image_size": 28,
+  "dim": 192,
+  "lda_acc": 0.5125,
+  "ms_per_image": 0.313840389251709,
+  "params": 5524416,
+  "method2_ciphertexts": 5
+ },
+ "tissuemnist|vit_tiny_patch16_224|224": {
+  "dataset": "tissuemnist",
+  "backbone": "vit_tiny_patch16_224",
+  "image_size": 224,
+  "dim": 192,
+  "lda_acc": 0.4775,
+  "ms_per_image": 0.22461748123168945,
+  "params": 5524416,
+  "method2_ciphertexts": 5
+ },
+ "tissuemnist|vit_small_patch16_224|224": {
+  "dataset": "tissuemnist",
+  "backbone": "vit_small_patch16_224",
+  "image_size": 224,
+  "dim": 384,
+  "lda_acc": 0.50375,
+  "ms_per_image": 0.44965370496114093,
+  "params": 21665664,
+  "method2_ciphertexts": 19
+ },
+ "tissuemnist|vit_base_patch16_224|224": {
+  "dataset": "tissuemnist",
+  "backbone": "vit_base_patch16_224",
+  "image_size": 224,
+  "dim": 768,
+  "lda_acc": 0.56875,
+  "ms_per_image": 1.2751226425170898,
+  "params": 85798656,
+  "method2_ciphertexts": 74
+ }
+}

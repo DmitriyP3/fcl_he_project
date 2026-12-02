@@ -1,0 +1,4787 @@
+{
+  "results": [
+    {
+      "FAA": 0.6299961279448639,
+      "Forgetting": 0.2942566033572003,
+      "BWT": -0.2942566033572003,
+      "LearningAcc": 0.826167196849664,
+      "R": [
+        [
+          0.8880075835017696,
+          0.0,
+          0.0
+        ],
+        [
+          0.5635096492654633,
+          0.876482052054255,
+          0.0
+        ],
+        [
+          0.49049472814007694,
+          0.6854817007015471,
+          0.7140119549929677
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.11506444465744102,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 1,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6107955936112065,
+      "Forgetting": 0.3055482880589119,
+      "BWT": -0.3055482880589119,
+      "LearningAcc": 0.8144944523171477,
+      "R": [
+        [
+          0.9188214885889305,
+          0.0,
+          0.0
+        ],
+        [
+          0.4189945229189415,
+          0.7903922408966829,
+          0.0
+        ],
+        [
+          0.32782672753602987,
+          0.7702904258317599,
+          0.7342696274658299
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12196888904630517,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 2,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6206152768458111,
+      "Forgetting": 0.27458277349144256,
+      "BWT": -0.27458277349144256,
+      "LearningAcc": 0.8036704591734395,
+      "R": [
+        [
+          0.921809053349751,
+          0.0,
+          0.0
+        ],
+        [
+          0.5208998849987222,
+          0.8965158166633849,
+          0.0
+        ],
+        [
+          0.4053245688420107,
+          0.8638347541882401,
+          0.5926865075071827
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.13046888901347606,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 3,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6237320008969813,
+      "Forgetting": 0.31186519454868944,
+      "BWT": -0.31186519454868944,
+      "LearningAcc": 0.8316421305961077,
+      "R": [
+        [
+          0.8900491465898442,
+          0.0,
+          0.0
+        ],
+        [
+          0.5293853433388317,
+          0.8989144745732608,
+          0.0
+        ],
+        [
+          0.43821440187719257,
+          0.7270188301885335,
+          0.7059627706252178
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.11615555534566131,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 4,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6598111519858132,
+      "Forgetting": 0.2618070469362479,
+      "BWT": -0.2618070469362479,
+      "LearningAcc": 0.8343491832766451,
+      "R": [
+        [
+          0.9076192702646191,
+          0.0,
+          0.0
+        ],
+        [
+          0.5603241235508677,
+          0.8988409221657226,
+          0.0
+        ],
+        [
+          0.42516083722479064,
+          0.8576852613330553,
+          0.6965873573995937
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.1184066667014526,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 5,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6833874319926602,
+      "Forgetting": 0.194850809681611,
+      "BWT": -0.194850809681611,
+      "LearningAcc": 0.8132879717804009,
+      "R": [
+        [
+          0.8941431630385118,
+          0.0,
+          0.0
+        ],
+        [
+          0.5098336740778601,
+          0.8476725296236665,
+          0.0
+        ],
+        [
+          0.506586194812939,
+          0.8455278784860173,
+          0.6980482226790244
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.13950888905027467,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 6,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6827005146402199,
+      "Forgetting": 0.264954513494295,
+      "BWT": -0.264954513494295,
+      "LearningAcc": 0.8593368569697498,
+      "R": [
+        [
+          0.9072688454955897,
+          0.0,
+          0.0
+        ],
+        [
+          0.5879113618939201,
+          0.8719524013606229,
+          0.0
+        ],
+        [
+          0.47284498447289147,
+          0.7764672353947312,
+          0.798789324053037
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.119266666863243,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 7,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6126941785967887,
+      "Forgetting": 0.25007155294410216,
+      "BWT": -0.25007155294410216,
+      "LearningAcc": 0.7794085472261901,
+      "R": [
+        [
+          0.8844805872422151,
+          0.0,
+          0.0
+        ],
+        [
+          0.5186506807146342,
+          0.8612873987930456,
+          0.0
+        ],
+        [
+          0.5384424199831176,
+          0.7071824601639388,
+          0.5924576556433097
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12693333313412344,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 8,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6601631403105022,
+      "Forgetting": 0.2706843227961816,
+      "BWT": -0.2706843227961816,
+      "LearningAcc": 0.8406193555079566,
+      "R": [
+        [
+          0.9082020208473697,
+          0.0,
+          0.0
+        ],
+        [
+          0.6169237739005181,
+          0.8341434715964154,
+          0.0
+        ],
+        [
+          0.47196674449581427,
+          0.7290101023556076,
+          0.7795125740800847
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12902444456509934,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 9,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.5477982469678019,
+      "Forgetting": 0.2888795755573731,
+      "BWT": -0.2888795755573731,
+      "LearningAcc": 0.7403846306727172,
+      "R": [
+        [
+          0.9118589743589745,
+          0.0,
+          0.0
+        ],
+        [
+          0.5468598746215025,
+          0.7785787300337067,
+          0.0
+        ],
+        [
+          0.4654117684640941,
+          0.6472667848138409,
+          0.5307161876254703
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.10444222215381968,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 10,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6299961279448639,
+      "Forgetting": 0.2942566033572003,
+      "BWT": -0.2942566033572003,
+      "LearningAcc": 0.826167196849664,
+      "R": [
+        [
+          0.8880075835017696,
+          0.0,
+          0.0
+        ],
+        [
+          0.5635096492654633,
+          0.876482052054255,
+          0.0
+        ],
+        [
+          0.49049472814007694,
+          0.6854817007015471,
+          0.7140119549929677
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.11506444465744102,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 1,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6107955936112065,
+      "Forgetting": 0.3055482880589119,
+      "BWT": -0.3055482880589119,
+      "LearningAcc": 0.8144944523171477,
+      "R": [
+        [
+          0.9188214885889305,
+          0.0,
+          0.0
+        ],
+        [
+          0.4189945229189415,
+          0.7903922408966829,
+          0.0
+        ],
+        [
+          0.32782672753602987,
+          0.7702904258317599,
+          0.7342696274658299
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12196888904630517,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 2,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6206152768458111,
+      "Forgetting": 0.27458277349144256,
+      "BWT": -0.27458277349144256,
+      "LearningAcc": 0.8036704591734395,
+      "R": [
+        [
+          0.921809053349751,
+          0.0,
+          0.0
+        ],
+        [
+          0.5208998849987222,
+          0.8965158166633849,
+          0.0
+        ],
+        [
+          0.4053245688420107,
+          0.8638347541882401,
+          0.5926865075071827
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.13046888901347606,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 3,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6237320008969813,
+      "Forgetting": 0.31186519454868944,
+      "BWT": -0.31186519454868944,
+      "LearningAcc": 0.8316421305961077,
+      "R": [
+        [
+          0.8900491465898442,
+          0.0,
+          0.0
+        ],
+        [
+          0.5293853433388317,
+          0.8989144745732608,
+          0.0
+        ],
+        [
+          0.43821440187719257,
+          0.7270188301885335,
+          0.7059627706252178
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.11615555534566131,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 4,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6598111519858132,
+      "Forgetting": 0.2618070469362479,
+      "BWT": -0.2618070469362479,
+      "LearningAcc": 0.8343491832766451,
+      "R": [
+        [
+          0.9076192702646191,
+          0.0,
+          0.0
+        ],
+        [
+          0.5603241235508677,
+          0.8988409221657226,
+          0.0
+        ],
+        [
+          0.42516083722479064,
+          0.8576852613330553,
+          0.6965873573995937
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.1184066667014526,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 5,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6833874319926602,
+      "Forgetting": 0.194850809681611,
+      "BWT": -0.194850809681611,
+      "LearningAcc": 0.8132879717804009,
+      "R": [
+        [
+          0.8941431630385118,
+          0.0,
+          0.0
+        ],
+        [
+          0.5098336740778601,
+          0.8476725296236665,
+          0.0
+        ],
+        [
+          0.506586194812939,
+          0.8455278784860173,
+          0.6980482226790244
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.13950888905027467,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 6,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6827005146402199,
+      "Forgetting": 0.264954513494295,
+      "BWT": -0.264954513494295,
+      "LearningAcc": 0.8593368569697498,
+      "R": [
+        [
+          0.9072688454955897,
+          0.0,
+          0.0
+        ],
+        [
+          0.5879113618939201,
+          0.8719524013606229,
+          0.0
+        ],
+        [
+          0.47284498447289147,
+          0.7764672353947312,
+          0.798789324053037
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.119266666863243,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 7,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6126941785967887,
+      "Forgetting": 0.25007155294410216,
+      "BWT": -0.25007155294410216,
+      "LearningAcc": 0.7794085472261901,
+      "R": [
+        [
+          0.8844805872422151,
+          0.0,
+          0.0
+        ],
+        [
+          0.5186506807146342,
+          0.8612873987930456,
+          0.0
+        ],
+        [
+          0.5384424199831176,
+          0.7071824601639388,
+          0.5924576556433097
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12693333313412344,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 8,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6601631403105022,
+      "Forgetting": 0.2706843227961816,
+      "BWT": -0.2706843227961816,
+      "LearningAcc": 0.8406193555079566,
+      "R": [
+        [
+          0.9082020208473697,
+          0.0,
+          0.0
+        ],
+        [
+          0.6169237739005181,
+          0.8341434715964154,
+          0.0
+        ],
+        [
+          0.47196674449581427,
+          0.7290101023556076,
+          0.7795125740800847
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12902444456509934,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 9,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.5477982469678019,
+      "Forgetting": 0.2888795755573731,
+      "BWT": -0.2888795755573731,
+      "LearningAcc": 0.7403846306727172,
+      "R": [
+        [
+          0.9118589743589745,
+          0.0,
+          0.0
+        ],
+        [
+          0.5468598746215025,
+          0.7785787300337067,
+          0.0
+        ],
+        [
+          0.4654117684640941,
+          0.6472667848138409,
+          0.5307161876254703
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.10444222215381968,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 10,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6299961279448639,
+      "Forgetting": 0.2942566033572003,
+      "BWT": -0.2942566033572003,
+      "LearningAcc": 0.826167196849664,
+      "R": [
+        [
+          0.8880075835017696,
+          0.0,
+          0.0
+        ],
+        [
+          0.5635096492654633,
+          0.876482052054255,
+          0.0
+        ],
+        [
+          0.49049472814007694,
+          0.6854817007015471,
+          0.7140119549929677
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.11506444465744102,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 1,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6107955936112065,
+      "Forgetting": 0.3055482880589119,
+      "BWT": -0.3055482880589119,
+      "LearningAcc": 0.8144944523171477,
+      "R": [
+        [
+          0.9188214885889305,
+          0.0,
+          0.0
+        ],
+        [
+          0.4189945229189415,
+          0.7903922408966829,
+          0.0
+        ],
+        [
+          0.32782672753602987,
+          0.7702904258317599,
+          0.7342696274658299
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12196888904630517,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 2,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6206152768458111,
+      "Forgetting": 0.27458277349144256,
+      "BWT": -0.27458277349144256,
+      "LearningAcc": 0.8036704591734395,
+      "R": [
+        [
+          0.921809053349751,
+          0.0,
+          0.0
+        ],
+        [
+          0.5208998849987222,
+          0.8965158166633849,
+          0.0
+        ],
+        [
+          0.4053245688420107,
+          0.8638347541882401,
+          0.5926865075071827
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.13046888901347606,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 3,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6237320008969813,
+      "Forgetting": 0.31186519454868944,
+      "BWT": -0.31186519454868944,
+      "LearningAcc": 0.8316421305961077,
+      "R": [
+        [
+          0.8900491465898442,
+          0.0,
+          0.0
+        ],
+        [
+          0.5293853433388317,
+          0.8989144745732608,
+          0.0
+        ],
+        [
+          0.43821440187719257,
+          0.7270188301885335,
+          0.7059627706252178
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.11615555534566131,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 4,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6598111519858132,
+      "Forgetting": 0.2618070469362479,
+      "BWT": -0.2618070469362479,
+      "LearningAcc": 0.8343491832766451,
+      "R": [
+        [
+          0.9076192702646191,
+          0.0,
+          0.0
+        ],
+        [
+          0.5603241235508677,
+          0.8988409221657226,
+          0.0
+        ],
+        [
+          0.42516083722479064,
+          0.8576852613330553,
+          0.6965873573995937
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.1184066667014526,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 5,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6833874319926602,
+      "Forgetting": 0.194850809681611,
+      "BWT": -0.194850809681611,
+      "LearningAcc": 0.8132879717804009,
+      "R": [
+        [
+          0.8941431630385118,
+          0.0,
+          0.0
+        ],
+        [
+          0.5098336740778601,
+          0.8476725296236665,
+          0.0
+        ],
+        [
+          0.506586194812939,
+          0.8455278784860173,
+          0.6980482226790244
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.13950888905027467,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 6,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6827005146402199,
+      "Forgetting": 0.264954513494295,
+      "BWT": -0.264954513494295,
+      "LearningAcc": 0.8593368569697498,
+      "R": [
+        [
+          0.9072688454955897,
+          0.0,
+          0.0
+        ],
+        [
+          0.5879113618939201,
+          0.8719524013606229,
+          0.0
+        ],
+        [
+          0.47284498447289147,
+          0.7764672353947312,
+          0.798789324053037
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.119266666863243,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 7,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6126941785967887,
+      "Forgetting": 0.25007155294410216,
+      "BWT": -0.25007155294410216,
+      "LearningAcc": 0.7794085472261901,
+      "R": [
+        [
+          0.8844805872422151,
+          0.0,
+          0.0
+        ],
+        [
+          0.5186506807146342,
+          0.8612873987930456,
+          0.0
+        ],
+        [
+          0.5384424199831176,
+          0.7071824601639388,
+          0.5924576556433097
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12693333313412344,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 8,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6601631403105022,
+      "Forgetting": 0.2706843227961816,
+      "BWT": -0.2706843227961816,
+      "LearningAcc": 0.8406193555079566,
+      "R": [
+        [
+          0.9082020208473697,
+          0.0,
+          0.0
+        ],
+        [
+          0.6169237739005181,
+          0.8341434715964154,
+          0.0
+        ],
+        [
+          0.47196674449581427,
+          0.7290101023556076,
+          0.7795125740800847
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12902444456509934,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 9,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.5477982469678019,
+      "Forgetting": 0.2888795755573731,
+      "BWT": -0.2888795755573731,
+      "LearningAcc": 0.7403846306727172,
+      "R": [
+        [
+          0.9118589743589745,
+          0.0,
+          0.0
+        ],
+        [
+          0.5468598746215025,
+          0.7785787300337067,
+          0.0
+        ],
+        [
+          0.4654117684640941,
+          0.6472667848138409,
+          0.5307161876254703
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.10444222215381968,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 10,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6299961279448639,
+      "Forgetting": 0.2942566033572003,
+      "BWT": -0.2942566033572003,
+      "LearningAcc": 0.826167196849664,
+      "R": [
+        [
+          0.8880075835017696,
+          0.0,
+          0.0
+        ],
+        [
+          0.5635096492654633,
+          0.876482052054255,
+          0.0
+        ],
+        [
+          0.49049472814007694,
+          0.6854817007015471,
+          0.7140119549929677
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196399.333333334,
+        "bytes_per_round_uploaded": 5964897.333333333,
+        "kb_per_round_total": 9957.421223958334,
+        "mb_total": 437.58198738098145,
+        "encrypt_ms_per_round": 120.94775555556731,
+        "aggregate_ms_per_round": 58.01571777806708,
+        "decrypt_ms_per_round": 9.004531110743605,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.5553490773090317e-08,
+        "drift_l2_per_round": 2.5956868851512843e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 1,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6107955936112065,
+      "Forgetting": 0.3055482880589119,
+      "BWT": -0.3055482880589119,
+      "LearningAcc": 0.8144944523171477,
+      "R": [
+        [
+          0.9188214885889305,
+          0.0,
+          0.0
+        ],
+        [
+          0.4189945229189415,
+          0.7903922408966829,
+          0.0
+        ],
+        [
+          0.32782672753602987,
+          0.7702904258317599,
+          0.7342696274658299
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196485.6,
+        "bytes_per_round_uploaded": 5965147.533333333,
+        "kb_per_round_total": 9957.50546875,
+        "mb_total": 437.58568954467773,
+        "encrypt_ms_per_round": 122.30343111126179,
+        "aggregate_ms_per_round": 56.75371333345538,
+        "decrypt_ms_per_round": 8.528753333343452,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.8323711561962774e-08,
+        "drift_l2_per_round": 2.589962911601801e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 2,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6206152768458111,
+      "Forgetting": 0.27458277349144256,
+      "BWT": -0.27458277349144256,
+      "LearningAcc": 0.8036704591734395,
+      "R": [
+        [
+          0.921809053349751,
+          0.0,
+          0.0
+        ],
+        [
+          0.5208998849987222,
+          0.8965158166633849,
+          0.0
+        ],
+        [
+          0.4053245688420107,
+          0.8638347541882401,
+          0.5926865075071827
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195843.155555556,
+        "bytes_per_round_uploaded": 5964592.622222222,
+        "kb_per_round_total": 9956.878081597222,
+        "mb_total": 437.55811882019043,
+        "encrypt_ms_per_round": 121.20090666697554,
+        "aggregate_ms_per_round": 56.77522222201029,
+        "decrypt_ms_per_round": 8.37222000013248,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 2.062120622869923e-08,
+        "drift_l2_per_round": 2.6123184798959997e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 3,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6237320008969813,
+      "Forgetting": 0.31186519454868944,
+      "BWT": -0.31186519454868944,
+      "LearningAcc": 0.8316421305961077,
+      "R": [
+        [
+          0.8900491465898442,
+          0.0,
+          0.0
+        ],
+        [
+          0.5293853433388317,
+          0.8989144745732608,
+          0.0
+        ],
+        [
+          0.43821440187719257,
+          0.7270188301885335,
+          0.7059627706252178
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196272.622222222,
+        "bytes_per_round_uploaded": 5965083.688888889,
+        "kb_per_round_total": 9957.297482638889,
+        "mb_total": 437.5765495300293,
+        "encrypt_ms_per_round": 122.27287333298591,
+        "aggregate_ms_per_round": 56.20073333363204,
+        "decrypt_ms_per_round": 8.676459999858505,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.7581095940188973e-08,
+        "drift_l2_per_round": 2.5654943299810504e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 4,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6598111519858132,
+      "Forgetting": 0.2618070469362479,
+      "BWT": -0.2618070469362479,
+      "LearningAcc": 0.8343491832766451,
+      "R": [
+        [
+          0.9076192702646191,
+          0.0,
+          0.0
+        ],
+        [
+          0.5603241235508677,
+          0.8988409221657226,
+          0.0
+        ],
+        [
+          0.42516083722479064,
+          0.8576852613330553,
+          0.6965873573995937
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195847.91111111,
+        "bytes_per_round_uploaded": 5964671.711111112,
+        "kb_per_round_total": 9956.882725694444,
+        "mb_total": 437.55832290649414,
+        "encrypt_ms_per_round": 120.78335999984928,
+        "aggregate_ms_per_round": 56.073093333220136,
+        "decrypt_ms_per_round": 8.063026666948442,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.7532807164433173e-08,
+        "drift_l2_per_round": 2.552373911118853e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 5,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6833874319926602,
+      "Forgetting": 0.194850809681611,
+      "BWT": -0.194850809681611,
+      "LearningAcc": 0.8132879717804009,
+      "R": [
+        [
+          0.8941431630385118,
+          0.0,
+          0.0
+        ],
+        [
+          0.5098336740778601,
+          0.8476725296236665,
+          0.0
+        ],
+        [
+          0.506586194812939,
+          0.8455278784860173,
+          0.6980482226790244
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196372.266666668,
+        "bytes_per_round_uploaded": 5964976.266666667,
+        "kb_per_round_total": 9957.394791666668,
+        "mb_total": 437.58082580566406,
+        "encrypt_ms_per_round": 122.53101999999166,
+        "aggregate_ms_per_round": 56.76702222214468,
+        "decrypt_ms_per_round": 8.041784444584563,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.8635730247157367e-08,
+        "drift_l2_per_round": 2.527769405676377e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 6,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6827005146402199,
+      "Forgetting": 0.264954513494295,
+      "BWT": -0.264954513494295,
+      "LearningAcc": 0.8593368569697498,
+      "R": [
+        [
+          0.9072688454955897,
+          0.0,
+          0.0
+        ],
+        [
+          0.5879113618939201,
+          0.8719524013606229,
+          0.0
+        ],
+        [
+          0.47284498447289147,
+          0.7764672353947312,
+          0.798789324053037
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195984.733333332,
+        "bytes_per_round_uploaded": 5964686.933333334,
+        "kb_per_round_total": 9957.016341145832,
+        "mb_total": 437.56419467926025,
+        "encrypt_ms_per_round": 121.37361333362706,
+        "aggregate_ms_per_round": 57.212906666407235,
+        "decrypt_ms_per_round": 8.314559999821036,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.5279808603281542e-08,
+        "drift_l2_per_round": 2.432857531680118e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 7,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6126941785967887,
+      "Forgetting": 0.25007155294410216,
+      "BWT": -0.25007155294410216,
+      "LearningAcc": 0.7794085472261901,
+      "R": [
+        [
+          0.8844805872422151,
+          0.0,
+          0.0
+        ],
+        [
+          0.5186506807146342,
+          0.8612873987930456,
+          0.0
+        ],
+        [
+          0.5384424199831176,
+          0.7071824601639388,
+          0.5924576556433097
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196548.288888888,
+        "bytes_per_round_uploaded": 5965185.822222223,
+        "kb_per_round_total": 9957.566688368055,
+        "mb_total": 437.5883798599243,
+        "encrypt_ms_per_round": 123.16515777792019,
+        "aggregate_ms_per_round": 57.925459999791606,
+        "decrypt_ms_per_round": 8.628322222486734,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.6987658085776403e-08,
+        "drift_l2_per_round": 2.556327207074172e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 8,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6601631403105022,
+      "Forgetting": 0.2706843227961816,
+      "BWT": -0.2706843227961816,
+      "LearningAcc": 0.8406193555079566,
+      "R": [
+        [
+          0.9082020208473697,
+          0.0,
+          0.0
+        ],
+        [
+          0.6169237739005181,
+          0.8341434715964154,
+          0.0
+        ],
+        [
+          0.47196674449581427,
+          0.7290101023556076,
+          0.7795125740800847
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195994.777777778,
+        "bytes_per_round_uploaded": 5964661.577777778,
+        "kb_per_round_total": 9957.026150173611,
+        "mb_total": 437.56462574005127,
+        "encrypt_ms_per_round": 122.79987111113668,
+        "aggregate_ms_per_round": 57.1708555553212,
+        "decrypt_ms_per_round": 8.309397778147185,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.8643980859156528e-08,
+        "drift_l2_per_round": 2.5666482265265354e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 9,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.5477982469678019,
+      "Forgetting": 0.2888795755573731,
+      "BWT": -0.2888795755573731,
+      "LearningAcc": 0.7403846306727172,
+      "R": [
+        [
+          0.9118589743589745,
+          0.0,
+          0.0
+        ],
+        [
+          0.5468598746215025,
+          0.7785787300337067,
+          0.0
+        ],
+        [
+          0.4654117684640941,
+          0.6472667848138409,
+          0.5307161876254703
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196048.177777778,
+        "bytes_per_round_uploaded": 5964906.511111111,
+        "kb_per_round_total": 9957.078298611112,
+        "mb_total": 437.5669174194336,
+        "encrypt_ms_per_round": 117.62981777784363,
+        "aggregate_ms_per_round": 55.39605111100374,
+        "decrypt_ms_per_round": 7.5591022219062625,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.824538545247556e-08,
+        "drift_l2_per_round": 2.563584401440397e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 10,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6299961279448639,
+      "Forgetting": 0.2942566033572003,
+      "BWT": -0.2942566033572003,
+      "LearningAcc": 0.826167196849664,
+      "R": [
+        [
+          0.8880075835017696,
+          0.0,
+          0.0
+        ],
+        [
+          0.5635096492654633,
+          0.876482052054255,
+          0.0
+        ],
+        [
+          0.49049472814007694,
+          0.6854817007015471,
+          0.7140119549929677
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196399.333333334,
+        "bytes_per_round_uploaded": 5964897.333333333,
+        "kb_per_round_total": 9957.421223958334,
+        "mb_total": 437.58198738098145,
+        "encrypt_ms_per_round": 120.94775555556731,
+        "aggregate_ms_per_round": 58.01571777806708,
+        "decrypt_ms_per_round": 9.004531110743605,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.5553490773090317e-08,
+        "drift_l2_per_round": 2.5956868851512843e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 1,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6107955936112065,
+      "Forgetting": 0.3055482880589119,
+      "BWT": -0.3055482880589119,
+      "LearningAcc": 0.8144944523171477,
+      "R": [
+        [
+          0.9188214885889305,
+          0.0,
+          0.0
+        ],
+        [
+          0.4189945229189415,
+          0.7903922408966829,
+          0.0
+        ],
+        [
+          0.32782672753602987,
+          0.7702904258317599,
+          0.7342696274658299
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196485.6,
+        "bytes_per_round_uploaded": 5965147.533333333,
+        "kb_per_round_total": 9957.50546875,
+        "mb_total": 437.58568954467773,
+        "encrypt_ms_per_round": 122.30343111126179,
+        "aggregate_ms_per_round": 56.75371333345538,
+        "decrypt_ms_per_round": 8.528753333343452,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.8323711561962774e-08,
+        "drift_l2_per_round": 2.589962911601801e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 2,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6206152768458111,
+      "Forgetting": 0.27458277349144256,
+      "BWT": -0.27458277349144256,
+      "LearningAcc": 0.8036704591734395,
+      "R": [
+        [
+          0.921809053349751,
+          0.0,
+          0.0
+        ],
+        [
+          0.5208998849987222,
+          0.8965158166633849,
+          0.0
+        ],
+        [
+          0.4053245688420107,
+          0.8638347541882401,
+          0.5926865075071827
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195843.155555556,
+        "bytes_per_round_uploaded": 5964592.622222222,
+        "kb_per_round_total": 9956.878081597222,
+        "mb_total": 437.55811882019043,
+        "encrypt_ms_per_round": 121.20090666697554,
+        "aggregate_ms_per_round": 56.77522222201029,
+        "decrypt_ms_per_round": 8.37222000013248,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 2.062120622869923e-08,
+        "drift_l2_per_round": 2.6123184798959997e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 3,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6237320008969813,
+      "Forgetting": 0.31186519454868944,
+      "BWT": -0.31186519454868944,
+      "LearningAcc": 0.8316421305961077,
+      "R": [
+        [
+          0.8900491465898442,
+          0.0,
+          0.0
+        ],
+        [
+          0.5293853433388317,
+          0.8989144745732608,
+          0.0
+        ],
+        [
+          0.43821440187719257,
+          0.7270188301885335,
+          0.7059627706252178
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196272.622222222,
+        "bytes_per_round_uploaded": 5965083.688888889,
+        "kb_per_round_total": 9957.297482638889,
+        "mb_total": 437.5765495300293,
+        "encrypt_ms_per_round": 122.27287333298591,
+        "aggregate_ms_per_round": 56.20073333363204,
+        "decrypt_ms_per_round": 8.676459999858505,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.7581095940188973e-08,
+        "drift_l2_per_round": 2.5654943299810504e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 4,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6598111519858132,
+      "Forgetting": 0.2618070469362479,
+      "BWT": -0.2618070469362479,
+      "LearningAcc": 0.8343491832766451,
+      "R": [
+        [
+          0.9076192702646191,
+          0.0,
+          0.0
+        ],
+        [
+          0.5603241235508677,
+          0.8988409221657226,
+          0.0
+        ],
+        [
+          0.42516083722479064,
+          0.8576852613330553,
+          0.6965873573995937
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195847.91111111,
+        "bytes_per_round_uploaded": 5964671.711111112,
+        "kb_per_round_total": 9956.882725694444,
+        "mb_total": 437.55832290649414,
+        "encrypt_ms_per_round": 120.78335999984928,
+        "aggregate_ms_per_round": 56.073093333220136,
+        "decrypt_ms_per_round": 8.063026666948442,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.7532807164433173e-08,
+        "drift_l2_per_round": 2.552373911118853e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 5,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6833874319926602,
+      "Forgetting": 0.194850809681611,
+      "BWT": -0.194850809681611,
+      "LearningAcc": 0.8132879717804009,
+      "R": [
+        [
+          0.8941431630385118,
+          0.0,
+          0.0
+        ],
+        [
+          0.5098336740778601,
+          0.8476725296236665,
+          0.0
+        ],
+        [
+          0.506586194812939,
+          0.8455278784860173,
+          0.6980482226790244
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196372.266666668,
+        "bytes_per_round_uploaded": 5964976.266666667,
+        "kb_per_round_total": 9957.394791666668,
+        "mb_total": 437.58082580566406,
+        "encrypt_ms_per_round": 122.53101999999166,
+        "aggregate_ms_per_round": 56.76702222214468,
+        "decrypt_ms_per_round": 8.041784444584563,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.8635730247157367e-08,
+        "drift_l2_per_round": 2.527769405676377e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 6,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6827005146402199,
+      "Forgetting": 0.264954513494295,
+      "BWT": -0.264954513494295,
+      "LearningAcc": 0.8593368569697498,
+      "R": [
+        [
+          0.9072688454955897,
+          0.0,
+          0.0
+        ],
+        [
+          0.5879113618939201,
+          0.8719524013606229,
+          0.0
+        ],
+        [
+          0.47284498447289147,
+          0.7764672353947312,
+          0.798789324053037
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195984.733333332,
+        "bytes_per_round_uploaded": 5964686.933333334,
+        "kb_per_round_total": 9957.016341145832,
+        "mb_total": 437.56419467926025,
+        "encrypt_ms_per_round": 121.37361333362706,
+        "aggregate_ms_per_round": 57.212906666407235,
+        "decrypt_ms_per_round": 8.314559999821036,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.5279808603281542e-08,
+        "drift_l2_per_round": 2.432857531680118e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 7,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6126941785967887,
+      "Forgetting": 0.25007155294410216,
+      "BWT": -0.25007155294410216,
+      "LearningAcc": 0.7794085472261901,
+      "R": [
+        [
+          0.8844805872422151,
+          0.0,
+          0.0
+        ],
+        [
+          0.5186506807146342,
+          0.8612873987930456,
+          0.0
+        ],
+        [
+          0.5384424199831176,
+          0.7071824601639388,
+          0.5924576556433097
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196548.288888888,
+        "bytes_per_round_uploaded": 5965185.822222223,
+        "kb_per_round_total": 9957.566688368055,
+        "mb_total": 437.5883798599243,
+        "encrypt_ms_per_round": 123.16515777792019,
+        "aggregate_ms_per_round": 57.925459999791606,
+        "decrypt_ms_per_round": 8.628322222486734,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.6987658085776403e-08,
+        "drift_l2_per_round": 2.556327207074172e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 8,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.6601631403105022,
+      "Forgetting": 0.2706843227961816,
+      "BWT": -0.2706843227961816,
+      "LearningAcc": 0.8406193555079566,
+      "R": [
+        [
+          0.9082020208473697,
+          0.0,
+          0.0
+        ],
+        [
+          0.6169237739005181,
+          0.8341434715964154,
+          0.0
+        ],
+        [
+          0.47196674449581427,
+          0.7290101023556076,
+          0.7795125740800847
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195994.777777778,
+        "bytes_per_round_uploaded": 5964661.577777778,
+        "kb_per_round_total": 9957.026150173611,
+        "mb_total": 437.56462574005127,
+        "encrypt_ms_per_round": 122.79987111113668,
+        "aggregate_ms_per_round": 57.1708555553212,
+        "decrypt_ms_per_round": 8.309397778147185,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.8643980859156528e-08,
+        "drift_l2_per_round": 2.5666482265265354e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 9,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.5477982469678019,
+      "Forgetting": 0.2888795755573731,
+      "BWT": -0.2888795755573731,
+      "LearningAcc": 0.7403846306727172,
+      "R": [
+        [
+          0.9118589743589745,
+          0.0,
+          0.0
+        ],
+        [
+          0.5468598746215025,
+          0.7785787300337067,
+          0.0
+        ],
+        [
+          0.4654117684640941,
+          0.6472667848138409,
+          0.5307161876254703
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196048.177777778,
+        "bytes_per_round_uploaded": 5964906.511111111,
+        "kb_per_round_total": 9957.078298611112,
+        "mb_total": 437.5669174194336,
+        "encrypt_ms_per_round": 117.62981777784363,
+        "aggregate_ms_per_round": 55.39605111100374,
+        "decrypt_ms_per_round": 7.5591022219062625,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.824538545247556e-08,
+        "drift_l2_per_round": 2.563584401440397e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 10,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "none",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7659993611981611,
+      "Forgetting": 0.15164216889104426,
+      "BWT": -0.15164216889104426,
+      "LearningAcc": 0.8670941404588572,
+      "R": [
+        [
+          0.9208916083916084,
+          0.0,
+          0.0
+        ],
+        [
+          0.6860966068814905,
+          0.9098856559291734,
+          0.0
+        ],
+        [
+          0.704423725499307,
+          0.8230692010393863,
+          0.77050515705579
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196313.688888889,
+        "bytes_per_round_uploaded": 5964849.155555556,
+        "kb_per_round_total": 9957.337586805555,
+        "mb_total": 437.578311920166,
+        "encrypt_ms_per_round": 121.96119999951205,
+        "aggregate_ms_per_round": 57.49144444473333,
+        "decrypt_ms_per_round": 8.760315555668463,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.4228882367327018e-08,
+        "drift_l2_per_round": 2.1791908876212666e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 1,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7249947172459982,
+      "Forgetting": 0.22155091833538448,
+      "BWT": -0.22155091833538448,
+      "LearningAcc": 0.8726953294695878,
+      "R": [
+        [
+          0.9206583145536634,
+          0.0,
+          0.0
+        ],
+        [
+          0.6519280138466185,
+          0.921932854953108,
+          0.0
+        ],
+        [
+          0.5439105468175236,
+          0.8555787860184788,
+          0.775494818901992
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195906.866666667,
+        "bytes_per_round_uploaded": 5964632.2,
+        "kb_per_round_total": 9956.940299479167,
+        "mb_total": 437.56085300445557,
+        "encrypt_ms_per_round": 122.48436888936946,
+        "aggregate_ms_per_round": 57.58003777712778,
+        "decrypt_ms_per_round": 8.815206666784231,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.4796283987718783e-08,
+        "drift_l2_per_round": 2.1888553885868922e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 2,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7389192832246586,
+      "Forgetting": 0.20055884333980367,
+      "BWT": -0.20055884333980367,
+      "LearningAcc": 0.8726251787845278,
+      "R": [
+        [
+          0.9243881118881118,
+          0.0,
+          0.0
+        ],
+        [
+          0.694402738734134,
+          0.9214674574033105,
+          0.0
+        ],
+        [
+          0.5788351667712133,
+          0.8659027158406016,
+          0.7720199670621611
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196242.377777778,
+        "bytes_per_round_uploaded": 5964941.044444445,
+        "kb_per_round_total": 9957.267947048611,
+        "mb_total": 437.57525157928467,
+        "encrypt_ms_per_round": 120.94510888920114,
+        "aggregate_ms_per_round": 58.1467244441026,
+        "decrypt_ms_per_round": 8.788197777499185,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.3845138406511255e-08,
+        "drift_l2_per_round": 2.1886663603783024e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 3,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7114628722440006,
+      "Forgetting": 0.2239584478133853,
+      "BWT": -0.2239584478133853,
+      "LearningAcc": 0.8607685041195908,
+      "R": [
+        [
+          0.909965034965035,
+          0.0,
+          0.0
+        ],
+        [
+          0.65875064857623,
+          0.9196970355097895,
+          0.0
+        ],
+        [
+          0.5298664513780792,
+          0.8518787234699747,
+          0.7526434418839482
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196296.844444444,
+        "bytes_per_round_uploaded": 5964961.044444445,
+        "kb_per_round_total": 9957.321137152778,
+        "mb_total": 437.5775890350342,
+        "encrypt_ms_per_round": 124.38315333347418,
+        "aggregate_ms_per_round": 57.09304222238845,
+        "decrypt_ms_per_round": 8.614702222015088,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.331733232135088e-08,
+        "drift_l2_per_round": 2.183964897302572e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 4,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.736468108245614,
+      "Forgetting": 0.19218143766448353,
+      "BWT": -0.19218143766448353,
+      "LearningAcc": 0.864589066688603,
+      "R": [
+        [
+          0.912878787878788,
+          0.0,
+          0.0
+        ],
+        [
+          0.6599309121111446,
+          0.925041795528168,
+          0.0
+        ],
+        [
+          0.5876758900014714,
+          0.8658818180765175,
+          0.7558466166588529
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196174.066666666,
+        "bytes_per_round_uploaded": 5964807.533333333,
+        "kb_per_round_total": 9957.201236979166,
+        "mb_total": 437.57231998443604,
+        "encrypt_ms_per_round": 122.22324666654458,
+        "aggregate_ms_per_round": 55.4680666665566,
+        "decrypt_ms_per_round": 7.96100222238844,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.5815230117415178e-08,
+        "drift_l2_per_round": 2.1738331461785903e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 5,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7947079946787862,
+      "Forgetting": 0.12360419779263221,
+      "BWT": -0.12360419779263221,
+      "LearningAcc": 0.8771107932072076,
+      "R": [
+        [
+          0.8992422306375795,
+          0.0,
+          0.0
+        ],
+        [
+          0.7100808590634172,
+          0.9100326159560462,
+          0.0
+        ],
+        [
+          0.7291649726242749,
+          0.8329014783840863,
+          0.8220575330279972
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196230.711111112,
+        "bytes_per_round_uploaded": 5964932.311111111,
+        "kb_per_round_total": 9957.256553819445,
+        "mb_total": 437.57475090026855,
+        "encrypt_ms_per_round": 122.7945755554376,
+        "aggregate_ms_per_round": 56.292759999875365,
+        "decrypt_ms_per_round": 8.885757777898107,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.5644680922192877e-08,
+        "drift_l2_per_round": 2.1841839794174645e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 6,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.77207193423034,
+      "Forgetting": 0.15587030521982498,
+      "BWT": -0.15587030521982498,
+      "LearningAcc": 0.8759854710435567,
+      "R": [
+        [
+          0.910168804064153,
+          0.0,
+          0.0
+        ],
+        [
+          0.6581098165400491,
+          0.8986100332433716,
+          0.0
+        ],
+        [
+          0.6758147375879934,
+          0.8212234892798813,
+          0.8191775758231454
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196220.6,
+        "bytes_per_round_uploaded": 5964966.066666666,
+        "kb_per_round_total": 9957.2466796875,
+        "mb_total": 437.5743169784546,
+        "encrypt_ms_per_round": 122.2517133332278,
+        "aggregate_ms_per_round": 57.53912444456041,
+        "decrypt_ms_per_round": 8.739340000061524,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.8900253610972708e-08,
+        "drift_l2_per_round": 2.1994157869683778e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 7,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7644406116613903,
+      "Forgetting": 0.1536925650252437,
+      "BWT": -0.1536925650252437,
+      "LearningAcc": 0.8669023216782193,
+      "R": [
+        [
+          0.9120046620046619,
+          0.0,
+          0.0
+        ],
+        [
+          0.6868160908858584,
+          0.8992678060533051,
+          0.0
+        ],
+        [
+          0.6763551371109511,
+          0.8275322008965286,
+          0.7894344969766912
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195917.755555555,
+        "bytes_per_round_uploaded": 5964706.888888889,
+        "kb_per_round_total": 9956.950933159722,
+        "mb_total": 437.5613203048706,
+        "encrypt_ms_per_round": 124.44462444440836,
+        "aggregate_ms_per_round": 57.12942222218973,
+        "decrypt_ms_per_round": 9.121337777711839,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.6667315569621475e-08,
+        "drift_l2_per_round": 2.1827899990957915e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 8,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7607048344236181,
+      "Forgetting": 0.16936150444428394,
+      "BWT": -0.16936150444428394,
+      "LearningAcc": 0.8736125040531406,
+      "R": [
+        [
+          0.8975087412587412,
+          0.0,
+          0.0
+        ],
+        [
+          0.7273901002098677,
+          0.903169220730582,
+          0.0
+        ],
+        [
+          0.6460639651046628,
+          0.8158909879960926,
+          0.8201595501700987
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196126.466666667,
+        "bytes_per_round_uploaded": 5964879.666666667,
+        "kb_per_round_total": 9957.154752604167,
+        "mb_total": 437.5702772140503,
+        "encrypt_ms_per_round": 158.65386222236944,
+        "aggregate_ms_per_round": 62.23074888880041,
+        "decrypt_ms_per_round": 10.318540000055995,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.5568637077358624e-08,
+        "drift_l2_per_round": 2.1995453579145527e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 9,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.704490875051862,
+      "Forgetting": 0.21572604423354536,
+      "BWT": -0.21572604423354536,
+      "LearningAcc": 0.8483082378742256,
+      "R": [
+        [
+          0.9086390837844327,
+          0.0,
+          0.0
+        ],
+        [
+          0.6535768011058709,
+          0.9134214803918163,
+          0.0
+        ],
+        [
+          0.5562477735442851,
+          0.8343607021648731,
+          0.722864149446428
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195857.4,
+        "bytes_per_round_uploaded": 5964564.933333334,
+        "kb_per_round_total": 9956.8919921875,
+        "mb_total": 437.55873012542725,
+        "encrypt_ms_per_round": 117.82976888910828,
+        "aggregate_ms_per_round": 55.45135999992554,
+        "decrypt_ms_per_round": 7.521466666609437,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.7767739326686734e-08,
+        "drift_l2_per_round": 2.1827861991977692e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 10,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.750002064399879,
+      "Forgetting": 0.18652123657795566,
+      "BWT": -0.18652123657795566,
+      "LearningAcc": 0.8743495554518494,
+      "R": [
+        [
+          0.9273018648018648,
+          0.0,
+          0.0
+        ],
+        [
+          0.7140676668292948,
+          0.9248948355012954,
+          0.0
+        ],
+        [
+          0.6188639364511458,
+          0.8602902906961031,
+          0.7708519660523881
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195880.377777778,
+        "bytes_per_round_uploaded": 5964523.577777778,
+        "kb_per_round_total": 9956.914431423611,
+        "mb_total": 437.5597162246704,
+        "encrypt_ms_per_round": 122.08248888887789,
+        "aggregate_ms_per_round": 56.220093333023314,
+        "decrypt_ms_per_round": 8.181328888895223,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.749355171137834e-08,
+        "drift_l2_per_round": 4.1525441698742463e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 1,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7320002435603498,
+      "Forgetting": 0.20743606038712775,
+      "BWT": -0.20743606038712775,
+      "LearningAcc": 0.8702909504851015,
+      "R": [
+        [
+          0.9171037296037298,
+          0.0,
+          0.0
+        ],
+        [
+          0.6381014818514817,
+          0.9189377179062467,
+          0.0
+        ],
+        [
+          0.5630694402496728,
+          0.8580998864860482,
+          0.774831403945328
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196513.933333334,
+        "bytes_per_round_uploaded": 5965138.0,
+        "kb_per_round_total": 9957.533138020834,
+        "mb_total": 437.58690547943115,
+        "encrypt_ms_per_round": 122.55961999997251,
+        "aggregate_ms_per_round": 56.559497777844726,
+        "decrypt_ms_per_round": 9.031522222196347,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.570907284809131e-08,
+        "drift_l2_per_round": 4.147741470262086e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 2,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7370138133546692,
+      "Forgetting": 0.18575565781749248,
+      "BWT": -0.18575565781749248,
+      "LearningAcc": 0.860850918566331,
+      "R": [
+        [
+          0.9202360139860138,
+          0.0,
+          0.0
+        ],
+        [
+          0.6763108500027105,
+          0.9255280908420495,
+          0.0
+        ],
+        [
+          0.6016844105506897,
+          0.8725683786423887,
+          0.7367886508709294
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196134.733333332,
+        "bytes_per_round_uploaded": 5964738.6,
+        "kb_per_round_total": 9957.162825520832,
+        "mb_total": 437.570631980896,
+        "encrypt_ms_per_round": 121.11173777820012,
+        "aggregate_ms_per_round": 56.963117777599514,
+        "decrypt_ms_per_round": 8.784546666316196,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.6943396227708796e-08,
+        "drift_l2_per_round": 4.137789034093439e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 3,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7269325842150915,
+      "Forgetting": 0.19610512751058812,
+      "BWT": -0.19610512751058812,
+      "LearningAcc": 0.8576693358888169,
+      "R": [
+        [
+          0.8981643356643357,
+          0.0,
+          0.0
+        ],
+        [
+          0.6855433810375672,
+          0.9045654133799745,
+          0.0
+        ],
+        [
+          0.5551294635596961,
+          0.855390030463438,
+          0.7702782586221405
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196108.133333333,
+        "bytes_per_round_uploaded": 5964785.466666667,
+        "kb_per_round_total": 9957.136848958333,
+        "mb_total": 437.56949043273926,
+        "encrypt_ms_per_round": 122.70628888873034,
+        "aggregate_ms_per_round": 57.931871110809475,
+        "decrypt_ms_per_round": 8.347464444523212,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.591871893330543e-08,
+        "drift_l2_per_round": 4.161847558671399e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 4,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7520289941045325,
+      "Forgetting": 0.1611065320851668,
+      "BWT": -0.1611065320851668,
+      "LearningAcc": 0.859433348827977,
+      "R": [
+        [
+          0.911567599067599,
+          0.0,
+          0.0
+        ],
+        [
+          0.6993432923665481,
+          0.9142769856254271,
+          0.0
+        ],
+        [
+          0.6369064559471537,
+          0.8667250645755389,
+          0.7524554617909048
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196469.155555556,
+        "bytes_per_round_uploaded": 5965059.755555555,
+        "kb_per_round_total": 9957.489409722222,
+        "mb_total": 437.5849838256836,
+        "encrypt_ms_per_round": 122.18659999990551,
+        "aggregate_ms_per_round": 56.67204666622436,
+        "decrypt_ms_per_round": 8.046724444688557,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.734686082277559e-08,
+        "drift_l2_per_round": 4.152360931922179e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 5,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7658097121809296,
+      "Forgetting": 0.16145160541921283,
+      "BWT": -0.16145160541921283,
+      "LearningAcc": 0.8734441157937382,
+      "R": [
+        [
+          0.8981348109255086,
+          0.0,
+          0.0
+        ],
+        [
+          0.7271401079540615,
+          0.9206119521696996,
+          0.0
+        ],
+        [
+          0.6463180714634204,
+          0.8495254807933622,
+          0.8015855842860061
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196345.51111111,
+        "bytes_per_round_uploaded": 5965072.844444444,
+        "kb_per_round_total": 9957.368663194444,
+        "mb_total": 437.5796775817871,
+        "encrypt_ms_per_round": 123.03163111096688,
+        "aggregate_ms_per_round": 57.50039777792861,
+        "decrypt_ms_per_round": 8.417666666678592,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.66617889242604e-08,
+        "drift_l2_per_round": 4.1445936695626234e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 6,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7741348627610741,
+      "Forgetting": 0.15511014988759386,
+      "BWT": -0.15511014988759386,
+      "LearningAcc": 0.8775416293528034,
+      "R": [
+        [
+          0.9064685314685316,
+          0.0,
+          0.0
+        ],
+        [
+          0.7483425005227331,
+          0.9096425082722327,
+          0.0
+        ],
+        [
+          0.6780138466184978,
+          0.8278768933470787,
+          0.8165138483176458
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196527.51111111,
+        "bytes_per_round_uploaded": 5965097.377777778,
+        "kb_per_round_total": 9957.546397569444,
+        "mb_total": 437.5874881744385,
+        "encrypt_ms_per_round": 122.29516000006697,
+        "aggregate_ms_per_round": 57.1813555557229,
+        "decrypt_ms_per_round": 8.573548888913743,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.7087779309588047e-08,
+        "drift_l2_per_round": 4.1514987464476077e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 7,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7568945873527891,
+      "Forgetting": 0.15635408897656417,
+      "BWT": -0.15635408897656417,
+      "LearningAcc": 0.8611306466704987,
+      "R": [
+        [
+          0.924752331002331,
+          0.0,
+          0.0
+        ],
+        [
+          0.7514629266082754,
+          0.9037815783072521,
+          0.0
+        ],
+        [
+          0.6824711141571607,
+          0.8333546171992942,
+          0.7548580307019126
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195822.977777777,
+        "bytes_per_round_uploaded": 5964624.977777778,
+        "kb_per_round_total": 9956.85837673611,
+        "mb_total": 437.55725288391113,
+        "encrypt_ms_per_round": 122.17693777775922,
+        "aggregate_ms_per_round": 60.00849555582843,
+        "decrypt_ms_per_round": 9.303377777541755,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.8072823605719268e-08,
+        "drift_l2_per_round": 4.147188666302977e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 8,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7413402013837938,
+      "Forgetting": 0.1792562026212634,
+      "BWT": -0.1792562026212634,
+      "LearningAcc": 0.860844336464636,
+      "R": [
+        [
+          0.9029720279720279,
+          0.0,
+          0.0
+        ],
+        [
+          0.7153236782597246,
+          0.9095287047440337,
+          0.0
+        ],
+        [
+          0.626650239295588,
+          0.8273380881779467,
+          0.7700322766778464
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196389.244444445,
+        "bytes_per_round_uploaded": 5965045.377777778,
+        "kb_per_round_total": 9957.411371527778,
+        "mb_total": 437.5815544128418,
+        "encrypt_ms_per_round": 122.59392888865679,
+        "aggregate_ms_per_round": 57.71673777780961,
+        "decrypt_ms_per_round": 7.963315555470116,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.6959778727232422e-08,
+        "drift_l2_per_round": 4.1569245435807846e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 9,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7229155953182346,
+      "Forgetting": 0.19500765589455965,
+      "BWT": -0.19500765589455965,
+      "LearningAcc": 0.852920699247941,
+      "R": [
+        [
+          0.9157925407925408,
+          0.0,
+          0.0
+        ],
+        [
+          0.6975684199521409,
+          0.9098139857682849,
+          0.0
+        ],
+        [
+          0.6289831776750381,
+          0.8066080370966683,
+          0.7331555711829973
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196529.711111112,
+        "bytes_per_round_uploaded": 5965228.377777778,
+        "kb_per_round_total": 9957.548546006945,
+        "mb_total": 437.5875825881958,
+        "encrypt_ms_per_round": 116.4443688889959,
+        "aggregate_ms_per_round": 52.41539555548419,
+        "decrypt_ms_per_round": 7.562046666781599,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.669825510502987e-08,
+        "drift_l2_per_round": 4.1584814103468154e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 10,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.750002064399879,
+      "Forgetting": 0.18652123657795566,
+      "BWT": -0.18652123657795566,
+      "LearningAcc": 0.8743495554518494,
+      "R": [
+        [
+          0.9273018648018648,
+          0.0,
+          0.0
+        ],
+        [
+          0.7140676668292948,
+          0.9248948355012954,
+          0.0
+        ],
+        [
+          0.6188639364511458,
+          0.8602902906961031,
+          0.7708519660523881
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195880.377777778,
+        "bytes_per_round_uploaded": 5964523.577777778,
+        "kb_per_round_total": 9956.914431423611,
+        "mb_total": 437.5597162246704,
+        "encrypt_ms_per_round": 122.08248888887789,
+        "aggregate_ms_per_round": 56.220093333023314,
+        "decrypt_ms_per_round": 8.181328888895223,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.749355171137834e-08,
+        "drift_l2_per_round": 4.1525441698742463e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 1,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7320002435603498,
+      "Forgetting": 0.20743606038712775,
+      "BWT": -0.20743606038712775,
+      "LearningAcc": 0.8702909504851015,
+      "R": [
+        [
+          0.9171037296037298,
+          0.0,
+          0.0
+        ],
+        [
+          0.6381014818514817,
+          0.9189377179062467,
+          0.0
+        ],
+        [
+          0.5630694402496728,
+          0.8580998864860482,
+          0.774831403945328
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196513.933333334,
+        "bytes_per_round_uploaded": 5965138.0,
+        "kb_per_round_total": 9957.533138020834,
+        "mb_total": 437.58690547943115,
+        "encrypt_ms_per_round": 122.55961999997251,
+        "aggregate_ms_per_round": 56.559497777844726,
+        "decrypt_ms_per_round": 9.031522222196347,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.570907284809131e-08,
+        "drift_l2_per_round": 4.147741470262086e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 2,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7370138133546692,
+      "Forgetting": 0.18575565781749248,
+      "BWT": -0.18575565781749248,
+      "LearningAcc": 0.860850918566331,
+      "R": [
+        [
+          0.9202360139860138,
+          0.0,
+          0.0
+        ],
+        [
+          0.6763108500027105,
+          0.9255280908420495,
+          0.0
+        ],
+        [
+          0.6016844105506897,
+          0.8725683786423887,
+          0.7367886508709294
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196134.733333332,
+        "bytes_per_round_uploaded": 5964738.6,
+        "kb_per_round_total": 9957.162825520832,
+        "mb_total": 437.570631980896,
+        "encrypt_ms_per_round": 121.11173777820012,
+        "aggregate_ms_per_round": 56.963117777599514,
+        "decrypt_ms_per_round": 8.784546666316196,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.6943396227708796e-08,
+        "drift_l2_per_round": 4.137789034093439e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 3,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7269325842150915,
+      "Forgetting": 0.19610512751058812,
+      "BWT": -0.19610512751058812,
+      "LearningAcc": 0.8576693358888169,
+      "R": [
+        [
+          0.8981643356643357,
+          0.0,
+          0.0
+        ],
+        [
+          0.6855433810375672,
+          0.9045654133799745,
+          0.0
+        ],
+        [
+          0.5551294635596961,
+          0.855390030463438,
+          0.7702782586221405
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196108.133333333,
+        "bytes_per_round_uploaded": 5964785.466666667,
+        "kb_per_round_total": 9957.136848958333,
+        "mb_total": 437.56949043273926,
+        "encrypt_ms_per_round": 122.70628888873034,
+        "aggregate_ms_per_round": 57.931871110809475,
+        "decrypt_ms_per_round": 8.347464444523212,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.591871893330543e-08,
+        "drift_l2_per_round": 4.161847558671399e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 4,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7520289941045325,
+      "Forgetting": 0.1611065320851668,
+      "BWT": -0.1611065320851668,
+      "LearningAcc": 0.859433348827977,
+      "R": [
+        [
+          0.911567599067599,
+          0.0,
+          0.0
+        ],
+        [
+          0.6993432923665481,
+          0.9142769856254271,
+          0.0
+        ],
+        [
+          0.6369064559471537,
+          0.8667250645755389,
+          0.7524554617909048
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196469.155555556,
+        "bytes_per_round_uploaded": 5965059.755555555,
+        "kb_per_round_total": 9957.489409722222,
+        "mb_total": 437.5849838256836,
+        "encrypt_ms_per_round": 122.18659999990551,
+        "aggregate_ms_per_round": 56.67204666622436,
+        "decrypt_ms_per_round": 8.046724444688557,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.734686082277559e-08,
+        "drift_l2_per_round": 4.152360931922179e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 5,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7658097121809296,
+      "Forgetting": 0.16145160541921283,
+      "BWT": -0.16145160541921283,
+      "LearningAcc": 0.8734441157937382,
+      "R": [
+        [
+          0.8981348109255086,
+          0.0,
+          0.0
+        ],
+        [
+          0.7271401079540615,
+          0.9206119521696996,
+          0.0
+        ],
+        [
+          0.6463180714634204,
+          0.8495254807933622,
+          0.8015855842860061
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196345.51111111,
+        "bytes_per_round_uploaded": 5965072.844444444,
+        "kb_per_round_total": 9957.368663194444,
+        "mb_total": 437.5796775817871,
+        "encrypt_ms_per_round": 123.03163111096688,
+        "aggregate_ms_per_round": 57.50039777792861,
+        "decrypt_ms_per_round": 8.417666666678592,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.66617889242604e-08,
+        "drift_l2_per_round": 4.1445936695626234e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 6,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7741348627610741,
+      "Forgetting": 0.15511014988759386,
+      "BWT": -0.15511014988759386,
+      "LearningAcc": 0.8775416293528034,
+      "R": [
+        [
+          0.9064685314685316,
+          0.0,
+          0.0
+        ],
+        [
+          0.7483425005227331,
+          0.9096425082722327,
+          0.0
+        ],
+        [
+          0.6780138466184978,
+          0.8278768933470787,
+          0.8165138483176458
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196527.51111111,
+        "bytes_per_round_uploaded": 5965097.377777778,
+        "kb_per_round_total": 9957.546397569444,
+        "mb_total": 437.5874881744385,
+        "encrypt_ms_per_round": 122.29516000006697,
+        "aggregate_ms_per_round": 57.1813555557229,
+        "decrypt_ms_per_round": 8.573548888913743,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.7087779309588047e-08,
+        "drift_l2_per_round": 4.1514987464476077e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 7,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7568945873527891,
+      "Forgetting": 0.15635408897656417,
+      "BWT": -0.15635408897656417,
+      "LearningAcc": 0.8611306466704987,
+      "R": [
+        [
+          0.924752331002331,
+          0.0,
+          0.0
+        ],
+        [
+          0.7514629266082754,
+          0.9037815783072521,
+          0.0
+        ],
+        [
+          0.6824711141571607,
+          0.8333546171992942,
+          0.7548580307019126
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10195822.977777777,
+        "bytes_per_round_uploaded": 5964624.977777778,
+        "kb_per_round_total": 9956.85837673611,
+        "mb_total": 437.55725288391113,
+        "encrypt_ms_per_round": 122.17693777775922,
+        "aggregate_ms_per_round": 60.00849555582843,
+        "decrypt_ms_per_round": 9.303377777541755,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.8072823605719268e-08,
+        "drift_l2_per_round": 4.147188666302977e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 8,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7413402013837938,
+      "Forgetting": 0.1792562026212634,
+      "BWT": -0.1792562026212634,
+      "LearningAcc": 0.860844336464636,
+      "R": [
+        [
+          0.9029720279720279,
+          0.0,
+          0.0
+        ],
+        [
+          0.7153236782597246,
+          0.9095287047440337,
+          0.0
+        ],
+        [
+          0.626650239295588,
+          0.8273380881779467,
+          0.7700322766778464
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196389.244444445,
+        "bytes_per_round_uploaded": 5965045.377777778,
+        "kb_per_round_total": 9957.411371527778,
+        "mb_total": 437.5815544128418,
+        "encrypt_ms_per_round": 122.59392888865679,
+        "aggregate_ms_per_round": 57.71673777780961,
+        "decrypt_ms_per_round": 7.963315555470116,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.6959778727232422e-08,
+        "drift_l2_per_round": 4.1569245435807846e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 9,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7229155953182346,
+      "Forgetting": 0.19500765589455965,
+      "BWT": -0.19500765589455965,
+      "LearningAcc": 0.852920699247941,
+      "R": [
+        [
+          0.9157925407925408,
+          0.0,
+          0.0
+        ],
+        [
+          0.6975684199521409,
+          0.9098139857682849,
+          0.0
+        ],
+        [
+          0.6289831776750381,
+          0.8066080370966683,
+          0.7331555711829973
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 10196529.711111112,
+        "bytes_per_round_uploaded": 5965228.377777778,
+        "kb_per_round_total": 9957.548546006945,
+        "mb_total": 437.5875825881958,
+        "encrypt_ms_per_round": 116.4443688889959,
+        "aggregate_ms_per_round": 52.41539555548419,
+        "decrypt_ms_per_round": 7.562046666781599,
+        "ciphertexts_per_client_per_round": 6
+      },
+      "backend": "ckks-tenseal",
+      "server_has_secret_key": false,
+      "drift": {
+        "drift_abs_max": 1.669825510502987e-08,
+        "drift_l2_per_round": 4.1584814103468154e-07,
+        "error_amplify": 1.0
+      },
+      "config": {
+        "seed": 10,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "ckks",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7659993611981611,
+      "Forgetting": 0.15164216889104426,
+      "BWT": -0.15164216889104426,
+      "LearningAcc": 0.8670941404588572,
+      "R": [
+        [
+          0.9208916083916084,
+          0.0,
+          0.0
+        ],
+        [
+          0.6860966068814905,
+          0.9098856559291734,
+          0.0
+        ],
+        [
+          0.704423725499307,
+          0.8230692010393863,
+          0.77050515705579
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.13262666624440397,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 1,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7249947172459982,
+      "Forgetting": 0.22155091833538448,
+      "BWT": -0.22155091833538448,
+      "LearningAcc": 0.8726953294695878,
+      "R": [
+        [
+          0.9206583145536634,
+          0.0,
+          0.0
+        ],
+        [
+          0.6519280138466185,
+          0.921932854953108,
+          0.0
+        ],
+        [
+          0.5439105468175236,
+          0.8555787860184788,
+          0.775494818901992
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12054444442684245,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 2,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7389192832246586,
+      "Forgetting": 0.20055884333980367,
+      "BWT": -0.20055884333980367,
+      "LearningAcc": 0.8726251787845278,
+      "R": [
+        [
+          0.9243881118881118,
+          0.0,
+          0.0
+        ],
+        [
+          0.694402738734134,
+          0.9214674574033105,
+          0.0
+        ],
+        [
+          0.5788351667712133,
+          0.8659027158406016,
+          0.7720199670621611
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.11992666687648226,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 3,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7114628722440006,
+      "Forgetting": 0.2239584478133853,
+      "BWT": -0.2239584478133853,
+      "LearningAcc": 0.8607685041195908,
+      "R": [
+        [
+          0.909965034965035,
+          0.0,
+          0.0
+        ],
+        [
+          0.65875064857623,
+          0.9196970355097895,
+          0.0
+        ],
+        [
+          0.5298664513780792,
+          0.8518787234699747,
+          0.7526434418839482
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12718666661789435,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 4,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.736468108245614,
+      "Forgetting": 0.19218143766448353,
+      "BWT": -0.19218143766448353,
+      "LearningAcc": 0.864589066688603,
+      "R": [
+        [
+          0.912878787878788,
+          0.0,
+          0.0
+        ],
+        [
+          0.6599309121111446,
+          0.925041795528168,
+          0.0
+        ],
+        [
+          0.5876758900014714,
+          0.8658818180765175,
+          0.7558466166588529
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.128617778035631,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 5,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7947079946787862,
+      "Forgetting": 0.12360419779263221,
+      "BWT": -0.12360419779263221,
+      "LearningAcc": 0.8771107932072076,
+      "R": [
+        [
+          0.8992422306375795,
+          0.0,
+          0.0
+        ],
+        [
+          0.7100808590634172,
+          0.9100326159560462,
+          0.0
+        ],
+        [
+          0.7291649726242749,
+          0.8329014783840863,
+          0.8220575330279972
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.11909777773932244,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 6,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.77207193423034,
+      "Forgetting": 0.15587030521982498,
+      "BWT": -0.15587030521982498,
+      "LearningAcc": 0.8759854710435567,
+      "R": [
+        [
+          0.910168804064153,
+          0.0,
+          0.0
+        ],
+        [
+          0.6581098165400491,
+          0.8986100332433716,
+          0.0
+        ],
+        [
+          0.6758147375879934,
+          0.8212234892798813,
+          0.8191775758231454
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.11803555502814965,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 7,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7644406116613903,
+      "Forgetting": 0.1536925650252437,
+      "BWT": -0.1536925650252437,
+      "LearningAcc": 0.8669023216782193,
+      "R": [
+        [
+          0.9120046620046619,
+          0.0,
+          0.0
+        ],
+        [
+          0.6868160908858584,
+          0.8992678060533051,
+          0.0
+        ],
+        [
+          0.6763551371109511,
+          0.8275322008965286,
+          0.7894344969766912
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.12233555583710161,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 8,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.7607048344236181,
+      "Forgetting": 0.16936150444428394,
+      "BWT": -0.16936150444428394,
+      "LearningAcc": 0.8736125040531406,
+      "R": [
+        [
+          0.8975087412587412,
+          0.0,
+          0.0
+        ],
+        [
+          0.7273901002098677,
+          0.903169220730582,
+          0.0
+        ],
+        [
+          0.6460639651046628,
+          0.8158909879960926,
+          0.8201595501700987
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.10314666683876163,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 9,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    },
+    {
+      "FAA": 0.704490875051862,
+      "Forgetting": 0.21572604423354536,
+      "BWT": -0.21572604423354536,
+      "LearningAcc": 0.8483082378742256,
+      "R": [
+        [
+          0.9086390837844327,
+          0.0,
+          0.0
+        ],
+        [
+          0.6535768011058709,
+          0.9134214803918163,
+          0.0
+        ],
+        [
+          0.5562477735442851,
+          0.8343607021648731,
+          0.722864149446428
+        ]
+      ],
+      "comm": {
+        "n_rounds": 45,
+        "bytes_per_round_total": 1105920.0,
+        "bytes_per_round_uploaded": 552960.0,
+        "kb_per_round_total": 1080.0,
+        "mb_total": 47.4609375,
+        "encrypt_ms_per_round": 0.0,
+        "aggregate_ms_per_round": 0.10696888914228314,
+        "decrypt_ms_per_round": 0.0,
+        "ciphertexts_per_client_per_round": 0
+      },
+      "backend": "plaintext",
+      "server_has_secret_key": null,
+      "config": {
+        "seed": 10,
+        "n_tasks": 3,
+        "n_clients": 3,
+        "crypto_mode": "plaintext",
+        "defense_mode": "dp",
+        "protocol": "cil",
+        "pool_floats": 23040,
+        "aggregation": "uniform",
+        "rounds_per_task": 15
+      }
+    }
+  ],
+  "summary": {
+    "plain FL - server (client updates)": {
+      "weak": {
+        "task_id_acc": 0.748888888888889,
+        "task_id_acc_chance": 0.42385185185185187,
+        "excess": 0.32503703703703707,
+        "excess_ci_lo": 0.2747882716049382,
+        "excess_ci_hi": 0.37375679012345664,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.608537037037037,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "strong": {
+        "task_id_acc": 0.7133333333333335,
+        "task_id_acc_chance": 0.42523456790123454,
+        "excess": 0.28809876543209867,
+        "excess_ci_lo": 0.24167407407407399,
+        "excess_ci_hi": 0.33504012345679,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.6305925925925926,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "FAA": 0.6331693663792648,
+      "Forgetting": 0.2717500680866055
+    },
+    "secure aggregation - server (sum visible)": {
+      "weak": {
+        "task_id_acc": 0.7022222222222222,
+        "task_id_acc_chance": 0.4265925925925926,
+        "excess": 0.27562962962962956,
+        "excess_ci_lo": 0.23458703703703696,
+        "excess_ci_hi": 0.31697407407407396,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.552,
+        "n_sequences": 10,
+        "n_perm": 30
+      },
+      "strong": {
+        "task_id_acc": 0.5555555555555556,
+        "task_id_acc_chance": 0.4332592592592592,
+        "excess": 0.12229629629629626,
+        "excess_ci_lo": 0.06533333333333328,
+        "excess_ci_hi": 0.1763814814814814,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.7593333333333333,
+        "n_sequences": 10,
+        "n_perm": 30
+      },
+      "FAA": 0.6331693663792648,
+      "Forgetting": 0.2717500680866055
+    },
+    "plain FL - participating clinic": {
+      "weak": {
+        "task_id_acc": 0.8288888888888889,
+        "task_id_acc_chance": 0.4294567901234569,
+        "excess": 0.39943209876543206,
+        "excess_ci_lo": 0.3632234567901234,
+        "excess_ci_hi": 0.43348271604938265,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.7215925925925926,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "strong": {
+        "task_id_acc": 0.7666666666666669,
+        "task_id_acc_chance": 0.42691358024691367,
+        "excess": 0.3397530864197531,
+        "excess_ci_lo": 0.29170370370370363,
+        "excess_ci_hi": 0.38526234567901224,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.6904074074074074,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "FAA": 0.6331693663792648,
+      "Forgetting": 0.2717500680866055
+    },
+    "CKKS - server (ciphertexts only)": {
+      "weak": {
+        "task_id_acc": 0.4274074074074074,
+        "task_id_acc_chance": 0.4259753086419753,
+        "excess": 0.0014320987654320605,
+        "excess_ci_lo": -0.011259876543209908,
+        "excess_ci_hi": 0.014198148148148097,
+        "p_value": 0.43778110944527737,
+        "change_point_auc": 0.5610185185185185,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "strong": {
+        "task_id_acc": 0.4392592592592593,
+        "task_id_acc_chance": 0.4290864197530864,
+        "excess": 0.01017283950617279,
+        "excess_ci_lo": -0.0032098765432099162,
+        "excess_ci_hi": 0.025039506172839444,
+        "p_value": 0.09045477261369315,
+        "change_point_auc": 0.4058148148148148,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "FAA": 0.6331693663792648,
+      "Forgetting": 0.2717500680866055
+    },
+    "CKKS - participating clinic": {
+      "weak": {
+        "task_id_acc": 0.8288888888888889,
+        "task_id_acc_chance": 0.4294567901234569,
+        "excess": 0.39943209876543206,
+        "excess_ci_lo": 0.3632234567901234,
+        "excess_ci_hi": 0.43348271604938265,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.7215925925925926,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "strong": {
+        "task_id_acc": 0.7666666666666669,
+        "task_id_acc_chance": 0.42691358024691367,
+        "excess": 0.3397530864197531,
+        "excess_ci_lo": 0.29170370370370363,
+        "excess_ci_hi": 0.38526234567901224,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.6904074074074074,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "FAA": 0.6331693663792648,
+      "Forgetting": 0.2717500680866055
+    },
+    "CKKS + clipping - participating clinic": {
+      "weak": {
+        "task_id_acc": 0.5822222222222223,
+        "task_id_acc_chance": 0.4188641975308643,
+        "excess": 0.16335802469135793,
+        "excess_ci_lo": 0.13923395061728389,
+        "excess_ci_hi": 0.19076604938271602,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.5313888888888889,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "strong": {
+        "task_id_acc": 0.6814814814814817,
+        "task_id_acc_chance": 0.4229876543209878,
+        "excess": 0.2584938271604938,
+        "excess_ci_lo": 0.19662716049382714,
+        "excess_ci_hi": 0.32196049382716035,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.8676296296296296,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "FAA": 0.7474260592204429,
+      "Forgetting": 0.18081464327596314
+    },
+    "CKKS + noise sigma=0.1 (hybrid) - server (ciphertexts only)": {
+      "weak": {
+        "task_id_acc": 0.42962962962962964,
+        "task_id_acc_chance": 0.428716049382716,
+        "excess": 0.000913580246913535,
+        "excess_ci_lo": -0.012271604938271648,
+        "excess_ci_hi": 0.014222839506172794,
+        "p_value": 0.4607696151924038,
+        "change_point_auc": 0.5341666666666667,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "strong": {
+        "task_id_acc": 0.4274074074074074,
+        "task_id_acc_chance": 0.4292592592592593,
+        "excess": -0.001851851851851897,
+        "excess_ci_lo": -0.014964197530864242,
+        "excess_ci_hi": 0.012102469135802388,
+        "p_value": 0.6136931534232883,
+        "change_point_auc": 0.46446296296296297,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "FAA": 0.7459072658631343,
+      "Forgetting": 0.17841043171775245
+    },
+    "CKKS + noise sigma=0.1 (hybrid) - participating clinic": {
+      "weak": {
+        "task_id_acc": 0.42888888888888893,
+        "task_id_acc_chance": 0.4279506172839506,
+        "excess": 0.0009382716049382197,
+        "excess_ci_lo": -0.012843209876543268,
+        "excess_ci_hi": 0.015654320987654277,
+        "p_value": 0.46526736631684157,
+        "change_point_auc": 0.5250370370370371,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "strong": {
+        "task_id_acc": 0.4266666666666667,
+        "task_id_acc_chance": 0.42977777777777787,
+        "excess": -0.0031111111111111387,
+        "excess_ci_lo": -0.0159061728395062,
+        "excess_ci_hi": 0.01007407407407405,
+        "p_value": 0.6806596701649176,
+        "change_point_auc": 0.4753703703703704,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "FAA": 0.7459072658631343,
+      "Forgetting": 0.17841043171775245
+    },
+    "DP noise sigma=0, no encryption - server": {
+      "weak": {
+        "task_id_acc": 0.5503703703703703,
+        "task_id_acc_chance": 0.40995061728395066,
+        "excess": 0.14041975308641963,
+        "excess_ci_lo": 0.10490740740740734,
+        "excess_ci_hi": 0.17767962962962958,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.4514074074074074,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "strong": {
+        "task_id_acc": 0.6111111111111112,
+        "task_id_acc_chance": 0.41654320987654325,
+        "excess": 0.19456790123456782,
+        "excess_ci_lo": 0.1364858024691357,
+        "excess_ci_hi": 0.25741975308641957,
+        "p_value": 0.0004997501249375312,
+        "change_point_auc": 0.6429814814814815,
+        "n_sequences": 30,
+        "n_perm": 30
+      },
+      "FAA": 0.7474260592204429,
+      "Forgetting": 0.18081464327596314
+    }
+  },
+  "args": {
+    "scenario": "temporal",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "tasks": 3,
+    "clients": 3,
+    "protocol": "cil",
+    "rounds": 15,
+    "batches": 10,
+    "batch": 64,
+    "lr": 0.01,
+    "crypto": "plaintext",
+    "defense": "none",
+    "dpsgd_z": 0.0,
+    "dpsgd_clip": 1.0,
+    "dpsgd_delta": 1e-05,
+    "dpsgd_clip_mode": "global",
+    "dpsgd_clip_head": 1.0,
+    "dpsgd_clip_prompt": 0.03,
+    "dpsgd_clip_key": 1.0,
+    "dpsgd_eps": [
+      8.0,
+      4.0,
+      2.0,
+      1.0
+    ],
+    "control": false,
+    "smooth": 0,
+    "n_perm": 30,
+    "insider_sigmas": [
+      0.1
+    ],
+    "agg": "uniform",
+    "sigma": 0.0,
+    "sigmas": [
+      0.0
+    ],
+    "C": 0.3,
+    "max_train": 2000,
+    "max_test": 500,
+    "features": "data/features_primary_v2.npz",
+    "features_external": "data/features_external_v2.npz",
+    "amplify": [
+      1,
+      10,
+      100,
+      1000,
+      10000,
+      100000,
+      1000000
+    ],
+    "targets": 400,
+    "attack_batch": 8,
+    "warmup": 10,
+    "out": "results/temporal_lr01",
+    "verbose": false
+  }
+}

@@ -1,0 +1,929 @@
+{
+ "seeds": "71-73",
+ "n_boot": 5000,
+ "settings": [
+  "histosites_n1000",
+  "histosites_n150_noniid",
+  "histositesrev_n1000",
+  "histositesrev_n150_noniid"
+ ],
+ "primary": {
+  "V1 hybrid over prompts vs prompts alone": {
+   "pooled": {
+    "diff_pp": 4.723958333333334,
+    "ci95_pp": [
+     3.5254497550767394,
+     5.943052561549397
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4,
+    "p_holm": 0.0
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 3.187500000000002,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.7500221681141233,
+      5.025406525525561
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 6.145833333333329,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.549781850002398,
+      9.447800982148205
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": 4.666666666666671,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      3.497722693093313,
+      5.926247571042613
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 4.895833333333332,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.6235853332527443,
+      7.707441997080224
+     ]
+    }
+   }
+  },
+  "V2 hybrid over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": 1.838541666666671,
+    "ci95_pp": [
+     1.2413831784126506,
+     2.497777302285876
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4,
+    "p_holm": 0.0
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 0.8124999999999974,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.18274515851165937,
+      1.4860536141566412
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 1.1666666666666679,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.4252524198351858,
+      1.9175936839166563
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": 3.14583333333334,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.1388812365546026,
+      4.240415762359899
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 2.229166666666678,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.59486902214847,
+      4.324523487512548
+     ]
+    }
+   }
+  },
+  "V3 hybrid over prompts vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": -0.24479166666666513,
+    "ci95_pp": [
+     -0.9392389700427807,
+     0.380614064688484
+    ],
+    "p": 0.4748,
+    "settings_won": 2,
+    "settings": 4,
+    "p_holm": 0.4748
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 0.22916666666668029,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.44017772768504737,
+      0.9114170223991573
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 0.2083333333333215,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      -0.848466742271158,
+      1.4162581738183346
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": -0.1458333333333302,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.9633167993040485,
+      0.5609269463229886
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": -1.2708333333333321,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -3.550017361283131,
+      0.5591447540548385
+     ]
+    }
+   }
+  }
+ },
+ "secondary": {
+  "hybrid over LoRA vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": 0.15625000000000414,
+    "ci95_pp": [
+     -0.5479541594689191,
+     0.8393590929016198
+    ],
+    "p": 0.6636,
+    "settings_won": 2,
+    "settings": 4
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 1.2291666666666776,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      0.5682065309154141,
+      1.9426140397423255
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 0.5208333333333259,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      -0.9161784698739966,
+      2.1048109677551876
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": -0.8333333333333229,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -1.6355988459150164,
+      -0.02112810525643175
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": -0.2916666666666642,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -2.365388785497371,
+      1.5577563238369008
+     ]
+    }
+   }
+  },
+  "hybrid over prompts vs LoRA": {
+   "pooled": {
+    "diff_pp": 1.4375000000000016,
+    "ci95_pp": [
+     0.72137091539016,
+     2.215460991080944
+    ],
+    "p": 0.0,
+    "settings_won": 3,
+    "settings": 4
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": -0.18749999999999972,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.2768764565353339,
+      0.9369914725689698
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 0.8541666666666633,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.3203582411912333,
+      2.0666565631729927
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": 3.833333333333333,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.704822953161933,
+      4.982188770600611
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 1.2500000000000102,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6541457227086848,
+      3.4622014449176555
+     ]
+    }
+   }
+  },
+  "hybrid over LoRA vs hybrid over prompts": {
+   "pooled": {
+    "diff_pp": 0.40104166666666924,
+    "ci95_pp": [
+     0.010496966540772144,
+     0.8016435013524534
+    ],
+    "p": 0.042,
+    "settings_won": 3,
+    "settings": 4
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 0.9999999999999972,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      0.23971049755646445,
+      1.8061412962443049
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 0.31250000000000444,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.5430937801899112,
+      1.1294709980125166
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": -0.6874999999999927,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.2879313161609036,
+      -0.0995155356363909
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 0.979166666666668,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      0.13470256819605447,
+      1.8652330324379245
+     ]
+    }
+   }
+  },
+  "hybrid over prompts vs LDA": {
+   "pooled": {
+    "diff_pp": -0.04166666666666485,
+    "ci95_pp": [
+     -0.6895231852190672,
+     0.5272750886916431
+    ],
+    "p": 0.9192,
+    "settings_won": 2,
+    "settings": 4
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 0.22916666666668029,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.42584056802091363,
+      0.9030210252288386
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 1.0208333333333228,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      0.33254558400100237,
+      1.8615055594191008
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": -0.1458333333333302,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.9435777650511898,
+      0.5634139352419939
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": -1.2708333333333321,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -3.517672595533868,
+      0.562660375416764
+     ]
+    }
+   }
+  },
+  "fixed mixture over prompts vs prompts": {
+   "pooled": {
+    "diff_pp": 4.291666666666669,
+    "ci95_pp": [
+     3.374194280492535,
+     5.289145482758266
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 3.291666666666667,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.9433810355808052,
+      4.866565198693059
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 5.000000000000012,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.1056036512206977,
+      8.289100952951626
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": 4.83333333333333,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      3.8287036343645235,
+      5.874678441738299
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 4.041666666666666,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.8037883607728356,
+      5.309189555694246
+     ]
+    }
+   }
+  },
+  "fixed mixture over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": 1.1250000000000002,
+    "ci95_pp": [
+     0.7226246194217906,
+     1.5192297808442066
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 0.4166666666666689,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.12163122497937774,
+      0.9542043488887932
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 0.5625000000000029,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.05421480894183206,
+      1.21633741865836
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": 2.541666666666657,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.4898006313050982,
+      3.579130865281933
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 0.9791666666666717,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.19448579240468586,
+      1.8718119670686044
+     ]
+    }
+   }
+  },
+  "method 2 (LDA) vs prompts alone": {
+   "pooled": {
+    "diff_pp": 4.765624999999998,
+    "ci95_pp": [
+     3.4158580827911074,
+     6.092245512596415
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 2.9583333333333224,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.2427934960850382,
+      4.980181240255805
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 5.125000000000005,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.152500726299091,
+      8.763513024568192
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": 4.812500000000001,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      3.5928557048645233,
+      6.10499674094747
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 6.166666666666664,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      3.5309759052350316,
+      8.62483390090621
+     ]
+    }
+   }
+  },
+  "method 2 (LDA) vs LoRA": {
+   "pooled": {
+    "diff_pp": 1.4791666666666667,
+    "ci95_pp": [
+     0.7139575703958121,
+     2.2648534041940493
+    ],
+    "p": 0.0004,
+    "settings_won": 2,
+    "settings": 4
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": -0.41666666666668,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.3729202488124908,
+      0.5938121464896761
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": -0.1666666666666594,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.8360024684622174,
+      1.3298232827708931
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": 3.9791666666666634,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.799373548959439,
+      5.197819098045345
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 2.520833333333343,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.6488687328671477,
+      4.379352887890382
+     ]
+    }
+   }
+  },
+  "hybrid over prompts vs prompts with a statistics (LDA) head": {
+   "pooled": {
+    "diff_pp": 3.25,
+    "ci95_pp": [
+     2.4638571154205477,
+     4.075004345216322
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 1.5000000000000089,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "ldap",
+     "ci95_pp": [
+      0.40810245343039353,
+      2.7877361991651703
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 3.7291666666666576,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "ldap",
+     "ci95_pp": [
+      1.3592671781308139,
+      5.797577900320883
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": 1.520833333333338,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "ldap",
+     "ci95_pp": [
+      0.46018903399693417,
+      2.828437663565923
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 6.2499999999999964,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "ldap",
+     "ci95_pp": [
+      4.919555859275913,
+      7.828119691013338
+     ]
+    }
+   }
+  },
+  "hybrid over LoRA vs LoRA with a statistics (LDA) head": {
+   "pooled": {
+    "diff_pp": 1.7916666666666665,
+    "ci95_pp": [
+     1.2140893985748338,
+     2.4323949885284435
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 1.0416666666666594,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "ldap",
+     "ci95_pp": [
+      0.3504662673982756,
+      1.8190360893925566
+     ]
+    },
+    "histosites_n150_noniid": {
+     "diff_pp": 1.4999999999999902,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "ldap",
+     "ci95_pp": [
+      0.6385474362304159,
+      2.411793034759701
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": 2.2916666666666767,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "ldap",
+     "ci95_pp": [
+      1.3742394927258033,
+      3.3011141513986777
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 2.333333333333339,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "ldap",
+     "ci95_pp": [
+      0.7438321810642682,
+      4.356944467275013
+     ]
+    }
+   }
+  }
+ },
+ "posthoc": {},
+ "bootstrap": "seeds resampled per setting; one Poisson(1) weight per test image shared by the sizes of a dataset (they use the same test images)",
+ "by_size_n1000": {
+  "V1 hybrid over prompts vs prompts alone": {
+   "pooled": {
+    "diff_pp": 3.9270833333333366,
+    "ci95_pp": [
+     2.968238247125289,
+     5.020778144772346
+    ],
+    "p": 0.0,
+    "settings_won": 2,
+    "settings": 2
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 3.187500000000002,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.7520111483391263,
+      4.950314312235306
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": 4.666666666666671,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      3.466726463014546,
+      5.949255136319536
+     ]
+    }
+   }
+  },
+  "V2 hybrid over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": 1.9791666666666687,
+    "ci95_pp": [
+     1.3485281421657638,
+     2.613073679688772
+    ],
+    "p": 0.0,
+    "settings_won": 2,
+    "settings": 2
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 0.8124999999999974,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.13964603098990033,
+      1.4859362355555477
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": 3.14583333333334,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.084271586809666,
+      4.202191360803783
+     ]
+    }
+   }
+  },
+  "V3 hybrid over prompts vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": 0.04166666666667503,
+    "ci95_pp": [
+     -0.4712336364107111,
+     0.519928151736744
+    ],
+    "p": 0.8596,
+    "settings_won": 1,
+    "settings": 2
+   },
+   "per_setting": {
+    "histosites_n1000": {
+     "diff_pp": 0.22916666666668029,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.417731470363048,
+      0.8944634984919678
+     ]
+    },
+    "histositesrev_n1000": {
+     "diff_pp": -0.1458333333333302,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.9629854614325415,
+      0.5526207257523025
+     ]
+    }
+   }
+  }
+ },
+ "by_size_n150_noniid": {
+  "V1 hybrid over prompts vs prompts alone": {
+   "pooled": {
+    "diff_pp": 5.52083333333333,
+    "ci95_pp": [
+     3.3734386412477306,
+     7.708961369651174
+    ],
+    "p": 0.0,
+    "settings_won": 2,
+    "settings": 2
+   },
+   "per_setting": {
+    "histosites_n150_noniid": {
+     "diff_pp": 6.145833333333329,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.4177498078190434,
+      9.368942616386427
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 4.895833333333332,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.628327230472308,
+      7.703476652958645
+     ]
+    }
+   }
+  },
+  "V2 hybrid over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": 1.697916666666673,
+    "ci95_pp": [
+     0.7900030018700646,
+     2.8622085438452984
+    ],
+    "p": 0.0,
+    "settings_won": 2,
+    "settings": 2
+   },
+   "per_setting": {
+    "histosites_n150_noniid": {
+     "diff_pp": 1.1666666666666679,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.4315417158054406,
+      1.92374260394102
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": 2.229166666666678,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.6205755642428168,
+      4.472851714526217
+     ]
+    }
+   }
+  },
+  "V3 hybrid over prompts vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": -0.5312500000000053,
+    "ci95_pp": [
+     -1.784774726390744,
+     0.5668470121415193
+    ],
+    "p": 0.376,
+    "settings_won": 1,
+    "settings": 2
+   },
+   "per_setting": {
+    "histosites_n150_noniid": {
+     "diff_pp": 0.2083333333333215,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      -0.8058944908911566,
+      1.3942437798948941
+     ]
+    },
+    "histositesrev_n150_noniid": {
+     "diff_pp": -1.2708333333333321,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -3.513300387679025,
+      0.5095335132920221
+     ]
+    }
+   }
+  }
+ }
+}

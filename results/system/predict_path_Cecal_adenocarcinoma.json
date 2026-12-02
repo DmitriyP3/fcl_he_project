@@ -1,0 +1,29 @@
+{
+  "image": "D:/Projects/fcl_he_project/data/internet_samples/Cecal_adenocarcinoma/Cecal_adenocarcinoma.jpg",
+  "clinic": "almaty_pathmnist",
+  "size": [
+    2048,
+    1536
+  ],
+  "top3": [
+    {
+      "class": "cancer-associated stroma",
+      "index": 7,
+      "p": 0.23521544876810743
+    },
+    {
+      "class": "mucus",
+      "index": 4,
+      "p": 0.16311857810832003
+    },
+    {
+      "class": "lymphocytes",
+      "index": 3,
+      "p": 0.11127991396921316
+    }
+  ],
+  "expected": "colorectal adenocarcinoma epithelium",
+  "note": "cecal adenocarcinoma, H&E, low magnification",
+  "correct_top1": false,
+  "correct_top3": false
+}

@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "clinics": {
+    "almaty_pathmnist": {
+      "n": 64,
+      "cos_min": 0.9999958276748657,
+      "cos_mean": 0.9999996423721313,
+      "max_abs_diff": 0.0006904257461428642,
+      "labels_equal": true,
+      "prediction_agreement": 1.0,
+      "accuracy": 0.59375
+    },
+    "astana_pneumoniamnist": {
+      "n": 64,
+      "cos_min": 0.999957799911499,
+      "cos_mean": 0.9999980926513672,
+      "max_abs_diff": 0.002773068845272064,
+      "labels_equal": true,
+      "prediction_agreement": 1.0,
+      "accuracy": 0.5625
+    },
+    "karaganda_bloodmnist": {
+      "n": 64,
+      "cos_min": 0.9999929666519165,
+      "cos_mean": 0.9999983310699463,
+      "max_abs_diff": 0.0012201517820358276,
+      "labels_equal": true,
+      "prediction_agreement": 1.0,
+      "accuracy": 0.578125
+    }
+  },
+  "model_meta": {
+    "seed": 1,
+    "lr": 0.01,
+    "rounds": 15,
+    "dpsgd_z": 1.956172560157053,
+    "eps_per_patient": 3.999999999999997,
+    "backend": "ckks-tenseal",
+    "server_has_secret_key": false,
+    "FAA": 0.6218479220929187,
+    "Forgetting": 0.1529539347159496,
+    "R": [
+      [
+        0.8035687665048131,
+        0.0,
+        0.0
+      ],
+      [
+        0.6146121320539925,
+        0.7822163888663662,
+        0.0
+      ],
+      [
+        0.5428808110494158,
+        0.7369964748898644,
+        0.5856664803394761
+      ]
+    ],
+    "test_acc": {
+      "almaty_pathmnist": 0.61875,
+      "astana_pneumoniamnist": 0.6378205128205128,
+      "karaganda_bloodmnist": 0.58375
+    },
+    "pool_identical_across_clinics": true,
+    "features": "data/features_primary_v2.npz",
+    "trained": "2026-11-26 21:00:10",
+    "train_seconds": 17.25948691368103
+  }
+}

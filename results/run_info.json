@@ -1,0 +1,17 @@
+{
+  "started": "2026-11-25 15:48:57",
+  "quick": false,
+  "argv": [
+    "--skip-features",
+    "--skip-l2p",
+    "--skip-smoke",
+    "--jobs",
+    "2"
+  ],
+  "python": "3.12.16",
+  "numpy": "2.5.3",
+  "finished": "2026-11-25 19:53:58",
+  "failed": [],
+  "logs": "logs",
+  "figures": "figures"
+}

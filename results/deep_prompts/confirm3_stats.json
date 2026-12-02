@@ -1,0 +1,1523 @@
+{
+ "seeds": "41-50",
+ "n_boot": 5000,
+ "settings": [
+  "oct_n1000",
+  "oct_n150_noniid",
+  "oct_n400",
+  "pneumonia_n150_noniid",
+  "pneumonia_n400"
+ ],
+ "primary": {
+  "A1 hybrid over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": 0.08047365003308181,
+    "ci95_pp": [
+     -0.5369056663194898,
+     0.6547996596501141
+    ],
+    "p": 0.7916,
+    "settings_won": 3,
+    "settings": 5,
+    "p_holm": 0.7916
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 0.41272031514491436,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.39760332711925434,
+      1.2802102899475347
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -1.1117838291108517,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -3.2000250607005376,
+      0.6689311601112797
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 0.41232920002878704,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6996354851077204,
+      1.525701282247164
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -0.46474358974359364,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.4529971243313535,
+      0.42347152387511705
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 1.153846153846153,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.03653262935422349,
+      2.373007240038747
+     ]
+    }
+   }
+  },
+  "A2 hybrid over prompts vs prompts (method 1 head)": {
+   "pooled": {
+    "diff_pp": 2.5608735477895737,
+    "ci95_pp": [
+     1.6404484566561968,
+     3.544311255706873
+    ],
+    "p": 0.0,
+    "settings_won": 5,
+    "settings": 5,
+    "p_holm": 0.0
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 3.024931241962583,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.6893496545640516,
+      4.352512336699503
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 3.837308627373676,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.2323182693313401,
+      6.377340452810788
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 2.4004612029449404,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.1822514354726348,
+      3.7014143892367417
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 2.7403846153846176,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.31526533741727425,
+      6.128102084207798
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.801282051282054,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6080961309167344,
+      2.2265541417196855
+     ]
+    }
+   }
+  },
+  "A3 hybrid over LoRA vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": 1.6473184726437229,
+    "ci95_pp": [
+     0.5167956574721616,
+     2.8113690588096136
+    ],
+    "p": 0.0024,
+    "settings_won": 4,
+    "settings": 5,
+    "p_holm": 0.0048
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 3.037572082515899,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.24453215868612396,
+      5.877792414578868
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 3.7001523784492467,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.9936067751638179,
+      6.467605182555536
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 2.9251499535355263,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.7838623021701095,
+      5.085856161669289
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 0.6249999999999933,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.38872007820487325,
+      1.7333693981743277
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": -2.0512820512820515,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -3.516087868157325,
+      -0.6486802341115652
+     ]
+    }
+   }
+  }
+ },
+ "secondary": {
+  "hybrid over the whole network vs the whole network": {
+   "pooled": {
+    "diff_pp": 4.103228516889077,
+    "ci95_pp": [
+     2.8359061638520027,
+     5.505086961531011
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 10.099969023682801,
+     "seeds_won": 5,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      7.7253345476958915,
+      12.659062252321915
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -0.09962484238061008,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -2.7141396362732872,
+      2.9338073580349366
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 7.374772762117529,
+     "seeds_won": 5,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      4.704822943679373,
+      10.834867626745773
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 1.346153846153857,
+     "seeds_won": 3,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.3658583097298713,
+      3.9667292411739266
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 1.7948717948718063,
+     "seeds_won": 3,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5399358689457416,
+      4.349289371193799
+     ]
+    }
+   }
+  },
+  "hybrid over prompts vs LoRA": {
+   "pooled": {
+    "diff_pp": 0.14333613853128926,
+    "ci95_pp": [
+     -1.0137396997492867,
+     1.3531744877647496
+    ],
+    "p": 0.8212,
+    "settings_won": 3,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 0.5131430323624275,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.8913860855772555,
+      3.013202493800628
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -2.7867890700534104,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -6.189566636544502,
+      0.6119647815024306
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 1.4999421149628145,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.3034740363826924,
+      4.611267388638597
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -0.7532051282051277,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.9435440805342499,
+      0.3404597392736111
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 2.2435897435897423,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.131565672308858,
+      4.403322466137985
+     ]
+    }
+   }
+  },
+  "hybrid over LoRA vs hybrid over prompts": {
+   "pooled": {
+    "diff_pp": -0.06286248849820743,
+    "ci95_pp": [
+     -1.0106784407436287,
+     0.8797220345062732
+    ],
+    "p": 0.9136,
+    "settings_won": 2,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -0.10042271721751317,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.287645401166069,
+      1.9788457217326774
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 1.6750052409425584,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.080753160189311,
+      4.324371808849652
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -1.0876129149340275,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -3.706758582488253,
+      1.2574531592953335
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 0.2884615384615341,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.6322128497993698,
+      1.2353199695637918
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": -1.0897435897435892,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.5359012498449918,
+      0.2847703348489423
+     ]
+    }
+   }
+  },
+  "hybrid over prompts vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": 1.7101809611419299,
+    "ci95_pp": [
+     0.7319806648103682,
+     2.689816537166858
+    ],
+    "p": 0.0004,
+    "settings_won": 4,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 3.1379947997334123,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.6538501288104656,
+      5.597374003056603
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 2.025147137506688,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.14809539609806577,
+      3.9167643872648115
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 4.0127628684695535,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      1.675722508973665,
+      6.401163061883118
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 0.33653846153845923,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.8572134711863189,
+      1.5572269551037112
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": -0.9615384615384627,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -2.0744727333090562,
+      0.07572087375863376
+     ]
+    }
+   }
+  },
+  "hybrid over LoRA vs LDA": {
+   "pooled": {
+    "diff_pp": 3.0845564405588046,
+    "ci95_pp": [
+     2.0239917458844454,
+     4.191012154783694
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 4.988047522051066,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      2.071151253327373,
+      7.9397663222866965
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 6.362691998410511,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      4.160339827097432,
+      8.656703626538139
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 4.2002478105375785,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      1.9588368817175634,
+      6.44567540730662
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 1.0897435897435848,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      0.10983493878405723,
+      2.1339837046613166
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": -1.2179487179487158,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      -2.643443512186038,
+      0.22096799704560197
+     ]
+    }
+   }
+  },
+  "R1 hybrid over prompts, 3 rounds vs prompts alone, 15 rounds": {
+   "pooled": {
+    "diff_pp": 1.947108961301746,
+    "ci95_pp": [
+     0.32597306442606416,
+     3.595851084775539
+    ],
+    "p": 0.0192,
+    "settings_won": 5,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 1.0750033635900014,
+     "seeds_won": 3,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.8384434250441335,
+      3.6966898086831907
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 3.9504504081677343,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.6482205506730847,
+      9.77339316265862
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 2.27419359885356,
+     "seeds_won": 3,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.6562548316213461,
+      6.3074443739305
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 1.4423076923076916,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5482912488753713,
+      3.4780871216769476
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.9935897435897423,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.6289916692529112,
+      3.606626165355368
+     ]
+    }
+   }
+  },
+  "R2 hybrid over prompts, 3 rounds vs 5 rounds": {
+   "pooled": {
+    "diff_pp": -0.37870665812711923,
+    "ci95_pp": [
+     -1.6387059511938922,
+     0.6637729443715772
+    ],
+    "p": 0.5364,
+    "settings_won": 2,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -1.3004421165272717,
+     "seeds_won": 1,
+     "seeds": 5,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -3.3094129617258425,
+      0.68933710676542
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -1.0500345745762663,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -6.555510291155761,
+      2.5879666476040746
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 0.6492510927756312,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.3876993184774262,
+      2.9595938889123476
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -0.2564102564102577,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.6965722181328646,
+      1.120545279912287
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.06410256410256832,
+     "seeds_won": 3,
+     "seeds": 5,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.8009396736897567,
+      0.9655690241268133
+     ]
+    }
+   }
+  },
+  "R3 prompts alone, 3 rounds vs 15 rounds": {
+   "pooled": {
+    "diff_pp": -2.2488370041592995,
+    "ci95_pp": [
+     -3.854135991932676,
+     -0.6857570318292087
+    ],
+    "p": 0.004,
+    "settings_won": 0,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -5.4001733422194675,
+     "seeds_won": 0,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -9.637094623000783,
+      -1.5571412341987625
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -3.4244475107869543,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -8.312168667750917,
+      1.3211800854562372
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -1.4259744242003292,
+     "seeds_won": 1,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -5.05974595105532,
+      3.3813770351122576
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -0.8333333333333326,
+     "seeds_won": 1,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -2.275246042241371,
+      0.6214468194555353
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": -0.16025641025641413,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.4615031541450945,
+      1.1930897779746437
+     ]
+    }
+   }
+  },
+  "R4 hybrid over prompts, 3 rounds vs LoRA, 5 rounds": {
+   "pooled": {
+    "diff_pp": -0.00781809031365363,
+    "ci95_pp": [
+     -1.549038274156884,
+     1.6165436320323041
+    ],
+    "p": 0.9936,
+    "settings_won": 2,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -1.249753597476837,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -5.047223320433266,
+      2.4308949146874443
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -3.8743237619642086,
+     "seeds_won": 0,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -6.147773902939399,
+      -1.6803396888196611
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 4.123448446334312,
+     "seeds_won": 3,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.2405315154801173,
+      10.052597364861583
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -1.3782051282051255,
+     "seeds_won": 0,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -2.7979477728720146,
+      0.014094971929701206
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 2.3397435897435903,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6109700103933736,
+      5.192823301764641
+     ]
+    }
+   }
+  },
+  "R5 hybrid over LoRA, 3 rounds vs LoRA, 5 rounds": {
+   "pooled": {
+    "diff_pp": 0.7077711805683435,
+    "ci95_pp": [
+     -0.41718821201676476,
+     1.9210666933543636
+    ],
+    "p": 0.2348,
+    "settings_won": 2,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -0.2755640662204817,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -2.7576988379026544,
+      2.219862920004412
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -1.5741914086089093,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -4.443449404322642,
+      0.8554557392907568
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 3.273226762286494,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -0.0863489257590292,
+      7.564242698294652
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -0.7051282051282026,
+     "seeds_won": 1,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.8866984162271574,
+      0.3616404042135068
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 2.820512820512817,
+     "seeds_won": 5,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      0.9740830957308269,
+      5.246464125014429
+     ]
+    }
+   }
+  },
+  "R6 hybrid over prompts, 1 round vs prompts alone, 15 rounds": {
+   "pooled": {
+    "diff_pp": -0.16086456417621298,
+    "ci95_pp": [
+     -1.7502295712534632,
+     1.5459363381371276
+    ],
+    "p": 0.836,
+    "settings_won": 3,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -0.6249393771569967,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -3.9482165667044877,
+      2.286649933076952
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 2.0762580608825476,
+     "seeds_won": 3,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -3.051770105531585,
+      8.537218543951147
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -4.050513299478409,
+     "seeds_won": 0,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -6.302042686376201,
+      -1.8452232681761869
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 0.8333333333333304,
+     "seeds_won": 3,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.360818631293514,
+      3.068329194989271
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.9615384615384627,
+     "seeds_won": 3,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.8628217450131193,
+      3.684180415819289
+     ]
+    }
+   }
+  },
+  "R7 hybrid over prompts, 1 round vs prompts alone, 5 rounds": {
+   "pooled": {
+    "diff_pp": -0.023456015916096355,
+    "ci95_pp": [
+     -1.7203191336638481,
+     1.6621854060640415
+    ],
+    "p": 0.9916,
+    "settings_won": 4,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 0.5246887505905828,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -2.0193603159858653,
+      3.2127774032191074
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 1.5757558690734343,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -3.8309351732563535,
+      7.045004927777463
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -3.2754170069368165,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -7.126037747317851,
+      0.2150785279814202
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 0.19230769230769162,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -2.764724627932901,
+      3.4323480294937183
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.8653846153846256,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.9281146728863805,
+      3.361650345871641
+     ]
+    }
+   }
+  }
+ },
+ "posthoc": {},
+ "bootstrap": "seeds resampled per setting; one Poisson(1) weight per test image shared by the sizes of a dataset (they use the same test images)",
+ "by_size_n1000": {
+  "A1 hybrid over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": 0.41272031514491436,
+    "ci95_pp": [
+     -0.4090889267895371,
+     1.292323096863658
+    ],
+    "p": 0.332,
+    "settings_won": 1,
+    "settings": 1
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 0.41272031514491436,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.4090889267895371,
+      1.292323096863658
+     ]
+    }
+   }
+  },
+  "A2 hybrid over prompts vs prompts (method 1 head)": {
+   "pooled": {
+    "diff_pp": 3.024931241962583,
+    "ci95_pp": [
+     1.7232042434254264,
+     4.388868347576953
+    ],
+    "p": 0.0,
+    "settings_won": 1,
+    "settings": 1
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 3.024931241962583,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.7232042434254264,
+      4.388868347576953
+     ]
+    }
+   }
+  },
+  "A3 hybrid over LoRA vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": 3.037572082515899,
+    "ci95_pp": [
+     0.15151718755323865,
+     5.775410068333186
+    ],
+    "p": 0.038,
+    "settings_won": 1,
+    "settings": 1
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 3.037572082515899,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.15151718755323865,
+      5.775410068333186
+     ]
+    }
+   }
+  }
+ },
+ "by_size_n400": {
+  "A1 hybrid over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": 0.78308767693747,
+    "ci95_pp": [
+     -0.020715613768186116,
+     1.6108282048844709
+    ],
+    "p": 0.056,
+    "settings_won": 2,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n400": {
+     "diff_pp": 0.41232920002878704,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6490584656893078,
+      1.53228346878092
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 1.153846153846153,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.053658465129887985,
+      2.391971590399392
+     ]
+    }
+   }
+  },
+  "A2 hybrid over prompts vs prompts (method 1 head)": {
+   "pooled": {
+    "diff_pp": 1.600871627113497,
+    "ci95_pp": [
+     0.6242684069199892,
+     2.5691312759293967
+    ],
+    "p": 0.0024,
+    "settings_won": 2,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n400": {
+     "diff_pp": 2.4004612029449404,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.1140697736249865,
+      3.734152647043401
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.801282051282054,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6888096091294371,
+      2.178955427779013
+     ]
+    }
+   }
+  },
+  "A3 hybrid over LoRA vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": 0.4369339511267374,
+    "ci95_pp": [
+     -0.8497163836822921,
+     1.6868771034654197
+    ],
+    "p": 0.5048,
+    "settings_won": 1,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n400": {
+     "diff_pp": 2.9251499535355263,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.7929170384226044,
+      5.113349330810457
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": -2.0512820512820515,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -3.5537289964812686,
+      -0.6306617325449225
+     ]
+    }
+   }
+  }
+ },
+ "by_size_n150_noniid": {
+  "A1 hybrid over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": -0.7882637094272227,
+    "ci95_pp": [
+     -1.9373161983060456,
+     0.24390629517984744
+    ],
+    "p": 0.1524,
+    "settings_won": 0,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n150_noniid": {
+     "diff_pp": -1.1117838291108517,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -3.270727521696383,
+      0.7473810798103706
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -0.46474358974359364,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.454442787927359,
+      0.4287898483774073
+     ]
+    }
+   }
+  },
+  "A2 hybrid over prompts vs prompts (method 1 head)": {
+   "pooled": {
+    "diff_pp": 3.2888466213791467,
+    "ci95_pp": [
+     1.4782980419163947,
+     5.399767265321509
+    ],
+    "p": 0.0004,
+    "settings_won": 2,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n150_noniid": {
+     "diff_pp": 3.837308627373676,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.282066418176397,
+      6.352405979039312
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 2.7403846153846176,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.24089154016892494,
+      6.171137283087398
+     ]
+    }
+   }
+  },
+  "A3 hybrid over LoRA vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": 2.16257618922462,
+    "ci95_pp": [
+     0.763325241633548,
+     3.6695883411645904
+    ],
+    "p": 0.0028,
+    "settings_won": 2,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n150_noniid": {
+     "diff_pp": 3.7001523784492467,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      1.162284869271339,
+      6.469607838457649
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 0.6249999999999933,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.3835053757426198,
+      1.76491602875379
+     ]
+    }
+   }
+  }
+ },
+ "no_validation": {
+  "N1 fixed mixture over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": -0.2297647869794528,
+    "ci95_pp": [
+     -0.7200362895453932,
+     0.2452257440787153
+    ],
+    "p": 0.3448,
+    "settings_won": 3,
+    "settings": 5,
+    "p_holm": 0.6896
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 0.2624851767371006,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6165880530355743,
+      1.3201251753808363
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -2.249741081793122,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -4.0663149277053074,
+      -0.6026079850994382
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 0.5499704316972209,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.3573056541617801,
+      1.4681822386109904
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -0.048076923076924016,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6921206668346296,
+      0.5427155449392267
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.33653846153846034,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.247574245385141,
+      0.9474087729541422
+     ]
+    }
+   }
+  },
+  "N2 fixed mixture over prompts vs LoRA": {
+   "pooled": {
+    "diff_pp": 0.24422623831257878,
+    "ci95_pp": [
+     -0.9421658502116048,
+     1.4565586925106095
+    ],
+    "p": 0.6924,
+    "settings_won": 3,
+    "settings": 5,
+    "p_holm": 0.6924
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 0.9753941658140374,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.5637835676491314,
+      3.787278890507404
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -3.1615868635383717,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -6.432991966058808,
+      0.019908593330691927
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 2.125272607235943,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5536152876241351,
+      5.214271539145031
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -1.4903846153846145,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -2.9324801446225304,
+      -0.1439139087525154
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 2.7724358974358996,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.8001493061976955,
+      4.875794851068046
+     ]
+    }
+   }
+  },
+  "N3 fixed mixture over prompts vs prompts": {
+   "pooled": {
+    "diff_pp": 2.661763647570864,
+    "ci95_pp": [
+     1.7035777084289765,
+     3.70691632687675
+    ],
+    "p": 0.0,
+    "settings_won": 5,
+    "settings": 5,
+    "p_holm": 0.0
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 3.4871823754141924,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.6155072159094814,
+      5.339570386094331
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 3.462510833888714,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.7083453697452905,
+      5.962881532934487
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 3.0257916952180683,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.2749618456988938,
+      4.794668658956628
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 2.0032051282051313,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.06377233014849493,
+      5.541100151463299
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 1.3301282051282115,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.1731158943064435,
+      2.541612798394777
+     ]
+    }
+   }
+  },
+  "fixed mixture over the whole network vs the whole network": {
+   "pooled": {
+    "diff_pp": 4.199800254501616,
+    "ci95_pp": [
+     3.1956213341061814,
+     5.3165036278744395
+    ],
+    "p": 0.0,
+    "settings_won": 5,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 10.57500179912953,
+     "seeds_won": 5,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      8.370161660542767,
+      12.811602257892368
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 1.9003814154612517,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      0.34940143758713327,
+      3.4725699638987777
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 8.074900109199339,
+     "seeds_won": 5,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      4.401165787125444,
+      12.151945466192682
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 0.3525641025641102,
+     "seeds_won": 5,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -0.06024006385131103,
+      0.8584340494797951
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.09615384615385247,
+     "seeds_won": 3,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -0.317276276378792,
+      0.4893357269742595
+     ]
+    }
+   }
+  }
+ }
+}

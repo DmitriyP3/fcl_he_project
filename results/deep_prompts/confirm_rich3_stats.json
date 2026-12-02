@@ -1,0 +1,681 @@
+{
+ "seeds": "41-50",
+ "n_boot": 5000,
+ "settings": [
+  "oct_n1000",
+  "oct_n150_noniid",
+  "oct_n400",
+  "pneumonia_n150_noniid",
+  "pneumonia_n400"
+ ],
+ "primary": {
+  "M1 rich method 2 vs LoRA (non-inferiority, margin 1 pp)": {
+   "pooled": {
+    "diff_pp": -4.7543747730028025,
+    "ci95_pp": [
+     -6.178737916200312,
+     -3.3831288616020596
+    ],
+    "p": 0.0,
+    "settings_won": 1,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -6.950663174790912,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -10.345668972892701,
+      -3.6274509916524726
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -11.586347266418226,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -15.194183684777684,
+      -8.539247879148434
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -6.837427526368978,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -9.442586799816574,
+      -4.210449947614115
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -1.4583333333333348,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -3.1288094994525526,
+      0.1295732174722049
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 3.060897435897436,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.8882595775791476,
+      5.198736778961903
+     ]
+    }
+   },
+   "datasets": {
+    "oct": -8.458145989192705,
+    "pneumonia": 0.8012820512820507
+   }
+  },
+  "M2 rich method 2 vs method 2 on the current features": {
+   "pooled": {
+    "diff_pp": -1.783109428955082,
+    "ci95_pp": [
+     -2.7492206141436304,
+     -0.8488015085909559
+    ],
+    "p": 0.0,
+    "settings_won": 2,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -2.5003207143952313,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "cls12",
+     "ci95_pp": [
+      -4.6734492821463265,
+      -0.40424472503124487
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -4.0993244659714145,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "cls12",
+     "ci95_pp": [
+      -6.556120127392521,
+      -1.6720130407550424
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -3.037055810562609,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "cls12",
+     "ci95_pp": [
+      -4.811343152233373,
+      -1.3077910446101206
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 0.048076923076917355,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "cls12",
+     "ci95_pp": [
+      -1.135573936991139,
+      1.2611829826477903
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.6730769230769262,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "cls12",
+     "ci95_pp": [
+      -0.7225127638278322,
+      2.0747763947623064
+     ]
+    }
+   },
+   "datasets": {
+    "oct": -3.212233663643085,
+    "pneumonia": 0.3605769230769218
+   }
+  }
+ },
+ "secondary": {
+  "variant B (blocks 6, 9, 12) vs LoRA": {
+   "pooled": {
+    "diff_pp": -6.400668794814271,
+    "ci95_pp": [
+     -7.863312461176795,
+     -5.0192702670560845
+    ],
+    "p": 0.0,
+    "settings_won": 1,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -12.075945168789639,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -15.702437768483957,
+      -8.440100769944513
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -13.2241809267238,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -16.70049404007241,
+      -10.173435345116447
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -9.075012750352784,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -11.548287574826166,
+      -6.633396892435657
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -1.0576923076923062,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -2.414312232422278,
+      0.2949821890466265
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 3.429487179487175,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.206377089637601,
+      5.610785618303323
+     ]
+    }
+   },
+   "datasets": {
+    "oct": -11.458379615288742,
+    "pneumonia": 1.1858974358974343
+   }
+  },
+  "rich method 2 vs prompts (method 1 head)": {
+   "pooled": {
+    "diff_pp": -2.336837363744518,
+    "ci95_pp": [
+     -3.852250437394279,
+     -0.8504377060899567
+    ],
+    "p": 0.0032,
+    "settings_won": 2,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -4.438874965190757,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -7.553115950740284,
+      -1.3950366062727153
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -4.962249568991141,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -8.826110980822609,
+      -1.2937767980402444
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -5.936908438386852,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -8.828744273259321,
+      -3.0861700373344108
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 2.0352564102564106,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.9421471332670319,
+      5.53774897544662
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 1.6185897435897478,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5257644828197041,
+      3.8080449409072563
+     ]
+    }
+   },
+   "datasets": {
+    "oct": -5.112677657522917,
+    "pneumonia": 1.8269230769230793
+   }
+  },
+  "rich method 2 vs the hybrid over prompts": {
+   "pooled": {
+    "diff_pp": -4.897710911534093,
+    "ci95_pp": [
+     -5.995322847017911,
+     -3.8472055455500342
+    ],
+    "p": 0.0,
+    "settings_won": 1,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -7.46380620715334,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -10.094496632090518,
+      -4.755946120183486
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -8.799558196364817,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -11.309401785390301,
+      -6.3808171746143865
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -8.337369641331792,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -10.636086190025706,
+      -6.139003396655866
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -0.7051282051282071,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.203008198735298,
+      0.6596230196869277
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.817307692307694,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.5852899569771108,
+      2.2304520106652026
+     ]
+    }
+   },
+   "datasets": {
+    "oct": -8.20024468161665,
+    "pneumonia": 0.056089743589743446
+   }
+  },
+  "rich method 2 vs the hybrid over LoRA": {
+   "pooled": {
+    "diff_pp": -4.8348484230358855,
+    "ci95_pp": [
+     -5.960908456252744,
+     -3.721796969195787
+    ],
+    "p": 0.0,
+    "settings_won": 1,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -7.363383489935826,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -10.284933226929036,
+      -4.392690265900415
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -10.474563437307376,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -13.147263608929538,
+      -7.826229025815855
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -7.249756726397765,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -9.384300741496007,
+      -5.103551812941624
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -0.9935897435897411,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.382957724817017,
+      0.2998737798861443
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 1.9070512820512828,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      0.37359601645087426,
+      3.4065823788889644
+     ]
+    }
+   },
+   "datasets": {
+    "oct": -8.362567884546989,
+    "pneumonia": 0.4567307692307709
+   }
+  },
+  "rich method 2 vs the whole network": {
+   "pooled": {
+    "diff_pp": -0.09355816555698143,
+    "ci95_pp": [
+     -2.0491341815137885,
+     1.9046712392953153
+    ],
+    "p": 0.9328,
+    "settings_won": 4,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": 4.37507626744764,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.1355131845881579,
+      10.098075431295001
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -12.798413011304794,
+     "seeds_won": 0,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -17.20966358882828,
+      -7.2126910960208415
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 3.500417710944033,
+     "seeds_won": 5,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      0.5023993919544674,
+      6.432432968141262
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 1.2820512820512842,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.1239830079980204,
+      3.7022638257383806
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 3.17307692307693,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      0.6414517866567768,
+      5.639895086000686
+     ]
+    }
+   },
+   "datasets": {
+    "oct": -1.6409730109710399,
+    "pneumonia": 2.227564102564107
+   }
+  }
+ },
+ "by_size_n1000": {
+  "M1 rich method 2 vs LoRA (non-inferiority, margin 1 pp)": {
+   "pooled": {
+    "diff_pp": -6.950663174790912,
+    "ci95_pp": [
+     -10.259181830070194,
+     -3.368509307538867
+    ],
+    "p": 0.0,
+    "settings_won": 0,
+    "settings": 1
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -6.950663174790912,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -10.259181830070194,
+      -3.368509307538867
+     ]
+    }
+   }
+  },
+  "M2 rich method 2 vs method 2 on the current features": {
+   "pooled": {
+    "diff_pp": -2.5003207143952313,
+    "ci95_pp": [
+     -4.7013055521591305,
+     -0.3676378969210586
+    ],
+    "p": 0.024,
+    "settings_won": 0,
+    "settings": 1
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -2.5003207143952313,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "cls12",
+     "ci95_pp": [
+      -4.7013055521591305,
+      -0.3676378969210586
+     ]
+    }
+   }
+  }
+ },
+ "by_size_n400": {
+  "M1 rich method 2 vs LoRA (non-inferiority, margin 1 pp)": {
+   "pooled": {
+    "diff_pp": -1.8882650452357708,
+    "ci95_pp": [
+     -3.5964104128980177,
+     -0.20520230858941862
+    ],
+    "p": 0.0292,
+    "settings_won": 1,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n400": {
+     "diff_pp": -6.837427526368978,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -9.477776477687556,
+      -4.199364843920551
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 3.060897435897436,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.8555139722053527,
+      5.230694881293873
+     ]
+    }
+   }
+  },
+  "M2 rich method 2 vs method 2 on the current features": {
+   "pooled": {
+    "diff_pp": -1.1819894437428413,
+    "ci95_pp": [
+     -2.2912194192843054,
+     -0.0465961319538959
+    ],
+    "p": 0.0432,
+    "settings_won": 1,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n400": {
+     "diff_pp": -3.037055810562609,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "cls12",
+     "ci95_pp": [
+      -4.827697160174715,
+      -1.236090389818719
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.6730769230769262,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "cls12",
+     "ci95_pp": [
+      -0.6398671232031716,
+      2.056209768002243
+     ]
+    }
+   }
+  }
+ },
+ "by_size_n150_noniid": {
+  "M1 rich method 2 vs LoRA (non-inferiority, margin 1 pp)": {
+   "pooled": {
+    "diff_pp": -6.52234029987578,
+    "ci95_pp": [
+     -8.51321726414402,
+     -4.732175390434593
+    ],
+    "p": 0.0,
+    "settings_won": 0,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n150_noniid": {
+     "diff_pp": -11.586347266418226,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -15.25369078403351,
+      -8.392438901265125
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -1.4583333333333348,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -3.115185113027107,
+      0.1160603348314295
+     ]
+    }
+   }
+  },
+  "M2 rich method 2 vs method 2 on the current features": {
+   "pooled": {
+    "diff_pp": -2.0256237714472483,
+    "ci95_pp": [
+     -3.416113407936957,
+     -0.6763319953111131
+    ],
+    "p": 0.0036,
+    "settings_won": 1,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n150_noniid": {
+     "diff_pp": -4.0993244659714145,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "cls12",
+     "ci95_pp": [
+      -6.609326909016573,
+      -1.6998831435744444
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 0.048076923076917355,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "cls12",
+     "ci95_pp": [
+      -1.11557935618074,
+      1.2414279273118731
+     ]
+    }
+   }
+  }
+ }
+}

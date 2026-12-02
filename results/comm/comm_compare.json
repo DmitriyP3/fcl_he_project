@@ -1,0 +1,86 @@
+{
+  "measured": {
+    "slots": 4096,
+    "fresh_ct_bytes": 331281.68333333335,
+    "aggregated_ct_bytes": 235069.75,
+    "encrypt_ms_per_ct": 8.110135000000202,
+    "aggregate_3_ms_per_ct": 6.36733999945136,
+    "decrypt_ms_per_ct": 2.0402850004757056
+  },
+  "rows": [
+    {
+      "approach": "pool (prompt pool)",
+      "ciphertexts": 6,
+      "upload_bytes": 1987690.1,
+      "encrypt_s": 0.04866081000000121,
+      "note": "independent of the number of images and tasks"
+    },
+    {
+      "approach": "full_model (whole ViT-Small)",
+      "ciphertexts": 5290,
+      "upload_bytes": 1752480104.8333335,
+      "encrypt_s": 42.90261415000107,
+      "note": "independent of the number of images"
+    },
+    {
+      "approach": "cls, 1 image per ciphertext, N=500",
+      "ciphertexts": 500,
+      "upload_bytes": 165640841.6666667,
+      "encrypt_s": 4.055067500000101,
+      "note": "grows with the number of images"
+    },
+    {
+      "approach": "cls, 1 image per ciphertext, N=1000",
+      "ciphertexts": 1000,
+      "upload_bytes": 331281683.3333334,
+      "encrypt_s": 8.110135000000202,
+      "note": "grows with the number of images"
+    },
+    {
+      "approach": "cls, 1 image per ciphertext, N=3000",
+      "ciphertexts": 3000,
+      "upload_bytes": 993845050.0,
+      "encrypt_s": 24.330405000000606,
+      "note": "grows with the number of images"
+    },
+    {
+      "approach": "cls, 1 image per ciphertext, N=10000",
+      "ciphertexts": 10000,
+      "upload_bytes": 3312816833.3333335,
+      "encrypt_s": 81.10135000000203,
+      "note": "grows with the number of images"
+    },
+    {
+      "approach": "cls, 10 images per ciphertext, N=500",
+      "ciphertexts": 50,
+      "upload_bytes": 16564084.166666668,
+      "encrypt_s": 0.40550675000001013,
+      "note": "grows with the number of images"
+    },
+    {
+      "approach": "cls, 10 images per ciphertext, N=1000",
+      "ciphertexts": 100,
+      "upload_bytes": 33128168.333333336,
+      "encrypt_s": 0.8110135000000203,
+      "note": "grows with the number of images"
+    },
+    {
+      "approach": "cls, 10 images per ciphertext, N=3000",
+      "ciphertexts": 300,
+      "upload_bytes": 99384505.0,
+      "encrypt_s": 2.4330405000000606,
+      "note": "grows with the number of images"
+    },
+    {
+      "approach": "cls, 10 images per ciphertext, N=10000",
+      "ciphertexts": 1000,
+      "upload_bytes": 331281683.3333334,
+      "encrypt_s": 8.110135000000202,
+      "note": "grows with the number of images"
+    }
+  ],
+  "pool_floats": 23040,
+  "backbone": "ViT-Small",
+  "backbone_params": 21665664,
+  "vit_tiny_params": 5524416
+}

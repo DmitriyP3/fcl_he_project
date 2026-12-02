@@ -1,0 +1,1010 @@
+{
+ "bloodmnist|cls12|n150|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9999711111111111,
+  "tpr1_best": 0.9993333333333332
+ },
+ "bloodmnist|cls12|n150|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5556777777777778,
+  "tpr1_best": 0.022
+ },
+ "bloodmnist|cls12|n500|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9032955555555555,
+  "tpr1_best": 0.21400000000000002
+ },
+ "bloodmnist|cls12|n500|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5494866666666667,
+  "tpr1_best": 0.026000000000000002
+ },
+ "bloodmnist|richB|n150|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9999399999999999,
+  "tpr1_best": 0.998
+ },
+ "bloodmnist|richB|n150|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5417533333333334,
+  "tpr1_best": 0.026000000000000002
+ },
+ "bloodmnist|richB|n500|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9577844444444444,
+  "tpr1_best": 0.5466666666666666
+ },
+ "bloodmnist|richB|n500|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5504688888888889,
+  "tpr1_best": 0.020666666666666667
+ },
+ "bloodmnist|rich|n150|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 1.0,
+  "tpr1_best": 1.0
+ },
+ "bloodmnist|rich|n150|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5451311111111111,
+  "tpr1_best": 0.026000000000000002
+ },
+ "bloodmnist|rich|n500|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9928133333333333,
+  "tpr1_best": 0.89
+ },
+ "bloodmnist|rich|n500|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5540288888888889,
+  "tpr1_best": 0.028666666666666667
+ },
+ "pathmnist|cls12|n150|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9999711111111111,
+  "tpr1_best": 1.0
+ },
+ "pathmnist|cls12|n150|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5574444444444444,
+  "tpr1_best": 0.024666666666666663
+ },
+ "pathmnist|cls12|n500|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.8812933333333334,
+  "tpr1_best": 0.12666666666666665
+ },
+ "pathmnist|cls12|n500|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.55338,
+  "tpr1_best": 0.026666666666666665
+ },
+ "pathmnist|richB|n150|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9999755555555556,
+  "tpr1_best": 0.9993333333333332
+ },
+ "pathmnist|richB|n150|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5434955555555556,
+  "tpr1_best": 0.028666666666666667
+ },
+ "pathmnist|richB|n500|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9595177777777778,
+  "tpr1_best": 0.34933333333333333
+ },
+ "pathmnist|richB|n500|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5411377777777778,
+  "tpr1_best": 0.027999999999999997
+ },
+ "pathmnist|rich|n150|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 1.0,
+  "tpr1_best": 1.0
+ },
+ "pathmnist|rich|n150|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5424111111111112,
+  "tpr1_best": 0.026000000000000002
+ },
+ "pathmnist|rich|n500|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9922777777777778,
+  "tpr1_best": 0.8073333333333335
+ },
+ "pathmnist|rich|n500|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5465022222222221,
+  "tpr1_best": 0.030666666666666665
+ },
+ "organamnist|cls12|n150|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 1.0,
+  "tpr1_best": 1.0
+ },
+ "organamnist|cls12|n150|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5681666666666667,
+  "tpr1_best": 0.030000000000000006
+ },
+ "organamnist|cls12|n500|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9311688888888888,
+  "tpr1_best": 0.2626666666666667
+ },
+ "organamnist|cls12|n500|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5433355555555556,
+  "tpr1_best": 0.017333333333333333
+ },
+ "organamnist|richB|n150|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 1.0,
+  "tpr1_best": 1.0
+ },
+ "organamnist|richB|n150|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5520422222222223,
+  "tpr1_best": 0.032
+ },
+ "organamnist|richB|n500|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9837622222222222,
+  "tpr1_best": 0.6799999999999999
+ },
+ "organamnist|richB|n500|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5380533333333333,
+  "tpr1_best": 0.029333333333333333
+ },
+ "organamnist|rich|n150|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 1.0,
+  "tpr1_best": 1.0
+ },
+ "organamnist|rich|n150|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5604555555555556,
+  "tpr1_best": 0.03933333333333334
+ },
+ "organamnist|rich|n500|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9997555555555555,
+  "tpr1_best": 0.998
+ },
+ "organamnist|rich|n500|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5380800000000001,
+  "tpr1_best": 0.026000000000000002
+ },
+ "dermamnist|cls12|n150|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.999988888888889,
+  "tpr1_best": 1.0
+ },
+ "dermamnist|cls12|n150|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5540666666666667,
+  "tpr1_best": 0.028666666666666663
+ },
+ "dermamnist|cls12|n500|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.8513088888888889,
+  "tpr1_best": 0.12
+ },
+ "dermamnist|cls12|n500|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5442022222222221,
+  "tpr1_best": 0.026666666666666665
+ },
+ "dermamnist|richB|n150|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9999622222222222,
+  "tpr1_best": 1.0
+ },
+ "dermamnist|richB|n150|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5342133333333334,
+  "tpr1_best": 0.022666666666666665
+ },
+ "dermamnist|richB|n500|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9431288888888888,
+  "tpr1_best": 0.30666666666666664
+ },
+ "dermamnist|richB|n500|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5312666666666666,
+  "tpr1_best": 0.017333333333333333
+ },
+ "dermamnist|rich|n150|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 1.0,
+  "tpr1_best": 1.0
+ },
+ "dermamnist|rich|n150|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5353133333333334,
+  "tpr1_best": 0.022000000000000002
+ },
+ "dermamnist|rich|n500|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9902177777777776,
+  "tpr1_best": 0.7013333333333334
+ },
+ "dermamnist|rich|n500|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5333377777777778,
+  "tpr1_best": 0.026000000000000002
+ },
+ "tissuemnist|cls12|n150|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9988111111111111,
+  "tpr1_best": 0.9673333333333334
+ },
+ "tissuemnist|cls12|n150|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.55158,
+  "tpr1_best": 0.024666666666666663
+ },
+ "tissuemnist|cls12|n500|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.8537955555555555,
+  "tpr1_best": 0.07600000000000001
+ },
+ "tissuemnist|cls12|n500|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5421088888888889,
+  "tpr1_best": 0.024
+ },
+ "tissuemnist|richB|n150|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9949155555555557,
+  "tpr1_best": 0.8293333333333333
+ },
+ "tissuemnist|richB|n150|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5322733333333334,
+  "tpr1_best": 0.025333333333333336
+ },
+ "tissuemnist|richB|n500|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.8877022222222223,
+  "tpr1_best": 0.10266666666666668
+ },
+ "tissuemnist|richB|n500|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5374333333333333,
+  "tpr1_best": 0.026000000000000002
+ },
+ "tissuemnist|rich|n150|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 1.0,
+  "tpr1_best": 1.0
+ },
+ "tissuemnist|rich|n150|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5383088888888888,
+  "tpr1_best": 0.034666666666666665
+ },
+ "tissuemnist|rich|n500|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9787133333333333,
+  "tpr1_best": 0.4726666666666667
+ },
+ "tissuemnist|rich|n500|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5322,
+  "tpr1_best": 0.023333333333333334
+ },
+ "octmnist|cls12|n150|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.99993,
+  "tpr1_best": 1.0
+ },
+ "octmnist|cls12|n150|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5442544444444445,
+  "tpr1_best": 0.02333333333333333
+ },
+ "octmnist|cls12|n500|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.8412688888888888,
+  "tpr1_best": 0.08933333333333333
+ },
+ "octmnist|cls12|n500|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5357177777777778,
+  "tpr1_best": 0.02266666666666667
+ },
+ "octmnist|richB|n150|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.999141111111111,
+  "tpr1_best": 0.9906666666666666
+ },
+ "octmnist|richB|n150|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.53215,
+  "tpr1_best": 0.024666666666666667
+ },
+ "octmnist|richB|n500|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.8923866666666667,
+  "tpr1_best": 0.178
+ },
+ "octmnist|richB|n500|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.528108888888889,
+  "tpr1_best": 0.02733333333333333
+ },
+ "octmnist|rich|n150|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9999277777777777,
+  "tpr1_best": 1.0
+ },
+ "octmnist|rich|n150|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5430366666666667,
+  "tpr1_best": 0.028666666666666667
+ },
+ "octmnist|rich|n500|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9914933333333333,
+  "tpr1_best": 0.7806666666666666
+ },
+ "octmnist|rich|n500|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5332577777777778,
+  "tpr1_best": 0.028666666666666667
+ },
+ "pneumoniamnist|cls12|n150|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9914344444444445,
+  "tpr1_best": 0.8166666666666667
+ },
+ "pneumoniamnist|cls12|n150|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5281811111111112,
+  "tpr1_best": 0.025333333333333336
+ },
+ "pneumoniamnist|cls12|n500|epsNone": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.7483633333333334,
+  "tpr1_best": 0.086
+ },
+ "pneumoniamnist|cls12|n500|eps8.0": {
+  "dim": 384,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.52957,
+  "tpr1_best": 0.024
+ },
+ "pneumoniamnist|richB|n150|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9820477777777776,
+  "tpr1_best": 0.7213333333333334
+ },
+ "pneumoniamnist|richB|n150|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.52701,
+  "tpr1_best": 0.025333333333333336
+ },
+ "pneumoniamnist|richB|n500|epsNone": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.8149744444444444,
+  "tpr1_best": 0.18733333333333332
+ },
+ "pneumoniamnist|richB|n500|eps8.0": {
+  "dim": 1152,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5290766666666666,
+  "tpr1_best": 0.021333333333333336
+ },
+ "pneumoniamnist|rich|n150|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9994722222222222,
+  "tpr1_best": 0.9966666666666667
+ },
+ "pneumoniamnist|rich|n150|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5253344444444444,
+  "tpr1_best": 0.029333333333333333
+ },
+ "pneumoniamnist|rich|n500|epsNone": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.9208611111111111,
+  "tpr1_best": 0.4013333333333334
+ },
+ "pneumoniamnist|rich|n500|eps8.0": {
+  "dim": 1536,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "auc_best": 0.5269455555555556,
+  "tpr1_best": 0.024666666666666663
+ }
+}

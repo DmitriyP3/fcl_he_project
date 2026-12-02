@@ -1,0 +1,29 @@
+{
+  "image": "D:/Projects/fcl_he_project/data/internet_samples/PBEosinophil/PBEosinophil.jpg",
+  "clinic": "karaganda_bloodmnist",
+  "size": [
+    150,
+    150
+  ],
+  "top3": [
+    {
+      "class": "immature granulocytes(myelocytes, metamyelocytes and promyelocytes)",
+      "index": 3,
+      "p": 0.21185919420958294
+    },
+    {
+      "class": "eosinophil",
+      "index": 1,
+      "p": 0.17138963114535877
+    },
+    {
+      "class": "neutrophil",
+      "index": 6,
+      "p": 0.15307317463294834
+    }
+  ],
+  "expected": "eosinophil",
+  "note": "single eosinophil, blood smear, 150x150",
+  "correct_top1": false,
+  "correct_top3": true
+}

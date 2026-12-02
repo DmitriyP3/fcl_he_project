@@ -1,0 +1,602 @@
+{
+ "blood_n1000|rich|plaintext|seed=1": {
+  "cls12": {
+   "FAA": 0.9624858025212846,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.9749920994746542,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.9762467967671989
+  },
+  "richB": {
+   "FAA": 0.9787483690499658,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ },
+ "blood_n1000|rich|plaintext|seed=2": {
+  "cls12": {
+   "FAA": 0.962493624823607,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.9749967928560478,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.976249925688128
+  },
+  "richB": {
+   "FAA": 0.9787514979708948,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ },
+ "blood_n1000|rich|plaintext|seed=3": {
+  "cls12": {
+   "FAA": 0.9624967537445362,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.9749983573165123,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.9762483612276633
+  },
+  "richB": {
+   "FAA": 0.9787514979708947,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ },
+ "blood_n150_noniid|rich|plaintext|seed=1": {
+  "cls12": {
+   "FAA": 0.9250107165541821,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.9375044978238355,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.9349951032387459
+  },
+  "richB": {
+   "FAA": 0.9300091677383221,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ },
+ "blood_n150_noniid|rich|plaintext|seed=2": {
+  "cls12": {
+   "FAA": 0.936241978228968,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.9412498161758954,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.9099903316343293
+  },
+  "richB": {
+   "FAA": 0.9337529216299174,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ },
+ "blood_n150_noniid|rich|plaintext|seed=3": {
+  "cls12": {
+   "FAA": 0.928768550589958,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.9325154334024824,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.913759116893357
+  },
+  "richB": {
+   "FAA": 0.932516997862947,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ },
+ "path_n1000|rich|plaintext|seed=1": {
+  "cls12": {
+   "FAA": 0.9362529294522197,
+   "dim": 384,
+   "stat_floats": 77385
+  },
+  "rich": {
+   "FAA": 0.9625092694282523,
+   "dim": 1536,
+   "stat_floats": 1194249
+  },
+  "rich_ridge": {
+   "FAA": 0.964998326027303
+  },
+  "richB": {
+   "FAA": 0.948754533024196,
+   "dim": 1152,
+   "stat_floats": 674505
+  }
+ },
+ "path_n1000|rich|plaintext|seed=2": {
+  "cls12": {
+   "FAA": 0.9362529294522197,
+   "dim": 384,
+   "stat_floats": 77385
+  },
+  "rich": {
+   "FAA": 0.9625014471259297,
+   "dim": 1536,
+   "stat_floats": 1194249
+  },
+  "rich_ridge": {
+   "FAA": 0.9649998904877674
+  },
+  "richB": {
+   "FAA": 0.9487467107218733,
+   "dim": 1152,
+   "stat_floats": 674505
+  }
+ },
+ "path_n1000|rich|plaintext|seed=3": {
+  "cls12": {
+   "FAA": 0.9362591872940779,
+   "dim": 384,
+   "stat_floats": 77385
+  },
+  "rich": {
+   "FAA": 0.962499882665465,
+   "dim": 1536,
+   "stat_floats": 1194249
+  },
+  "rich_ridge": {
+   "FAA": 0.965001454948232
+  },
+  "richB": {
+   "FAA": 0.9487451462614088,
+   "dim": 1152,
+   "stat_floats": 674505
+  }
+ },
+ "path_n150_noniid|rich|plaintext|seed=1": {
+  "cls12": {
+   "FAA": 0.8999934292660491,
+   "dim": 384,
+   "stat_floats": 77385
+  },
+  "rich": {
+   "FAA": 0.9099872027134003,
+   "dim": 1536,
+   "stat_floats": 1194249
+  },
+  "rich_ridge": {
+   "FAA": 0.9012293530330194
+  },
+  "richB": {
+   "FAA": 0.9087387632627136,
+   "dim": 1152,
+   "stat_floats": 674505
+  }
+ },
+ "path_n150_noniid|rich|plaintext|seed=2": {
+  "cls12": {
+   "FAA": 0.879988673306237,
+   "dim": 384,
+   "stat_floats": 77385
+  },
+  "rich": {
+   "FAA": 0.8700058510821372,
+   "dim": 1536,
+   "stat_floats": 1194249
+  },
+  "rich_ridge": {
+   "FAA": 0.8925043570223936
+  },
+  "richB": {
+   "FAA": 0.8724933432207235,
+   "dim": 1152,
+   "stat_floats": 674505
+  }
+ },
+ "path_n150_noniid|rich|plaintext|seed=3": {
+  "cls12": {
+   "FAA": 0.8624964408524433,
+   "dim": 384,
+   "stat_floats": 77385
+  },
+  "rich": {
+   "FAA": 0.8412385520605509,
+   "dim": 1536,
+   "stat_floats": 1194249
+  },
+  "rich_ridge": {
+   "FAA": 0.8362494876391978
+  },
+  "richB": {
+   "FAA": 0.8600042553324635,
+   "dim": 1152,
+   "stat_floats": 674505
+  }
+ },
+ "organ_n1000|rich|plaintext|seed=1": {
+  "cls12": {
+   "FAA": 0.907496581653885,
+   "dim": 384,
+   "stat_floats": 78155
+  },
+  "rich": {
+   "FAA": 0.9287466481434548,
+   "dim": 1536,
+   "stat_floats": 1197323
+  },
+  "rich_ridge": {
+   "FAA": 0.9287497770643838
+  },
+  "richB": {
+   "FAA": 0.9324966598769082,
+   "dim": 1152,
+   "stat_floats": 676811
+  }
+ },
+ "organ_n1000|rich|plaintext|seed=2": {
+  "cls12": {
+   "FAA": 0.9075090973376012,
+   "dim": 384,
+   "stat_floats": 78155
+  },
+  "rich": {
+   "FAA": 0.9287560349062418,
+   "dim": 1536,
+   "stat_floats": 1197323
+  },
+  "rich_ridge": {
+   "FAA": 0.9287560349062418
+  },
+  "richB": {
+   "FAA": 0.9325013532583019,
+   "dim": 1152,
+   "stat_floats": 676811
+  }
+ },
+ "organ_n1000|rich|plaintext|seed=3": {
+  "cls12": {
+   "FAA": 0.9075137907189949,
+   "dim": 384,
+   "stat_floats": 78155
+  },
+  "rich": {
+   "FAA": 0.9287607282876355,
+   "dim": 1536,
+   "stat_floats": 1197323
+  },
+  "rich_ridge": {
+   "FAA": 0.9287544704457774
+  },
+  "richB": {
+   "FAA": 0.9325076111001599,
+   "dim": 1152,
+   "stat_floats": 676811
+  }
+ },
+ "organ_n150_noniid|rich|plaintext|seed=1": {
+  "cls12": {
+   "FAA": 0.8224947512351415,
+   "dim": 384,
+   "stat_floats": 78155
+  },
+  "rich": {
+   "FAA": 0.8162290870747405,
+   "dim": 1536,
+   "stat_floats": 1197323
+  },
+  "rich_ridge": {
+   "FAA": 0.8012321690618557
+  },
+  "richB": {
+   "FAA": 0.8312510364550577,
+   "dim": 1152,
+   "stat_floats": 676811
+  }
+ },
+ "organ_n150_noniid|rich|plaintext|seed=2": {
+  "cls12": {
+   "FAA": 0.8162650696654246,
+   "dim": 384,
+   "stat_floats": 78155
+  },
+  "rich": {
+   "FAA": 0.8375182650759233,
+   "dim": 1536,
+   "stat_floats": 1197323
+  },
+  "rich_ridge": {
+   "FAA": 0.7987759661325599
+  },
+  "richB": {
+   "FAA": 0.8450151596219012,
+   "dim": 1152,
+   "stat_floats": 676811
+  }
+ },
+ "organ_n150_noniid|rich|plaintext|seed=3": {
+  "cls12": {
+   "FAA": 0.8037540793306612,
+   "dim": 384,
+   "stat_floats": 78155
+  },
+  "rich": {
+   "FAA": 0.8262400695872015,
+   "dim": 1536,
+   "stat_floats": 1197323
+  },
+  "rich_ridge": {
+   "FAA": 0.817497864511466
+  },
+  "richB": {
+   "FAA": 0.8324853957615637,
+   "dim": 1152,
+   "stat_floats": 676811
+  }
+ },
+ "derma_n1000|rich|plaintext|seed=1": {
+  "cls12": {
+   "FAA": 0.7624898701184922,
+   "dim": 384,
+   "stat_floats": 76615
+  },
+  "rich": {
+   "FAA": 0.8237416262253637,
+   "dim": 1536,
+   "stat_floats": 1191175
+  },
+  "rich_ridge": {
+   "FAA": 0.8287510286327554
+  },
+  "richB": {
+   "FAA": 0.8049993898604187,
+   "dim": 1152,
+   "stat_floats": 672199
+  }
+ },
+ "derma_n1000|rich|plaintext|seed=2": {
+  "cls12": {
+   "FAA": 0.7624804833557052,
+   "dim": 384,
+   "stat_floats": 76615
+  },
+  "rich": {
+   "FAA": 0.8237510129881507,
+   "dim": 1536,
+   "stat_floats": 1191175
+  },
+  "rich_ridge": {
+   "FAA": 0.8287604153955425
+  },
+  "richB": {
+   "FAA": 0.80499626093949,
+   "dim": 1152,
+   "stat_floats": 672199
+  }
+ },
+ "derma_n1000|rich|plaintext|seed=3": {
+  "cls12": {
+   "FAA": 0.7624976924208148,
+   "dim": 384,
+   "stat_floats": 76615
+  },
+  "rich": {
+   "FAA": 0.8237603997509381,
+   "dim": 1536,
+   "stat_floats": 1191175
+  },
+  "rich_ridge": {
+   "FAA": 0.8287635443164717
+  },
+  "richB": {
+   "FAA": 0.8050103410836705,
+   "dim": 1152,
+   "stat_floats": 672199
+  }
+ },
+ "derma_n150_noniid|rich|plaintext|seed=1": {
+  "cls12": {
+   "FAA": 0.6887615418070769,
+   "dim": 384,
+   "stat_floats": 76615
+  },
+  "rich": {
+   "FAA": 0.7000100125469729,
+   "dim": 1536,
+   "stat_floats": 1191175
+  },
+  "rich_ridge": {
+   "FAA": 0.7037600242804265
+  },
+  "richB": {
+   "FAA": 0.712517873960807,
+   "dim": 1152,
+   "stat_floats": 672199
+  }
+ },
+ "derma_n150_noniid|rich|plaintext|seed=2": {
+  "cls12": {
+   "FAA": 0.5787596331653102,
+   "dim": 384,
+   "stat_floats": 76615
+  },
+  "rich": {
+   "FAA": 0.5474938907818861,
+   "dim": 1536,
+   "stat_floats": 1191175
+  },
+  "rich_ridge": {
+   "FAA": 0.5537501681795
+  },
+  "richB": {
+   "FAA": 0.5537282657329966,
+   "dim": 1152,
+   "stat_floats": 672199
+  }
+ },
+ "derma_n150_noniid|rich|plaintext|seed=3": {
+  "cls12": {
+   "FAA": 0.5225204083867597,
+   "dim": 384,
+   "stat_floats": 76615
+  },
+  "rich": {
+   "FAA": 0.517520392742155,
+   "dim": 1536,
+   "stat_floats": 1191175
+  },
+  "rich_ridge": {
+   "FAA": 0.5425282932675008
+  },
+  "richB": {
+   "FAA": 0.5300157384722731,
+   "dim": 1152,
+   "stat_floats": 672199
+  }
+ },
+ "tissue_n1000|rich|plaintext|seed=1": {
+  "cls12": {
+   "FAA": 0.5024968789013733,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.5512470314362684,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.5500064142879045
+  },
+  "richB": {
+   "FAA": 0.5499766895390787,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ },
+ "tissue_n1000|rich|plaintext|seed=2": {
+  "cls12": {
+   "FAA": 0.5025000078223023,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.5512720628037009,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.5500251878134789
+  },
+  "richB": {
+   "FAA": 0.5499845118414013,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ },
+ "tissue_n1000|rich|plaintext|seed=3": {
+  "cls12": {
+   "FAA": 0.5025125235060185,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.551278320645559,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.5500111076692981
+  },
+  "richB": {
+   "FAA": 0.55000484982744,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ },
+ "tissue_n150_noniid|rich|plaintext|seed=1": {
+  "cls12": {
+   "FAA": 0.35121668090325686,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.29247119046054587,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.2799899248746085
+  },
+  "richB": {
+   "FAA": 0.3162541184421728,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ },
+ "tissue_n150_noniid|rich|plaintext|seed=2": {
+  "cls12": {
+   "FAA": 0.40125125547952273,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.37626525740068023,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.35002456202929294
+  },
+  "richB": {
+   "FAA": 0.367508972180764,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ },
+ "tissue_n150_noniid|rich|plaintext|seed=3": {
+  "cls12": {
+   "FAA": 0.40874815002550074,
+   "dim": 384,
+   "stat_floats": 77000
+  },
+  "rich": {
+   "FAA": 0.4112559801501256,
+   "dim": 1536,
+   "stat_floats": 1192712
+  },
+  "rich_ridge": {
+   "FAA": 0.4124981617589542
+  },
+  "richB": {
+   "FAA": 0.37751056793043786,
+   "dim": 1152,
+   "stat_floats": 673352
+  }
+ }
+}

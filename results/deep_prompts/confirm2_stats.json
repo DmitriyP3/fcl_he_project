@@ -1,0 +1,2425 @@
+{
+ "seeds": "31-40",
+ "n_boot": 5000,
+ "settings": [
+  "blood_n1000",
+  "blood_n150_noniid",
+  "blood_n400",
+  "organ_n1000",
+  "organ_n150_noniid",
+  "organ_n400",
+  "path_n1000",
+  "path_n150_noniid",
+  "path_n400",
+  "tissue_n1000",
+  "tissue_n150_noniid",
+  "tissue_n400"
+ ],
+ "primary": {
+  "H1 hybrid vs LoRA": {
+   "pooled": {
+    "diff_pp": 0.6475925925925917,
+    "ci95_pp": [
+     0.2556048140899546,
+     1.0491207842206094
+    ],
+    "p": 0.0008,
+    "settings_won": 7,
+    "settings": 12,
+    "p_holm": 0.0008
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.006666666666670373,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.3422284646796634,
+      0.34327329977009224
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 1.4244444444444437,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.537548555982308,
+      2.3696370060308602
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.5022222222222195,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.03526661444808014,
+      1.0023632693269127
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": -0.09333333333333638,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.7871099812735186,
+      0.6109825303812455
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 0.07333333333333414,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.5554045161371175,
+      2.229397448377919
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": -0.004444444444442475,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.7236830773007716,
+      0.7041627772174753
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": -0.29333333333333655,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.1114175578701846,
+      0.5732875744066861
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": -1.1444444444444457,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -2.8227413793965126,
+      0.44245992183315686
+     ]
+    },
+    "path_n400": {
+     "diff_pp": -0.21777777777778673,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.0461649173352923,
+      0.5556187696653929
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 2.34,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.21053754622673404,
+      4.95552724522139
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 2.4888888888888885,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.8875852774745803,
+      4.037438574468126
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 2.6888888888888927,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.1448062736512017,
+      4.106920841316001
+     ]
+    }
+   }
+  },
+  "H2 hybrid vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": 1.1483333333333319,
+    "ci95_pp": [
+     0.7030524341839772,
+     1.601817980797411
+    ],
+    "p": 0.0,
+    "settings_won": 11,
+    "settings": 12,
+    "p_holm": 0.0
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.9222222222222265,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.4314772274634791,
+      1.4595975107228076
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 0.293333333333331,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.2805465308295662,
+      0.8603151440331906
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.7199999999999995,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.3211394981653069,
+      1.1455797541662724
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 3.857777777777771,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      2.764526800113981,
+      4.9597712859553384
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 1.2311111111111106,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.10551608470664661,
+      2.322446252138075
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 3.0155555555555558,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      2.196674685398924,
+      3.8977636291597784
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.25333333333333097,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.5323818016873018,
+      1.0448062360832324
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 0.006666666666664822,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -1.3255349902438225,
+      1.2516967493544975
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 0.35333333333333217,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.15985089151430776,
+      0.8612387520493462
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 2.84222222222222,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      1.19337973933835,
+      4.563597948971776
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": -1.1777777777777794,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      -4.492335028299162,
+      2.2247389339759613
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 1.4622222222222225,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      -0.3151929864214561,
+      3.3698814093081695
+     ]
+    }
+   }
+  },
+  "H3 hybrid vs whole network": {
+   "pooled": {
+    "diff_pp": 9.048148148148147,
+    "ci95_pp": [
+     8.070144145242104,
+     10.08159000379948
+    ],
+    "p": 0.0,
+    "settings_won": 10,
+    "settings": 12,
+    "p_holm": 0.0
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": -0.14000000000000123,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5826383274466185,
+      0.3028272745294447
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 9.115555555555552,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      5.023527319244522,
+      13.88949687056147
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.1488888888888873,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.43123546201693796,
+      0.7480892289062924
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 11.093333333333335,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      9.58137041222832,
+      12.664592234167408
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 17.226666666666667,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      12.316957977142422,
+      22.191377285069635
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 9.417777777777783,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      7.8172378757770264,
+      11.08819909135461
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.9111111111111037,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.24303338980773864,
+      2.116625670589379
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 5.795555555555552,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      3.2944632214232024,
+      8.417098557411887
+     ]
+    },
+    "path_n400": {
+     "diff_pp": -0.582222222222224,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.7684528625371554,
+      0.7397207943743712
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 20.615555555555552,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      17.92403969748915,
+      23.316397990554595
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 20.36888888888889,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      14.430122906313203,
+      26.819301651730893
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 14.606666666666671,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      10.570251840525675,
+      18.86800429307939
+     ]
+    }
+   }
+  },
+  "H4 hybrid over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": 1.1240740740740744,
+    "ci95_pp": [
+     0.8133115313137367,
+     1.4397328701714083
+    ],
+    "p": 0.0,
+    "settings_won": 12,
+    "settings": 12,
+    "p_holm": 0.0
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.12000000000000344,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.14752923183671904,
+      0.39500687329667317
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 1.3133333333333364,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.44153094222485123,
+      2.1627666892122095
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.5222222222222206,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.06112558019763744,
+      0.960682252407283
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 0.4799999999999948,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.0023983329569401265,
+      0.9427676177721124
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 1.2600000000000011,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.39942053185797005,
+      2.2366151024356853
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 1.0200000000000053,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.40787490927631465,
+      1.663637081869088
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.4822222222222239,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.039392834394248746,
+      0.9232812087939503
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 0.028888888888890518,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.9408708467263694,
+      1.0600556713026181
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 0.5111111111111033,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.1810454579841151,
+      1.1785632304553582
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 2.191111111111108,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.5145789675981622,
+      4.387635027781079
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 2.631111111111111,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.9948982945399775,
+      4.413385829561934
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 2.928888888888892,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.9618116468993099,
+      3.826128720302834
+     ]
+    }
+   }
+  }
+ },
+ "secondary": {
+  "hybrid vs LDA": {
+   "pooled": {
+    "diff_pp": 2.2979629629629614,
+    "ci95_pp": [
+     1.8627883978671826,
+     2.7629717936728313
+    ],
+    "p": 0.0,
+    "settings_won": 12,
+    "settings": 12
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.9888888888888925,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      0.4753400580024118,
+      1.5674837067087044
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 1.004444444444439,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      0.39588411609613444,
+      1.626688138126122
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.8844444444444423,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      0.5042582368674808,
+      1.2945527254880864
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 3.857777777777771,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      2.7783488405895893,
+      5.019047737150783
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 2.5466666666666704,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      1.3513669138302924,
+      3.7036389299733656
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 3.4733333333333336,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      2.6949697944655737,
+      4.300884262977882
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.3599999999999903,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.41223219131919,
+      1.154401565847946
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 0.9999999999999999,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      0.10728750295169516,
+      1.8221524192927274
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 0.6444444444444419,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      0.13678871884744465,
+      1.1606540566757995
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 7.159999999999997,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      5.2949683799953,
+      9.097201468763652
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 1.1466666666666658,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      -2.209694138803191,
+      4.324040523922772
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 4.508888888888894,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      2.996493060888004,
+      6.103562187414974
+     ]
+    }
+   }
+  },
+  "hybrid vs ridge with lambda by validation": {
+   "pooled": {
+    "diff_pp": 3.393148148148146,
+    "ci95_pp": [
+     2.944815761485145,
+     3.851313101637563
+    ],
+    "p": 0.0,
+    "settings_won": 12,
+    "settings": 12
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 1.2266666666666715,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      0.6613576114080598,
+      1.8414910735523895
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 3.459999999999994,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      2.6363783277508257,
+      4.368363273482998
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 1.5711111111111085,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      1.0126497477092897,
+      2.138959856267407
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 6.504444444444442,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      5.204623295909261,
+      7.8810410376425555
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 7.242222222222224,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      5.952752569506297,
+      8.49057006110026
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 5.691111111111112,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      4.70775000563477,
+      6.704831140350315
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 1.1577777777777698,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      0.4221877477416534,
+      1.9141050624577525
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 3.2844444444444414,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      1.6491935987203752,
+      5.248982519207903
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 1.9866666666666608,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      1.170130176811424,
+      2.8791278950855848
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 2.84222222222222,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      1.2273091400481566,
+      4.503487989719989
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 4.288888888888888,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      1.672766706241241,
+      7.679865091250935
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 1.4622222222222225,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      -0.2853553234806658,
+      3.2826071353217974
+     ]
+    }
+   }
+  },
+  "hybrid vs LDA with shrinkage by validation": {
+   "pooled": {
+    "diff_pp": 2.2224074074074065,
+    "ci95_pp": [
+     1.7501800457459575,
+     2.707755184226886
+    ],
+    "p": 0.0,
+    "settings_won": 11,
+    "settings": 12
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 1.0155555555555562,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      0.5318480970181305,
+      1.5486137554146644
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 0.915555555555555,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      -0.05429799878326673,
+      2.0963014477641413
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 1.022222222222221,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      0.607079173398169,
+      1.4911700818516023
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 4.25555555555555,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      3.141616614773759,
+      5.394711998249706
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 2.371111111111115,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      1.0642730812812677,
+      3.5330460011838634
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 4.088888888888894,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      3.132405427050855,
+      5.135864960371453
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.3422222222222149,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      -0.40598491555758776,
+      1.1094860074178747
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 1.1288888888888893,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      -0.3147405286432034,
+      2.80957604129822
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 1.051111111111107,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      0.46373507358273386,
+      1.6512147103487855
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 7.142222222222216,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      5.260171375981978,
+      8.927888269009445
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": -1.1777777777777794,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      -4.5113482950672825,
+      2.1596310321111463
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 4.51333333333334,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      2.8869145939872194,
+      6.380501271097845
+     ]
+    }
+   }
+  },
+  "hybrid vs LDA on training + validation images": {
+   "pooled": {
+    "diff_pp": 1.738333333333333,
+    "ci95_pp": [
+     1.2932243413991498,
+     2.198967718758121
+    ],
+    "p": 0.0,
+    "settings_won": 11,
+    "settings": 12
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.9222222222222265,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.4220940328207432,
+      1.457613565484359
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 0.293333333333331,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.3024551818952352,
+      0.8333317606925702
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.7199999999999995,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.3103206322842519,
+      1.1548831673853757
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 4.002222222222214,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      2.919530841835306,
+      5.099619961162938
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 1.2311111111111106,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.10206556825684192,
+      2.3324685294188905
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 3.0155555555555558,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      2.1987836976581185,
+      3.8945151794108845
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.25333333333333097,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.5128993593766612,
+      1.0436448850074573
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 0.006666666666664822,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -1.3459667556744617,
+      1.2511429596456156
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 0.35333333333333217,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.147327696189239,
+      0.8762073328247643
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 6.442222222222221,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      4.597853139877757,
+      8.259022646091278
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": -0.3066666666666662,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -3.5669287867036665,
+      2.756743518707471
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 3.926666666666672,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      2.367932793510215,
+      5.624156440588273
+     ]
+    }
+   }
+  },
+  "hybrid vs method 1 head": {
+   "pooled": {
+    "diff_pp": 1.4994444444444441,
+    "ci95_pp": [
+     1.187909419783628,
+     1.8142299096849956
+    ],
+    "p": 0.0,
+    "settings_won": 12,
+    "settings": 12
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.3777777777777813,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.05422465087357956,
+      0.7034466531501069
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 2.0088888888888867,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.1965295407997312,
+      2.8780795116998816
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.3533333333333355,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.011478332416661706,
+      0.7194662703539366
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 0.9666666666666657,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.49680741925668637,
+      1.483654992509753
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 3.706666666666667,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      2.5537246708602117,
+      4.942980678749564
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 1.3511111111111107,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.7991700473187914,
+      1.8879722628631417
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 1.2066666666666592,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.6188602265170685,
+      1.7992668717475166
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 1.844444444444443,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.5534142676981704,
+      3.0623314639370474
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 1.5577777777777746,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.8625202033669427,
+      2.249097379460813
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 1.3977777777777778,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.4694145390060333,
+      2.3130356549633873
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 2.206666666666666,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.22324304016915061,
+      4.169578237171637
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 1.0155555555555618,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.09578988148995943,
+      2.1623162670756195
+     ]
+    }
+   }
+  },
+  "hybrid over LoRA vs hybrid over prompts": {
+   "pooled": {
+    "diff_pp": 0.4764814814814825,
+    "ci95_pp": [
+     0.1951137753919766,
+     0.7706892546427045
+    ],
+    "p": 0.0008,
+    "settings_won": 10,
+    "settings": 12
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.11333333333333306,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.1286432221569892,
+      0.36796092854168294
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": -0.11111111111110739,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.9720194928552617,
+      0.7085456809987217
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.020000000000001128,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.3567528689192606,
+      0.3909296025749363
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 0.5733333333333313,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.11838501042394647,
+      1.2292973417732358
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 1.186666666666667,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.17859111251913784,
+      2.314102886395653
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 1.0244444444444478,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      0.4399055485636072,
+      1.6202727818238214
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.7755555555555604,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      0.17029229733878534,
+      1.400894314784739
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 1.1733333333333362,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      0.2259903224387448,
+      2.3232795567238553
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 0.72888888888889,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      0.24045521558085048,
+      1.2239748828807633
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": -0.14888888888889174,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.3208476533688958,
+      0.9788814119600235
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 0.14222222222222303,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.5857453299238995,
+      1.997489811408553
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 0.2399999999999991,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.069894189420697,
+      1.6435978393154689
+     ]
+    }
+   }
+  }
+ },
+ "posthoc": {
+  "hybrid vs LoRA trained on training + validation images": {
+   "pooled": {
+    "diff_pp": 0.06999999999999885,
+    "ci95_pp": [
+     -0.3147312424045234,
+     0.44977909487913276
+    ],
+    "p": 0.7176,
+    "settings_won": 5,
+    "settings": 12
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": -0.10444444444444255,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.47737917152194603,
+      0.2674410820232225
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 0.9488888888888835,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.1825048543455194,
+      1.7468918994924114
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.055555555555552034,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.39313830830865654,
+      0.4986126005193128
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": -0.08444444444444699,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.8590885606208178,
+      0.6900968999245795
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": -1.7422222222222208,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -2.7207078365577573,
+      -0.7609319016214567
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": -0.6444444444444408,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.3771127591889007,
+      0.044817759409576524
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": -0.3955555555555634,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.2628585459917931,
+      0.436134522232247
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": -1.0066666666666702,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -3.257859783806992,
+      1.0580338771255886
+     ]
+    },
+    "path_n400": {
+     "diff_pp": -0.022222222222226806,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.9193553889554096,
+      0.9178848016396167
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 0.3444444444444439,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.0977511595195495,
+      1.770386984049657
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 1.8355555555555552,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.3149583770612824,
+      4.007579305949123
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 1.6555555555555637,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.2786940504417298,
+      3.0406858885487735
+     ]
+    }
+   }
+  },
+  "LoRA on training + validation images vs LoRA": {
+   "pooled": {
+    "diff_pp": 0.5775925925925929,
+    "ci95_pp": [
+     0.2513400711128652,
+     0.9347567594387066
+    ],
+    "p": 0.0008,
+    "settings_won": 9,
+    "settings": 12
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.11111111111111294,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.23062160446273108,
+      0.4643697631876382
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 0.4755555555555601,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.1029154787181119,
+      1.051644490868834
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.44666666666666743,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.014555498689420857,
+      0.907434983770996
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": -0.00888888888888939,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6937557722988514,
+      0.6419098258365368
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 1.8155555555555547,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.5327441980495864,
+      3.473035175699648
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 0.6399999999999983,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.07158796636723119,
+      1.3652978259405555
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.10222222222222688,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.7253384573173426,
+      0.968228465424534
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": -0.13777777777777556,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.2313923734592744,
+      1.0130450939726843
+     ]
+    },
+    "path_n400": {
+     "diff_pp": -0.19555555555555992,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.0034701444699738,
+      0.5944558380760886
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 1.995555555555556,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.16789708337562034,
+      4.726911614773842
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 0.653333333333333,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.9880531088659841,
+      2.201790528590141
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 1.0333333333333294,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.3000644788762305,
+      2.3785788163930293
+     ]
+    }
+   }
+  },
+  "hybrid over LoRA vs LoRA trained on training + validation images": {
+   "pooled": {
+    "diff_pp": 0.5464814814814815,
+    "ci95_pp": [
+     0.1813314742576776,
+     0.9279632392366992
+    ],
+    "p": 0.0024,
+    "settings_won": 11,
+    "settings": 12
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.0088888888888905,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.32030472978945,
+      0.3384773628454577
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 0.8377777777777762,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.052909440737876984,
+      1.7876363974471898
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.07555555555555316,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.39691738335861465,
+      0.545230351514625
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 0.48888888888888427,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.14852494868411098,
+      1.1692646480530522
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": -0.5555555555555536,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.6098539726586245,
+      0.3768851613506427
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 0.380000000000007,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.48407446232766344,
+      1.222678271555459
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.379999999999997,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.41446438764479776,
+      1.2409357764979885
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 0.16666666666666607,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.267655463872791,
+      1.578619537189429
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 0.7066666666666632,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.1073332112439594,
+      1.523365168972009
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 0.19555555555555215,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.3438441634048033,
+      1.7420781791067774
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 1.9777777777777783,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.2810925077365176,
+      4.661629944007054
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 1.8955555555555625,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.4752347418148669,
+      3.3314412491856946
+     ]
+    }
+   }
+  }
+ },
+ "bootstrap": "seeds resampled per setting; one Poisson(1) weight per test image shared by the sizes of a dataset (they use the same test images)",
+ "by_size_n1000": {
+  "H1 hybrid vs LoRA": {
+   "pooled": {
+    "diff_pp": 0.48999999999999927,
+    "ci95_pp": [
+     -0.11188451551497598,
+     1.1888895934581152
+    ],
+    "p": 0.126,
+    "settings_won": 2,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.006666666666670373,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.3359361943624885,
+      0.3514066532615566
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": -0.09333333333333638,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.8039755177650743,
+      0.6088783089485955
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": -0.29333333333333655,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.1194890236513817,
+      0.5134670109872669
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 2.34,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.2693772973550483,
+      4.900220747759857
+     ]
+    }
+   }
+  },
+  "H2 hybrid vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": 1.9688888888888874,
+    "ci95_pp": [
+     1.438165704956946,
+     2.5336327897650865
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.9222222222222265,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.43017357718039395,
+      1.4637826790251756
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 3.857777777777771,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      2.7437021337629925,
+      4.998468503662477
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.25333333333333097,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.48980862410817494,
+      1.0406441200138496
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 2.84222222222222,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      1.2243467314327017,
+      4.561065789542566
+     ]
+    }
+   }
+  },
+  "H3 hybrid vs whole network": {
+   "pooled": {
+    "diff_pp": 8.119999999999997,
+    "ci95_pp": [
+     7.292281019208283,
+     8.942893768787885
+    ],
+    "p": 0.0,
+    "settings_won": 3,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": -0.14000000000000123,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5784699922258514,
+      0.2971578604859452
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 11.093333333333335,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      9.620718802732764,
+      12.695786972313124
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.9111111111111037,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.20143616557509186,
+      2.0871952784523593
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 20.615555555555552,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      17.93700289623807,
+      23.31077235597406
+     ]
+    }
+   }
+  },
+  "H4 hybrid over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": 0.8183333333333327,
+    "ci95_pp": [
+     0.35577499468501184,
+     1.3842852049912473
+    ],
+    "p": 0.0004,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.12000000000000344,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.15445286352505416,
+      0.39773756200955973
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 0.4799999999999948,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.01634053353080936,
+      0.9548119357389296
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.4822222222222239,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.04305468620505248,
+      0.9263822309883445
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 2.191111111111108,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.4939725798940845,
+      4.409365816163436
+     ]
+    }
+   }
+  }
+ },
+ "by_size_n400": {
+  "H1 hybrid vs LoRA": {
+   "pooled": {
+    "diff_pp": 0.7422222222222208,
+    "ci95_pp": [
+     0.28184321901903164,
+     1.2179913698120985
+    ],
+    "p": 0.002,
+    "settings_won": 2,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n400": {
+     "diff_pp": 0.5022222222222195,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.03730374887589513,
+      1.0135067573768939
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": -0.004444444444442475,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.7618761506672673,
+      0.7315038975732151
+     ]
+    },
+    "path_n400": {
+     "diff_pp": -0.21777777777778673,
+     "seeds_won": 4,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.9932150761654145,
+      0.5630981183819888
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 2.6888888888888927,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.2194638543141245,
+      4.129036710021495
+     ]
+    }
+   }
+  },
+  "H2 hybrid vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": 1.3877777777777773,
+    "ci95_pp": [
+     0.8751626743418852,
+     1.9445144843742261
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n400": {
+     "diff_pp": 0.7199999999999995,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.3112592118644941,
+      1.1742966768974687
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 3.0155555555555558,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      2.186764128924893,
+      3.887349160150306
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 0.35333333333333217,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.1375174349142144,
+      0.8579329632201356
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 1.4622222222222225,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "ridge_tuned",
+     "ci95_pp": [
+      -0.30253117339645047,
+      3.350180298564851
+     ]
+    }
+   }
+  },
+  "H3 hybrid vs whole network": {
+   "pooled": {
+    "diff_pp": 5.89777777777778,
+    "ci95_pp": [
+     4.774874160270888,
+     7.0423146727509005
+    ],
+    "p": 0.0,
+    "settings_won": 3,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n400": {
+     "diff_pp": 0.1488888888888873,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.42516558728399617,
+      0.7365982513253031
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 9.417777777777783,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      7.835396869667269,
+      11.0661158422329
+     ]
+    },
+    "path_n400": {
+     "diff_pp": -0.582222222222224,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.8186316580833812,
+      0.6938126611959121
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 14.606666666666671,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      10.67228380594448,
+      18.7118311905316
+     ]
+    }
+   }
+  },
+  "H4 hybrid over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": 1.2455555555555553,
+    "ci95_pp": [
+     0.8947347398602796,
+     1.6002588729453413
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n400": {
+     "diff_pp": 0.5222222222222206,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.08915884293665761,
+      0.9670718570498458
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 1.0200000000000053,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.41017742068341556,
+      1.6560342371281136
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 0.5111111111111033,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.14624154301078957,
+      1.181925020850334
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 2.928888888888892,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      1.957336414713104,
+      3.8577707775153276
+     ]
+    }
+   }
+  }
+ },
+ "by_size_n150_noniid": {
+  "H1 hybrid vs LoRA": {
+   "pooled": {
+    "diff_pp": 0.7105555555555552,
+    "ci95_pp": [
+     -0.025828191595576713,
+     1.487746468564601
+    ],
+    "p": 0.0592,
+    "settings_won": 3,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n150_noniid": {
+     "diff_pp": 1.4244444444444437,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.5353779100461832,
+      2.4013087475278105
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 0.07333333333333414,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.5530638354871455,
+      2.189488968323151
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": -1.1444444444444457,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -2.763645477132415,
+      0.4292501176506759
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 2.4888888888888885,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.8620930763994318,
+      4.0711699834653325
+     ]
+    }
+   }
+  },
+  "H2 hybrid vs best method 2 (hindsight)": {
+   "pooled": {
+    "diff_pp": 0.0883333333333318,
+    "ci95_pp": [
+     -0.9044077836377961,
+     1.0202068839317027
+    ],
+    "p": 0.8704,
+    "settings_won": 3,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n150_noniid": {
+     "diff_pp": 0.293333333333331,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -0.2988227385496641,
+      0.8508675308506122
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 1.2311111111111106,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      0.07298380293645308,
+      2.332254975749384
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 0.006666666666664822,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "lda_trval",
+     "ci95_pp": [
+      -1.4244839067053463,
+      1.260645330492662
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": -1.1777777777777794,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "lda_tuned",
+     "ci95_pp": [
+      -4.635668049907498,
+      2.136732675727995
+     ]
+    }
+   }
+  },
+  "H3 hybrid vs whole network": {
+   "pooled": {
+    "diff_pp": 13.126666666666667,
+    "ci95_pp": [
+     10.844084533957016,
+     15.540762557604754
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n150_noniid": {
+     "diff_pp": 9.115555555555552,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      4.976563069837783,
+      14.040359607852281
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 17.226666666666667,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      12.300776418437861,
+      22.181327599843726
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 5.795555555555552,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      3.293288597235515,
+      8.482369495551815
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 20.36888888888889,
+     "seeds_won": 10,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      14.312037098584229,
+      26.718168761611754
+     ]
+    }
+   }
+  },
+  "H4 hybrid over LoRA vs LoRA": {
+   "pooled": {
+    "diff_pp": 1.3083333333333347,
+    "ci95_pp": [
+     0.718061015507368,
+     1.9221914170724825
+    ],
+    "p": 0.0004,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n150_noniid": {
+     "diff_pp": 1.3133333333333364,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.4476373245886749,
+      2.139825442913283
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 1.2600000000000011,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.392463672896678,
+      2.2931202138043547
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 0.028888888888890518,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.91802198762124,
+      1.1093412301293435
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 2.631111111111111,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      0.9605673599660469,
+      4.448411132347024
+     ]
+    }
+   }
+  }
+ }
+}

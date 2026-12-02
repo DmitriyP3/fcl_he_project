@@ -1,0 +1,29 @@
+{
+  "image": "D:/Projects/fcl_he_project/data/internet_samples/PBBasophil/PBBasophil.jpg",
+  "clinic": "karaganda_bloodmnist",
+  "size": [
+    150,
+    150
+  ],
+  "top3": [
+    {
+      "class": "immature granulocytes(myelocytes, metamyelocytes and promyelocytes)",
+      "index": 3,
+      "p": 0.23981227533012417
+    },
+    {
+      "class": "platelet",
+      "index": 7,
+      "p": 0.21302174738899768
+    },
+    {
+      "class": "erythroblast",
+      "index": 2,
+      "p": 0.13959233805982554
+    }
+  ],
+  "expected": "basophil",
+  "note": "single basophil, blood smear, 150x150",
+  "correct_top1": false,
+  "correct_top3": false
+}

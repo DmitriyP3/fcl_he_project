@@ -1,0 +1,29 @@
+{
+  "image": "D:/Projects/fcl_he_project/data/internet_samples/PBNeutrophil/PBNeutrophil.jpg",
+  "clinic": "karaganda_bloodmnist",
+  "size": [
+    150,
+    150
+  ],
+  "top3": [
+    {
+      "class": "erythroblast",
+      "index": 2,
+      "p": 0.18998986465967546
+    },
+    {
+      "class": "neutrophil",
+      "index": 6,
+      "p": 0.18889851705382707
+    },
+    {
+      "class": "eosinophil",
+      "index": 1,
+      "p": 0.16820379272935687
+    }
+  ],
+  "expected": "neutrophil",
+  "note": "single neutrophil, blood smear, 150x150",
+  "correct_top1": false,
+  "correct_top3": true
+}

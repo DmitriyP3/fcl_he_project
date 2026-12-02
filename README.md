@@ -129,6 +129,22 @@ python experiments/deep_prompts.py --seeds 0 --lrs 0.001 0.003 0.01 --out result
 python experiments/deep_prompts.py --pilot results/deep_prompts/pilot.json --seeds 1 2 3 4 5
 ```
 
+DP class sums (confirmation protocol `results/deep_prompts/confirm_means_dp_protocol.json`,
+fixed in commit d5d674b before the runs). The runs (CPU, several hours) and the statistics:
+
+```bash
+python experiments/confirm_means_dp.py --test fresh6 --regimes n150_noniid n150_noniid_c10 n150_noniid_c30 n150_noniid_c50 n1000 --spaces c384 d384 --eps 0.5 1 2 4 --n-perm 1000 --out results/deep_prompts/confirm_means_dp.json
+python experiments/means_dp_stats.py --runs results/deep_prompts/confirm_means_dp_runs.npz --summary results/deep_prompts/confirm_means_dp.json --out results/deep_prompts/confirm_means_dp_stats.json
+```
+
+The pre-registered `means_dp_stats.py` takes about eleven hours; `means_dp_stats_fast.py` draws the same
+random numbers in matrix form and gives the same file (checked by `tests/test_means_privacy.py`), so the
+statistics of the paper (P1: +12.6 pp with fifty clinics at ε = 1) are reproduced from the stored runs by
+
+```bash
+python experiments/means_dp_stats_fast.py --runs results/deep_prompts/confirm_means_dp_runs.npz --summary results/deep_prompts/confirm_means_dp.json --out results/deep_prompts/confirm_means_dp_stats.json
+```
+
 Method 1 scenarios: `single`, `crypto`, `sensitivity`, `attack`, `defense`,
 `external`, `temporal`, `aggregation`, `dpsgd`. Method 2 parts: A (clinics of
 different specialties), B (one specialty; plaintext vs. CKKS; independent

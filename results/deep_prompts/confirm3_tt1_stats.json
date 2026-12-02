@@ -1,0 +1,622 @@
+{
+ "seeds": "41-50",
+ "n_boot": 5000,
+ "settings": [
+  "oct_n1000",
+  "oct_n150_noniid",
+  "oct_n400",
+  "pneumonia_n150_noniid",
+  "pneumonia_n400"
+ ],
+ "primary": {
+  "T1 hybrid, prompts trained in task 1 only vs the hybrid trained in every task (non-inferiority 1 pp)": {
+   "pooled": {
+    "diff_pp": -2.3155506828629235,
+    "ci95_pp": [
+     -3.171976487374111,
+     -1.4743459504595933
+    ],
+    "p": 0.0,
+    "settings_won": 0,
+    "settings": 5,
+    "p_holm": 0.0
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -5.3003920537924065,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -7.59935185978388,
+      -3.141281531152114
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -1.9376468637261022,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -4.434572699820753,
+      0.6021465473534882
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -3.1377914198730297,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -5.154555929607578,
+      -1.2164302961439861
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -0.5929487179487214,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.5934573521558686,
+      0.36261455488382793
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": -0.608974358974359,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.631288374924788,
+      0.3349061143652246
+     ]
+    }
+   }
+  },
+  "T2 hybrid, prompts trained in task 1 only vs prompts alone trained in every task": {
+   "pooled": {
+    "diff_pp": 0.2453228649266504,
+    "ci95_pp": [
+     -1.0986947942933347,
+     1.6368348737572769
+    ],
+    "p": 0.7008,
+    "settings_won": 3,
+    "settings": 5,
+    "p_holm": 0.7008
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -2.2754608118298236,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -5.087947490107241,
+      0.3022212755603534
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 1.8996617636475734,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.969502037040804,
+      5.828042877125313
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -0.7373302169280893,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -3.2869605800063533,
+      1.852290817932123
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 2.1474358974358965,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.64233534076654,
+      5.815505484883478
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.19230769230769496,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.7189215361553374,
+      2.119816537371909
+     ]
+    }
+   }
+  },
+  "T3 hybrid, prompts trained in task 1 only vs LoRA trained in every task": {
+   "pooled": {
+    "diff_pp": -2.1722145443316347,
+    "ci95_pp": [
+     -3.594873890839296,
+     -0.7316133657466164
+    ],
+    "p": 0.0024,
+    "settings_won": 1,
+    "settings": 5,
+    "p_holm": 0.0048
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -4.787249021429979,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -8.2589039267721,
+      -1.4029396200782185
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -4.724435933779512,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -8.975569468679447,
+      -0.818151299903152
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -1.637849304910215,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -4.97969260782901,
+      1.8423655722183714
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -1.3461538461538491,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -2.597310594408953,
+      -0.14755179720367315
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 1.6346153846153832,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5866877304390965,
+      3.79896469888143
+     ]
+    }
+   }
+  }
+ },
+ "secondary": {
+  "prompts alone trained in task 1 only vs prompts alone trained in every task": {
+   "pooled": {
+    "diff_pp": -7.711505457439814,
+    "ci95_pp": [
+     -9.557743081181085,
+     -5.917726392086619
+    ],
+    "p": 0.0,
+    "settings_won": 0,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -13.776122578606314,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -18.028122968860565,
+      -9.763470763131277
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -9.375529960982359,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -14.78061952395317,
+      -4.068209553307862
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -11.28728500402066,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -15.569327035022,
+      -7.629180832296907
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -1.6826923076923062,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -4.813442493600568,
+      1.9434345904040469
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": -2.435897435897431,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -5.368428559459114,
+      0.20757227375748194
+     ]
+    }
+   }
+  },
+  "hybrid, prompts trained in task 1 only vs LDA (method 2)": {
+   "pooled": {
+    "diff_pp": 0.8318682461940886,
+    "ci95_pp": [
+     -0.19383026370171277,
+     1.8369372698515807
+    ],
+    "p": 0.112,
+    "settings_won": 3,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -0.21192181452382663,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      -2.7490120063671366,
+      2.337419346399073
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": 2.750039893741849,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.5912066266397273,
+      5.6638431987537246
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 2.1500693055985765,
+     "seeds_won": 9,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      0.13714174293388126,
+      4.120005922650191
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 0.20833333333332926,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.6197462546040138,
+      1.0951512540343025
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": -0.7371794871794857,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "lda",
+     "ci95_pp": [
+      -1.581013174442763,
+      0.07356466837321446
+     ]
+    }
+   }
+  }
+ },
+ "posthoc": {},
+ "bootstrap": "seeds resampled per setting; one Poisson(1) weight per test image shared by the sizes of a dataset (they use the same test images)",
+ "by_size_n1000": {
+  "T1 hybrid, prompts trained in task 1 only vs the hybrid trained in every task (non-inferiority 1 pp)": {
+   "pooled": {
+    "diff_pp": -5.3003920537924065,
+    "ci95_pp": [
+     -7.605101235185649,
+     -3.0717555852941243
+    ],
+    "p": 0.0,
+    "settings_won": 0,
+    "settings": 1
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -5.3003920537924065,
+     "seeds_won": 0,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -7.605101235185649,
+      -3.0717555852941243
+     ]
+    }
+   }
+  },
+  "T2 hybrid, prompts trained in task 1 only vs prompts alone trained in every task": {
+   "pooled": {
+    "diff_pp": -2.2754608118298236,
+    "ci95_pp": [
+     -5.061903524262389,
+     0.3224473102194182
+    ],
+    "p": 0.0904,
+    "settings_won": 0,
+    "settings": 1
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -2.2754608118298236,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -5.061903524262389,
+      0.3224473102194182
+     ]
+    }
+   }
+  },
+  "T3 hybrid, prompts trained in task 1 only vs LoRA trained in every task": {
+   "pooled": {
+    "diff_pp": -4.787249021429979,
+    "ci95_pp": [
+     -8.214934599236983,
+     -1.4667366208197021
+    ],
+    "p": 0.0032,
+    "settings_won": 0,
+    "settings": 1
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -4.787249021429979,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -8.214934599236983,
+      -1.4667366208197021
+     ]
+    }
+   }
+  }
+ },
+ "by_size_n400": {
+  "T1 hybrid, prompts trained in task 1 only vs the hybrid trained in every task (non-inferiority 1 pp)": {
+   "pooled": {
+    "diff_pp": -1.8733828894236941,
+    "ci95_pp": [
+     -3.0009773141244658,
+     -0.7948675596035681
+    ],
+    "p": 0.0008,
+    "settings_won": 0,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n400": {
+     "diff_pp": -3.1377914198730297,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -5.1531309237815535,
+      -1.2503872763359232
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": -0.608974358974359,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.6674503454266947,
+      0.3699118880375767
+     ]
+    }
+   }
+  },
+  "T2 hybrid, prompts trained in task 1 only vs prompts alone trained in every task": {
+   "pooled": {
+    "diff_pp": -0.2725112623101972,
+    "ci95_pp": [
+     -1.8432854592233132,
+     1.3723171837383445
+    ],
+    "p": 0.7356,
+    "settings_won": 1,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n400": {
+     "diff_pp": -0.7373302169280893,
+     "seeds_won": 5,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -3.2494451270719824,
+      1.9240381287065331
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 0.19230769230769496,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -1.834192968894623,
+      2.114900953829869
+     ]
+    }
+   }
+  },
+  "T3 hybrid, prompts trained in task 1 only vs LoRA trained in every task": {
+   "pooled": {
+    "diff_pp": -0.001616960147415858,
+    "ci95_pp": [
+     -1.9191817073445294,
+     2.016172873923464
+    ],
+    "p": 0.9884,
+    "settings_won": 1,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n400": {
+     "diff_pp": -1.637849304910215,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -4.843416691304254,
+      1.7656861652871427
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 1.6346153846153832,
+     "seeds_won": 8,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6573514636446718,
+      3.735706952510948
+     ]
+    }
+   }
+  }
+ },
+ "by_size_n150_noniid": {
+  "T1 hybrid, prompts trained in task 1 only vs the hybrid trained in every task (non-inferiority 1 pp)": {
+   "pooled": {
+    "diff_pp": -1.265297790837412,
+    "ci95_pp": [
+     -2.632281768673705,
+     0.07712301037648318
+    ],
+    "p": 0.0664,
+    "settings_won": 0,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n150_noniid": {
+     "diff_pp": -1.9376468637261022,
+     "seeds_won": 2,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -4.512375682342993,
+      0.5492398087731393
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -0.5929487179487214,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.5877259153018977,
+      0.3681448567179957
+     ]
+    }
+   }
+  },
+  "T2 hybrid, prompts trained in task 1 only vs prompts alone trained in every task": {
+   "pooled": {
+    "diff_pp": 2.023548830541735,
+    "ci95_pp": [
+     -0.570973770934028,
+     4.650989876644913
+    ],
+    "p": 0.1208,
+    "settings_won": 2,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n150_noniid": {
+     "diff_pp": 1.8996617636475734,
+     "seeds_won": 6,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -2.0880976394692383,
+      5.840881396602785
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": 2.1474358974358965,
+     "seeds_won": 7,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -0.7235903188170465,
+      5.810474618409334
+     ]
+    }
+   }
+  },
+  "T3 hybrid, prompts trained in task 1 only vs LoRA trained in every task": {
+   "pooled": {
+    "diff_pp": -3.0352948899666807,
+    "ci95_pp": [
+     -5.237515381681553,
+     -1.036527897962747
+    ],
+    "p": 0.002,
+    "settings_won": 0,
+    "settings": 2
+   },
+   "per_setting": {
+    "oct_n150_noniid": {
+     "diff_pp": -4.724435933779512,
+     "seeds_won": 3,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -9.02945329068713,
+      -0.8837812326836482
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -1.3461538461538491,
+     "seeds_won": 1,
+     "seeds": 10,
+     "reference": "head",
+     "ci95_pp": [
+      -2.5438553683923346,
+      -0.11325192456114344
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,654 @@
+{
+  "results": [
+    {
+      "table": {
+        "slot_plain|none": {
+          "AUC": 0.496975,
+          "Adv": 0.05499999999999994
+        },
+        "slot_plain|global": {
+          "AUC": 0.4969625,
+          "Adv": 0.05499999999999994
+        },
+        "slot_plain|percomponent": {
+          "AUC": 0.4845625,
+          "Adv": 0.09000000000000008
+        },
+        "slot_keys_only|none": {
+          "AUC": 0.493925,
+          "Adv": 0.07500000000000007
+        },
+        "slot_keys_only|global": {
+          "AUC": 0.4939375,
+          "Adv": 0.07500000000000007
+        },
+        "slot_keys_only|percomponent": {
+          "AUC": 0.4939125,
+          "Adv": 0.07500000000000007
+        },
+        "aggregate_slot|none": {
+          "AUC": 0.50105,
+          "Adv": 0.05999999999999994
+        },
+        "aggregate_slot|global": {
+          "AUC": 0.50105,
+          "Adv": 0.05999999999999994
+        },
+        "aggregate_slot|percomponent": {
+          "AUC": 0.522025,
+          "Adv": 0.07999999999999996
+        },
+        "total_norm|none": {
+          "AUC": 0.5012,
+          "Adv": 0.06500000000000006
+        },
+        "total_norm|global": {
+          "AUC": 0.4911875,
+          "Adv": 0.06000000000000005
+        },
+        "total_norm|percomponent": {
+          "AUC": 0.5,
+          "Adv": 0.0
+        },
+        "ciphertext|none": {
+          "AUC": 0.5062,
+          "Adv": 0.06000000000000005
+        },
+        "ciphertext|global": {
+          "AUC": 0.51885,
+          "Adv": 0.08000000000000002
+        },
+        "ciphertext|percomponent": {
+          "AUC": 0.49305,
+          "Adv": 0.05499999999999999
+        },
+        "ciphertext_len|none": {
+          "AUC": 0.4792625,
+          "Adv": 0.07999999999999999
+        },
+        "ciphertext_len|global": {
+          "AUC": 0.5137625,
+          "Adv": 0.10999999999999999
+        },
+        "ciphertext_len|percomponent": {
+          "AUC": 0.4692125,
+          "Adv": 0.09500000000000003
+        }
+      },
+      "n_targets": 400,
+      "trap_slots": [
+        3,
+        6,
+        7,
+        8
+      ],
+      "false_trap_rate": 0.28116071428571426,
+      "target_selects_traps": 1.0,
+      "attack_batch": 8,
+      "warmup_rounds": 10,
+      "protocol": "til",
+      "seed": 1,
+      "dpsgd_z": 1.96,
+      "ciphertext_available": true
+    },
+    {
+      "table": {
+        "slot_plain|none": {
+          "AUC": 0.4539375,
+          "Adv": 0.1050000000000001
+        },
+        "slot_plain|global": {
+          "AUC": 0.4539125,
+          "Adv": 0.1050000000000001
+        },
+        "slot_plain|percomponent": {
+          "AUC": 0.45035,
+          "Adv": 0.09999999999999998
+        },
+        "slot_keys_only|none": {
+          "AUC": 0.4534375,
+          "Adv": 0.12
+        },
+        "slot_keys_only|global": {
+          "AUC": 0.4534125,
+          "Adv": 0.12
+        },
+        "slot_keys_only|percomponent": {
+          "AUC": 0.453425,
+          "Adv": 0.12
+        },
+        "aggregate_slot|none": {
+          "AUC": 0.48795,
+          "Adv": 0.07500000000000007
+        },
+        "aggregate_slot|global": {
+          "AUC": 0.48795,
+          "Adv": 0.07500000000000007
+        },
+        "aggregate_slot|percomponent": {
+          "AUC": 0.4873,
+          "Adv": 0.06999999999999995
+        },
+        "total_norm|none": {
+          "AUC": 0.4873125,
+          "Adv": 0.06999999999999995
+        },
+        "total_norm|global": {
+          "AUC": 0.4987875,
+          "Adv": 0.06500000000000006
+        },
+        "total_norm|percomponent": {
+          "AUC": 0.5,
+          "Adv": 0.0
+        },
+        "ciphertext|none": {
+          "AUC": 0.504375,
+          "Adv": 0.06500000000000006
+        },
+        "ciphertext|global": {
+          "AUC": 0.5165,
+          "Adv": 0.04999999999999993
+        },
+        "ciphertext|percomponent": {
+          "AUC": 0.433975,
+          "Adv": 0.11999999999999998
+        },
+        "ciphertext_len|none": {
+          "AUC": 0.4793125,
+          "Adv": 0.09500000000000003
+        },
+        "ciphertext_len|global": {
+          "AUC": 0.5229875,
+          "Adv": 0.07
+        },
+        "ciphertext_len|percomponent": {
+          "AUC": 0.4223,
+          "Adv": 0.14
+        }
+      },
+      "n_targets": 400,
+      "trap_slots": [
+        3,
+        4,
+        5,
+        9
+      ],
+      "false_trap_rate": 0.7488839285714286,
+      "target_selects_traps": 1.0,
+      "attack_batch": 8,
+      "warmup_rounds": 10,
+      "protocol": "til",
+      "seed": 2,
+      "dpsgd_z": 1.96,
+      "ciphertext_available": true
+    },
+    {
+      "table": {
+        "slot_plain|none": {
+          "AUC": 0.49665,
+          "Adv": 0.07500000000000001
+        },
+        "slot_plain|global": {
+          "AUC": 0.496675,
+          "Adv": 0.07500000000000001
+        },
+        "slot_plain|percomponent": {
+          "AUC": 0.49765,
+          "Adv": 0.03999999999999998
+        },
+        "slot_keys_only|none": {
+          "AUC": 0.517475,
+          "Adv": 0.08500000000000002
+        },
+        "slot_keys_only|global": {
+          "AUC": 0.517475,
+          "Adv": 0.08500000000000002
+        },
+        "slot_keys_only|percomponent": {
+          "AUC": 0.5174625,
+          "Adv": 0.08500000000000002
+        },
+        "aggregate_slot|none": {
+          "AUC": 0.518525,
+          "Adv": 0.06000000000000005
+        },
+        "aggregate_slot|global": {
+          "AUC": 0.518525,
+          "Adv": 0.06000000000000005
+        },
+        "aggregate_slot|percomponent": {
+          "AUC": 0.508425,
+          "Adv": 0.06500000000000006
+        },
+        "total_norm|none": {
+          "AUC": 0.4945875,
+          "Adv": 0.06499999999999995
+        },
+        "total_norm|global": {
+          "AUC": 0.4918,
+          "Adv": 0.05499999999999999
+        },
+        "total_norm|percomponent": {
+          "AUC": 0.5,
+          "Adv": 0.0
+        },
+        "ciphertext|none": {
+          "AUC": 0.4603,
+          "Adv": 0.08500000000000008
+        },
+        "ciphertext|global": {
+          "AUC": 0.485725,
+          "Adv": 0.07500000000000007
+        },
+        "ciphertext|percomponent": {
+          "AUC": 0.50255,
+          "Adv": 0.07000000000000006
+        },
+        "ciphertext_len|none": {
+          "AUC": 0.4357,
+          "Adv": 0.135
+        },
+        "ciphertext_len|global": {
+          "AUC": 0.509475,
+          "Adv": 0.05999999999999994
+        },
+        "ciphertext_len|percomponent": {
+          "AUC": 0.4701375,
+          "Adv": 0.11499999999999999
+        }
+      },
+      "n_targets": 400,
+      "trap_slots": [
+        1,
+        7,
+        8,
+        9
+      ],
+      "false_trap_rate": 0.150625,
+      "target_selects_traps": 1.0,
+      "attack_batch": 8,
+      "warmup_rounds": 10,
+      "protocol": "til",
+      "seed": 3,
+      "dpsgd_z": 1.96,
+      "ciphertext_available": true
+    },
+    {
+      "table": {
+        "slot_plain|none": {
+          "AUC": 0.4593,
+          "Adv": 0.135
+        },
+        "slot_plain|global": {
+          "AUC": 0.4593125,
+          "Adv": 0.135
+        },
+        "slot_plain|percomponent": {
+          "AUC": 0.463225,
+          "Adv": 0.11499999999999999
+        },
+        "slot_keys_only|none": {
+          "AUC": 0.5048125,
+          "Adv": 0.05499999999999994
+        },
+        "slot_keys_only|global": {
+          "AUC": 0.504825,
+          "Adv": 0.05499999999999994
+        },
+        "slot_keys_only|percomponent": {
+          "AUC": 0.5048125,
+          "Adv": 0.05499999999999994
+        },
+        "aggregate_slot|none": {
+          "AUC": 0.446275,
+          "Adv": 0.115
+        },
+        "aggregate_slot|global": {
+          "AUC": 0.446275,
+          "Adv": 0.115
+        },
+        "aggregate_slot|percomponent": {
+          "AUC": 0.444525,
+          "Adv": 0.12000000000000002
+        },
+        "total_norm|none": {
+          "AUC": 0.459775,
+          "Adv": 0.08500000000000008
+        },
+        "total_norm|global": {
+          "AUC": 0.498475,
+          "Adv": 0.09500000000000008
+        },
+        "total_norm|percomponent": {
+          "AUC": 0.5,
+          "Adv": 0.0
+        },
+        "ciphertext|none": {
+          "AUC": 0.47565,
+          "Adv": 0.11499999999999999
+        },
+        "ciphertext|global": {
+          "AUC": 0.49855,
+          "Adv": 0.07000000000000006
+        },
+        "ciphertext|percomponent": {
+          "AUC": 0.509625,
+          "Adv": 0.06500000000000006
+        },
+        "ciphertext_len|none": {
+          "AUC": 0.4784,
+          "Adv": 0.09999999999999998
+        },
+        "ciphertext_len|global": {
+          "AUC": 0.5150125,
+          "Adv": 0.06
+        },
+        "ciphertext_len|percomponent": {
+          "AUC": 0.5209,
+          "Adv": 0.08
+        }
+      },
+      "n_targets": 400,
+      "trap_slots": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "false_trap_rate": 0.2727678571428571,
+      "target_selects_traps": 1.0,
+      "attack_batch": 8,
+      "warmup_rounds": 10,
+      "protocol": "til",
+      "seed": 4,
+      "dpsgd_z": 1.96,
+      "ciphertext_available": true
+    },
+    {
+      "table": {
+        "slot_plain|none": {
+          "AUC": 0.5203625,
+          "Adv": 0.06499999999999995
+        },
+        "slot_plain|global": {
+          "AUC": 0.520375,
+          "Adv": 0.06499999999999995
+        },
+        "slot_plain|percomponent": {
+          "AUC": 0.5124625,
+          "Adv": 0.06500000000000006
+        },
+        "slot_keys_only|none": {
+          "AUC": 0.514375,
+          "Adv": 0.05999999999999994
+        },
+        "slot_keys_only|global": {
+          "AUC": 0.5144125,
+          "Adv": 0.05999999999999994
+        },
+        "slot_keys_only|percomponent": {
+          "AUC": 0.514375,
+          "Adv": 0.05999999999999994
+        },
+        "aggregate_slot|none": {
+          "AUC": 0.4704,
+          "Adv": 0.08000000000000002
+        },
+        "aggregate_slot|global": {
+          "AUC": 0.4704,
+          "Adv": 0.08000000000000002
+        },
+        "aggregate_slot|percomponent": {
+          "AUC": 0.473225,
+          "Adv": 0.07499999999999996
+        },
+        "total_norm|none": {
+          "AUC": 0.4952625,
+          "Adv": 0.05499999999999999
+        },
+        "total_norm|global": {
+          "AUC": 0.4995,
+          "Adv": 0.08000000000000002
+        },
+        "total_norm|percomponent": {
+          "AUC": 0.5,
+          "Adv": 0.0
+        },
+        "ciphertext|none": {
+          "AUC": 0.4695,
+          "Adv": 0.08499999999999996
+        },
+        "ciphertext|global": {
+          "AUC": 0.4667,
+          "Adv": 0.09999999999999998
+        },
+        "ciphertext|percomponent": {
+          "AUC": 0.51005,
+          "Adv": 0.12
+        },
+        "ciphertext_len|none": {
+          "AUC": 0.4486125,
+          "Adv": 0.12
+        },
+        "ciphertext_len|global": {
+          "AUC": 0.4701125,
+          "Adv": 0.08500000000000002
+        },
+        "ciphertext_len|percomponent": {
+          "AUC": 0.525475,
+          "Adv": 0.10499999999999998
+        }
+      },
+      "n_targets": 400,
+      "trap_slots": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "false_trap_rate": 0.2658928571428571,
+      "target_selects_traps": 1.0,
+      "attack_batch": 8,
+      "warmup_rounds": 10,
+      "protocol": "til",
+      "seed": 5,
+      "dpsgd_z": 1.96,
+      "ciphertext_available": true
+    }
+  ],
+  "summary": {
+    "slot_plain|none": {
+      "AUC_mean": 0.485445,
+      "AUC_std": 0.025115765218284698,
+      "Adv_mean": 0.087,
+      "Adv_std": 0.02925747767665562,
+      "n_seeds": 5
+    },
+    "slot_plain|global": {
+      "AUC_mean": 0.4854475,
+      "AUC_std": 0.025123999233800338,
+      "Adv_mean": 0.087,
+      "Adv_std": 0.02925747767665562,
+      "n_seeds": 5
+    },
+    "slot_plain|percomponent": {
+      "AUC_mean": 0.48164999999999997,
+      "AUC_std": 0.022508058279203047,
+      "Adv_mean": 0.08200000000000002,
+      "Adv_std": 0.026570660511172843,
+      "n_seeds": 5
+    },
+    "slot_keys_only|none": {
+      "AUC_mean": 0.496805,
+      "AUC_std": 0.023190982353061294,
+      "Adv_mean": 0.07899999999999999,
+      "Adv_std": 0.023108440016582705,
+      "n_seeds": 5
+    },
+    "slot_keys_only|global": {
+      "AUC_mean": 0.4968125,
+      "AUC_std": 0.02320657099831857,
+      "Adv_mean": 0.07899999999999999,
+      "Adv_std": 0.023108440016582705,
+      "n_seeds": 5
+    },
+    "slot_keys_only|percomponent": {
+      "AUC_mean": 0.4967974999999999,
+      "AUC_std": 0.02319374026542507,
+      "Adv_mean": 0.07899999999999999,
+      "Adv_std": 0.023108440016582705,
+      "n_seeds": 5
+    },
+    "aggregate_slot|none": {
+      "AUC_mean": 0.48484,
+      "AUC_std": 0.024911395986576115,
+      "Adv_mean": 0.07800000000000001,
+      "Adv_std": 0.020149441679609883,
+      "n_seeds": 5
+    },
+    "aggregate_slot|global": {
+      "AUC_mean": 0.48484,
+      "AUC_std": 0.024911395986576115,
+      "Adv_mean": 0.07800000000000001,
+      "Adv_std": 0.020149441679609883,
+      "n_seeds": 5
+    },
+    "aggregate_slot|percomponent": {
+      "AUC_mean": 0.48710000000000003,
+      "AUC_std": 0.027128204879792537,
+      "Adv_mean": 0.08199999999999999,
+      "Adv_std": 0.01964688270438851,
+      "n_seeds": 5
+    },
+    "total_norm|none": {
+      "AUC_mean": 0.4876275,
+      "AUC_std": 0.01460690632885691,
+      "Adv_mean": 0.068,
+      "Adv_std": 0.00979795897113274,
+      "n_seeds": 5
+    },
+    "total_norm|global": {
+      "AUC_mean": 0.49595,
+      "AUC_std": 0.0036587822427687562,
+      "Adv_mean": 0.07100000000000004,
+      "Adv_std": 0.014628738838327812,
+      "n_seeds": 5
+    },
+    "total_norm|percomponent": {
+      "AUC_mean": 0.5,
+      "AUC_std": 0.0,
+      "Adv_mean": 0.0,
+      "Adv_std": 0.0,
+      "n_seeds": 5
+    },
+    "ciphertext|none": {
+      "AUC_mean": 0.483205,
+      "AUC_std": 0.01868947832337757,
+      "Adv_mean": 0.08200000000000003,
+      "Adv_std": 0.01939071942966529,
+      "n_seeds": 5
+    },
+    "ciphertext|global": {
+      "AUC_mean": 0.49726499999999996,
+      "AUC_std": 0.01951891134259285,
+      "Adv_mean": 0.07500000000000001,
+      "Adv_std": 0.01612451549659711,
+      "n_seeds": 5
+    },
+    "ciphertext|percomponent": {
+      "AUC_mean": 0.48985,
+      "AUC_std": 0.028609915239301224,
+      "Adv_mean": 0.08600000000000002,
+      "Adv_std": 0.02817800560721072,
+      "n_seeds": 5
+    },
+    "ciphertext_len|none": {
+      "AUC_mean": 0.4642575,
+      "AUC_std": 0.018504649078001985,
+      "Adv_mean": 0.10600000000000001,
+      "Adv_std": 0.019339079605813717,
+      "n_seeds": 5
+    },
+    "ciphertext_len|global": {
+      "AUC_mean": 0.50627,
+      "AUC_std": 0.01859935751578534,
+      "Adv_mean": 0.07699999999999999,
+      "Adv_std": 0.018867962264113216,
+      "n_seeds": 5
+    },
+    "ciphertext_len|percomponent": {
+      "AUC_mean": 0.48160500000000006,
+      "AUC_std": 0.03813354051881363,
+      "Adv_mean": 0.10700000000000001,
+      "Adv_std": 0.020149441679609883,
+      "n_seeds": 5
+    }
+  },
+  "args": {
+    "scenario": "attack",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "tasks": 3,
+    "clients": 3,
+    "protocol": "til",
+    "rounds": 15,
+    "batches": 10,
+    "batch": 64,
+    "lr": 0.01,
+    "crypto": "plaintext",
+    "defense": "none",
+    "dpsgd_z": 1.96,
+    "dpsgd_clip": 1.0,
+    "dpsgd_delta": 1e-05,
+    "dpsgd_clip_mode": "global",
+    "dpsgd_clip_head": 1.0,
+    "dpsgd_clip_prompt": 0.03,
+    "dpsgd_clip_key": 1.0,
+    "dpsgd_eps": [
+      8.0,
+      4.0,
+      2.0,
+      1.0
+    ],
+    "control": false,
+    "smooth": 0,
+    "n_perm": 30,
+    "insider_sigmas": [
+      0.03,
+      0.1
+    ],
+    "agg": "uniform",
+    "sigma": 0.0,
+    "sigmas": [
+      0.0,
+      0.01,
+      0.1,
+      1.0,
+      5.0
+    ],
+    "C": 0.3,
+    "max_train": 2000,
+    "max_test": 500,
+    "features": "data/features_primary_v2.npz",
+    "features_external": "data/features_external_v2.npz",
+    "amplify": [
+      1,
+      10,
+      100,
+      1000,
+      10000,
+      100000,
+      1000000
+    ],
+    "targets": 400,
+    "attack_batch": 8,
+    "warmup": 10,
+    "out": "results/attack_dp4",
+    "verbose": false
+  }
+}

@@ -1,0 +1,1189 @@
+{
+ "seeds": "31-33",
+ "n_boot": 5000,
+ "settings": [
+  "blood_n1000",
+  "blood_n150_noniid",
+  "blood_n400",
+  "organ_n1000",
+  "organ_n150_noniid",
+  "organ_n400",
+  "path_n1000",
+  "path_n150_noniid",
+  "path_n400",
+  "tissue_n1000",
+  "tissue_n150_noniid",
+  "tissue_n400"
+ ],
+ "primary": {
+  "T1 hybrid, prompts trained in task 1 only vs the hybrid trained in every task (non-inferiority 1 pp)": {
+   "pooled": {
+    "diff_pp": -1.0141975308641975,
+    "ci95_pp": [
+     -1.4826332676037581,
+     -0.5638014611901421
+    ],
+    "p": 0.0,
+    "settings_won": 1,
+    "settings": 12,
+    "p_holm": 0.0
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": -0.7185185185185221,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.3552768577049683,
+      -0.15007299765352458
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": -0.27407407407406736,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.1080107961974448,
+      0.5324944348842551
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": -0.2074074074074154,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.6786273363178399,
+      0.28426466596555616
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": -1.703703703703685,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.750190165827393,
+      -0.7541630337722554
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": -0.9111111111111218,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.882904947721883,
+      0.10133447222566763
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": -1.7777777777777781,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.7548061894975446,
+      -0.7724411293026385
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": -0.3777777777777732,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.9637384992514384,
+      0.19809686055900863
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": -1.0888888888888983,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.1369837994802396,
+      -0.1827892941330743
+     ]
+    },
+    "path_n400": {
+     "diff_pp": -0.022222222222219777,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.7425642747504555,
+      0.727634871926172
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": -1.1333333333333342,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.7221799012438663,
+      0.45678699232888614
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": -4.703703703703701,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -9.02104818754458,
+      -0.5965141232569079
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 0.748148148148146,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.9370337126663724,
+      2.3908271207347913
+     ]
+    }
+   }
+  },
+  "T2 hybrid, prompts trained in task 1 only vs prompts alone trained in every task": {
+   "pooled": {
+    "diff_pp": 0.339506172839506,
+    "ci95_pp": [
+     -0.2701304459453152,
+     0.9214403930245234
+    ],
+    "p": 0.27,
+    "settings_won": 8,
+    "settings": 12,
+    "p_holm": 0.54
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": -0.3555555555555534,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.8880374022985422,
+      0.1703539207112104
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 1.1481481481481501,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.08968409835480809,
+      2.2173694178951036
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.051851851851847375,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5111306434939865,
+      0.6367788245669465
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": -0.562962962962954,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.717741972381667,
+      0.582618661234373
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 2.5777777777777717,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.3071621310344123,
+      4.740268281783691
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": -0.3037037037037097,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.6867097984966857,
+      1.1188920107070899
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.8740740740740752,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.012504598379475332,
+      1.7476639744156945
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 1.4296296296296251,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.07277770938471582,
+      3.012808407291186
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 1.8962962962962921,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.9355881140853726,
+      2.8646288630800987
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 0.5925925925925928,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.0471543047812928,
+      2.2770427431998295
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": -4.659259259259257,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -10.240058187836414,
+      0.058016427948822856
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 1.3851851851851928,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.4797280282948656,
+      3.2268728581844397
+     ]
+    }
+   }
+  },
+  "T3 hybrid, prompts trained in task 1 only vs LoRA trained in every task": {
+   "pooled": {
+    "diff_pp": -0.030864197530866323,
+    "ci95_pp": [
+     -0.8754891546829948,
+     0.8198049499123258
+    ],
+    "p": 0.9332,
+    "settings_won": 4,
+    "settings": 12,
+    "p_holm": 0.9332
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": -0.5555555555555536,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.192907904524715,
+      0.06405529338168543
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 0.7703703703703657,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.18637695991884765,
+      1.7699758258924165
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.42962962962962425,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.347727906715858,
+      1.247644683774006
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": -1.3037037037036994,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -2.3011383098299176,
+      -0.31658884666798986
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": -1.0518518518518558,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -3.2013836399407603,
+      0.9227590733451252
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": -1.9185185185185232,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -3.265673636606422,
+      -0.642635920706159
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": -0.8666666666666711,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -2.226118831151696,
+      0.41960744143161716
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": -0.7555555555555611,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.854672540538118,
+      0.2851256954170013
+     ]
+    },
+    "path_n400": {
+     "diff_pp": -0.044444444444450656,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.9795430225593433,
+      0.8900989157054544
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 3.3407407407407366,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.9000143818839421,
+      10.848074670709677
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": -2.4444444444444438,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -9.290624791813574,
+      2.9456671893637734
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 4.0296296296296354,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.1715377686154245,
+      5.946300449463646
+     ]
+    }
+   }
+  }
+ },
+ "secondary": {
+  "prompts alone trained in task 1 only vs prompts alone trained in every task": {
+   "pooled": {
+    "diff_pp": -6.5944444444444414,
+    "ci95_pp": [
+     -7.557992770561747,
+     -5.6838245080093435
+    ],
+    "p": 0.0,
+    "settings_won": 0,
+    "settings": 12
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": -1.9999999999999944,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -2.753870554985367,
+      -1.2794204236740558
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": -16.496296296296286,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -23.93206241828546,
+      -10.65714275793545
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": -2.3111111111111153,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -3.5522595271694066,
+      -0.9247150670110362
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": -3.6888888888888824,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -5.01627677451995,
+      -2.4216552219757728
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": -8.948148148148142,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -14.55199494071208,
+      -4.410905495158874
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": -5.777777777777782,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -7.379159626009843,
+      -4.254922237063776
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": -1.925925925925916,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -2.9020060308645443,
+      -1.021957285676957
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": -12.38518518518518,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -15.402443045503258,
+      -9.603174716225958
+     ]
+    },
+    "path_n400": {
+     "diff_pp": -2.474074074074077,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -3.8869277303968324,
+      -1.1508791497336104
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": -5.755555555555555,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -7.8674169309580835,
+      -3.678758168722073
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": -14.266666666666664,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -18.327631914899143,
+      -9.273197481027392
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": -3.1037037037037045,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -5.066020931605069,
+      -1.1261104028241113
+     ]
+    }
+   }
+  },
+  "hybrid, prompts trained in task 1 only vs LDA (method 2)": {
+   "pooled": {
+    "diff_pp": 1.5135802469135782,
+    "ci95_pp": [
+     0.9867775989236764,
+     2.0304366705814663
+    ],
+    "p": 0.0,
+    "settings_won": 11,
+    "settings": 12
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": 0.29629629629630194,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.2896852116568269,
+      0.8658113169384866
+     ]
+    },
+    "blood_n150_noniid": {
+     "diff_pp": 0.2370370370370282,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.7204638161616602,
+      1.0917658112658504
+     ]
+    },
+    "blood_n400": {
+     "diff_pp": 0.896296296296295,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      0.36438844083894045,
+      1.4621687493344038
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": 2.355555555555559,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      1.2449039963642545,
+      3.569230930711737
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 0.5777777777777697,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -1.4628182937936307,
+      2.2363649688910576
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": 1.3925925925925822,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      0.47230222619130435,
+      2.2700557537145496
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.11111111111110998,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.6937132208827269,
+      0.9443907642126906
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": -0.1185185185185252,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -1.6044474398103636,
+      0.9466559984937275
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 0.34814814814814554,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -0.042953661883280606,
+      0.9119183595914382
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 6.162962962962962,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      4.16295577308063,
+      8.156498531093339
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": 1.6222222222222231,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      -2.858425993804211,
+      5.126834521904511
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 4.28148148148149,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "lda",
+     "ci95_pp": [
+      2.282413165178858,
+      6.279089313878996
+     ]
+    }
+   }
+  }
+ },
+ "posthoc": {},
+ "bootstrap": "seeds resampled per setting; one Poisson(1) weight per test image shared by the sizes of a dataset (they use the same test images)",
+ "by_size_n1000": {
+  "T1 hybrid, prompts trained in task 1 only vs the hybrid trained in every task (non-inferiority 1 pp)": {
+   "pooled": {
+    "diff_pp": -0.9833333333333286,
+    "ci95_pp": [
+     -1.4987778526040638,
+     -0.4754600174921233
+    ],
+    "p": 0.0,
+    "settings_won": 0,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": -0.7185185185185221,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.372940842815234,
+      -0.15138066777359876
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": -1.703703703703685,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.7675977912828236,
+      -0.755351177029083
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": -0.3777777777777732,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.9668243240720615,
+      0.18142447803242204
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": -1.1333333333333342,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.704502574697285,
+      0.472556261331907
+     ]
+    }
+   }
+  },
+  "T2 hybrid, prompts trained in task 1 only vs prompts alone trained in every task": {
+   "pooled": {
+    "diff_pp": 0.13703703703704012,
+    "ci95_pp": [
+     -0.4108330578130207,
+     0.697420516898376
+    ],
+    "p": 0.6144,
+    "settings_won": 2,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": -0.3555555555555534,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.8924261214534271,
+      0.18945952086010026
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": -0.562962962962954,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.7114025153187835,
+      0.5667253487268492
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": 0.8740740740740752,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.025158030571068697,
+      1.7471559527155258
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 0.5925925925925928,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.0173795963988792,
+      2.2819826060144006
+     ]
+    }
+   }
+  },
+  "T3 hybrid, prompts trained in task 1 only vs LoRA trained in every task": {
+   "pooled": {
+    "diff_pp": 0.15370370370370312,
+    "ci95_pp": [
+     -1.2826359477848623,
+     1.962104199766405
+    ],
+    "p": 0.8688,
+    "settings_won": 1,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n1000": {
+     "diff_pp": -0.5555555555555536,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.1963407742095593,
+      0.05190254853583747
+     ]
+    },
+    "organ_n1000": {
+     "diff_pp": -1.3037037037036994,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -2.294352630174173,
+      -0.31435794459091637
+     ]
+    },
+    "path_n1000": {
+     "diff_pp": -0.8666666666666711,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -2.226209860307909,
+      0.4102884175439126
+     ]
+    },
+    "tissue_n1000": {
+     "diff_pp": 3.3407407407407366,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.9895542837378013,
+      10.543689776421186
+     ]
+    }
+   }
+  }
+ },
+ "by_size_n400": {
+  "T1 hybrid, prompts trained in task 1 only vs the hybrid trained in every task (non-inferiority 1 pp)": {
+   "pooled": {
+    "diff_pp": -0.3148148148148168,
+    "ci95_pp": [
+     -0.83569132807557,
+     0.20105472298954583
+    ],
+    "p": 0.2472,
+    "settings_won": 1,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n400": {
+     "diff_pp": -0.2074074074074154,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.6868864357551587,
+      0.2944882851979651
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": -1.7777777777777781,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.814540303534076,
+      -0.7518240018083453
+     ]
+    },
+    "path_n400": {
+     "diff_pp": -0.022222222222219777,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.7496172628231932,
+      0.7286341026056145
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 0.748148148148146,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -0.8618543083430552,
+      2.395011798020984
+     ]
+    }
+   }
+  },
+  "T2 hybrid, prompts trained in task 1 only vs prompts alone trained in every task": {
+   "pooled": {
+    "diff_pp": 0.7574074074074056,
+    "ci95_pp": [
+     0.10018854705410431,
+     1.4208027382399264
+    ],
+    "p": 0.028,
+    "settings_won": 3,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n400": {
+     "diff_pp": 0.051851851851847375,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5351665785615798,
+      0.6405033492331162
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": -0.3037037037037097,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.7333256844293266,
+      1.1256234816214645
+     ]
+    },
+    "path_n400": {
+     "diff_pp": 1.8962962962962921,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.9242779254201399,
+      2.8778023093316523
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 1.3851851851851928,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5686935180612226,
+      3.2637598167858903
+     ]
+    }
+   }
+  },
+  "T3 hybrid, prompts trained in task 1 only vs LoRA trained in every task": {
+   "pooled": {
+    "diff_pp": 0.6240740740740713,
+    "ci95_pp": [
+     -0.046028936856302376,
+     1.278419446238686
+    ],
+    "p": 0.0732,
+    "settings_won": 2,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n400": {
+     "diff_pp": 0.42962962962962425,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.3492103418299811,
+      1.2356104395254917
+     ]
+    },
+    "organ_n400": {
+     "diff_pp": -1.9185185185185232,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -3.2557078562182458,
+      -0.613445984473848
+     ]
+    },
+    "path_n400": {
+     "diff_pp": -0.044444444444450656,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.015380820523806,
+      0.9182477505402818
+     ]
+    },
+    "tissue_n400": {
+     "diff_pp": 4.0296296296296354,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.105593002070781,
+      5.911246773909588
+     ]
+    }
+   }
+  }
+ },
+ "by_size_n150_noniid": {
+  "T1 hybrid, prompts trained in task 1 only vs the hybrid trained in every task (non-inferiority 1 pp)": {
+   "pooled": {
+    "diff_pp": -1.7444444444444471,
+    "ci95_pp": [
+     -2.8678758617477076,
+     -0.6350225720649323
+    ],
+    "p": 0.0004,
+    "settings_won": 0,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n150_noniid": {
+     "diff_pp": -0.27407407407406736,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.1662250014948292,
+      0.5161079221925424
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": -0.9111111111111218,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.8632640677027485,
+      0.06242907872401021
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": -1.0888888888888983,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -2.109531113290048,
+      -0.17816405562653237
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": -4.703703703703701,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -8.970868450244025,
+      -0.4924097244048564
+     ]
+    }
+   }
+  },
+  "T2 hybrid, prompts trained in task 1 only vs prompts alone trained in every task": {
+   "pooled": {
+    "diff_pp": 0.12407407407407228,
+    "ci95_pp": [
+     -1.494957580958344,
+     1.5406908732721836
+    ],
+    "p": 0.8596,
+    "settings_won": 3,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n150_noniid": {
+     "diff_pp": 1.1481481481481501,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.060325741884063325,
+      2.2217948320553353
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": 2.5777777777777717,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.2937052942734447,
+      4.764261295072576
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": 1.4296296296296251,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.11385631702317517,
+      3.0283054120475725
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": -4.659259259259257,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -10.416325617662075,
+      0.053779317229724184
+     ]
+    }
+   }
+  },
+  "T3 hybrid, prompts trained in task 1 only vs LoRA trained in every task": {
+   "pooled": {
+    "diff_pp": -0.8703703703703738,
+    "ci95_pp": [
+     -2.6952015148805275,
+     0.7225762049178959
+    ],
+    "p": 0.3592,
+    "settings_won": 1,
+    "settings": 4
+   },
+   "per_setting": {
+    "blood_n150_noniid": {
+     "diff_pp": 0.7703703703703657,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.169601870001948,
+      1.7146930434560657
+     ]
+    },
+    "organ_n150_noniid": {
+     "diff_pp": -1.0518518518518558,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -3.1187863717318414,
+      0.9454308071414961
+     ]
+    },
+    "path_n150_noniid": {
+     "diff_pp": -0.7555555555555611,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.8233502782442603,
+      0.3054045740269173
+     ]
+    },
+    "tissue_n150_noniid": {
+     "diff_pp": -2.4444444444444438,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -9.644751164897574,
+      2.9888947209607206
+     ]
+    }
+   }
+  }
+ }
+}
