@@ -1,0 +1,243 @@
+{
+ "status": "post hoc, after the review of 01.12 night; same bootstrap as the confirmations",
+ "third confirmation (OCT, Pneumonia)": {
+  "prompts alone, 15 rounds vs LoRA, 5 rounds": {
+   "pooled": {
+    "diff_pp": -1.9549270516153996,
+    "ci95_pp": [
+     -3.493154085001673,
+     -0.47117020334900067
+    ],
+    "p": 0.0092,
+    "settings_won": 2,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -2.3247569610668384,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -5.38949312402486,
+      0.41216453597367814
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -7.824774170131943,
+     "seeds_won": 1,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -13.66981470253578,
+      -2.406095409838676
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": 1.8492548474807524,
+     "seeds_won": 3,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -1.1729587146985951,
+      4.830402099032072
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -2.820512820512817,
+     "seeds_won": 0,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -4.59375181100752,
+      -1.0786280018531957
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": 1.346153846153848,
+     "seeds_won": 4,
+     "seeds": 5,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5049498639262925,
+      3.359601855642781
+     ]
+    }
+   }
+  },
+  "prompts alone, 15 rounds vs hybrid over prompts, 3 rounds": {
+   "pooled": {
+    "diff_pp": -1.947108961301746,
+    "ci95_pp": [
+     -3.6373121129389197,
+     -0.2735702249991577
+    ],
+    "p": 0.0192,
+    "settings_won": 0,
+    "settings": 5
+   },
+   "per_setting": {
+    "oct_n1000": {
+     "diff_pp": -1.0750033635900014,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -3.664026584375938,
+      1.7900494287086666
+     ]
+    },
+    "oct_n150_noniid": {
+     "diff_pp": -3.9504504081677343,
+     "seeds_won": 1,
+     "seeds": 5,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -9.657357857714873,
+      1.413923945150884
+     ]
+    },
+    "oct_n400": {
+     "diff_pp": -2.27419359885356,
+     "seeds_won": 2,
+     "seeds": 5,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -6.4759023552554655,
+      1.6255419725582327
+     ]
+    },
+    "pneumonia_n150_noniid": {
+     "diff_pp": -1.4423076923076916,
+     "seeds_won": 1,
+     "seeds": 5,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -3.5026251584320933,
+      0.5053985511661132
+     ]
+    },
+    "pneumonia_n400": {
+     "diff_pp": -0.9935897435897423,
+     "seeds_won": 1,
+     "seeds": 5,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -3.5252249827759345,
+      1.6992397764150555
+     ]
+    }
+   }
+  }
+ },
+ "fourth confirmation (OrganC, OrganS)": {
+  "prompts alone, 15 rounds vs LoRA, 5 rounds": {
+   "pooled": {
+    "diff_pp": -1.81666666666667,
+    "ci95_pp": [
+     -2.875710656558985,
+     -0.8581534039004537
+    ],
+    "p": 0.0,
+    "settings_won": 0,
+    "settings": 4
+   },
+   "per_setting": {
+    "organc_n1000": {
+     "diff_pp": -0.9296296296296395,
+     "seeds_won": 0,
+     "seeds": 6,
+     "reference": "head",
+     "ci95_pp": [
+      -1.8274875198308658,
+      -0.0711383425449933
+     ]
+    },
+    "organc_n150_noniid": {
+     "diff_pp": -3.1074074074074125,
+     "seeds_won": 0,
+     "seeds": 6,
+     "reference": "head",
+     "ci95_pp": [
+      -5.588305256836687,
+      -1.0367503537362381
+     ]
+    },
+    "organs_n1000": {
+     "diff_pp": -1.585185185185184,
+     "seeds_won": 1,
+     "seeds": 6,
+     "reference": "head",
+     "ci95_pp": [
+      -2.99059475731193,
+      -0.16943986887267135
+     ]
+    },
+    "organs_n150_noniid": {
+     "diff_pp": -1.6444444444444428,
+     "seeds_won": 3,
+     "seeds": 6,
+     "reference": "head",
+     "ci95_pp": [
+      -4.649611384391976,
+      1.0000443211422325
+     ]
+    }
+   }
+  },
+  "prompts alone, 15 rounds vs hybrid over prompts, 3 rounds": {
+   "pooled": {
+    "diff_pp": -1.5129629629629646,
+    "ci95_pp": [
+     -2.5563779726736784,
+     -0.5206708063385178
+    ],
+    "p": 0.0036,
+    "settings_won": 1,
+    "settings": 4
+   },
+   "per_setting": {
+    "organc_n1000": {
+     "diff_pp": 1.47407407407407,
+     "seeds_won": 6,
+     "seeds": 6,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      0.4247092769760076,
+      2.515318617715074
+     ]
+    },
+    "organc_n150_noniid": {
+     "diff_pp": -1.3481481481481503,
+     "seeds_won": 2,
+     "seeds": 6,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -3.908598767810392,
+      0.7804546047341088
+     ]
+    },
+    "organs_n1000": {
+     "diff_pp": -0.5259259259259259,
+     "seeds_won": 4,
+     "seeds": 6,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -1.9854858718587391,
+      0.8788653925547029
+     ]
+    },
+    "organs_n150_noniid": {
+     "diff_pp": -5.651851851851852,
+     "seeds_won": 0,
+     "seeds": 6,
+     "reference": "mix-r2",
+     "ci95_pp": [
+      -8.251093855278894,
+      -2.9467629082535853
+     ]
+    }
+   }
+  }
+ }
+}

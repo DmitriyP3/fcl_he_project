@@ -1,0 +1,512 @@
+{
+ "blood_n1000|means_only|eps=none|seed=81": {
+  "FAA_means_only": 0.9745822108329499,
+  "FAA_alone": 0.9729160604382366,
+  "FAA_full_sums": 0.9799999374215813,
+  "worst_auc": 0.49696070693049543,
+  "aucs": [
+   0.49696070693049543,
+   0.4907210836213857,
+   0.49081407691679596
+  ],
+  "perm_p": 0.7472527472527473,
+  "null95": 0.5306626112517351,
+  "members": 666,
+  "non_members": 662,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "blood_n1000|means_only|eps=8|seed=81": {
+  "FAA_means_only": 0.8812449350592462,
+  "FAA_alone": 0.9729160604382366,
+  "FAA_full_sums": 0.9799999374215813,
+  "worst_auc": 0.4970174101594041,
+  "aucs": [
+   0.4970174101594041,
+   0.49410286419349864,
+   0.48831233045734557
+  ],
+  "perm_p": 0.7592407592407593,
+  "null95": 0.530922879072426,
+  "members": 666,
+  "non_members": 662,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "blood_n1000|means_only|eps=none|seed=82": {
+  "FAA_means_only": 0.9737530467867548,
+  "FAA_alone": 0.9687514666816855,
+  "FAA_full_sums": 0.9799968085006524,
+  "worst_auc": 0.4959280927268732,
+  "aucs": [
+   0.4959280927268732,
+   0.492016406650553,
+   0.4945364571888962
+  ],
+  "perm_p": 0.8091908091908092,
+  "null95": 0.5317718633267414,
+  "members": 666,
+  "non_members": 656,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "blood_n1000|means_only|eps=8|seed=82": {
+  "FAA_means_only": 0.8908366421672158,
+  "FAA_alone": 0.9687514666816855,
+  "FAA_full_sums": 0.9799968085006524,
+  "worst_auc": 0.4982535889548085,
+  "aucs": [
+   0.49525516370028566,
+   0.4982535889548085,
+   0.48726928147659854
+  ],
+  "perm_p": 0.7812187812187812,
+  "null95": 0.5330710283454185,
+  "members": 666,
+  "non_members": 656,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "blood_n1000|means_only|eps=none|seed=83": {
+  "FAA_means_only": 0.9741519842052071,
+  "FAA_alone": 0.9695743728860228,
+  "FAA_full_sums": 0.9799889861983296,
+  "worst_auc": 0.502800097394692,
+  "aucs": [
+   0.5009694379063748,
+   0.500599698797897,
+   0.502800097394692
+  ],
+  "perm_p": 0.6193806193806194,
+  "null95": 0.5306109036964893,
+  "members": 666,
+  "non_members": 666,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "blood_n1000|means_only|eps=8|seed=83": {
+  "FAA_means_only": 0.8620646497642358,
+  "FAA_alone": 0.9695743728860228,
+  "FAA_full_sums": 0.9799889861983296,
+  "worst_auc": 0.5013775036297559,
+  "aucs": [
+   0.5009649288928568,
+   0.4993800106412719,
+   0.5013775036297559
+  ],
+  "perm_p": 0.6053946053946054,
+  "null95": 0.530262582402222,
+  "members": 666,
+  "non_members": 666,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "blood_n150_noniid|means_only|eps=none|seed=81": {
+  "FAA_means_only": 0.9250044587123237,
+  "FAA_alone": 0.8370942962900384,
+  "FAA_full_sums": 0.9462576541228227,
+  "worst_auc": 0.6007,
+  "aucs": [
+   0.5174,
+   0.5368,
+   0.6007
+  ],
+  "perm_p": 0.01998001998001998,
+  "null95": 0.5828025,
+  "members": 100,
+  "non_members": 100,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "blood_n150_noniid|means_only|eps=8|seed=81": {
+  "FAA_means_only": 0.24292159862828105,
+  "FAA_alone": 0.8370942962900384,
+  "FAA_full_sums": 0.9462576541228227,
+  "worst_auc": 0.5396,
+  "aucs": [
+   0.509,
+   0.5396,
+   0.5122
+  ],
+  "perm_p": 0.2887112887112887,
+  "null95": 0.57771,
+  "members": 100,
+  "non_members": 100,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "blood_n150_noniid|means_only|eps=none|seed=82": {
+  "FAA_means_only": 0.9370852224193443,
+  "FAA_alone": 0.8146036126521046,
+  "FAA_full_sums": 0.9637577088789389,
+  "worst_auc": 0.5946,
+  "aucs": [
+   0.5163,
+   0.5416,
+   0.5946
+  ],
+  "perm_p": 0.022977022977022976,
+  "null95": 0.58442,
+  "members": 100,
+  "non_members": 100,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "blood_n150_noniid|means_only|eps=8|seed=82": {
+  "FAA_means_only": 0.14623481300004068,
+  "FAA_alone": 0.8146036126521046,
+  "FAA_full_sums": 0.9637577088789389,
+  "worst_auc": 0.4976,
+  "aucs": [
+   0.494,
+   0.474,
+   0.4976
+  ],
+  "perm_p": 0.7372627372627373,
+  "null95": 0.583225,
+  "members": 100,
+  "non_members": 100,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "blood_n150_noniid|means_only|eps=none|seed=83": {
+  "FAA_means_only": 0.920415896169888,
+  "FAA_alone": 0.8375041849317425,
+  "FAA_full_sums": 0.9437623396819139,
+  "worst_auc": 0.6094,
+  "aucs": [
+   0.5197,
+   0.5491,
+   0.6094
+  ],
+  "perm_p": 0.012987012987012988,
+  "null95": 0.586495,
+  "members": 100,
+  "non_members": 100,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "blood_n150_noniid|means_only|eps=8|seed=83": {
+  "FAA_means_only": 0.2620643368721429,
+  "FAA_alone": 0.8375041849317425,
+  "FAA_full_sums": 0.9437623396819139,
+  "worst_auc": 0.5518,
+  "aucs": [
+   0.5194,
+   0.5518,
+   0.5164
+  ],
+  "perm_p": 0.1918081918081918,
+  "null95": 0.58392,
+  "members": 100,
+  "non_members": 100,
+  "n_clinics": 3,
+  "values_per_release": 3080
+ },
+ "path_n150_noniid|means_only|eps=none|seed=81": {
+  "FAA_means_only": 0.8108363918535415,
+  "FAA_alone": 0.7508268173554985,
+  "FAA_full_sums": 0.8362447942578044,
+  "worst_auc": 0.6678,
+  "aucs": [
+   0.5522,
+   0.5749,
+   0.6678
+  ],
+  "perm_p": 0.000999000999000999,
+  "null95": 0.581315,
+  "members": 100,
+  "non_members": 100,
+  "n_clinics": 3,
+  "values_per_release": 3465
+ },
+ "path_n150_noniid|means_only|eps=8|seed=81": {
+  "FAA_means_only": 0.33206612035707245,
+  "FAA_alone": 0.7508268173554985,
+  "FAA_full_sums": 0.8362447942578044,
+  "worst_auc": 0.5674,
+  "aucs": [
+   0.5597,
+   0.5674,
+   0.5652
+  ],
+  "perm_p": 0.1068931068931069,
+  "null95": 0.5814050000000001,
+  "members": 100,
+  "non_members": 100,
+  "n_clinics": 3,
+  "values_per_release": 3465
+ },
+ "path_n150_noniid|means_only|eps=none|seed=82": {
+  "FAA_means_only": 0.8487589135134966,
+  "FAA_alone": 0.7412538837731031,
+  "FAA_full_sums": 0.8650058354375326,
+  "worst_auc": 0.6793184368941945,
+  "aucs": [
+   0.5358636873788389,
+   0.6355473931231507,
+   0.6793184368941945
+  ],
+  "perm_p": 0.000999000999000999,
+  "null95": 0.5835118865421896,
+  "members": 99,
+  "non_members": 99,
+  "n_clinics": 3,
+  "values_per_release": 3465
+ },
+ "path_n150_noniid|means_only|eps=8|seed=82": {
+  "FAA_means_only": 0.28791704604832935,
+  "FAA_alone": 0.7412538837731031,
+  "FAA_full_sums": 0.8650058354375326,
+  "worst_auc": 0.5823895520865218,
+  "aucs": [
+   0.5284154678094072,
+   0.5823895520865218,
+   0.5434139373533313
+  ],
+  "perm_p": 0.057942057942057944,
+  "null95": 0.5835578002244668,
+  "members": 99,
+  "non_members": 99,
+  "n_clinics": 3,
+  "values_per_release": 3465
+ },
+ "path_n150_noniid|means_only|eps=none|seed=83": {
+  "FAA_means_only": 0.8333270754914752,
+  "FAA_alone": 0.7499882665465161,
+  "FAA_full_sums": 0.878760571841589,
+  "worst_auc": 0.572186511580451,
+  "aucs": [
+   0.5177022752780328,
+   0.5464748495051526,
+   0.572186511580451
+  ],
+  "perm_p": 0.1008991008991009,
+  "null95": 0.5834098561371288,
+  "members": 99,
+  "non_members": 99,
+  "n_clinics": 3,
+  "values_per_release": 3465
+ },
+ "path_n150_noniid|means_only|eps=8|seed=83": {
+  "FAA_means_only": 0.3583052512679952,
+  "FAA_alone": 0.7499882665465161,
+  "FAA_full_sums": 0.878760571841589,
+  "worst_auc": 0.5182124273033364,
+  "aucs": [
+   0.5176002448729722,
+   0.4497500255076013,
+   0.5182124273033364
+  ],
+  "perm_p": 0.6363636363636364,
+  "null95": 0.5840220385674931,
+  "members": 99,
+  "non_members": 99,
+  "n_clinics": 3,
+  "values_per_release": 3465
+ },
+ "blood_n150_noniid_c10|means_only|eps=none|seed=81": {
+  "FAA_means_only": 0.936132465996452,
+  "FAA_alone": 0.8205081993372946,
+  "FAA_full_sums": 0.9700064768663232,
+  "worst_auc": 0.5127084908037289,
+  "aucs": [
+   0.5058654572940288,
+   0.510153691106072,
+   0.5127084908037289
+  ],
+  "perm_p": 0.4755244755244755,
+  "null95": 0.539254724111867,
+  "members": 450,
+  "non_members": 441,
+  "n_clinics": 10,
+  "values_per_release": 3080
+ },
+ "blood_n150_noniid_c10|means_only|eps=8|seed=81": {
+  "FAA_means_only": 0.7373766814038843,
+  "FAA_alone": 0.8205081993372946,
+  "FAA_full_sums": 0.9700064768663232,
+  "worst_auc": 0.5086772486772487,
+  "aucs": [
+   0.5053615520282186,
+   0.505981355505165,
+   0.5086772486772487
+  ],
+  "perm_p": 0.6073926073926074,
+  "null95": 0.5391675485008818,
+  "members": 450,
+  "non_members": 441,
+  "n_clinics": 10,
+  "values_per_release": 3080
+ },
+ "blood_n150_noniid_c10|means_only|eps=none|seed=82": {
+  "FAA_means_only": 0.9387504341377789,
+  "FAA_alone": 0.8053804924295759,
+  "FAA_full_sums": 0.9725042944439752,
+  "worst_auc": 0.5210874429624429,
+  "aucs": [
+   0.5210874429624429,
+   0.49877698315198316,
+   0.5017714548964549
+  ],
+  "perm_p": 0.3146853146853147,
+  "null95": 0.5399149098367848,
+  "members": 448,
+  "non_members": 407,
+  "n_clinics": 10,
+  "values_per_release": 3080
+ },
+ "blood_n150_noniid_c10|means_only|eps=8|seed=82": {
+  "FAA_means_only": 0.7890034073948917,
+  "FAA_alone": 0.8053804924295759,
+  "FAA_full_sums": 0.9725042944439752,
+  "worst_auc": 0.5221349596349596,
+  "aucs": [
+   0.5221349596349596,
+   0.5054953492453492,
+   0.5167602667602668
+  ],
+  "perm_p": 0.27372627372627373,
+  "null95": 0.5395185262372763,
+  "members": 448,
+  "non_members": 407,
+  "n_clinics": 10,
+  "values_per_release": 3080
+ },
+ "blood_n150_noniid_c10|means_only|eps=none|seed=83": {
+  "FAA_means_only": 0.9346230745402833,
+  "FAA_alone": 0.7845062093435835,
+  "FAA_full_sums": 0.9712502229356164,
+  "worst_auc": 0.5228156838530411,
+  "aucs": [
+   0.5096387774004323,
+   0.5060018524235875,
+   0.5228156838530411
+  ],
+  "perm_p": 0.28471528471528473,
+  "null95": 0.5429728311207164,
+  "members": 410,
+  "non_members": 395,
+  "n_clinics": 10,
+  "values_per_release": 3080
+ },
+ "blood_n150_noniid_c10|means_only|eps=8|seed=83": {
+  "FAA_means_only": 0.7925037312382078,
+  "FAA_alone": 0.7845062093435835,
+  "FAA_full_sums": 0.9712502229356164,
+  "worst_auc": 0.5193084285273233,
+  "aucs": [
+   0.5099969126273541,
+   0.4851929607903674,
+   0.5193084285273233
+  ],
+  "perm_p": 0.35764235764235763,
+  "null95": 0.5431259648039518,
+  "members": 410,
+  "non_members": 395,
+  "n_clinics": 10,
+  "values_per_release": 3080
+ },
+ "path_n150_noniid_c10|means_only|eps=none|seed=81": {
+  "FAA_means_only": 0.874619601438052,
+  "FAA_alone": 0.7298649244834933,
+  "FAA_full_sums": 0.9349994837280468,
+  "worst_auc": 0.5449275951838595,
+  "aucs": [
+   0.5225298974943052,
+   0.5334363813862675,
+   0.5449275951838595
+  ],
+  "perm_p": 0.023976023976023976,
+  "null95": 0.53937215261959,
+  "members": 448,
+  "non_members": 439,
+  "n_clinics": 10,
+  "values_per_release": 3465
+ },
+ "path_n150_noniid_c10|means_only|eps=8|seed=81": {
+  "FAA_means_only": 0.8046032684708025,
+  "FAA_alone": 0.7298649244834933,
+  "FAA_full_sums": 0.9349994837280468,
+  "worst_auc": 0.5406158477058249,
+  "aucs": [
+   0.521375691506671,
+   0.5343668646273999,
+   0.5406158477058249
+  ],
+  "perm_p": 0.04395604395604396,
+  "null95": 0.5394552859583469,
+  "members": 448,
+  "non_members": 439,
+  "n_clinics": 10,
+  "values_per_release": 3465
+ },
+ "path_n150_noniid_c10|means_only|eps=none|seed=82": {
+  "FAA_means_only": 0.8789966489256851,
+  "FAA_alone": 0.7345052706673049,
+  "FAA_full_sums": 0.9287474303736869,
+  "worst_auc": 0.5269259385871423,
+  "aucs": [
+   0.5115274789358322,
+   0.5158659936857769,
+   0.5269259385871423
+  ],
+  "perm_p": 0.1888111888111888,
+  "null95": 0.5394679161052907,
+  "members": 446,
+  "non_members": 446,
+  "n_clinics": 10,
+  "values_per_release": 3465
+ },
+ "path_n150_noniid_c10|means_only|eps=8|seed=82": {
+  "FAA_means_only": 0.7933771695155492,
+  "FAA_alone": 0.7345052706673049,
+  "FAA_full_sums": 0.9287474303736869,
+  "worst_auc": 0.5171831325785758,
+  "aucs": [
+   0.5110348086629533,
+   0.5140059120432745,
+   0.5171831325785758
+  ],
+  "perm_p": 0.3946053946053946,
+  "null95": 0.5392585312393171,
+  "members": 446,
+  "non_members": 446,
+  "n_clinics": 10,
+  "values_per_release": 3465
+ },
+ "path_n150_noniid_c10|means_only|eps=none|seed=83": {
+  "FAA_means_only": 0.8618789483070973,
+  "FAA_alone": 0.733373696413318,
+  "FAA_full_sums": 0.9262444500765021,
+  "worst_auc": 0.5345609504132232,
+  "aucs": [
+   0.5071126033057851,
+   0.5255836776859504,
+   0.5345609504132232
+  ],
+  "perm_p": 0.09090909090909091,
+  "null95": 0.5414938016528926,
+  "members": 440,
+  "non_members": 440,
+  "n_clinics": 10,
+  "values_per_release": 3465
+ },
+ "path_n150_noniid_c10|means_only|eps=8|seed=83": {
+  "FAA_means_only": 0.7372386959909137,
+  "FAA_alone": 0.733373696413318,
+  "FAA_full_sums": 0.9262444500765021,
+  "worst_auc": 0.5293388429752066,
+  "aucs": [
+   0.5092148760330578,
+   0.5293388429752066,
+   0.5286880165289256
+  ],
+  "perm_p": 0.14685314685314685,
+  "null95": 0.5403285123966942,
+  "members": 440,
+  "non_members": 440,
+  "n_clinics": 10,
+  "values_per_release": 3465
+ }
+}

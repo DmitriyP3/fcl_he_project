@@ -1,25 +1,13 @@
-"""
-dp_accountant.py — подсчёт гарантии (eps, delta) для DP-SGD.
+"""(eps, delta) accounting for the Poisson-subsampled Gaussian mechanism.
 
-Механизм: на каждом шаге каждый снимок попадает в пакет с вероятностью q
-(пуассоновская выборка), вклад каждого снимка в градиент ограничен порогом,
-к сумме добавляется гауссов шум с множителем z. Расход приватности считается
-через дивергенцию Реньи (RDP) для подвыборочного гауссова механизма
-(Mironov, Talwar, Zhang, 2019) на целых порядках alpha и переводится в
-(eps, delta) улучшенной формулой (Balle et al., 2020) — как в библиотеке
-Google dp_accounting.
-
-Важно для непрерывного обучения: снимок пациента используется только во
-время своей задачи, данные задач не пересекаются, повторного показа старых
-данных нет. Поэтому расход на пациента — это расход шагов его задачи
-(параллельная композиция). Это известное свойство; DP в непрерывном обучении
-формализовано, например, в Tobaben et al., «Privacy Leakage via Output Label Space
-and Differentially Private Continual Learning», TMLR 2026 (arXiv:2411.04680).
+RDP of the sampled Gaussian mechanism at integer orders (Mironov, Talwar,
+Zhang, 2019), converted to (eps, delta) with the tighter bound of Balle et
+al. (2020), as in Google's dp_accounting.
 """
 from __future__ import annotations
 
 import math
-from typing import Iterable, Tuple
+from collections.abc import Iterable
 
 import numpy as np
 
@@ -32,7 +20,7 @@ def _logsumexp(v: np.ndarray) -> float:
 
 
 def rdp_sampled_gaussian(q: float, z: float, alpha: int) -> float:
-    """RDP одного шага подвыборочного гауссова механизма для целого alpha >= 2."""
+    """RDP of one step at integer order alpha >= 2."""
     if z <= 0:
         return math.inf
     if q <= 0:
@@ -49,11 +37,8 @@ def rdp_sampled_gaussian(q: float, z: float, alpha: int) -> float:
 
 
 def epsilon(q: float, z: float, steps: int, delta: float,
-            orders: Iterable[int] = DEFAULT_ORDERS) -> Tuple[float, int]:
-    """
-    Гарантия (eps, delta) после steps шагов DP-SGD.
-    Возвращает (eps, лучший порядок alpha).
-    """
+            orders: Iterable[int] = DEFAULT_ORDERS) -> tuple[float, int]:
+    """eps after `steps` steps; returns (eps, best order)."""
     if steps <= 0:
         return 0.0, 0
     if z <= 0:
@@ -61,7 +46,6 @@ def epsilon(q: float, z: float, steps: int, delta: float,
     best, best_a = math.inf, 0
     for a in orders:
         rdp = steps * rdp_sampled_gaussian(q, z, a)
-        # улучшенный перевод RDP -> (eps, delta) (Balle et al., 2020)
         eps = (rdp + math.log1p(-1.0 / a)
                - (math.log(delta) + math.log(a)) / (a - 1))
         if eps < best:
@@ -71,12 +55,41 @@ def epsilon(q: float, z: float, steps: int, delta: float,
 
 def noise_for_epsilon(q: float, steps: int, delta: float, target_eps: float,
                       lo: float = 0.3, hi: float = 50.0) -> float:
-    """Минимальный множитель шума z, дающий eps <= target_eps (бинарный поиск)."""
+    """Smallest noise multiplier z with eps <= target_eps (bisection)."""
     if epsilon(q, hi, steps, delta)[0] > target_eps:
         return math.inf
     for _ in range(60):
         mid = 0.5 * (lo + hi)
         if epsilon(q, mid, steps, delta)[0] > target_eps:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def epsilon_composed(mechanisms, delta: float, orders: Iterable[int] = DEFAULT_ORDERS) -> tuple[float, int]:
+    """eps of a sequence of mechanisms applied to the same image: mechanisms = [(q, z, steps), ...]
+    (a plain Gaussian release is (1.0, z, 1)); RDP adds up order by order."""
+    best, best_a = math.inf, 0
+    for a in orders:
+        rdp = sum(steps * rdp_sampled_gaussian(q, z, a) for q, z, steps in mechanisms if steps > 0 and z > 0)
+        if any(z <= 0 and steps > 0 for _, z, steps in mechanisms):
+            return math.inf, 0
+        eps = rdp + math.log1p(-1.0 / a) - (math.log(delta) + math.log(a)) / (a - 1)
+        if eps < best:
+            best, best_a = eps, a
+    return max(0.0, best), best_a
+
+
+def noise_for_epsilon_after(prior, q: float, steps: int, delta: float, target_eps: float,
+                            lo: float = 0.3, hi: float = 50.0) -> float:
+    """Smallest noise multiplier z of `steps` subsampled Gaussian steps such that together with the
+    mechanisms `prior` (as in epsilon_composed) the total is at most target_eps."""
+    if epsilon_composed(list(prior) + [(q, hi, steps)], delta)[0] > target_eps:
+        return math.inf
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if epsilon_composed(list(prior) + [(q, mid, steps)], delta)[0] > target_eps:
             lo = mid
         else:
             hi = mid

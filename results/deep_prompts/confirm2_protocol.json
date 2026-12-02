@@ -1,0 +1,42 @@
+{
+ "status": "FIXED before the confirm2 queue started",
+ "profile": "v2 (core/profile.py: ViT-Small 384-d, MedMNIST+ 224x224, 5 rounds per task)",
+ "why": "An independent review of the v2 confirmatory runs (seeds 21-30, 26.11) found that they were not independent of the v1 confirmatory results on the same test images: the 5 rounds per task, the own-institution LDA (ldac) of the rule mix-r2 and its tie tolerance were motivated by the v1 confirmatory runs. This second confirmation uses test images never used before, new seeds, and every decision below fixed in advance. It also adds the fairer references of method 2 and the retuned whole-network baseline that the review asked for.",
+ "frozen_unchanged": {
+  "hybrid_rule": "mix-r2 exactly as in experiments/hybrid_rules.py (CHOSEN), not changed after the review",
+  "method_1": "deep prompts, 5 tokens per block, settings from results/deep_prompts/pilot.json (development seed 0, validation images only)",
+  "lora": "rank 4 in the qkv projections of all blocks, learning rate from the same pilot",
+  "rounds": "5 rounds per task for every iterative method (declared, motivated by v1; not chosen by the v2 pilot)",
+  "validation": "20 % of a clinic's size with its own class mix, drawn from the official MedMNIST validation split (images in addition to the training images); --val-by-group",
+  "encryption": "threshold CKKS (Lattigo) with Ed25519-signed updates for every exchange of method 1, LoRA and the hybrid; the whole network in plaintext (5291 ciphertexts per exchange)"
+ },
+ "changed_after_review": {
+  "whole_network_lr": "pilot grid widened to 1e-5 and 3e-5 (development seed 0, validation images only; results/deep_prompts/pilot_extra_full.json merged into pilot.json). Result: 1e-4 stays the best on validation for both sizes (e.g. PathMNIST 1000: 0.814 / 0.808 / 0.821 / 0.811 / 0.762 for 1e-5 / 3e-5 / 1e-4 / 3e-4 / 1e-3), so the rate is now inside the grid and unchanged",
+  "method_2_references": "added to every run: ridge with lambda in {1e-3, 1e-2, 1e-1, 1, 10} and LDA with shrinkage in {0.01, 0.03, 0.1, 0.3, 0.6}, each chosen by the summed number of correct validation answers of the clinics (ridge_tuned, lda_tuned); ridge and LDA trained on training + validation images with the preset settings (ridge_trval, lda_trval). The hybrid is not given the tuned variants.",
+  "whole_network_rounds": "secondary, declared here: the whole network also with 15 rounds per task (seeds 31-35, plaintext), to see whether its low accuracy comes from the training budget shared by all methods"
+ },
+ "data": {
+  "test_set": "confirm2: 1600 test images per dataset from the official MedMNIST test split outside the development (800) and first confirmatory (800) picks (experiments/deep_prompts.py _confirm2_pick, rng 2); checked disjoint from both",
+  "datasets": "BloodMNIST, PathMNIST, OrganAMNIST, TissueMNIST. DermaMNIST has only 405 unused test images and the independent datasets and the two-institution federations have none: their results stay those of the first confirmation, with the caveat.",
+  "caveat_pathmnist": "the PathMNIST test split is CRC-VAL-HE-7K, which is also the Heidelberg centre of the two-institution experiments; its images were therefore seen (in another experiment, at another resolution) during development",
+  "settings": "3 clinics of 1000 images, of 400 images, of 150 images with a skewed class mix; 12 settings",
+  "seeds": "31-40 (never used before)"
+ },
+ "runs": "deep prompts + hybrid (threshold), LoRA + hybrid over LoRA (threshold), whole network (plaintext), all 10 seeds with per-image scores; no exchange (plaintext, 10 seeds); secondary: whole network with 15 rounds (seeds 31-35, plaintext)",
+ "hypotheses": {
+  "H1": "hybrid (deep prompts, mix-r2) vs encrypted LoRA",
+  "H2": "hybrid vs the best of the six variants of method 2 (ridge, LDA, ridge_tuned, lda_tuned, ridge_trval, lda_trval) chosen per setting in hindsight on the test images (a reference that favours method 2)",
+  "H3": "hybrid vs the whole network",
+  "H4": "hybrid over LoRA vs LoRA"
+ },
+ "analysis": {
+  "primary": "pooled paired FAA difference (mean over the 12 settings of the mean over seeds) with a 95 % interval and a two-sided p-value from a bootstrap that resamples the seeds of every setting and weights every test image (Poisson(1)); settings fixed; Holm correction over H1-H4 (experiments/confirm_stats.py, 5000 replicates). A hypothesis is supported when the Holm-adjusted p < 0.05 in the stated direction (hybrid better).",
+  "generalisation": "dataset level: the difference averaged over the three sizes for each of the 4 datasets; a claim 'better in general' additionally needs the hybrid ahead in all 4 datasets. Both levels are reported, whichever way they come out.",
+  "equivalence": "for H1, if not supported: 'about as accurate' only if the 95 % interval lies within +-1 pp; otherwise 'inconclusive'",
+  "secondary": "hybrid vs LDA, vs ridge/LDA tuned on validation, vs LDA on training + validation images, vs the head of method 1; hybrid over LoRA vs hybrid over prompts; per size regime; reported without claims"
+ },
+ "queue": "local/paper/queue_confirm2.sh",
+ "fixed_at": "2026-11-29T14:31",
+ "small_check": "logs/_c2_small.json (development seed 1, blood_n150_noniid, confirm2 test): pipeline and new references work",
+ "amendment_1": "2026-11-29T14:58, before any result was looked at: the new references of method 2 (ridge_tuned, lda_tuned, ridge_trval, lda_trval) are computed in plaintext instead of through threshold CKKS, because 12 extra encrypted fits per run tripled the run time; method 2 gives the same result under CKKS (Section 17.2). The 5 runs already finished were moved to logs/_c2_aborted/ and the queue restarted from scratch. Nothing else changed."
+}

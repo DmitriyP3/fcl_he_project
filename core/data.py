@@ -1,66 +1,46 @@
-"""
-data.py — загрузка признаков и нарезка на ПОСЛЕДОВАТЕЛЬНЫЕ задачи.
+"""Load precomputed image features and split each client into sequential tasks.
 
-Это ключевой файл для федеративного НЕПРЕРЫВНОГО обучения.
-В отличие от обычного федеративного обучения, где клиент всё время учится на
-одном и том же наборе, здесь каждый клиент проходит задачи по очереди:
-    задача 0 -> задача 1 -> задача 2 ...
-и после каждой задачи мы измеряем точность на ВСЕХ пройденных задачах.
-
-Схема нарезки:
-  - если классов у клиента не меньше, чем задач, — class-incremental
-    (классы делятся на n_tasks непересекающихся групп);
-  - иначе — domain-incremental (те же классы, разные порции данных).
-Ограничения max_train/max_test действуют НА ОДНУ ЗАДАЧУ.
+A client with at least as many classes as tasks is split class-incrementally
+(disjoint class groups); otherwise domain-incrementally (same classes,
+disjoint portions of the data). Size limits apply per task.
 """
 from __future__ import annotations
 
 import os
 from dataclasses import dataclass
-from typing import List, Dict
 
 import numpy as np
 
 
 @dataclass
 class Task:
-    """Одна задача одного клиента."""
     task_id: int
-    X_train: np.ndarray   # [n, D] признаки (CLS-токены)
-    y_train: np.ndarray   # [n] локальные метки 0..K_t-1
+    X_train: np.ndarray
+    y_train: np.ndarray        # local labels 0..K_t-1
     X_test: np.ndarray
     y_test: np.ndarray
-    global_classes: List[int]  # исходные номера классов
+    global_classes: list[int]  # original class ids
 
 
 @dataclass
 class ClientData:
-    """Все задачи одного клиента, по порядку."""
     client_id: int
     name: str
-    tasks: List[Task]
-    n_classes_total: int   # макс. число классов в одной задаче (историческое имя)
-    n_classes_all: int = 0 # всего различных классов у клиента (для протокола cil)
+    tasks: list[Task]
+    n_classes_total: int       # max number of classes in a single task
+    n_classes_all: int = 0     # number of distinct classes of the client (cil head size)
 
 
-def _split_classes(classes: List[int], n_tasks: int) -> List[List[int]]:
-    """Делит список классов на n_tasks непересекающихся групп."""
+def _split_classes(classes: list[int], n_tasks: int) -> list[list[int]]:
     classes = sorted(classes)
-    groups: List[List[int]] = [[] for _ in range(n_tasks)]
+    groups: list[list[int]] = [[] for _ in range(n_tasks)]
     for i, c in enumerate(classes):
         groups[i % n_tasks].append(c)
     return groups
 
 
 def _domain_incremental_split(y: np.ndarray, n_tasks: int,
-                              rng: np.random.Generator) -> List[np.ndarray]:
-    """
-    Domain-incremental нарезка: пространство меток одно и то же,
-    но данные делятся на n_tasks непересекающихся порций.
-
-    Применяется для клиентов, у которых классов меньше, чем задач
-    (например, PneumoniaMNIST — всего 2 класса).
-    """
+                              rng: np.random.Generator) -> list[np.ndarray]:
     idx = rng.permutation(len(y))
     return [np.sort(part) for part in np.array_split(idx, n_tasks)]
 
@@ -71,17 +51,12 @@ def build_client_tasks(
     n_tasks: int, client_id: int, name: str,
     max_train: int, max_test: int,
     rng: np.random.Generator,
+    incremental: str = "auto",
 ) -> ClientData:
-    """
-    Нарезает данные одного клиента на n_tasks последовательных задач
-    по принципу class-incremental.
-    """
+    """incremental: class - every task brings new classes; data - every task brings new
+    images of all classes; auto - class when there are at least n_tasks classes."""
     all_classes = sorted(set(int(c) for c in np.unique(y_train)))
-
-    # Выбор схемы нарезки:
-    #   классов достаточно -> class-incremental (задачи = разные диагнозы)
-    #   классов мало       -> domain-incremental (задачи = разные порции данных)
-    class_incremental = len(all_classes) >= n_tasks
+    class_incremental = (len(all_classes) >= n_tasks) if incremental == "auto" else incremental == "class"
     if class_incremental:
         groups = _split_classes(all_classes, n_tasks)
         split_tr = split_te = None
@@ -90,7 +65,7 @@ def build_client_tasks(
         split_tr = _domain_incremental_split(y_train, n_tasks, rng)
         split_te = _domain_incremental_split(y_test, n_tasks, rng)
 
-    tasks: List[Task] = []
+    tasks: list[Task] = []
     n_classes_total = 0
     for t, group in enumerate(groups):
         if class_incremental:
@@ -102,7 +77,6 @@ def build_client_tasks(
             Xtr, ytr = X_train[split_tr[t]], y_train[split_tr[t]]
             Xte, yte = X_test[split_te[t]], y_test[split_te[t]]
 
-        # ограничение объёма
         if len(Xtr) > max_train:
             idx = rng.choice(len(Xtr), max_train, replace=False)
             Xtr, ytr = Xtr[idx], ytr[idx]
@@ -110,14 +84,13 @@ def build_client_tasks(
             idx = rng.choice(len(Xte), max_test, replace=False)
             Xte, yte = Xte[idx], yte[idx]
 
-        # перенумеровка меток внутри задачи: 0..K_t-1
         remap = {c: i for i, c in enumerate(group)}
         ytr_local = np.array([remap[int(c)] for c in ytr], dtype=np.int64)
         yte_local = np.array([remap[int(c)] for c in yte], dtype=np.int64)
 
         if len(Xtr) == 0 or len(Xte) == 0:
-            print(f"    ВНИМАНИЕ: у клиента '{name}' задача {t} пуста "
-                  f"(train={len(Xtr)}, test={len(Xte)}). Уменьшите --tasks.")
+            print(f"    WARNING: client '{name}' task {t} is empty "
+                  f"(train={len(Xtr)}, test={len(Xte)}); use fewer tasks.")
 
         tasks.append(Task(
             task_id=t,
@@ -133,34 +106,30 @@ def build_client_tasks(
                       n_classes_all=n_classes_all)
 
 
-def load_features(path: str) -> Dict[str, np.ndarray]:
-    """Загружает заранее извлечённые признаки из npz."""
+def load_features(path: str) -> dict[str, np.ndarray]:
     if not os.path.exists(path):
         raise FileNotFoundError(
-            f"Файл признаков не найден: {path}\n"
-            f"Сначала выполните:  python scripts/prepare_features.py"
+            f"Feature file not found: {path}\n"
+            f"Run first:  python scripts/prepare_features.py"
         )
     return dict(np.load(path, allow_pickle=True))
 
 
-def build_federation(cfg, verbose: bool = True) -> List[ClientData]:
-    """
-    Собирает список клиентов с их последовательными задачами.
+def build_federation(cfg, verbose: bool = True) -> list[ClientData]:
+    """Clients with their task sequences.
 
-    Ожидаемая структура npz:
-        <name>_Xtr, <name>_ytr, <name>_Xte, <name>_yte  для каждого клиента
-        client_names — массив имён
+    The npz file holds <name>_Xtr, <name>_ytr, <name>_Xte, <name>_yte for every
+    client and the list `client_names`.
     """
     data = load_features(cfg.features_path)
     names = [str(n) for n in data["client_names"]]
     rng = np.random.default_rng(cfg.seed)
 
     if len(names) < cfg.n_clients and verbose:
-        print(f"  ВНИМАНИЕ: запрошено клиентов {cfg.n_clients}, а в файле "
-              f"признаков только {len(names)}. Эксперимент пойдёт на "
-              f"{len(names)} клиентах — это нужно указать в тексте.")
+        print(f"  WARNING: {cfg.n_clients} clients requested, the feature file has "
+              f"{len(names)}; running with {len(names)}.")
 
-    clients: List[ClientData] = []
+    clients: list[ClientData] = []
     for i, name in enumerate(names[: cfg.n_clients]):
         cd = build_client_tasks(
             X_train=data[f"{name}_Xtr"], y_train=data[f"{name}_ytr"],
@@ -174,6 +143,6 @@ def build_federation(cfg, verbose: bool = True) -> List[ClientData]:
         if verbose:
             sizes = [(len(t.X_train), len(t.X_test), len(t.global_classes))
                      for t in cd.tasks]
-            print(f"  клиент {i} ({name}): задач={len(cd.tasks)}, "
-                  f"(train,test,классов) по задачам: {sizes}")
+            print(f"  client {i} ({name}): tasks={len(cd.tasks)}, "
+                  f"(train, test, classes) per task: {sizes}")
     return clients

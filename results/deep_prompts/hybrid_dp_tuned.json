@@ -1,0 +1,515 @@
+{
+ "blood_n1000|hybrid_privacy|eps=8|seed=81|test=confirm|design=full": {
+  "FAA_tuned": 0.9645868729251342,
+  "FAA_alone_val": 0.9645868729251342,
+  "beta_lambda": [
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.1
+   ]
+  ],
+  "FAA_proto_full": 0.7279106004712155,
+  "FAA_ridge_full": 0.40125907778184533,
+  "FAA_local_lda": 0.9729160604382366,
+  "FAA_mixture": 0.8837558941048002,
+  "n_clinics": 3
+ },
+ "blood_n1000|hybrid_privacy|eps=8|seed=82|test=confirm|design=full": {
+  "FAA_tuned": 0.9562467341887805,
+  "FAA_alone_val": 0.9562467341887805,
+  "beta_lambda": [
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.001
+   ]
+  ],
+  "FAA_proto_full": 0.7462429481944562,
+  "FAA_ridge_full": 0.33874636654057116,
+  "FAA_local_lda": 0.9687514666816855,
+  "FAA_mixture": 0.8487370110669933,
+  "n_clinics": 3
+ },
+ "blood_n1000|hybrid_privacy|eps=8|seed=83|test=confirm|design=full": {
+  "FAA_tuned": 0.9579113201230292,
+  "FAA_alone_val": 0.9579113201230292,
+  "beta_lambda": [
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.001
+   ]
+  ],
+  "FAA_proto_full": 0.711219371775256,
+  "FAA_ridge_full": 0.429126812036333,
+  "FAA_local_lda": 0.9695743728860228,
+  "FAA_mixture": 0.8699995932402791,
+  "n_clinics": 3
+ },
+ "blood_n150_noniid_c10|hybrid_privacy|eps=8|seed=81|test=confirm|design=full": {
+  "FAA_tuned": 0.7983892315057307,
+  "FAA_alone_val": 0.7983892315057307,
+  "beta_lambda": [
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ]
+  ],
+  "FAA_proto_full": 0.45287657345611226,
+  "FAA_ridge_full": 0.2697642983864154,
+  "FAA_local_lda": 0.8205081993372946,
+  "FAA_mixture": 0.553753297100429,
+  "n_clinics": 10
+ },
+ "blood_n150_noniid_c10|hybrid_privacy|eps=8|seed=82|test=confirm|design=full": {
+  "FAA_tuned": 0.7907526306402712,
+  "FAA_alone_val": 0.7893788779063765,
+  "beta_lambda": [
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    "proto"
+   ],
+   [
+    0.0,
+    0.001
+   ]
+  ],
+  "FAA_proto_full": 0.439752940403443,
+  "FAA_ridge_full": 0.2150084950203223,
+  "FAA_local_lda": 0.8053804924295759,
+  "FAA_mixture": 0.6887560661954513,
+  "n_clinics": 10
+ },
+ "blood_n150_noniid_c10|hybrid_privacy|eps=8|seed=83|test=confirm|design=full": {
+  "FAA_tuned": 0.7936268574056865,
+  "FAA_alone_val": 0.783625730994152,
+  "beta_lambda": [
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    "proto"
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    "proto"
+   ],
+   [
+    0.0,
+    0.001
+   ]
+  ],
+  "FAA_proto_full": 0.3247646269231131,
+  "FAA_ridge_full": 0.22187444266095951,
+  "FAA_local_lda": 0.7845062093435835,
+  "FAA_mixture": 0.6162574038091485,
+  "n_clinics": 10
+ },
+ "blood_n150_noniid|hybrid_privacy|eps=8|seed=81|test=confirm|design=full": {
+  "FAA_tuned": 0.8004405520668088,
+  "FAA_alone_val": 0.8004405520668088,
+  "beta_lambda": [
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.1
+   ]
+  ],
+  "FAA_proto_full": 0.08498931473502733,
+  "FAA_ridge_full": 0.14209368615045725,
+  "FAA_local_lda": 0.8370942962900384,
+  "FAA_mixture": 0.34374794664564035,
+  "n_clinics": 3
+ },
+ "blood_n150_noniid|hybrid_privacy|eps=8|seed=82|test=confirm|design=full": {
+  "FAA_tuned": 0.7908472804983745,
+  "FAA_alone_val": 0.7908472804983745,
+  "beta_lambda": [
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.1
+   ]
+  ],
+  "FAA_proto_full": 0.1437301117963448,
+  "FAA_ridge_full": 0.11458108442141558,
+  "FAA_local_lda": 0.8146036126521046,
+  "FAA_mixture": 0.3512385833497602,
+  "n_clinics": 3
+ },
+ "blood_n150_noniid|hybrid_privacy|eps=8|seed=83|test=confirm|design=full": {
+  "FAA_tuned": 0.8204155832777951,
+  "FAA_alone_val": 0.8204155832777951,
+  "beta_lambda": [
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.01
+   ]
+  ],
+  "FAA_proto_full": 0.16917919017268515,
+  "FAA_ridge_full": 0.12584676422642124,
+  "FAA_local_lda": 0.8375041849317425,
+  "FAA_mixture": 0.3124806398017516,
+  "n_clinics": 3
+ },
+ "path_n150_noniid_c10|hybrid_privacy|eps=8|seed=81|test=confirm|design=full": {
+  "FAA_tuned": 0.7178766203899261,
+  "FAA_alone_val": 0.7084992443655956,
+  "beta_lambda": [
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    "proto"
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.1
+   ]
+  ],
+  "FAA_proto_full": 0.6273614748481691,
+  "FAA_ridge_full": 0.2976209249716051,
+  "FAA_local_lda": 0.7298649244834933,
+  "FAA_mixture": 0.7149864361277725,
+  "n_clinics": 10
+ },
+ "path_n150_noniid_c10|hybrid_privacy|eps=8|seed=82|test=confirm|design=full": {
+  "FAA_tuned": 0.7195066317479092,
+  "FAA_alone_val": 0.7195066317479092,
+  "beta_lambda": [
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.001
+   ]
+  ],
+  "FAA_proto_full": 0.5984967099396432,
+  "FAA_ridge_full": 0.26611847971989905,
+  "FAA_local_lda": 0.7345052706673049,
+  "FAA_mixture": 0.7000065707339509,
+  "n_clinics": 10
+ },
+ "path_n150_noniid_c10|hybrid_privacy|eps=8|seed=83|test=confirm|design=full": {
+  "FAA_tuned": 0.7135061436362442,
+  "FAA_alone_val": 0.7135061436362442,
+  "beta_lambda": [
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    0.1
+   ]
+  ],
+  "FAA_proto_full": 0.30261327475993355,
+  "FAA_ridge_full": 0.302888306909596,
+  "FAA_local_lda": 0.733373696413318,
+  "FAA_mixture": 0.6225000704007208,
+  "n_clinics": 10
+ },
+ "path_n150_noniid|hybrid_privacy|eps=8|seed=81|test=confirm|design=full": {
+  "FAA_tuned": 0.7454137841482608,
+  "FAA_alone_val": 0.7454137841482608,
+  "beta_lambda": [
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.01
+   ]
+  ],
+  "FAA_proto_full": 0.2770753350292085,
+  "FAA_ridge_full": 0.23207206530683763,
+  "FAA_local_lda": 0.7508268173554985,
+  "FAA_mixture": 0.418705940882168,
+  "n_clinics": 3
+ },
+ "path_n150_noniid|hybrid_privacy|eps=8|seed=82|test=confirm|design=full": {
+  "FAA_tuned": 0.725834561434798,
+  "FAA_alone_val": 0.725834561434798,
+  "beta_lambda": [
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ],
+   [
+    0.0,
+    0.001
+   ]
+  ],
+  "FAA_proto_full": 0.17749116862067782,
+  "FAA_ridge_full": 0.1462551509860794,
+  "FAA_local_lda": 0.7412538837731031,
+  "FAA_mixture": 0.5087515918385227,
+  "n_clinics": 3
+ },
+ "path_n150_noniid|hybrid_privacy|eps=8|seed=83|test=confirm|design=full": {
+  "FAA_tuned": 0.6837427526368981,
+  "FAA_alone_val": 0.6837427526368981,
+  "beta_lambda": [
+   [
+    0.0,
+    0.01
+   ],
+   [
+    0.0,
+    0.1
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  "FAA_proto_full": 0.2787227118983476,
+  "FAA_ridge_full": 0.2062584676422642,
+  "FAA_local_lda": 0.7499882665465161,
+  "FAA_mixture": 0.5699767521174972,
+  "n_clinics": 3
+ }
+}

@@ -1,0 +1,1682 @@
+{
+ "primary": {
+  "P1 shared means under DP (eps 1) vs alone, fifty clinics of 150": {
+   "diff_pp": 12.568875000000002,
+   "ci95_pp": [
+    12.120103574220375,
+    13.012483587306908
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 11.51416666666667,
+    "organc_n150_noniid_c50": 16.16883333333334,
+    "organs_n150_noniid_c50": 14.387833333333333,
+    "tissue_n150_noniid_c50": 8.204666666666668
+   },
+   "p_holm": 0.0
+  },
+  "P2 shared means under DP (eps 2) vs alone, thirty clinics of 150": {
+   "diff_pp": 13.994027777777776,
+   "ci95_pp": [
+    13.465178212039014,
+    14.517430397884338
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 13.58361111111111,
+    "organc_n150_noniid_c30": 17.83722222222222,
+    "organs_n150_noniid_c30": 16.19555555555555,
+    "tissue_n150_noniid_c30": 8.359722222222224
+   },
+   "p_holm": 0.0
+  }
+ },
+ "secondary": {
+  "dp0.5 vs alone, n1000": {
+   "diff_pp": 0.013194444444446224,
+   "ci95_pp": [
+    -0.08003668825560238,
+    0.10654836545867452
+   ],
+   "p": 0.7814,
+   "settings_won": 3,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": 0.05555555555555647,
+    "organc_n1000": 0.05000000000000449,
+    "organs_n1000": 0.04722222222222294,
+    "tissue_n1000": -0.09999999999999898
+   }
+  },
+  "dp0.5_b1 vs alone, n1000": {
+   "diff_pp": -41.88194444444444,
+   "ci95_pp": [
+    -43.87047573833913,
+    -39.880605073147876
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": -45.72222222222223,
+    "organc_n1000": -42.827777777777776,
+    "organs_n1000": -40.44166666666666,
+    "tissue_n1000": -38.53611111111112
+   }
+  },
+  "dp0.5_iv vs alone, n1000": {
+   "diff_pp": -0.004861111111109791,
+   "ci95_pp": [
+    -0.10202030006787861,
+    0.09275398843976083
+   ],
+   "p": 0.9274,
+   "settings_won": 3,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": 0.04444444444444362,
+    "organc_n1000": 0.03888888888889275,
+    "organs_n1000": 0.04166666666666763,
+    "tissue_n1000": -0.14444444444444315
+   }
+  },
+  "dp1 vs alone, n1000": {
+   "diff_pp": -0.006249999999998064,
+   "ci95_pp": [
+    -0.12110607262026674,
+    0.10743908710985624
+   ],
+   "p": 0.9211,
+   "settings_won": 2,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": 0.09722222222222632,
+    "organc_n1000": -0.05555555555554981,
+    "organs_n1000": 0.019444444444443043,
+    "tissue_n1000": -0.0861111111111118
+   }
+  },
+  "dp1_b1 vs alone, n1000": {
+   "diff_pp": -55.84375,
+   "ci95_pp": [
+    -57.223420200732754,
+    -54.45351485020979
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": -69.52222222222221,
+    "organc_n1000": -61.77777777777778,
+    "organs_n1000": -48.494444444444454,
+    "tissue_n1000": -43.580555555555556
+   }
+  },
+  "dp1_iv vs alone, n1000": {
+   "diff_pp": -0.007638888888887723,
+   "ci95_pp": [
+    -0.1446501203753959,
+    0.12778592758364704
+   ],
+   "p": 0.9152,
+   "settings_won": 2,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": 0.09444444444444589,
+    "organc_n1000": -0.05833333333333024,
+    "organs_n1000": 0.01388888888889106,
+    "tissue_n1000": -0.0805555555555576
+   }
+  },
+  "dp2 vs alone, n1000": {
+   "diff_pp": -0.13888888888888784,
+   "ci95_pp": [
+    -0.37066627839036337,
+    0.0505940191710907
+   ],
+   "p": 0.1688,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": -0.005555555555556424,
+    "organc_n1000": -0.036111111111107874,
+    "organs_n1000": -0.11111111111111072,
+    "tissue_n1000": -0.4027777777777764
+   }
+  },
+  "dp2_b1 vs alone, n1000": {
+   "diff_pp": -33.354861111111106,
+   "ci95_pp": [
+    -34.78988711446927,
+    -31.947986839117025
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": -35.099999999999994,
+    "organc_n1000": -48.22222222222222,
+    "organs_n1000": -33.68333333333333,
+    "tissue_n1000": -16.413888888888888
+   }
+  },
+  "dp2_iv vs alone, n1000": {
+   "diff_pp": -0.02916666666666623,
+   "ci95_pp": [
+    -0.21215406666675227,
+    0.15561285232902464
+   ],
+   "p": 0.7564,
+   "settings_won": 2,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": -0.05277777777778047,
+    "organc_n1000": 0.07777777777778216,
+    "organs_n1000": 0.06944444444444531,
+    "tissue_n1000": -0.21111111111111192
+   }
+  },
+  "dp4 vs alone, n1000": {
+   "diff_pp": -0.5256944444444438,
+   "ci95_pp": [
+    -0.8702382981469149,
+    -0.1942091566555207
+   ],
+   "p": 0.002,
+   "settings_won": 1,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": 0.04722222222222183,
+    "organc_n1000": -0.6944444444444386,
+    "organs_n1000": -0.675,
+    "tissue_n1000": -0.7805555555555582
+   }
+  },
+  "dp4_b1 vs alone, n1000": {
+   "diff_pp": -15.97986111111111,
+   "ci95_pp": [
+    -17.023477748354722,
+    -14.952852808483971
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": -17.558333333333334,
+    "organc_n1000": -18.31944444444444,
+    "organs_n1000": -20.147222222222222,
+    "tissue_n1000": -7.894444444444446
+   }
+  },
+  "dp4_iv vs alone, n1000": {
+   "diff_pp": 0.11111111111111309,
+   "ci95_pp": [
+    -0.11154338578934248,
+    0.33375334699310943
+   ],
+   "p": 0.3303,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": 0.08333333333333415,
+    "organc_n1000": 0.1083333333333414,
+    "organs_n1000": 0.18055555555555602,
+    "tissue_n1000": 0.07222222222222074
+   }
+  },
+  "full vs alone, n1000": {
+   "diff_pp": 2.686111111111113,
+   "ci95_pp": [
+    2.268806514082339,
+    3.094144022256395
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": 2.5083333333333324,
+    "organc_n1000": 2.94722222222223,
+    "organs_n1000": 3.324999999999999,
+    "tissue_n1000": 1.963888888888891
+   }
+  },
+  "means vs alone, n1000": {
+   "diff_pp": 1.5131944444444458,
+   "ci95_pp": [
+    1.1895516134278659,
+    1.8305216786318825
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": 1.62777777777778,
+    "organc_n1000": 1.7833333333333368,
+    "organs_n1000": 1.8333333333333348,
+    "tissue_n1000": 0.8083333333333313
+   }
+  },
+  "means_personal vs alone, n1000": {
+   "diff_pp": 1.3486111111111139,
+   "ci95_pp": [
+    1.0535850873487407,
+    1.6510302716587144
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": 1.583333333333331,
+    "organc_n1000": 1.7361111111111196,
+    "organs_n1000": 1.3638888888888923,
+    "tissue_n1000": 0.7111111111111129
+   }
+  },
+  "means vs full, n1000": {
+   "diff_pp": -1.1729166666666673,
+   "ci95_pp": [
+    -1.4135377086777938,
+    -0.9353121745077747
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": -0.8805555555555521,
+    "organc_n1000": -1.1638888888888932,
+    "organs_n1000": -1.4916666666666645,
+    "tissue_n1000": -1.1555555555555597
+   }
+  },
+  "dp0.5_iv vs means (no DP), n1000": {
+   "diff_pp": -1.5180555555555557,
+   "ci95_pp": [
+    -1.8352240687887416,
+    -1.1954170001797921
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": -1.5833333333333366,
+    "organc_n1000": -1.744444444444444,
+    "organs_n1000": -1.7916666666666672,
+    "tissue_n1000": -0.9527777777777746
+   }
+  },
+  "dp1_iv vs means (no DP), n1000": {
+   "diff_pp": -1.5208333333333335,
+   "ci95_pp": [
+    -1.840871529805307,
+    -1.2031356160612905
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": -1.5333333333333343,
+    "organc_n1000": -1.8416666666666672,
+    "organs_n1000": -1.8194444444444438,
+    "tissue_n1000": -0.8888888888888891
+   }
+  },
+  "dp2_iv vs means (no DP), n1000": {
+   "diff_pp": -1.542361111111112,
+   "ci95_pp": [
+    -1.8688059184284824,
+    -1.218284488572676
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": -1.680555555555561,
+    "organc_n1000": -1.7055555555555546,
+    "organs_n1000": -1.763888888888889,
+    "tissue_n1000": -1.0194444444444433
+   }
+  },
+  "dp4_iv vs means (no DP), n1000": {
+   "diff_pp": -1.4020833333333327,
+   "ci95_pp": [
+    -1.734643964238684,
+    -1.0777988240728849
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n1000": -1.544444444444446,
+    "organc_n1000": -1.6749999999999952,
+    "organs_n1000": -1.6527777777777788,
+    "tissue_n1000": -0.7361111111111107
+   }
+  },
+  "dp0.5 vs alone, n150_noniid": {
+   "diff_pp": 0.02361111111111022,
+   "ci95_pp": [
+    -0.04259613772876984,
+    0.08990073510603708
+   ],
+   "p": 0.4727,
+   "settings_won": 2,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": 0.07500000000000062,
+    "organc_n150_noniid": -0.002777777777782653,
+    "organs_n150_noniid": -0.008333333333334081,
+    "tissue_n150_noniid": 0.030555555555557
+   }
+  },
+  "dp0.5_b1 vs alone, n150_noniid": {
+   "diff_pp": -0.1520833333333346,
+   "ci95_pp": [
+    -0.3247358772109209,
+    -0.0070842003750394905
+   ],
+   "p": 0.0384,
+   "settings_won": 1,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -0.15000000000000124,
+    "organc_n150_noniid": -0.2777777777777829,
+    "organs_n150_noniid": -0.21111111111111136,
+    "tissue_n150_noniid": 0.030555555555557
+   }
+  },
+  "dp0.5_iv vs alone, n150_noniid": {
+   "diff_pp": 0.02222222222222125,
+   "ci95_pp": [
+    -0.04371324829260394,
+    0.08612192058820459
+   ],
+   "p": 0.493,
+   "settings_won": 2,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": 0.07500000000000062,
+    "organc_n150_noniid": -0.008333333333338522,
+    "organs_n150_noniid": -0.008333333333334081,
+    "tissue_n150_noniid": 0.030555555555557
+   }
+  },
+  "dp1 vs alone, n150_noniid": {
+   "diff_pp": -0.48472222222222316,
+   "ci95_pp": [
+    -0.783695956992427,
+    -0.21343833031806048
+   ],
+   "p": 0.0001,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -0.04166666666666541,
+    "organc_n150_noniid": -0.2944444444444494,
+    "organs_n150_noniid": -0.29999999999999916,
+    "tissue_n150_noniid": -1.3027777777777787
+   }
+  },
+  "dp1_b1 vs alone, n150_noniid": {
+   "diff_pp": -1.5152777777777788,
+   "ci95_pp": [
+    -2.2026268507070497,
+    -0.9061974480438214
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -1.661111111111112,
+    "organc_n150_noniid": -1.177777777777781,
+    "organs_n150_noniid": -0.9777777777777774,
+    "tissue_n150_noniid": -2.2444444444444454
+   }
+  },
+  "dp1_iv vs alone, n150_noniid": {
+   "diff_pp": 0.024999999999999533,
+   "ci95_pp": [
+    -0.05218403673333319,
+    0.10344033155401837
+   ],
+   "p": 0.5278,
+   "settings_won": 3,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": 0.05277777777778047,
+    "organc_n150_noniid": 0.06388888888888555,
+    "organs_n150_noniid": 0.025000000000000022,
+    "tissue_n150_noniid": -0.041666666666667906
+   }
+  },
+  "dp2 vs alone, n150_noniid": {
+   "diff_pp": -0.9486111111111112,
+   "ci95_pp": [
+    -1.3368174692418147,
+    -0.5835106522753488
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -0.6027777777777754,
+    "organc_n150_noniid": -0.3472222222222271,
+    "organs_n150_noniid": -0.5499999999999983,
+    "tissue_n150_noniid": -2.2944444444444443
+   }
+  },
+  "dp2_b1 vs alone, n150_noniid": {
+   "diff_pp": -5.692361111111112,
+   "ci95_pp": [
+    -7.14041774228176,
+    -4.366364682871035
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -7.388888888888891,
+    "organc_n150_noniid": -5.763888888888892,
+    "organs_n150_noniid": -4.419444444444444,
+    "tissue_n150_noniid": -5.197222222222222
+   }
+  },
+  "dp2_iv vs alone, n150_noniid": {
+   "diff_pp": 0.006944444444444766,
+   "ci95_pp": [
+    -0.09599561822023969,
+    0.10923632696814421
+   ],
+   "p": 0.8972,
+   "settings_won": 3,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": 0.036111111111116756,
+    "organc_n150_noniid": 0.04999999999999727,
+    "organs_n150_noniid": 0.022222222222221255,
+    "tissue_n150_noniid": -0.08055555555555621
+   }
+  },
+  "dp4 vs alone, n150_noniid": {
+   "diff_pp": -0.6854166666666671,
+   "ci95_pp": [
+    -1.1977864972681247,
+    -0.21367701991751356
+   ],
+   "p": 0.0022,
+   "settings_won": 1,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -0.2833333333333332,
+    "organc_n150_noniid": -0.46388888888889257,
+    "organs_n150_noniid": 0.11388888888889004,
+    "tissue_n150_noniid": -2.108333333333333
+   }
+  },
+  "dp4_b1 vs alone, n150_noniid": {
+   "diff_pp": -12.716666666666669,
+   "ci95_pp": [
+    -14.740885096818413,
+    -10.766470400473581
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -18.36111111111111,
+    "organc_n150_noniid": -13.591666666666669,
+    "organs_n150_noniid": -10.344444444444445,
+    "tissue_n150_noniid": -8.569444444444443
+   }
+  },
+  "dp4_iv vs alone, n150_noniid": {
+   "diff_pp": -0.1347222222222222,
+   "ci95_pp": [
+    -0.3118331575599916,
+    0.04058191560380986
+   ],
+   "p": 0.1315,
+   "settings_won": 2,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": 0.11388888888889115,
+    "organc_n150_noniid": -0.061111111111112885,
+    "organs_n150_noniid": 0.06388888888888944,
+    "tissue_n150_noniid": -0.6555555555555564
+   }
+  },
+  "full vs alone, n150_noniid": {
+   "diff_pp": 17.922916666666666,
+   "ci95_pp": [
+    16.936737297408737,
+    18.889680253832996
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": 17.383333333333336,
+    "organc_n150_noniid": 23.102777777777778,
+    "organs_n150_noniid": 18.65555555555556,
+    "tissue_n150_noniid": 12.55
+   }
+  },
+  "means vs alone, n150_noniid": {
+   "diff_pp": 15.758333333333333,
+   "ci95_pp": [
+    14.821609116116562,
+    16.658102728872237
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": 15.250000000000002,
+    "organc_n150_noniid": 19.436111111111114,
+    "organs_n150_noniid": 17.11388888888889,
+    "tissue_n150_noniid": 11.233333333333333
+   }
+  },
+  "means_personal vs alone, n150_noniid": {
+   "diff_pp": 12.888194444444443,
+   "ci95_pp": [
+    11.631351924698453,
+    14.153692672297247
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": 13.724999999999998,
+    "organc_n150_noniid": 18.43333333333333,
+    "organs_n150_noniid": 13.894444444444442,
+    "tissue_n150_noniid": 5.500000000000001
+   }
+  },
+  "means vs full, n150_noniid": {
+   "diff_pp": -2.164583333333334,
+   "ci95_pp": [
+    -2.6686305590678066,
+    -1.669439680921327
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -2.133333333333336,
+    "organc_n150_noniid": -3.666666666666668,
+    "organs_n150_noniid": -1.5416666666666667,
+    "tissue_n150_noniid": -1.316666666666666
+   }
+  },
+  "dp0.5_iv vs means (no DP), n150_noniid": {
+   "diff_pp": -15.736111111111112,
+   "ci95_pp": [
+    -16.628544296827187,
+    -14.804667880709033
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -15.174999999999999,
+    "organc_n150_noniid": -19.444444444444446,
+    "organs_n150_noniid": -17.122222222222224,
+    "tissue_n150_noniid": -11.202777777777778
+   }
+  },
+  "dp1_iv vs means (no DP), n150_noniid": {
+   "diff_pp": -15.733333333333336,
+   "ci95_pp": [
+    -16.636588804276688,
+    -14.814967493261989
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -15.197222222222223,
+    "organc_n150_noniid": -19.37222222222222,
+    "organs_n150_noniid": -17.088888888888892,
+    "tissue_n150_noniid": -11.275000000000002
+   }
+  },
+  "dp2_iv vs means (no DP), n150_noniid": {
+   "diff_pp": -15.75138888888889,
+   "ci95_pp": [
+    -16.63728332168479,
+    -14.838440264485556
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -15.213888888888881,
+    "organc_n150_noniid": -19.38611111111111,
+    "organs_n150_noniid": -17.091666666666672,
+    "tissue_n150_noniid": -11.31388888888889
+   }
+  },
+  "dp4_iv vs means (no DP), n150_noniid": {
+   "diff_pp": -15.893055555555557,
+   "ci95_pp": [
+    -16.785044953296904,
+    -14.974898418002516
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid": -15.136111111111111,
+    "organc_n150_noniid": -19.49722222222222,
+    "organs_n150_noniid": -17.05,
+    "tissue_n150_noniid": -11.888888888888891
+   }
+  },
+  "dp0.5 vs alone, n150_noniid_c10": {
+   "diff_pp": -0.6322916666666648,
+   "ci95_pp": [
+    -0.8579844685578427,
+    -0.42079955991704865
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": -0.4833333333333268,
+    "organc_n150_noniid_c10": -0.3258333333333341,
+    "organs_n150_noniid_c10": -0.2824999999999983,
+    "tissue_n150_noniid_c10": -1.4375
+   }
+  },
+  "dp0.5_b1 vs alone, n150_noniid_c10": {
+   "diff_pp": -7.214583333333333,
+   "ci95_pp": [
+    -8.728214603347505,
+    -5.82848764757312
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": -9.239166666666671,
+    "organc_n150_noniid_c10": -6.6075,
+    "organs_n150_noniid_c10": -4.301666666666663,
+    "tissue_n150_noniid_c10": -8.709999999999999
+   }
+  },
+  "dp0.5_iv vs alone, n150_noniid_c10": {
+   "diff_pp": 0.03708333333333231,
+   "ci95_pp": [
+    -0.025426846454427346,
+    0.09905950061132396
+   ],
+   "p": 0.2395,
+   "settings_won": 3,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": 0.034999999999996145,
+    "organc_n150_noniid_c10": 0.0491666666666657,
+    "organs_n150_noniid_c10": 0.14583333333333615,
+    "tissue_n150_noniid_c10": -0.08166666666666877
+   }
+  },
+  "dp1 vs alone, n150_noniid_c10": {
+   "diff_pp": -0.36416666666666636,
+   "ci95_pp": [
+    -0.6762412253512522,
+    -0.08619829254104948
+   ],
+   "p": 0.008,
+   "settings_won": 2,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": 0.04916666666666347,
+    "organc_n150_noniid_c10": 0.05666666666666708,
+    "organs_n150_noniid_c10": -0.192499999999996,
+    "tissue_n150_noniid_c10": -1.37
+   }
+  },
+  "dp1_b1 vs alone, n150_noniid_c10": {
+   "diff_pp": -24.65875,
+   "ci95_pp": [
+    -27.61681707789928,
+    -21.694694181503934
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": -36.798333333333346,
+    "organc_n150_noniid_c10": -26.169999999999998,
+    "organs_n150_noniid_c10": -20.81583333333333,
+    "tissue_n150_noniid_c10": -14.850833333333332
+   }
+  },
+  "dp1_iv vs alone, n150_noniid_c10": {
+   "diff_pp": -0.2581249999999995,
+   "ci95_pp": [
+    -0.3993359563709493,
+    -0.11384983081651533
+   ],
+   "p": 0.0003,
+   "settings_won": 1,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": 0.05416666666666403,
+    "organc_n150_noniid_c10": -0.14500000000000013,
+    "organs_n150_noniid_c10": -0.020833333333328263,
+    "tissue_n150_noniid_c10": -0.9208333333333337
+   }
+  },
+  "dp2 vs alone, n150_noniid_c10": {
+   "diff_pp": -0.6629166666666658,
+   "ci95_pp": [
+    -1.0051487578024292,
+    -0.33624237059090817
+   ],
+   "p": 0.0,
+   "settings_won": 3,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": 0.04333333333333189,
+    "organc_n150_noniid_c10": 0.025000000000002798,
+    "organs_n150_noniid_c10": 0.08666666666666767,
+    "tissue_n150_noniid_c10": -2.8066666666666658
+   }
+  },
+  "dp2_b1 vs alone, n150_noniid_c10": {
+   "diff_pp": -26.887916666666666,
+   "ci95_pp": [
+    -29.01803211326127,
+    -24.560033068314837
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": -41.794166666666676,
+    "organc_n150_noniid_c10": -30.351666666666667,
+    "organs_n150_noniid_c10": -25.357499999999998,
+    "tissue_n150_noniid_c10": -10.048333333333332
+   }
+  },
+  "dp2_iv vs alone, n150_noniid_c10": {
+   "diff_pp": 0.6341666666666664,
+   "ci95_pp": [
+    0.3939957711342615,
+    0.8890900339471519
+   ],
+   "p": 0.0,
+   "settings_won": 3,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": 1.8283333333333298,
+    "organc_n150_noniid_c10": 1.2974999999999985,
+    "organs_n150_noniid_c10": 1.2533333333333345,
+    "tissue_n150_noniid_c10": -1.8424999999999976
+   }
+  },
+  "dp4 vs alone, n150_noniid_c10": {
+   "diff_pp": -0.6891666666666665,
+   "ci95_pp": [
+    -1.2198109135603628,
+    -0.15534006390989405
+   ],
+   "p": 0.0132,
+   "settings_won": 2,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": -1.2350000000000017,
+    "organc_n150_noniid_c10": 0.3816666666666668,
+    "organs_n150_noniid_c10": 0.18583333333333618,
+    "tissue_n150_noniid_c10": -2.0891666666666673
+   }
+  },
+  "dp4_b1 vs alone, n150_noniid_c10": {
+   "diff_pp": -8.378750000000002,
+   "ci95_pp": [
+    -10.126744412339159,
+    -6.609079244592399
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": -12.855833333333342,
+    "organc_n150_noniid_c10": -8.393333333333333,
+    "organs_n150_noniid_c10": -7.840833333333331,
+    "tissue_n150_noniid_c10": -4.425000000000001
+   }
+  },
+  "dp4_iv vs alone, n150_noniid_c10": {
+   "diff_pp": 5.801041666666665,
+   "ci95_pp": [
+    5.3239924355568435,
+    6.281799328642644
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": 7.080833333333326,
+    "organc_n150_noniid_c10": 8.563333333333334,
+    "organs_n150_noniid_c10": 7.455833333333336,
+    "tissue_n150_noniid_c10": 0.10416666666666352
+   }
+  },
+  "full vs alone, n150_noniid_c10": {
+   "diff_pp": 26.840833333333336,
+   "ci95_pp": [
+    25.98586229241241,
+    27.6930269638718
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": 24.237499999999994,
+    "organc_n150_noniid_c10": 34.31166666666667,
+    "organs_n150_noniid_c10": 30.002500000000005,
+    "tissue_n150_noniid_c10": 18.811666666666664
+   }
+  },
+  "means vs alone, n150_noniid_c10": {
+   "diff_pp": 20.439583333333335,
+   "ci95_pp": [
+    19.70646665954735,
+    21.158463608274303
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": 18.7875,
+    "organc_n150_noniid_c10": 25.112500000000004,
+    "organs_n150_noniid_c10": 23.245000000000005,
+    "tissue_n150_noniid_c10": 14.613333333333332
+   }
+  },
+  "means_personal vs alone, n150_noniid_c10": {
+   "diff_pp": 15.731875000000004,
+   "ci95_pp": [
+    14.82280074151159,
+    16.611230828405315
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": 17.019999999999996,
+    "organc_n150_noniid_c10": 23.5875,
+    "organs_n150_noniid_c10": 16.169166666666673,
+    "tissue_n150_noniid_c10": 6.150833333333335
+   }
+  },
+  "means vs full, n150_noniid_c10": {
+   "diff_pp": -6.401249999999995,
+   "ci95_pp": [
+    -6.879918413844625,
+    -5.918321545573641
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": -5.4499999999999975,
+    "organc_n150_noniid_c10": -9.199166666666656,
+    "organs_n150_noniid_c10": -6.757499999999997,
+    "tissue_n150_noniid_c10": -4.198333333333328
+   }
+  },
+  "dp0.5_iv vs means (no DP), n150_noniid_c10": {
+   "diff_pp": -20.402500000000003,
+   "ci95_pp": [
+    -21.12126681397461,
+    -19.668485480948476
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": -18.7525,
+    "organc_n150_noniid_c10": -25.063333333333343,
+    "organs_n150_noniid_c10": -23.09916666666667,
+    "tissue_n150_noniid_c10": -14.695000000000006
+   }
+  },
+  "dp1_iv vs means (no DP), n150_noniid_c10": {
+   "diff_pp": -20.69770833333334,
+   "ci95_pp": [
+    -21.43263143374235,
+    -19.952315230398614
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": -18.733333333333334,
+    "organc_n150_noniid_c10": -25.25750000000001,
+    "organs_n150_noniid_c10": -23.265833333333337,
+    "tissue_n150_noniid_c10": -15.534166666666666
+   }
+  },
+  "dp2_iv vs means (no DP), n150_noniid_c10": {
+   "diff_pp": -19.80541666666667,
+   "ci95_pp": [
+    -20.540935554395162,
+    -19.051713349127795
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": -16.95916666666667,
+    "organc_n150_noniid_c10": -23.81500000000001,
+    "organs_n150_noniid_c10": -21.99166666666667,
+    "tissue_n150_noniid_c10": -16.455833333333334
+   }
+  },
+  "dp4_iv vs means (no DP), n150_noniid_c10": {
+   "diff_pp": -14.638541666666672,
+   "ci95_pp": [
+    -15.487668352336778,
+    -13.783016960620623
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c10": -11.706666666666672,
+    "organc_n150_noniid_c10": -16.54916666666667,
+    "organs_n150_noniid_c10": -15.78916666666667,
+    "tissue_n150_noniid_c10": -14.50916666666667
+   }
+  },
+  "dp0.5 vs alone, n150_noniid_c30": {
+   "diff_pp": -0.37097222222222304,
+   "ci95_pp": [
+    -0.5474481064902668,
+    -0.17658145923823265
+   ],
+   "p": 0.0003,
+   "settings_won": 3,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 0.07916666666666683,
+    "organc_n150_noniid_c30": 0.13194444444444342,
+    "organs_n150_noniid_c30": 0.19277777777777394,
+    "tissue_n150_noniid_c30": -1.8877777777777764
+   }
+  },
+  "dp0.5_b1 vs alone, n150_noniid_c30": {
+   "diff_pp": -30.832222222222228,
+   "ci95_pp": [
+    -32.81649287568596,
+    -28.820600294372113
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": -46.25833333333335,
+    "organc_n150_noniid_c30": -34.38333333333333,
+    "organs_n150_noniid_c30": -30.52138888888889,
+    "tissue_n150_noniid_c30": -12.165833333333332
+   }
+  },
+  "dp0.5_iv vs alone, n150_noniid_c30": {
+   "diff_pp": 0.1686805555555557,
+   "ci95_pp": [
+    0.02078442203703627,
+    0.3167153945567341
+   ],
+   "p": 0.0212,
+   "settings_won": 3,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 1.1597222222222214,
+    "organc_n150_noniid_c30": 0.6744444444444464,
+    "organs_n150_noniid_c30": 0.7419444444444423,
+    "tissue_n150_noniid_c30": -1.9013888888888875
+   }
+  },
+  "dp1 vs alone, n150_noniid_c30": {
+   "diff_pp": -0.21520833333333347,
+   "ci95_pp": [
+    -0.5366792090072596,
+    0.12325265657267888
+   ],
+   "p": 0.2068,
+   "settings_won": 1,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": -0.5733333333333335,
+    "organc_n150_noniid_c30": -0.2069444444444435,
+    "organs_n150_noniid_c30": 0.25805555555555415,
+    "tissue_n150_noniid_c30": -0.3386111111111112
+   }
+  },
+  "dp1_b1 vs alone, n150_noniid_c30": {
+   "diff_pp": -6.645138888888889,
+   "ci95_pp": [
+    -8.652685351328177,
+    -4.6737802964197845
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": -10.218055555555559,
+    "organc_n150_noniid_c30": -8.648888888888889,
+    "organs_n150_noniid_c30": -6.8641666666666685,
+    "tissue_n150_noniid_c30": -0.849444444444444
+   }
+  },
+  "dp1_iv vs alone, n150_noniid_c30": {
+   "diff_pp": 5.044027777777779,
+   "ci95_pp": [
+    4.63987415291321,
+    5.452924306423423
+   ],
+   "p": 0.0,
+   "settings_won": 3,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 6.867777777777781,
+    "organc_n150_noniid_c30": 7.5974999999999975,
+    "organs_n150_noniid_c30": 6.540555555555554,
+    "tissue_n150_noniid_c30": -0.8297222222222216
+   }
+  },
+  "dp2 vs alone, n150_noniid_c30": {
+   "diff_pp": 9.354791666666666,
+   "ci95_pp": [
+    8.66177895071877,
+    10.058681136510742
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 10.956111111111111,
+    "organc_n150_noniid_c30": 12.629166666666663,
+    "organs_n150_noniid_c30": 10.686944444444443,
+    "tissue_n150_noniid_c30": 3.146944444444445
+   }
+  },
+  "dp2_b1 vs alone, n150_noniid_c30": {
+   "diff_pp": 13.049305555555554,
+   "ci95_pp": [
+    12.127180676062258,
+    13.947627691250167
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 12.729722222222223,
+    "organc_n150_noniid_c30": 15.331388888888888,
+    "organs_n150_noniid_c30": 15.096944444444441,
+    "tissue_n150_noniid_c30": 9.039166666666667
+   }
+  },
+  "dp2_iv vs alone, n150_noniid_c30": {
+   "diff_pp": 13.994027777777776,
+   "ci95_pp": [
+    13.463042951070308,
+    14.51917500850111
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 13.58361111111111,
+    "organc_n150_noniid_c30": 17.83722222222222,
+    "organs_n150_noniid_c30": 16.19555555555555,
+    "tissue_n150_noniid_c30": 8.359722222222224
+   }
+  },
+  "dp4 vs alone, n150_noniid_c30": {
+   "diff_pp": 14.723124999999998,
+   "ci95_pp": [
+    14.149916653481196,
+    15.294287920766116
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 15.656666666666663,
+    "organc_n150_noniid_c30": 21.438055555555557,
+    "organs_n150_noniid_c30": 16.453333333333333,
+    "tissue_n150_noniid_c30": 5.344444444444444
+   }
+  },
+  "dp4_b1 vs alone, n150_noniid_c30": {
+   "diff_pp": 18.838958333333334,
+   "ci95_pp": [
+    18.278506264004825,
+    19.4027858034187
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 17.23944444444444,
+    "organc_n150_noniid_c30": 22.85083333333333,
+    "organs_n150_noniid_c30": 21.107777777777777,
+    "tissue_n150_noniid_c30": 14.157777777777774
+   }
+  },
+  "dp4_iv vs alone, n150_noniid_c30": {
+   "diff_pp": 18.86923611111111,
+   "ci95_pp": [
+    18.335144156509145,
+    19.39874624216195
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 17.33138888888889,
+    "organc_n150_noniid_c30": 23.056111111111107,
+    "organs_n150_noniid_c30": 21.15222222222222,
+    "tissue_n150_noniid_c30": 13.937222222222223
+   }
+  },
+  "full vs alone, n150_noniid_c30": {
+   "diff_pp": 29.198749999999997,
+   "ci95_pp": [
+    28.317724753612623,
+    30.087649472238287
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 26.176388888888884,
+    "organc_n150_noniid_c30": 36.67138888888889,
+    "organs_n150_noniid_c30": 31.918888888888887,
+    "tissue_n150_noniid_c30": 22.028333333333332
+   }
+  },
+  "means vs alone, n150_noniid_c30": {
+   "diff_pp": 21.07652777777778,
+   "ci95_pp": [
+    20.44484028685865,
+    21.70463627068473
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 19.28472222222222,
+    "organc_n150_noniid_c30": 25.967222222222226,
+    "organs_n150_noniid_c30": 23.653611111111115,
+    "tissue_n150_noniid_c30": 15.400555555555556
+   }
+  },
+  "means_personal vs alone, n150_noniid_c30": {
+   "diff_pp": 16.856319444444445,
+   "ci95_pp": [
+    16.258523375367844,
+    17.48497056461822
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": 18.04583333333333,
+    "organc_n150_noniid_c30": 24.920555555555563,
+    "organs_n150_noniid_c30": 18.24277777777778,
+    "tissue_n150_noniid_c30": 6.216111111111113
+   }
+  },
+  "means vs full, n150_noniid_c30": {
+   "diff_pp": -8.122222222222222,
+   "ci95_pp": [
+    -8.68335966694639,
+    -7.565059428981086
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": -6.891666666666671,
+    "organc_n150_noniid_c30": -10.704166666666662,
+    "organs_n150_noniid_c30": -8.265277777777778,
+    "tissue_n150_noniid_c30": -6.62777777777778
+   }
+  },
+  "dp0.5_iv vs means (no DP), n150_noniid_c30": {
+   "diff_pp": -20.907847222222223,
+   "ci95_pp": [
+    -21.560670862630392,
+    -20.238595186105464
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": -18.124999999999996,
+    "organc_n150_noniid_c30": -25.292777777777786,
+    "organs_n150_noniid_c30": -22.91166666666667,
+    "tissue_n150_noniid_c30": -17.30194444444444
+   }
+  },
+  "dp1_iv vs means (no DP), n150_noniid_c30": {
+   "diff_pp": -16.032500000000002,
+   "ci95_pp": [
+    -16.743385233134276,
+    -15.30513041483556
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": -12.416944444444438,
+    "organc_n150_noniid_c30": -18.369722222222233,
+    "organs_n150_noniid_c30": -17.113055555555558,
+    "tissue_n150_noniid_c30": -16.23027777777778
+   }
+  },
+  "dp2_iv vs means (no DP), n150_noniid_c30": {
+   "diff_pp": -7.082500000000003,
+   "ci95_pp": [
+    -7.654241476946173,
+    -6.485531538176301
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": -5.701111111111107,
+    "organc_n150_noniid_c30": -8.130000000000006,
+    "organs_n150_noniid_c30": -7.458055555555562,
+    "tissue_n150_noniid_c30": -7.040833333333333
+   }
+  },
+  "dp4_iv vs means (no DP), n150_noniid_c30": {
+   "diff_pp": -2.2072916666666678,
+   "ci95_pp": [
+    -2.529211048797808,
+    -1.8681786947669639
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c30": -1.9533333333333327,
+    "organc_n150_noniid_c30": -2.911111111111114,
+    "organs_n150_noniid_c30": -2.5013888888888913,
+    "tissue_n150_noniid_c30": -1.4633333333333336
+   }
+  },
+  "dp0.5 vs alone, n150_noniid_c50": {
+   "diff_pp": -0.11383333333333233,
+   "ci95_pp": [
+    -0.3346004919757889,
+    0.07916793589734791
+   ],
+   "p": 0.2735,
+   "settings_won": 1,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": -0.2264999999999973,
+    "organc_n150_noniid_c50": -0.08483333333333287,
+    "organs_n150_noniid_c50": -0.16916666666666746,
+    "tissue_n150_noniid_c50": 0.025166666666668332
+   }
+  },
+  "dp0.5_b1 vs alone, n150_noniid_c50": {
+   "diff_pp": -11.131708333333332,
+   "ci95_pp": [
+    -12.962388599127808,
+    -9.317177494490629
+   ],
+   "p": 0.0,
+   "settings_won": 1,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": -21.118166666666667,
+    "organc_n150_noniid_c50": -9.807166666666667,
+    "organs_n150_noniid_c50": -13.786000000000001,
+    "tissue_n150_noniid_c50": 0.18450000000000244
+   }
+  },
+  "dp0.5_iv vs alone, n150_noniid_c50": {
+   "diff_pp": 3.5174166666666675,
+   "ci95_pp": [
+    3.252077064976023,
+    3.792869489803849
+   ],
+   "p": 0.0,
+   "settings_won": 3,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 4.681000000000004,
+    "organc_n150_noniid_c50": 5.701833333333332,
+    "organs_n150_noniid_c50": 4.296166666666665,
+    "tissue_n150_noniid_c50": -0.6093333333333323
+   }
+  },
+  "dp1 vs alone, n150_noniid_c50": {
+   "diff_pp": 5.700375,
+   "ci95_pp": [
+    5.171345655924352,
+    6.210200516289912
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 5.123500000000001,
+    "organc_n150_noniid_c50": 7.5378333333333325,
+    "organs_n150_noniid_c50": 7.220166666666667,
+    "tissue_n150_noniid_c50": 2.9200000000000004
+   }
+  },
+  "dp1_b1 vs alone, n150_noniid_c50": {
+   "diff_pp": 9.996958333333334,
+   "ci95_pp": [
+    9.01974580660252,
+    10.887629042020295
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 7.3935,
+    "organc_n150_noniid_c50": 11.661833333333337,
+    "organs_n150_noniid_c50": 10.775166666666665,
+    "tissue_n150_noniid_c50": 10.157333333333332
+   }
+  },
+  "dp1_iv vs alone, n150_noniid_c50": {
+   "diff_pp": 12.568875000000002,
+   "ci95_pp": [
+    12.123091592778072,
+    13.01650597671206
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 11.51416666666667,
+    "organc_n150_noniid_c50": 16.16883333333334,
+    "organs_n150_noniid_c50": 14.387833333333333,
+    "tissue_n150_noniid_c50": 8.204666666666668
+   }
+  },
+  "dp2 vs alone, n150_noniid_c50": {
+   "diff_pp": 14.790583333333332,
+   "ci95_pp": [
+    14.227403963237911,
+    15.33644364957126
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 14.815666666666672,
+    "organc_n150_noniid_c50": 20.6695,
+    "organs_n150_noniid_c50": 17.701999999999995,
+    "tissue_n150_noniid_c50": 5.975166666666665
+   }
+  },
+  "dp2_b1 vs alone, n150_noniid_c50": {
+   "diff_pp": 18.807625,
+   "ci95_pp": [
+    18.21358684584045,
+    19.407430549174176
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 16.028000000000002,
+    "organc_n150_noniid_c50": 22.571,
+    "organs_n150_noniid_c50": 21.107499999999995,
+    "tissue_n150_noniid_c50": 15.524
+   }
+  },
+  "dp2_iv vs alone, n150_noniid_c50": {
+   "diff_pp": 18.693625000000004,
+   "ci95_pp": [
+    18.156533664199994,
+    19.242435248790088
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 16.1525,
+    "organc_n150_noniid_c50": 22.649833333333333,
+    "organs_n150_noniid_c50": 21.038666666666664,
+    "tissue_n150_noniid_c50": 14.933500000000006
+   }
+  },
+  "dp4 vs alone, n150_noniid_c50": {
+   "diff_pp": 16.770166666666668,
+   "ci95_pp": [
+    16.210521212517605,
+    17.348638021983074
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 17.214833333333342,
+    "organc_n150_noniid_c50": 23.63783333333333,
+    "organs_n150_noniid_c50": 19.64633333333333,
+    "tissue_n150_noniid_c50": 6.581666666666666
+   }
+  },
+  "dp4_b1 vs alone, n150_noniid_c50": {
+   "diff_pp": 20.632624999999997,
+   "ci95_pp": [
+    20.036110752333943,
+    21.23110494312425
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 18.22566666666667,
+    "organc_n150_noniid_c50": 24.99116666666667,
+    "organs_n150_noniid_c50": 23.173999999999996,
+    "tissue_n150_noniid_c50": 16.13966666666667
+   }
+  },
+  "dp4_iv vs alone, n150_noniid_c50": {
+   "diff_pp": 20.514083333333332,
+   "ci95_pp": [
+    19.927421032759707,
+    21.105551688337247
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 18.1795,
+    "organc_n150_noniid_c50": 24.942000000000004,
+    "organs_n150_noniid_c50": 23.121333333333336,
+    "tissue_n150_noniid_c50": 15.813499999999998
+   }
+  },
+  "full vs alone, n150_noniid_c50": {
+   "diff_pp": 29.68366666666667,
+   "ci95_pp": [
+    28.749792754894628,
+    30.630246692414588
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 26.452500000000008,
+    "organc_n150_noniid_c50": 37.19083333333334,
+    "organs_n150_noniid_c50": 33.30166666666667,
+    "tissue_n150_noniid_c50": 21.78966666666667
+   }
+  },
+  "means vs alone, n150_noniid_c50": {
+   "diff_pp": 20.798166666666667,
+   "ci95_pp": [
+    20.163741221350982,
+    21.448891629035867
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 18.96533333333333,
+    "organc_n150_noniid_c50": 26.02066666666667,
+    "organs_n150_noniid_c50": 24.317000000000004,
+    "tissue_n150_noniid_c50": 13.88966666666667
+   }
+  },
+  "means_personal vs alone, n150_noniid_c50": {
+   "diff_pp": 17.38208333333333,
+   "ci95_pp": [
+    16.795839209542578,
+    17.968890252452855
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": 18.072666666666663,
+    "organc_n150_noniid_c50": 25.080166666666663,
+    "organs_n150_noniid_c50": 20.604999999999997,
+    "tissue_n150_noniid_c50": 5.770500000000003
+   }
+  },
+  "means vs full, n150_noniid_c50": {
+   "diff_pp": -8.885499999999999,
+   "ci95_pp": [
+    -9.51650178732761,
+    -8.26374653114142
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": -7.487166666666671,
+    "organc_n150_noniid_c50": -11.170166666666663,
+    "organs_n150_noniid_c50": -8.984666666666662,
+    "tissue_n150_noniid_c50": -7.899999999999999
+   }
+  },
+  "dp0.5_iv vs means (no DP), n150_noniid_c50": {
+   "diff_pp": -17.28075,
+   "ci95_pp": [
+    -17.936121120267813,
+    -16.61569986554908
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": -14.284333333333329,
+    "organc_n150_noniid_c50": -20.318833333333338,
+    "organs_n150_noniid_c50": -20.02083333333334,
+    "tissue_n150_noniid_c50": -14.499
+   }
+  },
+  "dp1_iv vs means (no DP), n150_noniid_c50": {
+   "diff_pp": -8.229291666666667,
+   "ci95_pp": [
+    -8.795371563576664,
+    -7.664350751071422
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": -7.451166666666663,
+    "organc_n150_noniid_c50": -9.851833333333335,
+    "organs_n150_noniid_c50": -9.92916666666667,
+    "tissue_n150_noniid_c50": -5.685
+   }
+  },
+  "dp2_iv vs means (no DP), n150_noniid_c50": {
+   "diff_pp": -2.1045416666666683,
+   "ci95_pp": [
+    -2.487538158562945,
+    -1.7119419918970167
+   ],
+   "p": 0.0,
+   "settings_won": 1,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": -2.812833333333331,
+    "organc_n150_noniid_c50": -3.370833333333338,
+    "organs_n150_noniid_c50": -3.278333333333341,
+    "tissue_n150_noniid_c50": 1.043833333333336
+   }
+  },
+  "dp4_iv vs means (no DP), n150_noniid_c50": {
+   "diff_pp": -0.28408333333333463,
+   "ci95_pp": [
+    -0.5125088767858045,
+    -0.05346696554628283
+   ],
+   "p": 0.0171,
+   "settings_won": 1,
+   "settings": 4,
+   "per_setting": {
+    "organ_n150_noniid_c50": -0.78583333333333,
+    "organc_n150_noniid_c50": -1.07866666666667,
+    "organs_n150_noniid_c50": -1.1956666666666693,
+    "tissue_n150_noniid_c50": 1.9238333333333308
+   }
+  }
+ },
+ "protection": {
+  "n150_noniid_c50, eps 1": {
+   "eps": "1",
+   "criterion": true,
+   "auc_mean": 0.5209472040664426,
+   "auc_ci95_hi": 0.523474957011116,
+   "tpr1_mean": 0.013307903419690648,
+   "share_p_below_005": 0.6,
+   "runs": 40,
+   "met": true
+  },
+  "n150_noniid_c30, eps 1": {
+   "eps": "1",
+   "criterion": true,
+   "auc_mean": 0.5131005753093701,
+   "auc_ci95_hi": 0.5152065693192313,
+   "tpr1_mean": 0.012855306666606997,
+   "share_p_below_005": 0.125,
+   "runs": 40,
+   "met": true
+  },
+  "n150_noniid_c30, eps 2": {
+   "eps": "2",
+   "criterion": false,
+   "auc_mean": 0.5375129198564552,
+   "auc_ci95_hi": 0.5404292862422997,
+   "tpr1_mean": 0.013948887226888617,
+   "share_p_below_005": 1.0,
+   "runs": 40,
+   "met": false
+  },
+  "n150_noniid_c50, eps 2": {
+   "eps": "2",
+   "criterion": false,
+   "auc_mean": 0.5501755898839318,
+   "auc_ci95_hi": 0.5542056066662117,
+   "tpr1_mean": 0.01663574775541431,
+   "share_p_below_005": 1.0,
+   "runs": 40,
+   "met": false
+  }
+ }
+}

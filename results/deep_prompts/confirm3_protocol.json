@@ -1,0 +1,46 @@
+{
+ "status": "FIXED before the confirm3 queue started (and before its small check)",
+ "profile": "v2 (core/profile.py: ViT-Small 384-d, MedMNIST+ 224x224, 5 rounds per task)",
+ "why": "After the second confirmation the per-image scores showed (post hoc, outside its protocol) that the one-shot encrypted exchange of method 2 with the frozen mixing rule mix-r2 improved every iterative unit it was added to: prompts +1.50 pp [+1.19; +1.82], LoRA +1.12 [+0.82; +1.45] (H4 of the second protocol), the whole network +8.45 [+7.58; +9.43], 12 of 12 settings each. A reviewer also noted that the second confirmation covers only four datasets. This third confirmation tests the add-on claim on MedMNIST datasets never used in the new-patient scenario, with every setting frozen.",
+ "development_note": "One alternative was tried on development seeds only (scores_dev, seeds 1-3, development test images) and rejected before this protocol: mixing method 2 with prompts and LoRA together (+0.1 pp over the hybrid over LoRA, 5 of 10 settings, twice the traffic). Nothing else was tuned.",
+ "frozen_unchanged": {
+  "hybrid_rule": "mix-r2 exactly as in experiments/hybrid_rules.py (CHOSEN)",
+  "method_1": "deep prompts, 5 tokens per block; learning rate per clinic size from results/deep_prompts/pilot.json (choose_config: MedMNIST development datasets, n400 uses n1000)",
+  "lora": "rank 4 in the qkv projections of all blocks, learning rate from the same pilot",
+  "whole_network": "learning rate from the same pilot (1e-4), 5 rounds",
+  "rounds": "5 rounds per task for every iterative method",
+  "validation": "20 % of a clinic's size with its own class mix, from the official MedMNIST validation split",
+  "method_2_references": "the six variants of the second confirmation (ridge, lda, ridge_tuned, lda_tuned, ridge_trval, lda_trval), plaintext",
+  "encryption": "threshold CKKS (Lattigo) with Ed25519-signed updates for prompts, LoRA and the hybrids; the whole network in plaintext"
+ },
+ "data": {
+  "test_set": "fresh (experiments/deep_prompts.py --test-set fresh): the usual pick of the official test split (rng(0), up to 800 images). Neither dataset was used in the new-patient scenario before.",
+  "datasets": {
+   "OCTMNIST": "retinal OCT, 4 classes; never used anywhere in this project before (downloaded 30.11.2026, Zenodo 10519652, octmnist_224.npz, MD5 abc493b6d529d5de7569faaef2773ba3); 800 of its 1000 test images",
+   "PneumoniaMNIST": "paediatric chest X-ray, 2 classes; not used in the new-patient scenario, but its images were part of the class-incremental federations of method 1 (another scenario, other test runs); all 624 test images"
+  },
+  "settings": "OCTMNIST with 3 clinics of 1000, 400 and 150 images (skewed class mix, alpha 0.3); PneumoniaMNIST with clinics of 400 and 150 (skewed) only: its validation split (524 images) cannot give 3 clinics of 1000 their 20 % (600). 5 settings.",
+  "seeds": "41-50 (never used before) for prompts and LoRA; 41-45 for the whole network (secondary)"
+ },
+ "small_check": "after this file is fixed: development seed 1, oct_n150_noniid, prompts under threshold CKKS, written to logs/_c3_small (not into the results); only to see that the pipeline runs on the new datasets. Only crash fixes may follow it, recorded as an amendment.",
+ "runs": "prompts + hybrid (threshold), LoRA + hybrid over LoRA (threshold), 10 seeds; whole network (plaintext, 5 seeds); per-image scores in results/deep_prompts/scores_confirm3; results in confirm3.json / confirm3_plain.json",
+ "hypotheses": {
+  "A1": "hybrid over LoRA vs LoRA (the add-on over LoRA; H4 of the second confirmation)",
+  "A2": "hybrid over prompts vs prompts alone (method 1 head)",
+  "A3": "hybrid over LoRA vs the best of the six variants of method 2 chosen per setting in hindsight on the test images (favours method 2)"
+ },
+ "analysis": {
+  "primary": "experiments/confirm_stats.py --hypotheses confirm3 --seeds 41-50 --n-boot 5000: pooled paired FAA difference over the 5 settings with a 95 % interval and two-sided p from the bootstrap over seeds and test images (one Poisson(1) weight per test image shared by the sizes of a dataset); Holm correction over A1-A3. A hypothesis is supported when the Holm-adjusted p < 0.05 in the stated direction (hybrid better).",
+  "generalisation": "dataset level: the difference averaged over the sizes of each dataset; 'in general' additionally needs the hybrid ahead in both datasets. Both levels are reported, whichever way they come out.",
+  "secondary": "hybrid over the whole network vs the whole network (seeds 41-45); hybrid over prompts vs LoRA; hybrid over LoRA vs hybrid over prompts; hybrid over prompts vs best method 2; hybrid over LoRA vs LDA; reported without claims",
+  "limits": "two datasets and 5 settings; settings are fixed in the bootstrap; whatever the outcome, it is reported in the paper as the third confirmation"
+ },
+ "queue": "local/paper/queue_confirm3.sh",
+ "fixed_at": "2026-11-30T18:47",
+ "amendment_1": "2026-11-30T18:53, before the small check and before any run of this confirmation (the queue was stopped while it was still waiting for the download): a secondary comparison of rounds is added. Prompts also run with 3 and with 15 rounds per task (plaintext, seeds 41-45, all 5 settings, per-image scores). R1: hybrid over prompts with 3 rounds vs prompts alone with 15 rounds; 'as accurate with 5 times fewer rounds' if the lower end of the 95 % bootstrap interval is above -1 pp (non-inferiority margin 1 pp), 'more accurate' if it is above 0. R2: hybrid with 3 vs 5 rounds; R3: prompts alone with 3 vs 15 rounds; reported without claims. Traffic per clinic and task from the ciphertext counts. Motivation: in the first confirmation (post hoc, plaintext, seeds 21-25) the hybrid with 3 rounds was at least as accurate as prompts with 15 rounds in 7 of 10 settings. The small check also runs prompts with 3 rounds (development seed 1). experiments/confirm_stats.py: the tag pattern now accepts digits (deep+r3).",
+ "amendment_2": "2026-11-30T18:59, again before the small check and before any run (the queue was still waiting for the download): LoRA also runs with 3 rounds per task (plaintext, seeds 41-45, all 5 settings, per-image scores). R4: hybrid over prompts with 3 rounds vs LoRA with 5 rounds; R5: hybrid over LoRA with 3 rounds vs LoRA with 5 rounds; 'as accurate' if the lower end of the 95 % bootstrap interval is above -1 pp, 'more accurate' if above 0; traffic from the ciphertext counts. Secondary, without other claims.",
+ "amendment_3": "2026-11-30T19:03, during the small check and before any run of this confirmation: the order of the runs is changed so that seeds 41-43 of every setting (prompts, LoRA, 3 rounds) come first, to allow an interim look at the results. The runs, seeds, settings, hypotheses and criteria are unchanged; whatever an interim look shows, every run is completed and reported, and nothing is changed after it.",
+ "amendment_4": "2026-11-30T19:27, before any run with 3 or 15 rounds had finished (only runs of prompts with 5 rounds, OCTMNIST, seeds 41-43, had been looked at): prompts also run with 1 round per task (plaintext, seeds 41-45, all 5 settings, per-image scores; local/paper/queue_confirm3_r1.sh after the main queue). R6: hybrid over prompts with 1 round vs prompts alone with 15 rounds; R7: hybrid with 1 round vs prompts alone with 5 rounds; same criteria as R1. The accuracy-rounds curve (1, 3, 5, 15 rounds, with and without the add-on) is reported whatever its shape.",
+ "amendment_5": "2026-11-30T19:36: secondary, descriptive, without claims: for the hybrid against the iterative unit alone (prompts, LoRA; the unit alone with its temperature fitted on the same validation images) also the test NLL, ECE (15 bins), the area under the risk-coverage curve and the accuracy on the 80 % most confident images, per setting. Motivated by an exploratory look at the second confirmation (NLL better in 12 of 12 settings for both units, AURC 11 and 12 of 12, ECE 8 of 12). Of this confirmation only the FAA of prompts and the hybrid on OCTMNIST, seeds 41-43, had been seen.",
+ "amendment_6": "2026-11-30T19:44: a second family of hypotheses, the add-on WITHOUT validation images. Rule fixed now: test prediction = argmax of log_softmax(LDA from the one-shot sums) + 0.5 (log_softmax(head of the iterative unit) + log_softmax(LDA on its features)), native scales, no temperature, no weight, no validation images (experiments/confirm_stats.py, 'fixed-mix'). It was chosen post hoc on the second confirmation among three validation-free mixtures (equal log, equal probability, this one): over LoRA +0.78 pp [+0.51; +1.07] (11 of 12), over prompts vs LoRA +0.54 [+0.10; +0.99], i.e. with equal labelled data. N1: fixed mixture over LoRA vs LoRA; N2: fixed mixture over prompts vs LoRA; N3: fixed mixture over prompts vs prompts; Holm over N1-N3; same bootstrap and the same dataset-level criterion as A1-A3; secondary: over the whole network. Not computed on any run of this confirmation before this entry (only the FAA of mix-r2 and of the units alone had been seen: prompts on all 5 settings, seeds 41-43; LoRA on OCTMNIST 1000, seed 41)."
+}

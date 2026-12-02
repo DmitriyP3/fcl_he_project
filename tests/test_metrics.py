@@ -1,24 +1,23 @@
-"""Юнит-тесты метрик непрерывного обучения и нормализации обновлений."""
+"""Continual-learning metrics and update transforms."""
 import numpy as np
 import pytest
 
 from core.config import DefenseConfig
-from core.metrics import (apply_defense, backward_transfer,
-                          final_average_accuracy, forgetting)
+from core.metrics import apply_defense, backward_transfer, final_average_accuracy, forgetting
 
-# R[i][j] — точность на задаче j после обучения задаче i
+# R[i][j]: accuracy on task j after training on task i
 R = np.array([[0.80, 0.00, 0.00],
               [0.60, 0.70, 0.00],
               [0.50, 0.65, 0.90]])
 
 
 def test_final_average_accuracy():
-    # среднее по последней строке: (0.50 + 0.65 + 0.90) / 3
+    # mean of the last row: (0.50 + 0.65 + 0.90) / 3
     assert final_average_accuracy(R) == pytest.approx(0.683333, abs=1e-6)
 
 
 def test_forgetting_and_backward_transfer():
-    # задача 0: пик 0.80 -> 0.50 (0.30); задача 1: пик 0.70 -> 0.65 (0.05)
+    # task 0: peak 0.80 -> 0.50 (0.30); task 1: peak 0.70 -> 0.65 (0.05)
     assert forgetting(R) == pytest.approx(0.175, abs=1e-9)
     assert backward_transfer(R) == pytest.approx(-0.175, abs=1e-9)
 

@@ -1,4 +1,4 @@
-"""Общие настройки тестов: корень проекта в пути импорта."""
+"""Put the repository root on the import path."""
 import os
 import sys
 

@@ -1,0 +1,26 @@
+{
+ "status": "POST HOC (after the review of 01.12 and after the results of hybrid_privacy_full.json, where under DP at eps 8 the hybrid fell below a clinic working alone in 3 of 3 settings); committed to git with the code before it is computed",
+ "fixed_at": "2026-12-01 19:40",
+ "why": "under DP the hybrid is worse than working alone; method 2 already has a remedy in the paper (core.analytic personal=True: every clinic weighs the decrypted sum against its own exact statistics on its own held-out images); the same rule was not tried for the hybrid",
+ "rule": "experiments/hybrid_personal.py: every clinic, after the last task, chooses w in (0, 0.25, 0.5, 0.75, 1) on its own validation images (val_rows, 20 % of its size, never trained on, never released) and classifies with (1 - w) log_softmax(own LDA on own frozen features) + w M, M = the validation-free mixture of hybrid_privacy.py scaled to weight one; ties: the larger w. Post-processing of DP-protected releases with the clinic's own data: no privacy cost, no new release",
+ "data": "the per-image scores already stored by hybrid_privacy.py --design full (results/deep_prompts/scores_hybrid_privacy_full); nothing is retrained; own LDA recomputed and checked against the stored FAA_local_lda",
+ "settings": [
+  "blood_n1000",
+  "blood_n150_noniid",
+  "path_n150_noniid"
+ ],
+ "seeds": [
+  81,
+  82,
+  83
+ ],
+ "eps": [
+  null,
+  8
+ ],
+ "test_set": "confirm",
+ "reported": "FAA_personal against FAA_mixture (the hybrid) and FAA_local_lda (alone), mean over seeds per setting and eps, and the chosen w per clinic; leakage is unchanged (same releases)",
+ "seen_before": "all results of hybrid_privacy.json and hybrid_privacy_full.json; no number of this rule has been computed on any data",
+ "status_of_results": "descriptive, not a confirmation; reported whatever the outcome",
+ "command": "python experiments/hybrid_personal.py --design full --dump results/deep_prompts/scores_hybrid_privacy_full --runs results/deep_prompts/hybrid_privacy_full.json --out results/deep_prompts/hybrid_personal_full.json"
+}

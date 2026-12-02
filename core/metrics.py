@@ -1,39 +1,20 @@
-"""
-metrics.py — метрики федеративного непрерывного обучения и защита.
+"""Continual-learning metrics and update transforms.
 
-Главное здесь — матрица R и метрики забывания, которых не было в прежней версии.
-
-Матрица R размера T x T:
-    R[i][j] = точность на задаче j ПОСЛЕ окончания обучения задаче i.
-
-Из неё считаются:
-    FAA (Final Average Accuracy) = mean_j R[T-1][j]
-        средняя точность по всем задачам в самом конце
-    Forgetting = mean_{j<T-1} ( max_{i<T-1} R[i][j] - R[T-1][j] )
-        насколько каждая задача просела от своего пика
-    BWT (Backward Transfer) = mean_{j<T-1} ( R[T-1][j] - R[j][j] )
-        отрицательный BWT = забывание
+R[i, j] is the accuracy on task j after training on task i.
+    FAA        = mean_j R[T-1, j]
+    Forgetting = mean_{j<T-1} (max_{i<T-1} R[i, j] - R[T-1, j])
+    BWT        = mean_{j<T-1} (R[T-1, j] - R[j, j])
 """
 from __future__ import annotations
 
-from typing import Tuple
 import numpy as np
 
 
-# ============================================================
-#  Метрики непрерывного обучения
-# ============================================================
-
 def final_average_accuracy(R: np.ndarray) -> float:
-    """Средняя точность по всем задачам после обучения последней задаче."""
     return float(np.mean(R[-1, :]))
 
 
 def forgetting(R: np.ndarray) -> float:
-    """
-    Среднее забывание: насколько каждая задача просела от своего максимума
-    к концу обучения. Считается по всем задачам, кроме последней.
-    """
     T = R.shape[0]
     if T < 2:
         return 0.0
@@ -45,7 +26,6 @@ def forgetting(R: np.ndarray) -> float:
 
 
 def backward_transfer(R: np.ndarray) -> float:
-    """BWT: среднее (итог - точность сразу после изучения задачи)."""
     T = R.shape[0]
     if T < 2:
         return 0.0
@@ -54,7 +34,6 @@ def backward_transfer(R: np.ndarray) -> float:
 
 
 def learning_accuracy(R: np.ndarray) -> float:
-    """Средняя точность сразу после изучения каждой задачи (диагональ)."""
     return float(np.mean(np.diag(R)))
 
 
@@ -68,10 +47,6 @@ def summarize(R: np.ndarray) -> dict:
     }
 
 
-# ============================================================
-#  Защита: нормализация обновлений перед шифрованием
-# ============================================================
-
 def _scale_to_norm(v: np.ndarray, target: float) -> np.ndarray:
     n = float(np.sqrt(np.sum(v * v)))
     if n < 1e-12:
@@ -79,14 +54,8 @@ def _scale_to_norm(v: np.ndarray, target: float) -> np.ndarray:
     return v * (target / n)
 
 
-def apply_defense(dK: np.ndarray, dP: np.ndarray, cfg, rng=None) -> Tuple[np.ndarray, np.ndarray]:
-    """
-    Применяет защитное преобразование к обновлению пула.
-
-    none          — без защиты
-    global        — общая норма sqrt(||dK||^2+||dP||^2) приводится к C
-    percomponent  — ||dK|| -> C_K и ||dP|| -> C_P независимо
-    """
+def apply_defense(dK: np.ndarray, dP: np.ndarray, cfg, rng=None) -> tuple[np.ndarray, np.ndarray]:
+    """none | global | percomponent | dp (see DefenseConfig)."""
     mode = cfg.mode
     if mode == "none":
         return dK, dP
@@ -102,8 +71,6 @@ def apply_defense(dK: np.ndarray, dP: np.ndarray, cfg, rng=None) -> Tuple[np.nda
         return _scale_to_norm(dK, cfg.C_K), _scale_to_norm(dP, cfg.C_P)
 
     if mode == "dp":
-        # Базовый метод сравнения — шумовое возмущение в духе локальной DP
-        # на уровне клиента: отсечение нормы до C + гауссов шум N(0,(sigma*C)^2).
         total = float(np.sqrt(np.sum(dK * dK) + np.sum(dP * dP)))
         f = min(1.0, cfg.C / total) if total > 1e-12 else 1.0
         dK, dP = dK * f, dP * f
@@ -115,9 +82,9 @@ def apply_defense(dK: np.ndarray, dP: np.ndarray, cfg, rng=None) -> Tuple[np.nda
             dP = dP + rng.normal(0.0, std, dP.shape)
         return dK, dP
 
-    raise ValueError(f"Неизвестный режим защиты: {mode}")
+    raise ValueError(f"unknown defense mode: {mode}")
 
 
-def norms(dK: np.ndarray, dP: np.ndarray) -> Tuple[float, float]:
+def norms(dK: np.ndarray, dP: np.ndarray) -> tuple[float, float]:
     return (float(np.sqrt(np.sum(dK * dK))),
             float(np.sqrt(np.sum(dP * dP))))

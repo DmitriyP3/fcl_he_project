@@ -1,0 +1,397 @@
+"""End-to-end tests of apps/clinic_tool.py: separate processes exchanging files."""
+import os
+import subprocess
+import sys
+
+import numpy as np
+import pytest
+
+pytest.importorskip("tenseal")
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from core.analytic import client_stats, feature_map, solve  # noqa: E402
+
+
+def tool(*args):
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "apps", "clinic_tool.py"), *map(str, args)],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    return r.returncode, r.stdout + r.stderr
+
+
+def _keyshares(cons, states):
+    """keyshare at every clinic, then pin with the fingerprints each one printed (exchanged out of band)."""
+    import re
+    fps = []
+    for c, st in enumerate(states):
+        rc, out = tool("keyshare", "--dir", cons, "--state", st, "--party", c)
+        assert rc == 0, out
+        fps.append(re.search(r"fingerprint ([0-9a-f]{16})", out).group(1))
+    for st in states:
+        rc, out = tool("pin", "--dir", cons, "--state", st, "--fingerprints", *fps)
+        assert rc == 0, out
+    return fps
+
+
+def _data(seed, n, d=16, K=3):
+    rng = np.random.default_rng(seed)
+    centers = np.random.default_rng(0).normal(size=(K, d))
+    y = rng.integers(0, K, n)
+    return (centers[y] + 0.5 * rng.normal(size=(n, d))).astype(np.float32), y
+
+
+def test_three_clinics_two_rounds_equal_centralized(tmp_path):
+    cons = tmp_path / "cons"
+    assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16)[0] == 0
+    assert tool("keygen", "--dir", cons)[0] == 0
+    allX, ally = [], []
+    for rnd in range(2):                                   # two consecutive tasks
+        ups = []
+        for c in range(3):
+            X, y = _data(10 * rnd + c + 1, 40)
+            allX.append(X)
+            ally.append(y)
+            f = tmp_path / f"f{rnd}{c}.npz"
+            np.savez(f, X=X, y=y, classes=np.array(["a", "b", "c"]))
+            u = tmp_path / f"u{rnd}{c}.npz"
+            assert tool("encrypt", "--dir", cons, "--state", tmp_path / f"s{c}",
+                        "--features", f, "--out", u)[0] == 0
+            ups.append(u)
+        s = tmp_path / f"sum{rnd}.npz"
+        rc, out = tool("aggregate", "--dir", cons, "--updates", *ups, "--out", s)
+        assert rc == 0 and "no secret key" in out
+        for c in range(3):
+            assert tool("apply", "--dir", cons, "--state", tmp_path / f"s{c}", "--sum", s)[0] == 0
+    # every clinic ends up with the model trained on the pooled data
+    X, y = np.vstack(allX), np.concatenate(ally)
+    G, C = client_stats(feature_map(X), y, 3)
+    W = solve(G, C, 1e-2)
+    for c in range(3):
+        m = np.load(tmp_path / f"s{c}" / "model.npz")
+        np.testing.assert_allclose(solve(m["G"], m["C"], 1e-2), W, atol=1e-4)
+    Xt, yt = _data(99, 200)
+    ft = tmp_path / "test.npz"
+    np.savez(ft, X=Xt, y=yt)
+    rc, out = tool("evaluate", "--dir", cons, "--state", tmp_path / "s0", "--features", ft)
+    assert rc == 0
+    acc = float(out.split("accuracy:")[1].split()[0])
+    assert acc == pytest.approx(float((np.argmax(feature_map(Xt) @ W, 1) == yt).mean()), abs=1e-9)
+
+
+def test_resubmission_and_double_apply_are_blocked(tmp_path):
+    cons = tmp_path / "cons"
+    tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16)
+    tool("keygen", "--dir", cons)
+    X, y = _data(1, 30)
+    f = tmp_path / "f.npz"
+    np.savez(f, X=X, y=y)
+    st = tmp_path / "s"
+    assert tool("encrypt", "--dir", cons, "--state", st, "--features", f, "--out", tmp_path / "u1.npz")[0] == 0
+    rc, out = tool("encrypt", "--dir", cons, "--state", st, "--features", f, "--out", tmp_path / "u2.npz")
+    assert rc == 0 and "0 images" in out                   # resubmitted images are not counted
+    tool("aggregate", "--dir", cons, "--updates", tmp_path / "u1.npz", tmp_path / "u2.npz",
+         "--out", tmp_path / "sum.npz")
+    assert tool("apply", "--dir", cons, "--state", st, "--sum", tmp_path / "sum.npz")[0] == 0
+    rc, out = tool("apply", "--dir", cons, "--state", st, "--sum", tmp_path / "sum.npz")
+    assert rc != 0 and "already applied" in out
+    m = np.load(st / "model.npz")
+    assert abs(np.trace(m["G"]) - 30) < 1e-3               # 30 images, not 60
+
+
+def test_server_context_cannot_decrypt(tmp_path):
+    from core import he_files as hf
+    sec, pub = hf.make_contexts()
+    pctx, sctx = hf.load_context(pub), hf.load_context(sec)
+    assert not hf.has_secret_key(pctx) and hf.has_secret_key(sctx)
+    blobs = hf.encrypt_vector(pctx, np.arange(5000, dtype=float))
+    total = hf.add_ciphertexts(pctx, [blobs, blobs])
+    np.testing.assert_allclose(hf.decrypt_vector(sctx, total, 5000),
+                               2 * np.arange(5000), atol=1e-4)
+    import tenseal as ts
+    with pytest.raises(ValueError):
+        ts.ckks_vector_from(pctx, total[0]).decrypt()
+
+
+def test_bad_labels_rejected(tmp_path):
+    cons = tmp_path / "cons"
+    tool("init", "--dir", cons, "--classes", "a", "b", "--dim", 16)
+    tool("keygen", "--dir", cons)
+    X, _ = _data(1, 10)
+    f = tmp_path / "f.npz"
+    np.savez(f, X=X, y=np.full(10, 5))
+    rc, out = tool("encrypt", "--dir", cons, "--state", tmp_path / "s", "--features", f,
+                   "--out", tmp_path / "u.npz")
+    assert rc != 0 and "outside the consortium classes" in out
+
+
+def test_threshold_mode_no_party_holds_the_key(tmp_path):
+    """Threshold mode: pooled-data model, and no clinic can decrypt another one's update."""
+    from core import mhe
+    if not mhe.available():
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    cons = tmp_path / "cons"
+    assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16,
+                "--scheme", "threshold", "--parties", 3)[0] == 0
+    rc, out = tool("keygen", "--dir", cons)
+    assert rc != 0                                           # no shared key in this mode
+    _keyshares(cons, [tmp_path / f"s{c}" for c in range(3)])
+    assert tool("combinekeys", "--dir", cons)[0] == 0
+    allX, ally, ups = [], [], []
+    for c in range(3):
+        X, y = _data(c + 1, 40)
+        allX.append(X)
+        ally.append(y)
+        f = tmp_path / f"f{c}.npz"
+        np.savez(f, X=X, y=y)
+        u = tmp_path / f"u{c}.npz"
+        assert tool("encrypt", "--dir", cons, "--state", tmp_path / f"s{c}", "--features", f, "--out", u)[0] == 0
+        ups.append(u)
+    shares = []
+    for c in range(3):
+        sh = tmp_path / f"sh{c}.npz"
+        assert tool("decshare", "--dir", cons, "--state", tmp_path / f"s{c}", "--updates", *ups,
+                    "--out", sh)[0] == 0
+        shares.append(sh)
+    # the shares are sealed for the clinics: the server, which relays them and can add the updates itself,
+    # cannot combine them without a clinic's private state
+    from core import he_files as hf
+    from core import mhe
+    cts = []
+    for i, u in enumerate(ups):
+        cts.append(tmp_path / f"srv{i}.ct")
+        cts[-1].write_bytes(hf.load_update(u)[0][0])
+    mhe.run("add", "-dir", cons, "-out", tmp_path / "srv_sum.ct", *cts)
+    raw = []
+    for i, sh in enumerate(shares):
+        raw.append(tmp_path / f"srv_sh{i}.bin")
+        raw[-1].write_bytes(hf.load_update(sh)[0][0])
+    with pytest.raises(RuntimeError, match="sealed"):
+        mhe.run("combinedec", "-dir", cons, "-in", tmp_path / "srv_sum.ct", "-out", tmp_path / "srv.f64", *raw)
+    # no share is issued for an incomplete set, i.e. for another clinic's single update
+    rc, out = tool("decshare", "--dir", cons, "--state", tmp_path / "s0", "--updates", ups[1],
+                   "--out", tmp_path / "x.npz")
+    assert rc != 0 and "ALL" in out
+    # two shares out of three are not enough
+    rc, out = tool("apply", "--dir", cons, "--state", tmp_path / "s0", "--updates", *ups,
+                   "--shares", *shares[:2])
+    assert rc != 0
+    assert tool("apply", "--dir", cons, "--state", tmp_path / "s0", "--updates", *ups,
+                "--shares", *shares)[0] == 0
+    rc, out = tool("apply", "--dir", cons, "--state", tmp_path / "s0", "--updates", *ups,
+                   "--shares", *shares)
+    assert rc != 0 and "already applied" in out
+    X, y = np.vstack(allX), np.concatenate(ally)
+    G, C = client_stats(feature_map(X), y, 3)
+    m = np.load(tmp_path / "s0" / "model.npz")
+    np.testing.assert_allclose(solve(m["G"], m["C"], 1e-2), solve(G, C, 1e-2), atol=1e-5)
+
+
+def _threshold_consortium(tmp_path, n=3):
+    cons = tmp_path / "cons"
+    tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16,
+         "--scheme", "threshold", "--parties", n)
+    _keyshares(cons, [tmp_path / f"s{c}" for c in range(n)])
+    tool("combinekeys", "--dir", cons)
+    return cons
+
+
+def _submit(tmp_path, cons, c, seed, tag):
+    X, y = _data(seed, 30)
+    f = tmp_path / f"f{tag}{c}.npz"
+    np.savez(f, X=X, y=y)
+    u = tmp_path / f"u{tag}{c}.npz"
+    assert tool("encrypt", "--dir", cons, "--state", tmp_path / f"s{c}", "--features", f, "--out", u)[0] == 0
+    return u
+
+
+def test_active_server_cannot_substitute_or_replay_updates(tmp_path):
+    """A server substituting, duplicating or replaying ciphertexts is detected."""
+    from core import he_files as hf
+    from core import mhe
+    if not mhe.available():
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    cons = _threshold_consortium(tmp_path)
+    ups = [_submit(tmp_path, cons, c, c + 1, "a") for c in range(3)]
+    st0 = tmp_path / "s0"
+
+    # 1) substitution: the server encrypts zeros under the public key and passes them off as clinic 1
+    blobs, meta = hf.load_update(ups[1])
+    mhe.write_vec(str(tmp_path / "z.f64"), np.zeros(meta["n_floats"]))
+    mhe.run("encrypt", "-dir", cons, "-in", tmp_path / "z.f64", "-out", tmp_path / "z.ct")
+    fake = tmp_path / "fake.npz"
+    hf.save_update(str(fake), [open(tmp_path / "z.ct", "rb").read(), blobs[1]], meta)
+    rc, out = tool("decshare", "--dir", cons, "--state", st0, "--updates", ups[0], fake, ups[2],
+                   "--out", tmp_path / "x.npz")
+    assert rc != 0 and "INVALID" in out
+
+    # 2) duplication: clinic 2's update is used twice instead of clinic 1's
+    rc, out = tool("decshare", "--dir", cons, "--state", st0, "--updates", ups[0], ups[2], ups[2],
+                   "--out", tmp_path / "x.npz")
+    assert rc != 0
+
+    # 3) an honest round succeeds
+    shares = []
+    for c in range(3):
+        sh = tmp_path / f"sh{c}.npz"
+        assert tool("decshare", "--dir", cons, "--state", tmp_path / f"s{c}", "--updates", *ups,
+                    "--out", sh)[0] == 0
+        shares.append(sh)
+    for c in range(3):
+        assert tool("apply", "--dir", cons, "--state", tmp_path / f"s{c}", "--updates", *ups,
+                    "--shares", *shares)[0] == 0
+
+    # 4) replay: in the next round the server reuses old ciphertexts of clinics 1 and 2
+    new0 = _submit(tmp_path, cons, 0, 11, "b")
+    rc, out = tool("decshare", "--dir", cons, "--state", st0, "--updates", new0, ups[1], ups[2],
+                   "--out", tmp_path / "x.npz")
+    assert rc != 0 and "round" in out
+
+    # 5) within a round a clinic issues a share for one sum only
+    new = [new0] + [_submit(tmp_path, cons, c, 11 + c, "b") for c in (1, 2)]
+    assert tool("decshare", "--dir", cons, "--state", st0, "--updates", *new,
+                "--out", tmp_path / "ok.npz")[0] == 0
+    alt2 = _submit(tmp_path, cons, 2, 99, "c")           # colluding clinic 2 sends another update
+    rc, out = tool("decshare", "--dir", cons, "--state", st0, "--updates", new[0], new[1], alt2,
+                   "--out", tmp_path / "x.npz")
+    assert rc != 0 and "DIFFERENT sum" in out
+
+
+def test_fault_tolerance_three_of_five(tmp_path):
+    """3-of-5 scheme: the round completes with two clinics offline."""
+    from core import mhe
+    if not mhe.available():
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    cons = tmp_path / "cons"
+    assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
+                "--parties", 5, "--threshold-t", 3)[0] == 0
+    st = [tmp_path / f"s{c}" for c in range(5)]
+    _keyshares(cons, st)
+    assert tool("combinekeys", "--dir", cons)[0] == 0
+    for c in range(5):
+        assert tool("tshare", "--dir", cons, "--state", st[c])[0] == 0
+    for c in range(5):
+        assert tool("tcombine", "--dir", cons, "--state", st[c])[0] == 0
+    online = [0, 2, 3]                                      # clinics 1 and 4 are offline
+    ups, allX, ally = [], [], []
+    for c in online:
+        X, y = _data(c + 1, 40)
+        allX.append(X)
+        ally.append(y)
+        f = tmp_path / f"f{c}.npz"
+        np.savez(f, X=X, y=y)
+        u = tmp_path / f"u{c}.npz"
+        assert tool("encrypt", "--dir", cons, "--state", st[c], "--features", f, "--out", u)[0] == 0
+        ups.append(u)
+    # two updates are not enough: a sum of two would reveal each one to the other
+    rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", ups[0], ups[1],
+                   "--active", 0, 2, 3, "--out", tmp_path / "x.npz")
+    assert rc != 0 and "at least" in out
+    shares = []
+    for c in online:
+        sh = tmp_path / f"sh{c}.npz"
+        rc, out = tool("decshare", "--dir", cons, "--state", st[c], "--updates", *ups,
+                       "--active", *online, "--out", sh)
+        assert rc == 0, out
+        shares.append(sh)
+    # a clinic outside the active set cannot issue a share
+    rc, out = tool("decshare", "--dir", cons, "--state", st[1], "--updates", *ups,
+                   "--active", *online, "--out", tmp_path / "x.npz")
+    assert rc != 0
+    # two shares out of three are not enough
+    assert tool("apply", "--dir", cons, "--state", st[0], "--updates", *ups, "--shares", *shares[:2])[0] != 0
+    assert tool("apply", "--dir", cons, "--state", st[0], "--updates", *ups, "--shares", *shares)[0] == 0
+    # a clinic that was offline catches up later from the same files
+    assert tool("apply", "--dir", cons, "--state", st[4], "--updates", *ups, "--shares", *shares)[0] == 0
+    X, y = np.vstack(allX), np.concatenate(ally)
+    G, C = client_stats(feature_map(X), y, 3)
+    for c in (0, 4):
+        m = np.load(st[c] / "model.npz")
+        np.testing.assert_allclose(solve(m["G"], m["C"], 1e-2), solve(G, C, 1e-2), atol=1e-5)
+
+
+def test_server_cannot_substitute_a_box_key(tmp_path):
+    """Box keys are signed by their clinic: a server that puts its own X25519 key in place of a clinic's
+    gets nothing sealed for it (neither decryption shares nor Shamir shares)."""
+    from core import mhe
+    if not mhe.available():
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    cons = tmp_path / "cons"
+    assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
+                "--parties", 3, "--threshold-t", 2)[0] == 0
+    st = [tmp_path / f"s{c}" for c in range(3)]
+    _keyshares(cons, st)
+    assert tool("combinekeys", "--dir", cons)[0] == 0
+    for c in range(3):
+        assert (cons / f"mhe_box_{c}.sig").exists()
+    genuine = (cons / "mhe_box_1.pub").read_bytes()
+    fake = os.urandom(32)                                  # any 32 bytes are an X25519 public key
+    (cons / "mhe_box_1.pub").write_bytes(fake)
+    rc, out = tool("tshare", "--dir", cons, "--state", st[0])
+    assert rc != 0 and "INVALID box key of clinic 1" in out
+    assert not (cons / "mhe_tshare_0_to_1.bin").exists()
+    (cons / "mhe_box_1.pub").write_bytes(genuine)
+    for c in range(3):
+        assert tool("tshare", "--dir", cons, "--state", st[c])[0] == 0
+    for c in range(3):
+        assert tool("tcombine", "--dir", cons, "--state", st[c])[0] == 0
+    ups = []
+    for c in range(3):
+        X, y = _data(c + 1, 40)
+        f = tmp_path / f"f{c}.npz"
+        np.savez(f, X=X, y=y)
+        u = tmp_path / f"u{c}.npz"
+        assert tool("encrypt", "--dir", cons, "--state", st[c], "--features", f, "--out", u)[0] == 0
+        ups.append(u)
+    sh = tmp_path / "sh0.npz"
+    (cons / "mhe_box_2.pub").write_bytes(fake)            # substituted after the setup as well
+    rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", *ups, "--active", 0, 2,
+                   "--out", sh)
+    assert rc != 0 and "INVALID box key of clinic 2" in out and not sh.exists()
+    # a genuine key and signature of another clinic do not pass for clinic 2 either (the party is signed)
+    (cons / "mhe_box_2.pub").write_bytes((cons / "mhe_box_0.pub").read_bytes())
+    (cons / "mhe_box_2.sig").write_bytes((cons / "mhe_box_0.sig").read_bytes())
+    rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", *ups, "--active", 0, 2,
+                   "--out", sh)
+    assert rc != 0 and "INVALID box key of clinic 2" in out
+    (cons / "mhe_box_2.sig").unlink()                     # a missing signature is refused too
+    rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", *ups, "--active", 0, 2,
+                   "--out", sh)
+    assert rc != 0 and "INVALID box key of clinic 2" in out
+
+
+def test_server_cannot_substitute_all_keys_of_a_clinic(tmp_path):
+    """The attack of the tenth review: the server replaces a clinic's box key, the box-key signature AND its
+    verification key with keys of its own. Pinned verification keys (fingerprints exchanged out of band) catch it;
+    pinning with wrong fingerprints is refused."""
+    from core import mhe
+    if not mhe.available():
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    cons = tmp_path / "cons"
+    assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
+                "--parties", 3, "--threshold-t", 2)[0] == 0
+    st = [tmp_path / f"s{c}" for c in range(3)]
+    fps = _keyshares(cons, st)
+    assert tool("combinekeys", "--dir", cons)[0] == 0
+    # the server, which writes the shared folder, makes its own signing and box keys for clinic 1
+    srv_dir, srv_state = tmp_path / "srv", tmp_path / "srv_state"
+    srv_dir.mkdir()
+    for f in ("mhe_params.json",):
+        (srv_dir / f).write_bytes((cons / f).read_bytes())
+    mhe.run("keyshare", "-dir", srv_dir, "-state", srv_state, "-party", 1)
+    mhe.run("signkey", "-dir", srv_dir, "-state", srv_state, "-party", 1)
+    for f in ("mhe_box_1.pub", "mhe_box_1.sig", "mhe_sig_1.pub"):
+        (cons / f).write_bytes((srv_dir / f).read_bytes())
+    rc, out = tool("tshare", "--dir", cons, "--state", st[0])
+    assert rc != 0 and "INVALID verification key of clinic 1" in out
+    assert not (cons / "mhe_tshare_0_to_1.bin").exists()
+    # a clinic that pins now, with the genuine fingerprints, refuses the substituted folder
+    st3 = tmp_path / "late"
+    st3.mkdir()
+    for f in ("mhe_sig.key",):
+        (st3 / f).write_bytes((st[2] / f).read_bytes())
+    rc, out = tool("pin", "--dir", cons, "--state", st3, "--fingerprints", *fps)
+    assert rc != 0 and "INVALID verification key of clinic 1" in out
+    # pin without fingerprints is refused outside a simulation
+    rc, out = tool("pin", "--dir", cons, "--state", st3)
+    assert rc != 0 and "fingerprints" in out
+

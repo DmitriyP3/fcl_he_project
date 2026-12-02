@@ -1,0 +1,252 @@
+{
+ "status": "confirmation (protocol confirm_means_only_protocol.json)",
+ "n_test": 1200,
+ "families": {
+  "P1 means-only vs alone, clinics of 150 images (3 and 10 clinics)": {
+   "diff_pp": 17.713263888888893,
+   "ci95_pp": [
+    17.00143831697913,
+    18.43215020588663
+   ],
+   "p": 0.0,
+   "settings_won": 8,
+   "settings": 8,
+   "per_setting": {
+    "tissue_n150_noniid": 11.244444444444444,
+    "tissue_n150_noniid_c10": 15.889166666666664,
+    "organ_n150_noniid": 14.958333333333332,
+    "organ_n150_noniid_c10": 18.926666666666677,
+    "organc_n150_noniid": 18.755555555555556,
+    "organc_n150_noniid_c10": 22.928333333333335,
+    "organs_n150_noniid": 16.469444444444445,
+    "organs_n150_noniid_c10": 22.534166666666664
+   },
+   "p_holm": 0.0
+  },
+  "P2 means-only vs alone, clinics of 1000 images": {
+   "diff_pp": 1.5388888888888894,
+   "ci95_pp": [
+    1.1826860502042722,
+    1.9085976039576265
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "settings": 4,
+   "per_setting": {
+    "tissue_n1000": 1.0222222222222233,
+    "organ_n1000": 1.4916666666666623,
+    "organc_n1000": 1.5027777777777784,
+    "organs_n1000": 2.1388888888888937
+   },
+   "p_holm": 0.0
+  },
+  "secondary: means-only vs full sums, all settings": {
+   "diff_pp": -3.189328703703704,
+   "ci95_pp": [
+    -3.4941507540149552,
+    -2.8847394532790656
+   ],
+   "p": 0.0,
+   "settings_won": 0,
+   "settings": 12,
+   "per_setting": {
+    "tissue_n150_noniid": -1.5333333333333328,
+    "tissue_n150_noniid_c10": -4.412500000000001,
+    "tissue_n1000": -0.7888888888888856,
+    "organ_n150_noniid": -1.7111111111111132,
+    "organ_n150_noniid_c10": -5.693333333333336,
+    "organ_n1000": -0.9916666666666707,
+    "organc_n150_noniid": -3.122222222222222,
+    "organc_n150_noniid_c10": -8.522500000000003,
+    "organc_n1000": -1.0750000000000048,
+    "organs_n150_noniid": -1.558333333333336,
+    "organs_n150_noniid_c10": -7.357499999999996,
+    "organs_n1000": -1.505555555555551
+   }
+  },
+  "secondary: full sums vs alone, all settings": {
+   "diff_pp": 15.51113425925926,
+   "ci95_pp": [
+    14.890927555294853,
+    16.14851423935064
+   ],
+   "p": 0.0,
+   "settings_won": 12,
+   "settings": 12,
+   "per_setting": {
+    "tissue_n150_noniid": 12.77777777777778,
+    "tissue_n150_noniid_c10": 20.30166666666667,
+    "tissue_n1000": 1.811111111111109,
+    "organ_n150_noniid": 16.66944444444444,
+    "organ_n150_noniid_c10": 24.620000000000015,
+    "organ_n1000": 2.483333333333333,
+    "organc_n150_noniid": 21.87777777777778,
+    "organc_n150_noniid_c10": 31.450833333333332,
+    "organc_n1000": 2.5777777777777833,
+    "organs_n150_noniid": 18.027777777777782,
+    "organs_n150_noniid_c10": 29.891666666666662,
+    "organs_n1000": 3.644444444444445
+   }
+  }
+ },
+ "per_setting": {
+  "tissue_n150_noniid": {
+   "means": 39.83333333333333,
+   "alone": 28.588888888888892,
+   "full": 41.36666666666667
+  },
+  "tissue_n150_noniid_c10": {
+   "means": 43.99583333333334,
+   "alone": 28.106666666666662,
+   "full": 48.40833333333333
+  },
+  "tissue_n1000": {
+   "means": 52.294444444444444,
+   "alone": 51.27222222222223,
+   "full": 53.083333333333336
+  },
+  "organ_n150_noniid": {
+   "means": 80.4888888888889,
+   "alone": 65.53055555555557,
+   "full": 82.2
+  },
+  "organ_n150_noniid_c10": {
+   "means": 84.665,
+   "alone": 65.73833333333333,
+   "full": 90.35833333333333
+  },
+  "organ_n1000": {
+   "means": 90.42499999999998,
+   "alone": 88.93333333333334,
+   "full": 91.41666666666666
+  },
+  "organc_n150_noniid": {
+   "means": 69.0611111111111,
+   "alone": 50.30555555555555,
+   "full": 72.18333333333334
+  },
+  "organc_n150_noniid_c10": {
+   "means": 73.98583333333335,
+   "alone": 51.05750000000001,
+   "full": 82.50833333333333
+  },
+  "organc_n1000": {
+   "means": 83.92500000000001,
+   "alone": 82.42222222222223,
+   "full": 85.0
+  },
+  "organs_n150_noniid": {
+   "means": 57.37500000000001,
+   "alone": 40.90555555555556,
+   "full": 58.93333333333335
+  },
+  "organs_n150_noniid_c10": {
+   "means": 63.475833333333334,
+   "alone": 40.94166666666666,
+   "full": 70.83333333333333
+  },
+  "organs_n1000": {
+   "means": 73.16111111111111,
+   "alone": 71.02222222222223,
+   "full": 74.66666666666667
+  }
+ },
+ "leakage": {
+  "tissue_n150_noniid": {
+   "auc_means": 0.6208010547521894,
+   "auc_full": 1.0,
+   "runs_p_below_005_means": 8,
+   "runs": 10,
+   "null95_means": 0.5853623179141938,
+   "members": 99
+  },
+  "tissue_n150_noniid_c10": {
+   "auc_means": 0.538533210915989,
+   "auc_full": 0.946986500566879,
+   "runs_p_below_005_means": 6,
+   "runs": 10,
+   "null95_means": 0.5417312948449342,
+   "members": 412
+  },
+  "tissue_n1000": {
+   "auc_means": 0.5244512936161273,
+   "auc_full": 0.8285263436720445,
+   "runs_p_below_005_means": 2,
+   "runs": 10,
+   "null95_means": 0.5322129484376433,
+   "members": 666
+  },
+  "organ_n150_noniid": {
+   "auc_means": 0.5997876961534538,
+   "auc_full": 1.0,
+   "runs_p_below_005_means": 7,
+   "runs": 10,
+   "null95_means": 0.5825807292623202,
+   "members": 99
+  },
+  "organ_n150_noniid_c10": {
+   "auc_means": 0.5016559026972496,
+   "auc_full": 0.9972961250379104,
+   "runs_p_below_005_means": 0,
+   "runs": 10,
+   "null95_means": 0.5412808285477579,
+   "members": 427
+  },
+  "organ_n1000": {
+   "auc_means": 0.4886895156553491,
+   "auc_full": 0.9769933746332221,
+   "runs_p_below_005_means": 0,
+   "runs": 10,
+   "null95_means": 0.5320604655394963,
+   "members": 666
+  },
+  "organc_n150_noniid": {
+   "auc_means": 0.6282519038873584,
+   "auc_full": 1.0,
+   "runs_p_below_005_means": 8,
+   "runs": 10,
+   "null95_means": 0.5828652381899806,
+   "members": 99
+  },
+  "organc_n150_noniid_c10": {
+   "auc_means": 0.5179463204181274,
+   "auc_full": 0.9966839540458373,
+   "runs_p_below_005_means": 0,
+   "runs": 10,
+   "null95_means": 0.5403386224146607,
+   "members": 430
+  },
+  "organc_n1000": {
+   "auc_means": 0.5083494266558751,
+   "auc_full": 0.9788256050919284,
+   "runs_p_below_005_means": 0,
+   "runs": 10,
+   "null95_means": 0.5326378016702156,
+   "members": 666
+  },
+  "organs_n150_noniid": {
+   "auc_means": 0.608541650851954,
+   "auc_full": 1.0,
+   "runs_p_below_005_means": 8,
+   "runs": 10,
+   "null95_means": 0.5839496047342108,
+   "members": 99
+  },
+  "organs_n150_noniid_c10": {
+   "auc_means": 0.4921296314607034,
+   "auc_full": 0.9977796566434838,
+   "runs_p_below_005_means": 0,
+   "runs": 10,
+   "null95_means": 0.5403406895764562,
+   "members": 428
+  },
+  "organs_n1000": {
+   "auc_means": 0.4936948167427396,
+   "auc_full": 0.9735497284911137,
+   "runs_p_below_005_means": 0,
+   "runs": 10,
+   "null95_means": 0.5322952248432858,
+   "members": 666
+  }
+ }
+}

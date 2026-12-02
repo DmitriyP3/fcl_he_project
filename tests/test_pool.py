@@ -1,4 +1,4 @@
-"""Юнит-тесты пула подсказок и регрессионный тест шага DP-SGD."""
+"""Prompt pool and a regression test of the DP-SGD step."""
 import copy
 
 import numpy as np
@@ -24,7 +24,7 @@ def test_select_returns_top_n_distinct_cells():
 
 
 def test_dpsgd_step_without_noise_equals_plain_step():
-    """Регрессия: при бесконечном пороге и нулевом шуме шаг DP-SGD совпадает с обычным."""
+    """With an infinite clipping bound and no noise a DP-SGD step equals a plain step."""
     c, cfg = make_client()
     a, b = copy.deepcopy(c), copy.deepcopy(c)
     rng = np.random.default_rng(3)

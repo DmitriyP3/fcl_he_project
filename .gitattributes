@@ -1,10 +1,12 @@
-# Все текстовые файлы хранятся и выдаются с окончаниями строк LF
-# (одинаково на Windows и Linux, без предупреждений LF/CRLF)
 * text=auto eol=lf
 
-# Двоичные файлы не трогать
 *.png binary
 *.jpg binary
 *.npz binary
 *.docx binary
 *.zip binary
+
+# Fixed protocols are stored byte for byte so that their recorded sha256 still matches
+results/deep_prompts/*protocol*.json -text
+results/deep_prompts/*.sha256 -text
+results/deep_prompts/hybrid_rule_choice.json -text

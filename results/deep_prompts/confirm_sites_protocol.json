@@ -1,0 +1,27 @@
+{
+ "status": "FIXED before any run of this confirmation (committed to git before the queue starts)",
+ "fixed_at": "2026-12-01T10:39",
+ "profile": "v2",
+ "question": "With a shift between institutions as tasks (task 1 = one hospital, task 2 = another, same classes), do the one-shot sums add accuracy to prompts and LoRA trained in sequence, and beat the best variant of method 2?",
+ "data": {
+  "blood": "blood2c (Barcelona PBC, Iran Raabin-WBC; 5 shared classes); test set sites_fresh: 400 held-out images per centre never used before (positions 1600-2000 of the shuffled held-out images of experiments/multicentre.py)",
+  "histo": "histo2c (Mannheim Kather 2016, Heidelberg CRC-VAL-HE-7K; 7 shared classes); no unused held-out images are left, so test set sites_dev reuses the development test images of the two-centre experiments: secondary, reported separately"
+ },
+ "setups": "bloodsites / bloodsitesrev and histosites / histositesrev (both orders of the centres), clinics of 1000 and 150 (non-IID) images, 3 clinics with images of both centres, 2 tasks",
+ "seeds": {
+  "blood": "71-75",
+  "histo": "71-73"
+ },
+ "frozen": "rule mix-r2, learning rates by choose_config from results/deep_prompts/pilot.json, --val-by-group, threshold CKKS for prompts and LoRA, 5 rounds; nothing is tuned on these data",
+ "hypotheses_primary_holm (blood)": {
+  "S1": "hybrid over prompts vs prompts alone: more accurate",
+  "S2": "hybrid over LoRA vs LoRA: more accurate",
+  "S3": "hybrid over prompts vs the best of six method-2 variants chosen in hindsight: more accurate"
+ },
+ "criterion": "supported if the Holm-adjusted p < 0.05 and the pooled difference > 0; holds in both orders if the mean difference is positive in both",
+ "analysis": "experiments/confirm_stats.py (bootstrap over seeds and test images, one Poisson(1) weight per test image shared by the settings of a dataset, 5000 replicates; Holm over the primary family), --hypotheses views (the same comparisons as V1-V3, labelled S1-S3 here); blood and histo separately",
+ "seen_before_fixing": "a small check (development seed 1, bloodsitesrev 150 non-IID, prompts, threshold) ran on the blood test images to test the code; a dry run of the statistics code printed its numbers, which the author saw",
+ "queue": "local/paper/queue_confirm4_sites.sh",
+ "reporting": "whatever the outcome",
+ "secondary": "as for V1-V3 of the CT-planes protocol (experiments/confirm_stats.py SECONDARY_V); the hybrid vs the iterative unit with a head against forgetting (LDA from statistics of its own features accumulated over the tasks, as SLCA / RanPAC heads), for prompts and LoRA - reported without claims"
+}

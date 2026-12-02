@@ -1,10 +1,17 @@
-# Ядро: обучение, шифрование CKKS, эксперименты
+# Core: training, CKKS encryption, experiments
 numpy>=1.24
 tenseal>=0.3.14
 
-# Признаки из снимков (scripts/prepare_features.py) и диагноз по снимку (system.py).
-# Для видеокарты torch ставится по инструкции pytorch.org.
+# Figures and the server load test
+matplotlib
+psutil
+
+# Features from images (scripts/prepare_features.py, apps/, experiments/l2p_real.py).
+# For a CUDA build of torch follow the instructions at pytorch.org.
 torch
 torchvision
 timm
 medmnist
+pillow
+
+pytest>=8

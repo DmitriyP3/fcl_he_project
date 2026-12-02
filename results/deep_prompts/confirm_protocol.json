@@ -1,0 +1,26 @@
+{
+ "profile": "v2 (core/profile.py: ViT-Small 384-d, MedMNIST+ at native 224x224, 5 rounds per task)",
+ "fixed_at": "2026-11-25T22:35",
+ "development": "seed 0 (pilots) and seeds 1-5 (rules, LoRA) with the development test images; every choice below was made on them",
+ "confirmation": "seeds 21-30 (21-25 for secondary settings); the confirmatory test images of v1 (--test-set confirm): used once, for the v1 check on ViT-Tiny 28x28; no v2 decision was taken on them",
+ "decisions": {
+  "backbone": "ViT-Small over ViT-Tiny and ViT-Base (experiments/backbone_pilot.py, development test images)",
+  "rounds": "5 rounds per task (3 and 15 reported as a secondary table)",
+  "hybrid_rule": "mix-r2 (experiments/hybrid_rules.py CHOSEN; results/deep_prompts/hybrid_rule_choice.json); not tuned after development seeds 1-5",
+  "method_1": "deep prompts, 5 tokens per block; LoRA rank 4 as the second iterative unit; whole network as the upper reference",
+  "settings": "learning rate, head initialisation and rounds from the v2 pilot on validation (results/deep_prompts/pilot.json, incl. the edge learning rates of pilot_extra.json)",
+  "dp_method_1": "DP-SGD with distributed noise, 5 rounds, 10 batches, lr 0.03 (results/deep_prompts/dp_config.json); local noise reported as the comparison",
+  "validation": "validation images from other patients / slides / smears than the training images where identifiers exist (--val-by-group)",
+  "encryption": "threshold CKKS (Lattigo), no whole key anywhere, Ed25519-signed updates for every exchange; plaintext twins for the effect of encryption",
+  "determinism": "torch.use_deterministic_algorithms(True); only the images of the running dataset on the GPU (bitwise identical to the earlier layout, checked on blood_n1000 seed 1)",
+  "two_centres_metric": "accuracy of a clinic on its own institution's held-out images; unseen-centre accuracy where the centre took no part in training",
+  "hybrid_over_lora": "reported as a secondary comparison: the same rule mix-r2 with LoRA (rank 4) as the iterative unit, computed from the per-image scores of the confirmatory LoRA runs under threshold CKKS. Development seeds 1-3 (14 settings, own-institution metric for two centres): hybrid over prompts vs LoRA +0.8 pp (10/14), hybrid over LoRA vs LoRA +1.6 pp (14/14), hybrid over LoRA vs hybrid over prompts +0.75 pp (11/14) at 2.1x traffic. Main comparison stays hybrid over deep prompts vs LoRA."
+ },
+ "queue": "local/paper/queue_confirm_v2.sh",
+ "hypotheses": {
+  "H1": "hybrid (deep prompts) vs encrypted LoRA, mean FAA difference and wins over the MedMNIST settings",
+  "H2": "hybrid (LoRA) vs LoRA alone",
+  "H3": "hybrid (LoRA) vs hybrid (deep prompts), with traffic per exchange",
+  "H4": "hybrid vs the better of ridge / LDA (method 2)"
+ }
+}

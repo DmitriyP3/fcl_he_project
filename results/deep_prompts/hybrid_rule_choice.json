@@ -1,0 +1,7 @@
+{
+ "chosen_rule": "mix-r2",
+ "chosen_at": "2026-11-25T21:55",
+ "profile": "v2 (ViT-Small, MedMNIST+ 224x224, 5 rounds)",
+ "how": "declared for v2 after the v2 pilot (seed 0) and kept unchanged after development seeds 1-5 (18 settings, results/deep_prompts/hybrid_rules_dev.json): mean FAA equal to mix-r over all settings with the overall metric; on the two-institution settings with the protocol metric (accuracy of a clinic on its own institution's held-out images) mix-r2 96.5/88.9 vs mix-r 95.3/88.0 (blood), 94.4/90.5 vs 94.9/90.6 (histology). The per-institution choice of the LDA weight (mix-r2c) was tried and not adopted.",
+ "definition": "mix-r with (a) tie tolerance 1e-6 (relative) on the summed validation NLL, first choice in a fixed order; (b) temperatures 2^-6..2^6; (c) with clinics of several institutions, method 2 = LDA mixed between the sums of all clinics and the sums of the clinic's own institution, (1-a) log p_lda + a log p_ldac, a in {0,0.1,...,1} by summed validation NLL; ridge instead if its NLL is lower. All numbers are sums over clinics (encrypted aggregator)."
+}

@@ -1,0 +1,24 @@
+{
+ "status": "POST HOC (after the review of 01.12, after the protocol hybrid_privacy_protocol.json and its results); committed to git with the code before its runs",
+ "why": "review: (K4) in the holdout design the last-task sum of the other clinics holds about half of their task (336 images with clinics of 1000 < 384 dimensions), which inflates the leakage; (K3) under DP method 2 was LDA, which this project itself does not use under DP, and no clinic-alone baseline was given; TPR at 1 % FPR is undefined with < 100 non-members; the worst of eight AUCs needs a null distribution",
+ "design": "experiments/hybrid_privacy.py --design full: the last task of every clinic stays whole (the decrypted sum holds all its images); non-members are class-matched validation images never used in training or released; everything else as in hybrid_privacy_protocol.json",
+ "added": "method 2 by ridge regression from the noisy frozen sums (lambda 0.01 + 2 sigma sqrt(d) sqrt(tasks)); each clinic alone without exchange (LDA and ridge on its own frozen features, no DP needed); permutation p-value and 95 % null quantile of the worst AUC (1000 permutations); member and non-member counts",
+ "settings": [
+  "blood_n1000",
+  "blood_n150_noniid",
+  "path_n150_noniid"
+ ],
+ "seeds": [
+  81,
+  82,
+  83
+ ],
+ "eps": [
+  null,
+  8
+ ],
+ "test_set": "confirm",
+ "seen_before": "all results of the holdout design (Table 13 of the paper); a small check of the full design (development seed 1, development test images, blood_n150_noniid): members 100, worst AUC 1.00 without DP (permutation p 0.001), 0.53 with eps 8 (p 0.74); FAA with eps 8: head 27 %, LDA 17 %, ridge 23 %, mixture 27 %; clinic alone 81 %",
+ "status_of_results": "descriptive measurement, not a confirmation; reported whatever the outcome",
+ "queue": "local/paper/queue_hybrid_privacy_full.sh"
+}

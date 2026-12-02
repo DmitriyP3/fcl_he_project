@@ -1,5 +1,8 @@
-# Минимальные зависимости для тестов и CI (без torch: он нужен только
-# для извлечения признаков из реальных снимков)
+# Minimal set for CI: no torch, which is only needed to turn images into features.
 numpy>=1.24
 tenseal==0.3.18
+matplotlib
+psutil
+pillow
 pytest>=8
+ruff

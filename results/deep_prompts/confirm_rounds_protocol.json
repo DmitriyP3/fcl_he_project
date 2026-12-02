@@ -1,0 +1,16 @@
+{
+ "status": "FIXED before any run with 3 or 15 rounds on these test images",
+ "fixed_at": "2026-12-01T02:27",
+ "profile": "v2",
+ "why": "R1 of the third confirmation (hybrid over prompts with 3 rounds vs prompts alone with 15 rounds) was supported on OCTMNIST and PneumoniaMNIST (+1.95 pp [+0.33; +3.60], 5 of 5 settings, both datasets ahead). This extension tests the same comparison on the four datasets of the second confirmation, where it was never computed.",
+ "frozen": "everything as in the second confirmation (rule mix-r2, settings from pilot.json, validation 20 % from the official validation split, --val-by-group); only the number of rounds differs. Prompts with 3 and with 15 rounds per task run in plaintext (encryption leaves the accuracy unchanged within 1 pp, Section 4.5).",
+ "data": "second-confirmation test images (1600 per dataset) of BloodMNIST, PathMNIST, OrganAMNIST, TissueMNIST; clinics of 1000 and of 150 images (skewed); seeds 31-33",
+ "hypotheses": {
+  "R1": "hybrid over prompts with 3 rounds vs prompts alone with 15 rounds: 'more accurate with 5 times fewer rounds' if the lower end of the 95 % bootstrap interval of the pooled difference is above 0; 'as accurate' if above -1 pp",
+  "R3": "prompts alone with 3 vs 15 rounds (reported)",
+  "R2": "hybrid with 3 vs 5 rounds (the 5-round runs of the second confirmation, threshold CKKS; reported)"
+ },
+ "analysis": "experiments/confirm_stats.py --hypotheses confirm3 on scores_confirm2 (pairs R1-R3 of SECONDARY3), seeds 31-33, 5000 replicates; dataset level reported",
+ "queue": "local/paper/queue_rounds_c2.sh",
+ "reporting": "whatever the outcome"
+}

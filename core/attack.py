@@ -1,42 +1,32 @@
-"""
-attack.py — честная оценка атаки определения членства (в духе PromptMIA).
+"""Membership inference against the prompt pool (PromptMIA-style, method 1).
 
-Игра безопасности:
-  1. Федерация немного обучается (прогрев).
-  2. Вредоносный сервер выбирает целевой снимок q* и подменяет N ячеек пула
-     «ключами-ловушками», направленными на q* (чтобы именно q* их выбирал).
-  3. Клиника-жертва делает шаг обучения на пакете данных. В мире «член»
-     в пакете есть q*, в мире «не член» — нет (q* взят из тестовой части).
-  4. Атакующий по тому, ЧТО ЕМУ РЕАЛЬНО ВИДНО, пытается угадать мир.
+Game:
+  1. The federation trains for a few warm-up rounds.
+  2. A malicious server replaces N pool slots with trap keys aimed at a target
+     image q*, so that q* selects all of them.
+  3. The victim clinic takes one training step on a batch that contains q*
+     (member) or not (non-member; q* drawn from the test split).
+  4. The attacker guesses membership from what it actually observes.
 
-Уровни наблюдения (что видит сервер):
-  slot_plain     — открытое обновление клиники по ячейкам (FL без шифрования)
-  slot_keys_only — зашифрованы только подсказки, ключи открыты
-                   (частичное шифрование)
-  aggregate_slot — открытая СУММА обновлений всех клиник по ячейкам
-                   (обычная безопасная агрегация: сервер видит агрегат)
-  total_norm     — только суммарный размер обновления жертвы ||dK||+||dP||
-                   (гипотетический канал «агрегатной нормы»)
-  ciphertext     — только шифртексты CKKS обновления жертвы
-                   (наша схема: сервер без секретного ключа);
-                   признак атакующего — средний байт шифртекста
-  ciphertext_len — длина сериализованного шифртекста (TenSEAL сжимает
-                   сериализацию, длина слегка колеблется — проверяем,
-                   не зависит ли она от содержимого)
+Observation levels:
+  slot_plain      per-slot plaintext update of the victim (FL without encryption)
+  slot_keys_only  prompts encrypted, keys in the clear
+  aggregate_slot  plaintext sum of all updates (secure aggregation without HE)
+  total_norm      only the victim's update norm ||dK|| + ||dP||
+  ciphertext      only the victim's CKKS ciphertexts (mean byte value)
+  ciphertext_len  serialized ciphertext length
 
-Для каждого уровня и каждого режима нормализации считаются AUC и
-преимущество атакующего Adv = max по порогам |TPR - FPR|.
-AUC = 0.5 и Adv ≈ 0 означают, что атакующий угадывает не лучше монетки.
+For every level and every update transform the AUC and the advantage
+max |TPR - FPR| are reported; AUC 0.5 means guessing.
 """
 from __future__ import annotations
 
 import copy
-from typing import Dict, List
 
 import numpy as np
 
-from .crypto import Aggregator, HAS_TENSEAL
-from .federation import build_clients, local_training, _global_labels, _mask
+from .crypto import HAS_TENSEAL, Aggregator
+from .federation import _global_labels, _mask, build_clients, local_training
 from .metrics import apply_defense
 
 OBSERVATIONS = ["slot_plain", "slot_keys_only", "aggregate_slot",
@@ -44,11 +34,7 @@ OBSERVATIONS = ["slot_plain", "slot_keys_only", "aggregate_slot",
 DEFENSES = ["none", "global", "percomponent"]
 
 
-# ------------------------------------------------------------------
-#  Метрики атаки
-# ------------------------------------------------------------------
 def _rankdata(x: np.ndarray) -> np.ndarray:
-    """Ранги с усреднением при равенстве (как scipy.stats.rankdata)."""
     order = np.argsort(x, kind="mergesort")
     ranks = np.empty(len(x), dtype=np.float64)
     xs = x[order]
@@ -63,8 +49,7 @@ def _rankdata(x: np.ndarray) -> np.ndarray:
 
 
 def auc_score(scores: np.ndarray, labels: np.ndarray) -> float:
-    """AUC = P(score члена > score не-члена) + 0.5 * P(равенства)."""
-    s = np.round(scores.astype(np.float64), 10)   # равенство с точностью 1e-10
+    s = np.round(scores.astype(np.float64), 10)
     r = _rankdata(s)
     pos = labels == 1
     n1, n0 = int(pos.sum()), int((~pos).sum())
@@ -72,7 +57,7 @@ def auc_score(scores: np.ndarray, labels: np.ndarray) -> float:
 
 
 def advantage(scores: np.ndarray, labels: np.ndarray) -> float:
-    """Adv = max по порогам |TPR - FPR| (атакующий сам выбирает направление)."""
+    """max over thresholds of |TPR - FPR|."""
     s = np.round(scores.astype(np.float64), 10)
     thr = np.unique(s)
     pos = labels == 1
@@ -84,22 +69,15 @@ def advantage(scores: np.ndarray, labels: np.ndarray) -> float:
     return best
 
 
-# ------------------------------------------------------------------
-#  Построение ловушек и сигналов
-# ------------------------------------------------------------------
 def craft_pool(keys, prompts, q, n_adv, rng, delta_min=0.02, delta=0.05,
                slots=None):
-    """
-    Ключи-ловушки по Алгоритму 2 статьи PromptMIA: косинусная близость
-    ловушки к цели s выбирается чуть выше максимальной близости цели к
-    обычным ключам (s ∈ [s_max+delta_min, s_max+delta_min+delta]),
-    остальная часть направления — случайная и ортогональная к цели.
-    Цель гарантированно выбирает ВСЕ ловушки; чужие снимки могут задеть
-    часть ловушек, но не все сразу — на этом различии и держится сигнал.
-    Доля чужих снимков, задевших ловушку, выводится как диагностика.
-    slots — какие ячейки заменить (по умолчанию последние n_adv).
-    Разумный атакующий заменяет наименее используемые ячейки, чтобы обученные
-    ключи остались и продолжали обслуживать обычные снимки.
+    """Trap keys following Algorithm 2 of PromptMIA.
+
+    The cosine similarity of a trap to the target is drawn just above the
+    target's best similarity to the benign keys; the rest of the direction is
+    random and orthogonal to the target. The target selects all traps, other
+    images hit some of them but rarely all. `slots` are the slots to replace
+    (the least used ones, so that benign keys keep serving normal images).
     """
     K = keys.copy()
     M = K.shape[0]
@@ -123,7 +101,7 @@ def craft_pool(keys, prompts, q, n_adv, rng, delta_min=0.02, delta=0.05,
 
 
 def slot_ratio(dK, dP, slots, use_prompts=True):
-    """Во сколько раз ячейки-ловушки изменились сильнее остальных."""
+    """How much more the trap slots changed than the other slots."""
     M = dK.shape[0]
     mag = np.linalg.norm(dK, axis=1)
     if use_prompts:
@@ -134,7 +112,7 @@ def slot_ratio(dK, dP, slots, use_prompts=True):
 
 
 def cipher_features(agg: Aggregator, vec: np.ndarray):
-    """То, что сервер реально получает: байты шифртекстов."""
+    """Length and mean byte of the ciphertexts the server receives."""
     import tenseal as ts
     blobs = [ts.ckks_vector(agg.ctx, ch.tolist()).serialize()
              for ch in agg._chunks(vec)]
@@ -142,16 +120,13 @@ def cipher_features(agg: Aggregator, vec: np.ndarray):
     return float(len(raw)), float(raw.mean())
 
 
-# ------------------------------------------------------------------
-#  Основной прогон атаки
-# ------------------------------------------------------------------
 def run_attack(cfg, clients_data, n_targets=200, attack_batch=8,
-               warmup_rounds=5, victim=0, verbose=True) -> Dict:
+               warmup_rounds=5, victim=0, verbose=True) -> dict:
     rng = np.random.default_rng(cfg.seed + 777)
     task_id = 0
     cil = cfg.protocol == "cil"
 
-    # --- 1. прогрев федерации на задаче 0 (открытая агрегация) ---
+    # warm-up on task 0 with plaintext aggregation
     clients = build_clients(cfg, clients_data)
     for c, cd in zip(clients, clients_data):
         c.ensure_head(task_id, len(cd.tasks[task_id].global_classes))
@@ -171,7 +146,7 @@ def run_attack(cfg, clients_data, n_targets=200, attack_batch=8,
             c.pool.keys = bk[i] + avg[:ksz].reshape(bk[i].shape)
             c.pool.prompts = bp[i] + avg[ksz:].reshape(bp[i].shape)
 
-    # --- 2. цели: половина — члены (train), половина — не члены (test) ---
+    # targets: half members (train), half non-members (test)
     vd = clients_data[victim].tasks[task_id]
     half = n_targets // 2
     mem_idx = rng.choice(len(vd.X_train), half, replace=False)
@@ -179,19 +154,18 @@ def run_attack(cfg, clients_data, n_targets=200, attack_batch=8,
     targets = ([(vd.X_train[i], vd.y_train[i], 1) for i in mem_idx] +
                [(vd.X_test[i], vd.y_test[i], 0) for i in non_idx])
 
-    # --- 3. атакующий выбирает наименее использованные ячейки ---
+    # the attacker replaces the least used slots
     usage = np.linalg.norm(clients[victim].pool.keys - K_init, axis=1)
     trap_slots = sorted(np.argsort(usage)[: cfg.pool.N].tolist())
 
     agg_ckks = Aggregator(cfg, mode="ckks") if HAS_TENSEAL else None
-    # DP-SGD у клиник (z > 0): шаг атакуемого раунда тоже идёт с отсечением и шумом.
-    # Пакет фиксированного размера (а не пуассоновский) — это эмпирическая проверка
-    # ослабления атаки, формальная гарантия здесь не пересчитывается.
+    # With DP-SGD the attacked step is clipped and noised as well. The batch has
+    # a fixed size (not Poisson): this measures the empirical effect only.
     dp = getattr(cfg, "dpsgd", None)
     use_dp = dp is not None and dp.z > 0
     dp_rng = np.random.default_rng(cfg.seed * 1000 + 555)
-    selectivity = []   # доля ЧУЖИХ снимков пакета, выбравших хотя бы одну ловушку
-    target_hits = []   # выбрала ли цель все ловушки
+    selectivity = []   # share of other images in the batch hitting at least one trap
+    target_hits = []   # whether the target selected all traps
     scores = {(o, d): [] for o in OBSERVATIONS for d in DEFENSES}
     labels = []
 
@@ -210,20 +184,19 @@ def run_attack(cfg, clients_data, n_targets=200, attack_batch=8,
         for ci, (c, cd) in enumerate(zip(clients, clients_data)):
             cc = copy.deepcopy(c)
             cc.pool.keys, cc.pool.prompts = K0.copy(), P0.copy()
-            cc._pool_opt = None   # локальный оптимизатор создаётся заново на раунд
+            cc._pool_opt = None   # fresh local optimizer every round
             task = cd.tasks[task_id]
             Xb_idx = rng.choice(len(task.X_train), attack_batch, replace=False)
             Xb = task.X_train[Xb_idx].copy()
             yb = task.y_train[Xb_idx].copy()
             if ci == victim and is_mem:
-                Xb[0], yb[0] = q, y                    # цель внутри пакета
+                Xb[0], yb[0] = q, y
             if ci == victim:
                 sel = cc.pool.select(Xb[1:] if is_mem else Xb)
                 selectivity.append(float(np.mean(
                     [len(set(r) & set(slots)) > 0 for r in sel])))
                 target_hits.append(set(cc.pool.select(q[None])[0]) == set(slots))
             if use_dp:
-                # клиника обучается с DP-SGD: отсечение вклада каждого снимка + шум
                 gc = ((dp.clip_head, dp.clip_prompt, dp.clip_key)
                       if getattr(dp, "clip_mode", "global") == "group" else None)
                 cc.train_step_dpsgd(Xb, to_head_labels(cd, task, yb), task_id,
@@ -257,7 +230,7 @@ def run_attack(cfg, clients_data, n_targets=200, attack_batch=8,
                 scores[("ciphertext_len", d)].append(clen)
 
         if verbose and (ti + 1) % 50 == 0:
-            print(f"    цели: {ti + 1}/{len(targets)}")
+            print(f"    targets: {ti + 1}/{len(targets)}")
 
     labels = np.array(labels)
     table = {}

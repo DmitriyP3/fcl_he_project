@@ -1,0 +1,6 @@
+P1 shared means under DP (eps 1) vs alone, fifty clinics of 150: +12.57 [+12.12; +13.01] Holm p 0.0000 (4/4)
+P2 shared means under DP (eps 2) vs alone, thirty clinics of 150: +13.99 [+13.47; +14.52] Holm p 0.0000 (4/4)
+protection n150_noniid_c50, eps 1: AUC 0.521 (CI hi 0.523) TPR@1% 0.013 share p<0.05 0.60 -> met
+protection n150_noniid_c30, eps 1: AUC 0.513 (CI hi 0.515) TPR@1% 0.013 share p<0.05 0.12 -> met
+protection n150_noniid_c30, eps 2: AUC 0.538 (CI hi 0.540) TPR@1% 0.014 share p<0.05 1.00 -> NOT met
+protection n150_noniid_c50, eps 2: AUC 0.550 (CI hi 0.554) TPR@1% 0.017 share p<0.05 1.00 -> NOT met
