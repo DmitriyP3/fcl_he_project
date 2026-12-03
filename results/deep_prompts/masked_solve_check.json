@@ -1,0 +1,1028 @@
+{
+ "tissuemnist|n1000|201": {
+  "dataset": "tissuemnist",
+  "regime": "n1000",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 1.4353663028941176e-09,
+    "max_abs_dev_b": 1.572736437083222e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.5143333333333333,
+    "acc_plain": 0.5143333333333333,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 1.477982156766931e-08,
+    "max_abs_dev_b": 5.489752538778703e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.5227777777777778,
+    "acc_plain": 0.5227777777777778,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 1.6004284108866052e-09,
+    "max_abs_dev_b": 3.107277279923437e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.5345555555555556,
+    "acc_plain": 0.5345555555555556,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.4340522999991663,
+   "rotation_keys_s": 2.1460791999707,
+   "encrypt_s": 13.409831899858546,
+   "server_add_s": 0.9759245999739505,
+   "decrypt_s": 9.764134800003376,
+   "server_matmul_s": 86.50324429990724,
+   "clinic_matmul_s": 31.973458200052846
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 59.67949104309082,
+  "exe": "mhe.exe"
+ },
+ "tissuemnist|n150_noniid|201": {
+  "dataset": "tissuemnist",
+  "regime": "n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 9.732600562343837e-09,
+    "max_abs_dev_b": 4.0983800317917485e-05,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.2935064935064935,
+    "acc_plain": 0.2935064935064935,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 1.604631028857002e-08,
+    "max_abs_dev_b": 1.5182254173851106e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.330995670995671,
+    "acc_plain": 0.330995670995671,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 4.0403344478142555e-09,
+    "max_abs_dev_b": 6.063057753635803e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.3754978354978355,
+    "acc_plain": 0.3754978354978355,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.15181160002248362,
+   "rotation_keys_s": 2.085185099975206,
+   "encrypt_s": 13.414382900111377,
+   "server_add_s": 0.8921736000920646,
+   "decrypt_s": 9.597259999951348,
+   "server_matmul_s": 84.83496869995724,
+   "clinic_matmul_s": 31.111387300130446
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 59.67949104309082,
+  "exe": "mhe.exe"
+ },
+ "tissuemnist|cls_n150_noniid|201": {
+  "dataset": "tissuemnist",
+  "regime": "cls_n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 1.995540921473813e-09,
+    "max_abs_dev_b": 7.358247785305139e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.2901298701298701,
+    "acc_plain": 0.2901298701298701,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 1.5606168225510943e-08,
+    "max_abs_dev_b": 1.7003887933242368e-05,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.25645021645021643,
+    "acc_plain": 0.25645021645021643,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 5.206002417958596e-09,
+    "max_abs_dev_b": 9.986868008127203e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.3754978354978355,
+    "acc_plain": 0.3754978354978355,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.15091349999420345,
+   "rotation_keys_s": 2.1049148000311106,
+   "encrypt_s": 13.42650849983329,
+   "server_add_s": 0.9228615000611171,
+   "decrypt_s": 9.563090900017414,
+   "server_matmul_s": 84.57010020001326,
+   "clinic_matmul_s": 30.877709900029004
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 59.67949104309082,
+  "exe": "mhe.exe"
+ },
+ "organamnist|n1000|201": {
+  "dataset": "organamnist",
+  "regime": "n1000",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 3.750643144064443e-09,
+    "max_abs_dev_b": 1.6787226968517643e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.905,
+    "acc_plain": 0.905,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 4.800443986215084e-09,
+    "max_abs_dev_b": 1.234972728525463e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.9214444444444444,
+    "acc_plain": 0.9214444444444444,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 1.6316595556062658e-09,
+    "max_abs_dev_b": 5.084859822090948e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.9291111111111111,
+    "acc_plain": 0.9291111111111111,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.15235019999090582,
+   "rotation_keys_s": 2.0958313000155613,
+   "encrypt_s": 13.439777699939441,
+   "server_add_s": 0.9296436999575235,
+   "decrypt_s": 10.174162100069225,
+   "server_matmul_s": 85.28098109998973,
+   "clinic_matmul_s": 32.041597999981605
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 64.1835880279541,
+  "exe": "mhe.exe"
+ },
+ "organamnist|n150_noniid|201": {
+  "dataset": "organamnist",
+  "regime": "n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 5.639031318481443e-09,
+    "max_abs_dev_b": 1.240373694599839e-05,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.698008658008658,
+    "acc_plain": 0.698008658008658,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 6.282518827910149e-09,
+    "max_abs_dev_b": 3.355142780492315e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7683982683982684,
+    "acc_plain": 0.7683982683982684,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 7.008872019518833e-10,
+    "max_abs_dev_b": 1.903099473565817e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.8334199134199134,
+    "acc_plain": 0.8334199134199134,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.21549660002347082,
+   "rotation_keys_s": 2.2402475999551825,
+   "encrypt_s": 13.386535199882928,
+   "server_add_s": 0.9725762000307441,
+   "decrypt_s": 10.086380099703092,
+   "server_matmul_s": 84.94337200006703,
+   "clinic_matmul_s": 31.859273500100244
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 64.1835880279541,
+  "exe": "mhe.exe"
+ },
+ "organamnist|cls_n150_noniid|201": {
+  "dataset": "organamnist",
+  "regime": "cls_n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 4.579327531194871e-09,
+    "max_abs_dev_b": 6.8165270477038575e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.3418181818181818,
+    "acc_plain": 0.3418181818181818,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 2.062724997695504e-09,
+    "max_abs_dev_b": 2.052228865068173e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.6611255411255411,
+    "acc_plain": 0.6611255411255411,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 7.015688784284109e-10,
+    "max_abs_dev_b": 1.8200466911366675e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.8334199134199134,
+    "acc_plain": 0.8334199134199134,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.14796239999122918,
+   "rotation_keys_s": 2.0769040000159293,
+   "encrypt_s": 13.412229499896057,
+   "server_add_s": 0.9896424999460578,
+   "decrypt_s": 10.135490000015125,
+   "server_matmul_s": 85.88593319989741,
+   "clinic_matmul_s": 32.28983989992412
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 64.1835880279541,
+  "exe": "mhe.exe"
+ },
+ "organcmnist|n1000|201": {
+  "dataset": "organcmnist",
+  "regime": "n1000",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 3.522796085741354e-10,
+    "max_abs_dev_b": 9.779608944882057e-08,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.8794444444444445,
+    "acc_plain": 0.8794444444444445,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 1.3013639605788265e-09,
+    "max_abs_dev_b": 2.1190089682932012e-08,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.8995555555555556,
+    "acc_plain": 0.8995555555555556,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 7.333610653992742e-10,
+    "max_abs_dev_b": 1.802467295419774e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.9062222222222223,
+    "acc_plain": 0.9062222222222223,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.1634116000495851,
+   "rotation_keys_s": 2.3903118000016548,
+   "encrypt_s": 13.614243700227235,
+   "server_add_s": 0.8999160001403652,
+   "decrypt_s": 10.235867600014899,
+   "server_matmul_s": 86.38169090007432,
+   "clinic_matmul_s": 32.30209500005003
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 64.1835880279541,
+  "exe": "mhe.exe"
+ },
+ "organcmnist|n150_noniid|201": {
+  "dataset": "organcmnist",
+  "regime": "n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 1.0097056263117991e-08,
+    "max_abs_dev_b": 1.1472441201476613e-05,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.6079653679653679,
+    "acc_plain": 0.6079653679653679,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 4.413375282661719e-09,
+    "max_abs_dev_b": 2.3800074586688424e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7420779220779221,
+    "acc_plain": 0.7420779220779221,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 2.3563835657162455e-09,
+    "max_abs_dev_b": 1.0456999461894156e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.8301298701298702,
+    "acc_plain": 0.8301298701298702,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.15785069996491075,
+   "rotation_keys_s": 2.1235521999769844,
+   "encrypt_s": 13.606056100106798,
+   "server_add_s": 0.8997374998871237,
+   "decrypt_s": 10.265330800029915,
+   "server_matmul_s": 86.01595069980249,
+   "clinic_matmul_s": 32.25245700002415
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 64.1835880279541,
+  "exe": "mhe.exe"
+ },
+ "organcmnist|cls_n150_noniid|201": {
+  "dataset": "organcmnist",
+  "regime": "cls_n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 2.97021717294188e-10,
+    "max_abs_dev_b": 1.7386355466442183e-08,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.30865800865800863,
+    "acc_plain": 0.30865800865800863,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 3.6170002864738267e-09,
+    "max_abs_dev_b": 8.319539119838737e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7094372294372294,
+    "acc_plain": 0.7094372294372294,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 2.3230276280832864e-09,
+    "max_abs_dev_b": 1.0307712727808394e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.8301298701298702,
+    "acc_plain": 0.8301298701298702,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.15290200000163168,
+   "rotation_keys_s": 2.1136175999999978,
+   "encrypt_s": 13.5625788999605,
+   "server_add_s": 0.9692558000097051,
+   "decrypt_s": 10.198486799665261,
+   "server_matmul_s": 85.6560407000361,
+   "clinic_matmul_s": 32.12168849998852
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 64.1835880279541,
+  "exe": "mhe.exe"
+ },
+ "organsmnist|n1000|201": {
+  "dataset": "organsmnist",
+  "regime": "n1000",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 5.088735852161239e-10,
+    "max_abs_dev_b": 1.4904827594364178e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.7826666666666666,
+    "acc_plain": 0.7826666666666666,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 1.0177736750621436e-09,
+    "max_abs_dev_b": 1.339912500952778e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.8102222222222222,
+    "acc_plain": 0.8102222222222222,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 3.244961788780331e-10,
+    "max_abs_dev_b": 9.303607839683536e-08,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.8194444444444444,
+    "acc_plain": 0.8194444444444444,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.15007989999139681,
+   "rotation_keys_s": 2.1375408000312746,
+   "encrypt_s": 13.585130700026639,
+   "server_add_s": 0.9454626998631284,
+   "decrypt_s": 10.204813200049102,
+   "server_matmul_s": 85.73028989991872,
+   "clinic_matmul_s": 32.26798899995629
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 64.1835880279541,
+  "exe": "mhe.exe"
+ },
+ "organsmnist|n150_noniid|201": {
+  "dataset": "organsmnist",
+  "regime": "n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 1.0361020415354731e-08,
+    "max_abs_dev_b": 1.3403476714302087e-05,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.6192207792207792,
+    "acc_plain": 0.6192207792207792,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 1.9379908648376326e-09,
+    "max_abs_dev_b": 6.929843721081852e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.6799134199134199,
+    "acc_plain": 0.6799134199134199,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 1.964407331172895e-09,
+    "max_abs_dev_b": 7.72807084103988e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7197402597402598,
+    "acc_plain": 0.7197402597402598,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.1888038999750279,
+   "rotation_keys_s": 2.088982200017199,
+   "encrypt_s": 13.61228350008605,
+   "server_add_s": 0.9356574999401346,
+   "decrypt_s": 10.375318899808917,
+   "server_matmul_s": 85.74807179998606,
+   "clinic_matmul_s": 32.21216829994228
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 64.1835880279541,
+  "exe": "mhe.exe"
+ },
+ "organsmnist|cls_n150_noniid|201": {
+  "dataset": "organsmnist",
+  "regime": "cls_n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 3.187605438384563e-09,
+    "max_abs_dev_b": 3.3358730888721766e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.2943722943722944,
+    "acc_plain": 0.2943722943722944,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 1.3163463575427792e-09,
+    "max_abs_dev_b": 3.2957166240521474e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.6656277056277057,
+    "acc_plain": 0.6656277056277057,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 1.8098214272219268e-09,
+    "max_abs_dev_b": 6.939596914889989e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7197402597402598,
+    "acc_plain": 0.7197402597402598,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.7506942749023438
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.17462970002088696,
+   "rotation_keys_s": 2.0973760000197217,
+   "encrypt_s": 13.582926699775271,
+   "server_add_s": 0.9032550000119954,
+   "decrypt_s": 10.187447300064377,
+   "server_matmul_s": 85.88873290002812,
+   "clinic_matmul_s": 32.21920709987171
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 64.1835880279541,
+  "exe": "mhe.exe"
+ },
+ "dermamnist|n1000|201": {
+  "dataset": "dermamnist",
+  "regime": "n1000",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 8.008229229185812e-10,
+    "max_abs_dev_b": 8.327629075211007e-08,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 4007,
+    "acc_masked": 0.7374594459695533,
+    "acc_plain": 0.7374594459695533,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 6.986076404583612e-09,
+    "max_abs_dev_b": 1.2912291822431143e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 4007,
+    "acc_masked": 0.7486897928624906,
+    "acc_plain": 0.7486897928624906,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 2.0519504440017396e-10,
+    "max_abs_dev_b": 1.2854457054345403e-08,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 4007,
+    "acc_masked": 0.7569253805839781,
+    "acc_plain": 0.7569253805839781,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.15263209998374805,
+   "rotation_keys_s": 2.2052885000011884,
+   "encrypt_s": 13.258764099911787,
+   "server_add_s": 0.8926063999533653,
+   "decrypt_s": 9.590380300069228,
+   "server_matmul_s": 84.7440758998855,
+   "clinic_matmul_s": 31.286831700068433
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 59.67949104309082,
+  "exe": "mhe.exe"
+ },
+ "dermamnist|n150_noniid|201": {
+  "dataset": "dermamnist",
+  "regime": "n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 5.037263110545056e-09,
+    "max_abs_dev_b": 6.659263590336195e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 6557,
+    "acc_masked": 0.6124752173249962,
+    "acc_plain": 0.6124752173249962,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 8.918994452321258e-09,
+    "max_abs_dev_b": 2.8427797360564e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 6557,
+    "acc_masked": 0.6489248131767577,
+    "acc_plain": 0.6489248131767577,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 5.799836580879084e-09,
+    "max_abs_dev_b": 3.3704895940900315e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 6557,
+    "acc_masked": 0.662955619948147,
+    "acc_plain": 0.662955619948147,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.1520858000149019,
+   "rotation_keys_s": 2.0569424999994226,
+   "encrypt_s": 13.366736699885223,
+   "server_add_s": 0.8901529000140727,
+   "decrypt_s": 9.741786199912895,
+   "server_matmul_s": 87.45740679994924,
+   "clinic_matmul_s": 31.121775800012983
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 59.67949104309082,
+  "exe": "mhe.exe"
+ },
+ "dermamnist|cls_n150_noniid|201": {
+  "dataset": "dermamnist",
+  "regime": "cls_n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 5.40620408965007e-09,
+    "max_abs_dev_b": 1.018745024339296e-05,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 6557,
+    "acc_masked": 0.09608052463016624,
+    "acc_plain": 0.09608052463016624,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 1.183979993498075e-08,
+    "max_abs_dev_b": 5.559877649830014e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 6557,
+    "acc_masked": 0.14305322556046973,
+    "acc_plain": 0.14305322556046973,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 5.8346305331216835e-09,
+    "max_abs_dev_b": 3.3967612580454443e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 6557,
+    "acc_masked": 0.662955619948147,
+    "acc_plain": 0.662955619948147,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.15326270001241937,
+   "rotation_keys_s": 2.0473259999998845,
+   "encrypt_s": 13.291294799942989,
+   "server_add_s": 0.978448300040327,
+   "decrypt_s": 9.71404930006247,
+   "server_matmul_s": 84.62818409997271,
+   "clinic_matmul_s": 30.854070299945306
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 59.67949104309082,
+  "exe": "mhe.exe"
+ },
+ "octmnist|n1000|201": {
+  "dataset": "octmnist",
+  "regime": "n1000",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 5.7787886549254904e-09,
+    "max_abs_dev_b": 3.4497908245612052e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.8883333333333333,
+    "acc_plain": 0.8883333333333333,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 8.259073381312557e-09,
+    "max_abs_dev_b": 2.4075764031294966e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.8946666666666667,
+    "acc_plain": 0.8946666666666667,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 1.412799545031026e-09,
+    "max_abs_dev_b": 8.071926913544303e-07,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.8966666666666666,
+    "acc_plain": 0.8966666666666666,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.15462699998170137,
+   "rotation_keys_s": 2.0545714999898337,
+   "encrypt_s": 13.298256399924867,
+   "server_add_s": 0.9362658000318334,
+   "decrypt_s": 9.670153100043535,
+   "server_matmul_s": 85.10273060004693,
+   "clinic_matmul_s": 30.64685209991876
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 59.67949104309082,
+  "exe": "mhe.exe"
+ },
+ "octmnist|n150_noniid|201": {
+  "dataset": "octmnist",
+  "regime": "n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 1.1962743172071624e-09,
+    "max_abs_dev_b": 1.685812776486273e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7043290043290044,
+    "acc_plain": 0.7043290043290044,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 1.3308694508045986e-08,
+    "max_abs_dev_b": 1.1629754908426548e-05,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7574891774891774,
+    "acc_plain": 0.7574891774891774,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 6.747323015920728e-09,
+    "max_abs_dev_b": 5.475233137985924e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7746320346320347,
+    "acc_plain": 0.7746320346320347,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.15187990001868457,
+   "rotation_keys_s": 2.147912299958989,
+   "encrypt_s": 13.11577359988587,
+   "server_add_s": 0.9157812999910675,
+   "decrypt_s": 9.568994100030977,
+   "server_matmul_s": 84.08774020004785,
+   "clinic_matmul_s": 30.38379749993328
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 59.67949104309082,
+  "exe": "mhe.exe"
+ },
+ "octmnist|cls_n150_noniid|201": {
+  "dataset": "octmnist",
+  "regime": "cls_n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 1.362746558327626e-08,
+    "max_abs_dev_b": 2.899886112572858e-05,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.4309090909090909,
+    "acc_plain": 0.4309090909090909,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 8.029943973812132e-09,
+    "max_abs_dev_b": 5.807029083371162e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7145454545454546,
+    "acc_plain": 0.7145454545454546,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 6.64841630530358e-09,
+    "max_abs_dev_b": 5.363269792724168e-06,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7746320346320347,
+    "acc_plain": 0.7746320346320347,
+    "G_ct_MiB": 18.016399383544922,
+    "C_ct_MiB": 0.3753528594970703
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.15224969998234883,
+   "rotation_keys_s": 2.1138487000134774,
+   "encrypt_s": 12.990267500164919,
+   "server_add_s": 0.9617171001154929,
+   "decrypt_s": 9.524165799841285,
+   "server_matmul_s": 83.949336199963,
+   "clinic_matmul_s": 30.290544299932662
+  },
+  "rotation_key_share_MiB_per_clinic": 47.26346969604492,
+  "rotation_keys_MiB": 94.52260208129883,
+  "decrypted_ciphertext_MiB_total": 59.67949104309082,
+  "exe": "mhe.exe"
+ }
+}
