@@ -29,6 +29,17 @@
 // With -seal a decryption share is sealed for every clinic, so the server that relays the shares
 // cannot combine them; combinedec then needs the state of the clinic that opens them.
 //
+// Masked solve (consortium created with setup -solve, which adds an auxiliary modulus P for key switching; all
+// N clinics are needed for the rotation keys):
+//
+//	gkgshare      -dir D -state S -party i [-block B]   share of the collective rotation keys
+//	gkgcombine    -dir D [-block B]                      rotation keys from all shares
+//	matmul        -dir D -mat P.f64 -dim d -in X.ct -out Y.ct [-add Z.f64] [-block B]
+//
+// matmul multiplies every column of an encrypted matrix by the plaintext d x d matrix P (row-major): X holds the
+// columns in blocks of B slots (zero-padded), and the result holds P x_j in the same layout, plus the plaintext Z
+// (same layout) if given. The server uses it with a secret random P, so the clinics decrypt only masked matrices.
+//
 //	signkey       -dir D -state S -party i
 //	pin           -dir D -state S -fingerprints f0,f1,... | -trust-dir
 //	sign          -state S -in f -context c -out sig
@@ -208,6 +219,7 @@ func cmdSetup(args []string) {
 	logScale := fs.Int("logscale", 100, "log2 of the CKKS scale")
 	logSmudge := fs.Int("logsmudge", 64, "log2 of the smudging noise std in decryption shares")
 	threshold := fs.Int("threshold", 0, "clinics needed to decrypt (0 = all)")
+	solve := fs.Bool("solve", false, "add an auxiliary modulus P for the rotation keys of the masked solve")
 	check(fs.Parse(args))
 	if *dir == "" || *parties < 2 {
 		die("-dir and -parties >= 2 are required")
@@ -231,7 +243,15 @@ func cmdSetup(args []string) {
 	check(err)
 	// Additions only: no multiplicative depth and no auxiliary modulus P.
 	// logQ = 180 <= 218, the 128-bit security bound for N = 2^13.
-	c := config{LogN: 13, LogQ: []int{60, 60, 60}, LogP: []int{}, LogScale: *logScale,
+	logP := []int{}
+	if *solve {
+		// logQP = 180 + 38 = 218, still within the 128-bit bound for N = 2^13
+		logP = []int{38}
+		if *threshold != *parties {
+			die("-solve needs all clinics for the rotation keys (no -threshold < N)")
+		}
+	}
+	c := config{LogN: 13, LogQ: []int{60, 60, 60}, LogP: logP, LogScale: *logScale,
 		LogSmudge: *logSmudge, Parties: *parties, Threshold: *threshold, CRS: hex.EncodeToString(seed),
 		Library: "lattigo v6.2.0 multiparty"}
 	p, err := ckks.NewParametersFromLiteral(ckks.ParametersLiteral{
@@ -242,6 +262,9 @@ func cmdSetup(args []string) {
 	b, _ := json.MarshalIndent(c, "", "  ")
 	check(os.MkdirAll(*dir, 0o755))
 	check(os.WriteFile(filepath.Join(*dir, "mhe_params.json"), b, 0o644))
+	if c.LogQPTotal > 218 {
+		die("logQP %d exceeds the 128-bit bound 218 for N = 2^13", c.LogQPTotal)
+	}
 	fmt.Printf("parameters: N=2^%d, logQP=%d, slots %d, clinics %d, threshold %d\n",
 		c.LogN, c.LogQPTotal, c.Slots, c.Parties, c.Threshold)
 }
@@ -818,13 +841,14 @@ func cmdVerify(args []string) {
 func main() {
 	if len(os.Args) < 2 {
 		die("commands: setup keyshare combinekeys tsharegen tsharecombine encrypt add decshare combinedec signkey pin " +
-			"sign verify")
+			"sign verify gkgshare gkgcombine matmul")
 	}
 	cmds := map[string]func([]string){
 		"setup": cmdSetup, "keyshare": cmdKeyshare, "combinekeys": cmdCombineKeys,
 		"encrypt": cmdEncrypt, "add": cmdAdd, "decshare": cmdDecShare, "combinedec": cmdCombineDec,
 		"signkey": cmdSignKey, "pin": cmdPin, "sign": cmdSign, "verify": cmdVerify,
 		"tsharegen": cmdTShareGen, "tsharecombine": cmdTShareCombine,
+		"gkgshare": cmdGKGShare, "gkgcombine": cmdGKGCombine, "matmul": cmdMatMul,
 	}
 	f, ok := cmds[os.Args[1]]
 	if !ok {

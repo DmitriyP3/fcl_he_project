@@ -1,0 +1,102 @@
+{
+ "id": "decrypt_model_protocol",
+ "fixed_at": "2026-12-03 22:40 (local time of the author's machine)",
+ "question": "What does a participating clinic learn when the clinics decrypt the summed statistics of method 2 (R0) versus only the LDA model solved from them under threshold CKKS (R1, masked solve), and is R1 exact?",
+ "prior_art": "The principle of revealing only the solved model is known (Hall, Fienberg, Nardi 2011, J. Official Statistics: argued analytically; Nikolaenko et al. 2013; Giacomelli et al. 2018; FAMHE 2021; FedHEONN 2023 decrypts only W but sends the Gram factor in plaintext). Not found: an attack-based measurement of participant leakage from decrypted sums versus the released model, in FL or FCL. The claim is the measurement and a working threshold-CKKS masked solve, not the mechanism.",
+ "release_R1": "after every task: class counts N_t, tau_t, the masked matrices R_t(G_t + (c/a) I) and R_t C_t, Q_t C_t (Q_t Haar orthogonal, reveals C_t^T C_t), the K x K products W1^T C_t and W^T C_t, hence W_t and b_t; R_t, Q_t fresh secret random matrices of the server",
+ "datasets": [
+  "tissuemnist",
+  "organamnist",
+  "organcmnist",
+  "organsmnist",
+  "dermamnist",
+  "octmnist"
+ ],
+ "features": "frozen ViT-Small [CLS], FCL_PROFILE=v2, 12000 training images per dataset picked with seed 20261203 (all if fewer), cached in data/decrypt_model/; test images are not used",
+ "seeds": [
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210
+ ],
+ "regimes": {
+  "primary": [
+   "n1000",
+   "n150_noniid",
+   "n150_c10",
+   "cls_n1000",
+   "cls_n150_noniid"
+  ],
+  "secondary": [
+   "n150_c50"
+  ]
+ },
+ "attacks": {
+  "R0": [
+   "lev",
+   "ridgeloss",
+   "trace_w05",
+   "trace_w01",
+   "trace_plain"
+  ],
+  "R1_model": [
+   "loss",
+   "drop",
+   "reldrop",
+   "combo",
+   "lira",
+   "trace_est_w05",
+   "trace_est_plain",
+   "wdiff_own",
+   "wdiff_est",
+   "wdiffn_own",
+   "wdiffn_est",
+   "dscore"
+  ],
+  "R1_mask": [
+   "mask_w05",
+   "mask_plain"
+  ],
+  "reported_not_counted": [
+   "trace_oracle_w05",
+   "trace_oracle_plain (the attacker cannot know the pooled covariance)"
+  ]
+ },
+ "members": "the other clinics' last-task images; non-members: images of the same pick that no clinic holds, class-matched",
+ "hypotheses": {
+  "D1": "R1 removes more than half of the excess leakage over chance: rho = (worst_R1 - 0.5) / (worst_R0 - 0.5) per run, mean over the primary settings (6 datasets x 5 regimes, settings with skipped runs use the runs that exist), 95% bootstrap interval over seeds within settings (5000 resamples); supported if its upper end < 0.5.",
+  "D2": "The masked matrices add no leakage beyond the models: mean of worst_R1 - worst_R1_nomask over the primary settings; supported if the upper end of its 95% bootstrap interval <= 0.01.",
+  "D3": "The masked solve under threshold CKKS (mhe, 3 clinics, all shares) gives the plaintext LDA: experiments/masked_solve_check.py, seed 201, every dataset x {n1000, n150_noniid, cls_n150_noniid} (18 runs, 3 tasks each); supported if the counts decrypt exactly and the predicted class agrees with the plaintext LDA on every compared image in every task of every run."
+ },
+ "correction": "three primary hypotheses, Holm is not needed for D3 (deterministic criterion); D1 and D2 are reported with their intervals; no claim of protection: R1 is not differentially private and its residual leakage is that of the released models",
+ "secondary": [
+  "per-setting worst AUC of R0 and R1, the top attack, TPR at 1% FPR, runs with permutation p < 0.05 of worst_R1",
+  "n150_c50 (fifty clinics)",
+  "oracle tracing",
+  "time and size of the masked solve per task"
+ ],
+ "seen_before_fixing": [
+  "DEV pilot (scratchpad script, same attacks except LiRA fixes) on PathMNIST and BloodMNIST, seeds 1-3, regimes n1000, n150_noniid, n150_c10, n150_c50 (Path), cls_n1000, cls_n150_noniid: worst R0 0.60-1.00, worst R1 0.55-0.68, mask attacks 0.49-0.58",
+  "BloodMNIST seeds 1-2 with this script (small check): rho 0.25 [0.22, 0.28], mask extra 0",
+  "masked solve under threshold CKKS on BloodMNIST n150_noniid seed 1: first with the plaintext matrix scaled by a ~ 1/450 at plaintext scale 2^40, agreement 99.97-99.99% (precision bug); fixed before this protocol (matrices sent with max |entry| 1, plaintext scale 2^50): agreement 100%, max relative deviation of W 1e-8"
+ ],
+ "datasets_not_in_development": "none of the six datasets was used in the development of R1 (PathMNIST and BloodMNIST were); all six were used elsewhere in the project, this test uses their training images only",
+ "report": "whatever the outcome; results/deep_prompts/decrypt_model.json, decrypt_model_stats.json, masked_solve_check.json",
+ "commands": [
+  "FCL_PROFILE=v2 python experiments/decrypt_model_privacy.py --out results/deep_prompts/decrypt_model.json",
+  "for each dataset and regime: FCL_PROFILE=v2 python experiments/masked_solve_check.py --dataset <d> --regime <r> --seed 201 --out results/deep_prompts/masked_solve_check.json"
+ ],
+ "code_sha256": {
+  "experiments/decrypt_model_privacy.py": "0a8731a3f83daadc4483a0c8f32a7c3128a269d8e7ef5f281f848e5c7e3489fc",
+  "experiments/masked_solve_check.py": "d0f4d4cc7077135d79b6c891bf6cbc4acba104baa92646c900d9a896ffc42480",
+  "experiments/means_privacy.py": "dd736c507aae9bd175488a85a49b6848a892af162be70f44450667417f25961d",
+  "mhe/main.go": "6330314cf98dd0cbddb3be3b35491039b0523721bfea11501460b73e4f3768b8",
+  "mhe/solve.go": "bdbf6c65e8522547c3539c21dcf589ce1ca707deb6c776dbbe203bc3061839cb"
+ }
+}
