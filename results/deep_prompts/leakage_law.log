@@ -1,0 +1,30 @@
+tissuemnist seed 301 done (35 s); rule {'n_star': 5647, 'measured_worst': 0.529696}
+tissuemnist seed 302 done (71 s); rule {'n_star': 5317, 'measured_worst': 0.560812}
+tissuemnist seed 303 done (107 s); rule {'n_star': 5647, 'measured_worst': 0.5267}
+tissuemnist seed 304 done (143 s); rule {'n_star': 5317, 'measured_worst': 0.55218}
+tissuemnist seed 305 done (177 s); rule {'n_star': 5480, 'measured_worst': 0.556616}
+organamnist seed 301 done (212 s); rule {'n_star': 8871}
+organamnist seed 302 done (246 s); rule {'n_star': 9142}
+organamnist seed 303 done (283 s); rule {'n_star': 9142}
+organamnist seed 304 done (316 s); rule {'n_star': 8608}
+organamnist seed 305 done (351 s); rule {'n_star': 8353, 'measured_worst': 0.548828}
+organcmnist seed 301 done (387 s); rule {'n_star': 8608}
+organcmnist seed 302 done (422 s); rule {'n_star': 9142}
+organcmnist seed 303 done (457 s); rule {'n_star': 8608}
+organcmnist seed 304 done (492 s); rule {'n_star': 8608}
+organcmnist seed 305 done (528 s); rule {'n_star': 8871}
+organsmnist seed 301 done (563 s); rule {'n_star': 8871}
+organsmnist seed 302 done (599 s); rule {'n_star': 8353, 'measured_worst': 0.545792}
+organsmnist seed 303 done (633 s); rule {'n_star': 8608}
+organsmnist seed 304 done (669 s); rule {'n_star': 8353, 'measured_worst': 0.5599}
+organsmnist seed 305 done (706 s); rule {'n_star': 8871}
+dermamnist seed 301 done (736 s); rule {'n_star': 5317}
+dermamnist seed 302 done (767 s); rule {'n_star': 5317}
+dermamnist seed 303 done (797 s); rule {'n_star': 5647}
+dermamnist seed 304 done (827 s); rule {'n_star': 5480}
+dermamnist seed 305 done (857 s); rule {'n_star': 5647}
+octmnist seed 301 done (893 s); rule {'n_star': 6181, 'measured_worst': 0.546796}
+octmnist seed 302 done (929 s); rule {'n_star': 6181, 'measured_worst': 0.544686}
+octmnist seed 303 done (964 s); rule {'n_star': 6370, 'measured_worst': 0.565804}
+octmnist seed 304 done (1000 s); rule {'n_star': 6181, 'measured_worst': 0.543848}
+octmnist seed 305 done (1037 s); rule {'n_star': 6370, 'measured_worst': 0.53234}
