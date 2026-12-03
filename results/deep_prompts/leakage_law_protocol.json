@@ -1,0 +1,52 @@
+{
+ "name": "leakage_law",
+ "fixed_at": "2026-12-04 00:30 (local time; the commit that adds this file is the proof of time)",
+ "question": "Can the membership leakage of released sufficient statistics of analytic FL (a participant's view of the others' decrypted sums) be predicted before any data is shared, from the number of images in the sum, the ridge lambda and public images of the modality only?",
+ "development": {
+  "data": "PathMNIST and BloodMNIST v2 features (ViT-Small, 224x224) only; seeds 0-3",
+  "history": [
+   "pilot 1: Gaussian formula P0 (MAE 0.053, systematic over-prediction at lambda 0.01 and large n)",
+   "pilot 2: plug-in with deterministic equivalent P2 (MAE 0.010 on Path+Blood, 3000 public images)",
+   "pilot 3: with 150-1000 own images P2 over-predicts at lambda 0.01, n 1000 (0.84-1.00 vs 0.73-0.79): conservative, not accurate",
+   "first-moment pilot: tracing predictor PM (MAE 0.018)",
+   "script check on BloodMNIST seeds 1-3: small-n cells were noise-dominated, so draws are repeated until 500 members are scored; P3 (Gaussian surrogate inverse) added as secondary after a synthetic test showed P2 over-predicts in the proportional regime; final dev check: P2 MAE 0.012, P0 0.048, PM 0.011, P3 0.011, rule n* 6370-6766 measured worst AUC 0.533"
+  ]
+ },
+ "confirmation": {
+  "datasets": [
+   "tissuemnist",
+   "organamnist",
+   "organcmnist",
+   "organsmnist",
+   "dermamnist",
+   "octmnist"
+  ],
+  "note_on_data": "cached features data/decrypt_model/<flag>_train_v2.npz (12 000 picked training images, Derma 7 007), extracted 2026-12-03 for the what-to-decrypt confirmation; that confirmation measured attacks on federations, never this predictor; these datasets were not used to develop it",
+  "seeds": [
+   301,
+   302,
+   303,
+   304,
+   305
+  ],
+  "settings": "d in {384, 64 (public random projection)}; Gram: n in {50,...,4800}, lambda in {0.01, 1, 10}; means: per class, n in {25,...,1000}, n_ref in {100, 500}; cells skipped when the data are too few (as coded)",
+  "command": "FCL_PROFILE=v2 python experiments/leakage_law.py --out results/deep_prompts/leakage_law.json; python experiments/leakage_law.py --stats results/deep_prompts/leakage_law.json"
+ },
+ "hypotheses": {
+  "L1": "P2 predicts the leverage attack on the released Gram: MAE over cells (seed-averaged measured AUC vs prediction) <= 0.02 and the upper end of its 95 % interval (bootstrap over cells, stratified by dataset) <= 0.025",
+  "L2": "P2 is more accurate than the Gaussian formula P0: mean per-cell |err P0| - |err P2| > 0, lower 95 % bound > 0",
+  "L3": "PM predicts the tracing attack on a released class mean: MAE <= 0.03 and upper 95 % bound <= 0.035",
+  "L4": "design rule: n* = smallest n with predicted worst-over-lambda AUC <= 0.55 (d 384); measured worst-over-lambda AUC at n*, averaged over seeds, <= 0.57 in all but at most one dataset where n* fits the data (testable); fails if no dataset is testable"
+ },
+ "secondary": {
+  "S1": "P2 with only 1000 public images: share of cells with prediction >= measured - 0.02 (conservative?)",
+  "S2": "P3 MAE"
+ },
+ "reporting": "all hypotheses and per-dataset numbers are reported whatever the outcome; no setting, threshold or dataset is changed after the runs",
+ "code_sha256": {
+  "experiments/leakage_law.py": "042aefdf856f528f1fe28ab9c8e684ccff5ab419847d8707b3f9edf56c92cfa0",
+  "tests/test_leakage_law.py": "810279696d830b499e08aca870326dfe021a2ccce2bddf29da61be45b4a44ebf",
+  "experiments/decrypt_model_privacy.py": "0a8731a3f83daadc4483a0c8f32a7c3128a269d8e7ef5f281f848e5c7e3489fc",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4"
+ }
+}
