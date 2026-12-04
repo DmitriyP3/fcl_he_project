@@ -1,0 +1,45 @@
+{
+ "name": "review12_posthoc",
+ "status": "post hoc: written after review 12, which had already run an attack of this kind (see seen_before); fixed, committed and pushed to GitHub before the runs below (the push time recorded by GitHub is the proof of time)",
+ "fixed_at": "2026-12-04 (the commit that adds this file; pushed before any run listed in commands)",
+ "why": "Review 12 (K3) showed that the masked matrix M = R(G + (c/a)I) decrypted in the masked solve leaks: with Gaussian R, M^T M / d estimates (G + (c/a)I)^2, and a direct norm test |M P x|^2 / (x^T P A_pub^2 P x) reached AUC 0.61-0.74 for small clinics, while D2 of the masked-solve protocol (decrypt_model_protocol.json) had tested one weaker attack only. It asked to state D2 as the result for that attack, to add such attacks post hoc and to discuss a two-sided mask R A S.",
+ "seen_before": [
+  "reviewer: norm attack on M_3 on some runs of the confirmation (OrganA small clinics 0.74, combined 0.77)",
+  "author, development only (Path- and BloodMNIST, seeds 1-2, regimes n1000, n150_noniid, cls_n150_noniid; 12 runs; plus PathMNIST n150_c50 and n1000 seed 1 for timing): one-sided (confirmed Gaussian R) strongest grid attack 0.57-0.78, every run p < 0.05; two-sided Haar mask 0.51-0.58, no run with p < 0.05 (smallest p 0.28)",
+  "author: one development run of experiments/masked_solve_twosided_check.py on PathMNIST n150_noniid seed 1 and BloodMNIST cls_n150_noniid seed 2 (threshold CKKS)",
+  "nothing of the six confirmation datasets (Tissue-, OrganA-, OrganC-, OrganS-, Derma-, OCTMNIST) was run with the new attacks or the two-sided mask by the author"
+ ],
+ "analyses": {
+  "K3_mask_attacks": {
+   "script": "experiments/decrypt_model_mask.py (imports decrypt_model_privacy unchanged; rebuilds every federation with the same random calls and checks that the recomputed pre-specified mask attacks equal results/deep_prompts/decrypt_model.json within 1e-3 AUC, the tolerance of review11_posthoc_amendment2)",
+   "runs": "all federations of the masked-solve confirmation: six datasets x six regimes x seeds 201-210 (as many as decrypt_model.json has; 300 primary runs in the five primary regimes, 50 in the secondary 50-clinic regime)",
+   "masks": {
+    "gauss": "the confirmed one-sided masks R_t (Gaussian, seeds 10000*seed + t)",
+    "twosided": "M_t = R_t A_t S_t with R_t, S_t Haar-orthogonal (core.masks.haar_orthogonal; seeds 95000*seed + t and 90000*seed + t); the released classifiers are identical, so all attacks on the classifiers (decrypt_model.json, decrypt_model_lira.json) are unchanged"
+   },
+   "attacks": "on the decrypted M_t: mpub_k, mratio_k, mdiff_k for k in {0, 8, 32, 128} (top-k eigenvectors of the attacker's reference second moment from public plus its own images projected out), the attacker-selected k (*_sel), mspec (spectrum of A_3 matched to the attacker's reference eigenpairs), the pre-specified mask_w05 and mask_plain recomputed for each mask, and for twosided zspan_ratio (the norm test on span(W1), where the attacker can undo S)",
+   "worst_case": "worst_grid = max AUC over every attack in the grid (an upper bound that picks the attack in hindsight); its permutation p uses the maximum over the same grid under 200 label permutations (seed 50000 + seed), so it is calibrated for the hindsight choice; worst_sel = max over the attacks an attacker can choose without labels of the targets",
+   "hypotheses": {
+    "K3a_descriptive": "one-sided (confirmed) mask: mean worst_grid AUC per regime and the number of runs with permutation p < 0.05 are reported; no decision rule (the reviewer already showed leakage)",
+    "TS1": "two-sided mask: the share of the 300 primary runs with permutation p < 0.05 is at most 0.10 (about 0.05 expected if the masked matrices reveal nothing to these attacks). Supported if it is; otherwise the paper reports that the two-sided mask still leaks to these attacks",
+    "TS2_descriptive": "number of primary runs in which the two-sided worst_grid AUC is below the one-sided one; mean strongest attack on everything a participant decrypts (max of the classifier attacks with offline LiRA and the mask attacks) per mask"
+   },
+   "summary": "python experiments/decrypt_model_mask.py --stats <result files> --stats-out results/deep_prompts/decrypt_model_mask_stats.json (function stats, fixed here)",
+   "reading_fixed_in_advance": "D2 of the masked-solve protocol stays as reported, but the paper states it as the result for the one pre-specified mask attack. If TS1 holds, the paper says that the two-sided mask removes the leakage of the masked matrices that these attacks find, and that what remains is the leakage of the released classifiers (unchanged: rho with offline LiRA 0.492). If TS1 fails, it says that the two-sided mask lowers but does not remove it."
+  },
+  "TS_threshold_check": {
+   "script": "experiments/masked_solve_twosided_check.py (threshold CKKS, mhe colmix; consortium scale 2^80, matmul 2^50, colmix 2^35)",
+   "runs": ["tissuemnist n1000 201", "organamnist n150_noniid 201", "organcmnist cls_n150_noniid 201", "organsmnist n1000 201", "dermamnist n150_noniid 201", "octmnist cls_n150_noniid 201"],
+   "criterion": "every task of every run: counts exact, prediction agreement with plaintext LDA 1.0 on all pool images, largest relative deviation of W at most 1e-5; reported with the time of colmix and the size of the rotation keys"
+  },
+  "review12_numbers": {
+   "script": "experiments/review12_numbers.py (no new runs: bands of the predictor error, LiRA counts, Table 2 with 27 settings, DP cells); already run before this protocol, descriptive"
+  }
+ },
+ "commands": [
+  "FCL_PROFILE=v2 python experiments/decrypt_model_mask.py --out results/deep_prompts/decrypt_model_mask.json",
+  "python experiments/decrypt_model_mask.py --stats results/deep_prompts/decrypt_model_mask.json --stats-out results/deep_prompts/decrypt_model_mask_stats.json",
+  "FCL_PROFILE=v2 python experiments/masked_solve_twosided_check.py --dataset D --regime R --seed 201 --out results/deep_prompts/masked_solve_twosided_check.json (for each of the six runs)"
+ ],
+ "also_in_this_commit": "mhe colmix (right multiplication of a column-packed ciphertext matrix by a plaintext matrix; rotation keys by whole blocks with gkgshare/gkgcombine -colmix; plaintext scale flag of matmul), tests/test_review12.py"
+}

@@ -32,13 +32,17 @@
 // Masked solve (consortium created with setup -solve, which adds an auxiliary modulus P for key switching; all
 // N clinics are needed for the rotation keys):
 //
-//	gkgshare      -dir D -state S -party i [-block B]   share of the collective rotation keys
-//	gkgcombine    -dir D [-block B]                      rotation keys from all shares
-//	matmul        -dir D -mat P.f64 -dim d -in X.ct -out Y.ct [-add Z.f64] [-block B]
+//	gkgshare      -dir D -state S -party i [-block B] [-colmix]   share of the collective rotation keys
+//	gkgcombine    -dir D [-block B] [-colmix]                      rotation keys from all shares
+//	matmul        -dir D -mat P.f64 -dim d -in X.ct -out Y.ct [-add Z.f64] [-block B] [-logscale s]
+//	colmix        -dir D -mat S.f64 -rows m -cols m2 -dim d -in X.ct -out Y.ct [-block B] [-logscale s]
 //
 // matmul multiplies every column of an encrypted matrix by the plaintext d x d matrix P (row-major): X holds the
 // columns in blocks of B slots (zero-padded), and the result holds P x_j in the same layout, plus the plaintext Z
 // (same layout) if given. The server uses it with a secret random P, so the clinics decrypt only masked matrices.
+// colmix multiplies the same layout from the right by a plaintext m x m2 matrix S (it mixes columns; needs the keys
+// of gkgshare/gkgcombine -colmix): with both, the clinics decrypt R A S, which hides the eigenvectors of A.
+// Every matmul or colmix multiplies the scale by 2^logscale without rescaling: the chain must fit in Q = 2^180.
 //
 //	signkey       -dir D -state S -party i
 //	pin           -dir D -state S -fingerprints f0,f1,... | -trust-dir
@@ -841,14 +845,14 @@ func cmdVerify(args []string) {
 func main() {
 	if len(os.Args) < 2 {
 		die("commands: setup keyshare combinekeys tsharegen tsharecombine encrypt add decshare combinedec signkey pin " +
-			"sign verify gkgshare gkgcombine matmul")
+			"sign verify gkgshare gkgcombine matmul colmix")
 	}
 	cmds := map[string]func([]string){
 		"setup": cmdSetup, "keyshare": cmdKeyshare, "combinekeys": cmdCombineKeys,
 		"encrypt": cmdEncrypt, "add": cmdAdd, "decshare": cmdDecShare, "combinedec": cmdCombineDec,
 		"signkey": cmdSignKey, "pin": cmdPin, "sign": cmdSign, "verify": cmdVerify,
 		"tsharegen": cmdTShareGen, "tsharecombine": cmdTShareCombine,
-		"gkgshare": cmdGKGShare, "gkgcombine": cmdGKGCombine, "matmul": cmdMatMul,
+		"gkgshare": cmdGKGShare, "gkgcombine": cmdGKGCombine, "matmul": cmdMatMul, "colmix": cmdColMix,
 	}
 	f, ok := cmds[os.Args[1]]
 	if !ok {
