@@ -1,5 +1,6 @@
 # Minimal set for CI: no torch, which is only needed to turn images into features.
 numpy>=1.24
+scipy>=1.10
 tenseal==0.3.18
 matplotlib
 psutil
