@@ -1,0 +1,434 @@
+{
+ "tissuemnist|n1000|201": {
+  "dataset": "tissuemnist",
+  "regime": "n1000",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 6.830602156767616e-07,
+    "max_abs_dev_b": 0.00016072726498350676,
+    "max_rel_dev_masked_matrix": 3.4726428491172314e-09,
+    "cond_masked": 15110.378274650348,
+    "cond_A": 15110.378117431244,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.5143333333333333,
+    "acc_plain": 0.5143333333333333,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 6.281278212410709e-07,
+    "max_abs_dev_b": 9.758393593983783e-05,
+    "max_rel_dev_masked_matrix": 3.205609881774943e-09,
+    "cond_masked": 15020.054531172775,
+    "cond_A": 15020.057610340835,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.5227777777777778,
+    "acc_plain": 0.5227777777777778,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 8.771735258326973e-07,
+    "max_abs_dev_b": 0.00011919338226107357,
+    "max_rel_dev_masked_matrix": 2.8076382617769595e-09,
+    "cond_masked": 15047.524196103997,
+    "cond_A": 15047.523540084234,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.5345555555555556,
+    "acc_plain": 0.5345555555555556,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.12660449999384582,
+   "rotation_keys_s": 2.3302379999659024,
+   "encrypt_s": 12.9369964999496,
+   "server_add_s": 0.8064218001090921,
+   "decrypt_s": 9.462373700225726,
+   "server_matmul_s": 102.15424500004156,
+   "server_colmix_s": 191.70371729996987,
+   "clinic_matmul_s": 30.38689209992299
+  },
+  "rotation_key_share_MiB_per_clinic": 51.76475143432617,
+  "rotation_keys_MiB": 103.52475357055664,
+  "decrypted_ciphertext_MiB_total": 60.80554962158203,
+  "scales_log2": {
+   "fresh": 80,
+   "matmul": 50,
+   "colmix": 35
+  },
+  "exe": "mhe.exe"
+ },
+ "organamnist|n150_noniid|201": {
+  "dataset": "organamnist",
+  "regime": "n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 5.459209939233272e-07,
+    "max_abs_dev_b": 0.00016005076440706034,
+    "max_rel_dev_masked_matrix": 5.353094355792093e-09,
+    "cond_masked": 7633.71356646338,
+    "cond_A": 7633.700110559373,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.698008658008658,
+    "acc_plain": 0.698008658008658,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 3.712812695619524e-07,
+    "max_abs_dev_b": 0.00010063765034828975,
+    "max_rel_dev_masked_matrix": 3.3798794206557946e-09,
+    "cond_masked": 7341.898606232799,
+    "cond_A": 7341.892598062962,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7683982683982684,
+    "acc_plain": 0.7683982683982684,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 3.532981170651744e-07,
+    "max_abs_dev_b": 5.6339189427490055e-05,
+    "max_rel_dev_masked_matrix": 3.0091251199935882e-09,
+    "cond_masked": 7292.832538802534,
+    "cond_A": 7292.83215502765,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.8334199134199134,
+    "acc_plain": 0.8334199134199134,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.12000019999686629,
+   "rotation_keys_s": 2.276446499978192,
+   "encrypt_s": 13.146581900015008,
+   "server_add_s": 0.8239945000968874,
+   "decrypt_s": 10.152312099991832,
+   "server_matmul_s": 102.64529150002636,
+   "server_colmix_s": 190.85622040001908,
+   "clinic_matmul_s": 31.75076809991151
+  },
+  "rotation_key_share_MiB_per_clinic": 51.76475143432617,
+  "rotation_keys_MiB": 103.52475357055664,
+  "decrypted_ciphertext_MiB_total": 66.43567085266113,
+  "scales_log2": {
+   "fresh": 80,
+   "matmul": 50,
+   "colmix": 35
+  },
+  "exe": "mhe.exe"
+ },
+ "organcmnist|cls_n150_noniid|201": {
+  "dataset": "organcmnist",
+  "regime": "cls_n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 4.989240528676567e-07,
+    "max_abs_dev_b": 6.20578729240151e-05,
+    "max_rel_dev_masked_matrix": 4.943891779407093e-09,
+    "cond_masked": 4107.2717912689595,
+    "cond_A": 4107.26819518864,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.30865800865800863,
+    "acc_plain": 0.30865800865800863,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 2.4798188014345156e-07,
+    "max_abs_dev_b": 4.217727314426156e-05,
+    "max_rel_dev_masked_matrix": 3.903695434783652e-09,
+    "cond_masked": 4033.8025643009987,
+    "cond_A": 4033.8008740860223,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7094372294372294,
+    "acc_plain": 0.7094372294372294,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 1.9528133708445863e-07,
+    "max_abs_dev_b": 1.9043263421281154e-05,
+    "max_rel_dev_masked_matrix": 3.640475252939723e-09,
+    "cond_masked": 4229.09814252683,
+    "cond_A": 4229.098098313333,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.8301298701298702,
+    "acc_plain": 0.8301298701298702,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.12156539998250082,
+   "rotation_keys_s": 2.4135525000165217,
+   "encrypt_s": 13.280669300060254,
+   "server_add_s": 0.8114674001699314,
+   "decrypt_s": 10.06599560007453,
+   "server_matmul_s": 103.28382189990953,
+   "server_colmix_s": 191.14252389996545,
+   "clinic_matmul_s": 31.801248300005682
+  },
+  "rotation_key_share_MiB_per_clinic": 51.76475143432617,
+  "rotation_keys_MiB": 103.52475357055664,
+  "decrypted_ciphertext_MiB_total": 66.43567085266113,
+  "scales_log2": {
+   "fresh": 80,
+   "matmul": 50,
+   "colmix": 35
+  },
+  "exe": "mhe.exe"
+ },
+ "organsmnist|n1000|201": {
+  "dataset": "organsmnist",
+  "regime": "n1000",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 1.4282695254271452e-07,
+    "max_abs_dev_b": 8.784491342339606e-06,
+    "max_rel_dev_masked_matrix": 4.817465729874334e-09,
+    "cond_masked": 3977.099309268837,
+    "cond_A": 3977.099388508809,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.7826666666666666,
+    "acc_plain": 0.7826666666666666,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 7.768071652903907e-08,
+    "max_abs_dev_b": 1.0232565102796798e-05,
+    "max_rel_dev_masked_matrix": 3.550077114210924e-09,
+    "cond_masked": 3992.3676050817976,
+    "cond_A": 3992.3677202645035,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.8102222222222222,
+    "acc_plain": 0.8102222222222222,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 1.0318490223755438e-07,
+    "max_abs_dev_b": 3.395311239273724e-06,
+    "max_rel_dev_masked_matrix": 3.833527761930228e-09,
+    "cond_masked": 3987.7223279201817,
+    "cond_A": 3987.722346840373,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 9000,
+    "acc_masked": 0.8194444444444444,
+    "acc_plain": 0.8194444444444444,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.12209780002012849,
+   "rotation_keys_s": 2.285923699964769,
+   "encrypt_s": 13.458227200084366,
+   "server_add_s": 0.7845864000264555,
+   "decrypt_s": 10.081493100093212,
+   "server_matmul_s": 103.20113369991304,
+   "server_colmix_s": 190.88497040001675,
+   "clinic_matmul_s": 31.64384750003228
+  },
+  "rotation_key_share_MiB_per_clinic": 51.76475143432617,
+  "rotation_keys_MiB": 103.52475357055664,
+  "decrypted_ciphertext_MiB_total": 66.43567085266113,
+  "scales_log2": {
+   "fresh": 80,
+   "matmul": 50,
+   "colmix": 35
+  },
+  "exe": "mhe.exe"
+ },
+ "dermamnist|n150_noniid|201": {
+  "dataset": "dermamnist",
+  "regime": "n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 6.814248188477606e-07,
+    "max_abs_dev_b": 0.00011236993850616273,
+    "max_rel_dev_masked_matrix": 3.220474557940744e-09,
+    "cond_masked": 6663.312293153671,
+    "cond_A": 6663.302387559992,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 6557,
+    "acc_masked": 0.6124752173249962,
+    "acc_plain": 0.6124752173249962,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 3.34593950012235e-07,
+    "max_abs_dev_b": 9.591673187969718e-05,
+    "max_rel_dev_masked_matrix": 4.3370202274477875e-09,
+    "cond_masked": 6052.186708671818,
+    "cond_A": 6052.182562265983,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 6557,
+    "acc_masked": 0.6489248131767577,
+    "acc_plain": 0.6489248131767577,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 3.0896982460438595e-07,
+    "max_abs_dev_b": 1.3538898201659322e-05,
+    "max_rel_dev_masked_matrix": 3.788193639023742e-09,
+    "cond_masked": 6116.633208972472,
+    "cond_A": 6116.633543866073,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 6557,
+    "acc_masked": 0.662955619948147,
+    "acc_plain": 0.662955619948147,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.12200709996977821,
+   "rotation_keys_s": 2.3282649000175297,
+   "encrypt_s": 13.03619680023985,
+   "server_add_s": 0.8083290000795387,
+   "decrypt_s": 9.504287599993404,
+   "server_matmul_s": 101.1115266001434,
+   "server_colmix_s": 190.86927299998933,
+   "clinic_matmul_s": 30.278895299998112
+  },
+  "rotation_key_share_MiB_per_clinic": 51.76475143432617,
+  "rotation_keys_MiB": 103.52475357055664,
+  "decrypted_ciphertext_MiB_total": 60.80554962158203,
+  "scales_log2": {
+   "fresh": 80,
+   "matmul": 50,
+   "colmix": 35
+  },
+  "exe": "mhe.exe"
+ },
+ "octmnist|cls_n150_noniid|201": {
+  "dataset": "octmnist",
+  "regime": "cls_n150_noniid",
+  "seed": 201,
+  "clinics": 3,
+  "per_task": [
+   {
+    "task": 1,
+    "max_rel_dev_W": 7.210830128914855e-07,
+    "max_abs_dev_b": 0.0001393577435919724,
+    "max_rel_dev_masked_matrix": 3.45596053418217e-09,
+    "cond_masked": 10225.75778475662,
+    "cond_A": 10225.734063914657,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.4309090909090909,
+    "acc_plain": 0.4309090909090909,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 2,
+    "max_rel_dev_W": 4.5408096921246664e-07,
+    "max_abs_dev_b": 1.7452334986955975e-05,
+    "max_rel_dev_masked_matrix": 4.094093950451295e-09,
+    "cond_masked": 8191.551486636634,
+    "cond_A": 8191.551705776659,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7145454545454546,
+    "acc_plain": 0.7145454545454546,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   },
+   {
+    "task": 3,
+    "max_rel_dev_W": 3.833841418155146e-07,
+    "max_abs_dev_b": 1.626726179893012e-05,
+    "max_rel_dev_masked_matrix": 2.2076858929722704e-09,
+    "cond_masked": 8105.484580258564,
+    "cond_A": 8105.484833548206,
+    "counts_exact": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 11550,
+    "acc_masked": 0.7746320346320347,
+    "acc_plain": 0.7746320346320347,
+    "G_ct_MiB": 18.016399383544922,
+    "masked_ct_MiB": 18.016399383544922
+   }
+  ],
+  "times_s": {
+   "keygen_s": 0.1197247999953106,
+   "rotation_keys_s": 2.307248299999628,
+   "encrypt_s": 12.912555600050837,
+   "server_add_s": 0.8047667000209913,
+   "decrypt_s": 9.392864300112706,
+   "server_matmul_s": 101.02308010013076,
+   "server_colmix_s": 189.9791873000213,
+   "clinic_matmul_s": 30.123372299945913
+  },
+  "rotation_key_share_MiB_per_clinic": 51.76475143432617,
+  "rotation_keys_MiB": 103.52475357055664,
+  "decrypted_ciphertext_MiB_total": 60.80554962158203,
+  "scales_log2": {
+   "fresh": 80,
+   "matmul": 50,
+   "colmix": 35
+  },
+  "exe": "mhe.exe"
+ }
+}
