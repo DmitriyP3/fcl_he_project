@@ -1,0 +1,37 @@
+{
+ "name": "review11_posthoc",
+ "status": "post hoc: written after review 11, which had already run parts of these analyses (see seen_before); fixed and committed before the full runs below",
+ "fixed_at": "2026-12-04 (the commit that adds this file is the proof of time)",
+ "why": "Review 11 found (K1) a stronger attack on the released classifiers of the masked solve than the pre-specified ones, (B1) that the leakage predictor P2 was checked only with reference images from the participants' own pool, and (B5) that the design rule n* uses a grid of three ridge values.",
+ "seen_before": [
+  "reviewer: offline LiRA with public shadow models on seeds 201-203, all six datasets, the five primary regimes (90 runs): mean worst R1 AUC 0.702 -> 0.735, mean rho 0.42 -> 0.50, new classes 3x1000 0.57 -> 0.66",
+  "reviewer: P2 with reference images of another dataset for five pairs (OrganC<-OrganA MAE 0.012 ... OCT<-OrganA 0.053)",
+  "author: one development run of experiments/decrypt_model_lira.py on BloodMNIST seed 1 (n1000, cls_n150_noniid) and one timing check of P2 for OrganC<-OrganA and own 150 images (MAE 0.012 and 0.060)"
+ ],
+ "analyses": {
+  "K1_lira": {
+   "script": "experiments/decrypt_model_lira.py (imports decrypt_model_privacy unchanged; checks that the pre-specified AUCs equal results/deep_prompts/decrypt_model.json run by run)",
+   "runs": "all federations of the masked-solve confirmation: six datasets x six regimes x seeds 201-210 (as many as decrypt_model.json has)",
+   "added_attacks": "lira_pub, lira_pub_logit (32 shadow LDA models on the attacker's images plus public images with the released class counts), drop_calib, combo_calib",
+   "worst_case": "worst_R1_strong = max over the pre-specified R1 attacks and the added ones; worst_R0_strong = max(worst_R0, worst_R1_strong) because the decrypted sums give every released model",
+   "reported": "rho_strong mean over the 30 primary settings with the bootstrap of decrypt_model_privacy.stats; per regime: worst R1 strong (range over datasets, largest single run), TPR at 1 %, permutation p, runs where the added attacks are stronger",
+   "reading_fixed_in_advance": "if the upper end of the 95 % interval of rho_strong is >= 0.5, the paper no longer says that the masked solve removes more than half of the excess leakage; it says it lowers the leakage, by about half against the strongest attack measured. D1 stays as pre-registered (for the pre-specified attacks) and is reported next to it."
+  },
+  "B1_predictor_robustness": {
+   "script": "experiments/leakage_law_posthoc.py --parts shift own",
+   "shift": "P2 with 3000 reference images of another dataset (each of the other five and BloodMNIST) for every target dataset; same-modality (OrganA/C/S) and cross-modality pairs reported apart",
+   "own": "P2 from the images of one clinic only (150, 300, 1000 images of the target distribution): MAE, signed error, share of cells with prediction >= measured - 0.02",
+   "direct": "baseline: the attack simulated on the 3000 reference images where n + min(n, 500) <= 3000, against P2 on the same cells",
+   "measured": "the seed-averaged measured AUCs of results/deep_prompts/leakage_law.json (d = 384), not recomputed"
+  },
+  "B5_rule_grid": {
+   "script": "experiments/leakage_law_posthoc.py --parts rule",
+   "what": "n* recomputed with lambda in {1e-4, 1e-3, 0.01, 1, 10}; worst AUC over that grid measured at the old and the new n* wherever the pool has enough images (per seed)"
+  }
+ },
+ "commands": [
+  "FCL_PROFILE=v2 python experiments/decrypt_model_lira.py --out results/deep_prompts/decrypt_model_lira.json",
+  "FCL_PROFILE=v2 python experiments/leakage_law_posthoc.py --out results/deep_prompts/leakage_law_posthoc.json"
+ ],
+ "also_in_this_commit": "core/masks.py: masks from the OS cryptographic generator, exact Haar sign correction and a clinic-side check of the decrypted masked matrix (rejects identity, scaled identity and diagonal masks); tests/test_review11.py. The confirmed runs used seeded masks; the masked algebra and the leakage do not depend on how R was drawn."
+}
