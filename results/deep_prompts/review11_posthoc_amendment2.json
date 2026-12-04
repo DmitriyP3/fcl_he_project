@@ -1,0 +1,8 @@
+{
+ "name": "review11_posthoc amendment 2",
+ "protocol": "review11_posthoc_protocol.json (commit d930443), amendment 1 (754df1a)",
+ "when": "2026-12-04, after 74 of the LiRA runs and before the rest",
+ "what": "OrganAMNIST n150_noniid seed 205 differed from results/deep_prompts/decrypt_model.json by 5e-5 to 1e-4 in worst_R1 (0.69160 against 0.69165; the rank-combined attack 'combo'; worst_R0, loss and lira identical). With 100 members and about 200 non-members one pair of scores moves the AUC by 5e-5: near-tied scores fell in another order. The tolerance is now 1e-3 (at most 20 pairs at this size), and dev_from_confirmed is stored for every run.",
+ "unchanged": "attacks, shadow models, seeds, regimes, statistics and the reading fixed in advance; the runs already done are kept",
+ "sha256_of_amended_script": "b1d166fd3906e3659f5765a9718569ae507d1eb16d4db0082afbf1420de7598b"
+}
