@@ -71,9 +71,29 @@ def test_threshold_masked_solve_with_secure_masks():
         con.close()
 
 
+def _prompt_privacy_without_torch(monkeypatch):
+    """prompt_privacy imports torch at module level, but the attack scripts use only its NumPy function tpr_at. In
+    an environment without torch (CI), load that function's own source from the file into a stand-in module."""
+    try:
+        import torch  # noqa: F401
+        return
+    except ImportError:
+        pass
+    import ast
+    import types
+    path = os.path.join(ROOT, "experiments", "prompt_privacy.py")
+    src = open(path, encoding="utf-8").read()
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "tpr_at")
+    mod = types.ModuleType("prompt_privacy")
+    mod.np = np
+    exec(compile(ast.Module(body=[fn], type_ignores=[]), path, "exec"), mod.__dict__)
+    monkeypatch.setitem(sys.modules, "prompt_privacy", mod)
+
+
 def test_lira_addon_reproduces_the_confirmed_federation(monkeypatch):
     """decrypt_model_lira rebuilds the federation of decrypt_model_privacy.run (same candidates) and captures the
     scores of the pre-specified attacks without changing their AUCs."""
+    _prompt_privacy_without_torch(monkeypatch)
     import decrypt_model_lira as DL
     import decrypt_model_privacy as D
     rng = np.random.default_rng(3)
