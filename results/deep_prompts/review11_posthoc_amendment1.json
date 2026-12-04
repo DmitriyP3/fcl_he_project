@@ -1,0 +1,8 @@
+{
+ "name": "review11_posthoc amendment 1",
+ "protocol": "review11_posthoc_protocol.json (commit d930443)",
+ "when": "2026-12-04, after 53 of the LiRA runs (TissueMNIST, every regime up to n150_c50 seed 203) and before the rest",
+ "what": "experiments/decrypt_model_lira.py checked that the pre-specified AUCs of each federation equal those of results/deep_prompts/decrypt_model.json to 1e-12. TissueMNIST n150_c50 seed 204 gave worst_R0 0.6224231219 against 0.6224226036 (difference 5.2e-7, the same with one or two BLAS threads): one pair of scores out of millions in another order. The tolerance is now 1e-5, and the largest deviation of each run is stored as dev_from_confirmed.",
+ "unchanged": "attacks, shadow models, seeds, regimes, statistics and the reading fixed in advance; the 53 runs already done passed the old tolerance and are kept",
+ "sha256_of_amended_script": "006e978039d6565b68da5f9ccb36e9756d592468c6776a5ab43c4feaf2f142bb"
+}

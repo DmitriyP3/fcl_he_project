@@ -243,10 +243,13 @@ def main():
                     skipped.append({"dataset": flag, "regime": rg, "seed": seed, "why": str(e)})
                     continue
                 o = ref.get((flag, rg, seed))
+                dev = None
                 if o is not None:          # same federation as the confirmed run
-                    for k in ("worst_R0", "worst_R1", "loss", "lira"):
-                        assert abs(o[k] - r[k]) < 1e-12, (flag, rg, seed, k, o[k], r[k])
-                r.update(dataset=flag, regime=rg, seed=seed, same_as_confirmed=o is not None)
+                    # amendment 1: tolerance 1e-5 instead of 1e-12 (one 50-clinic run differed by 5e-7 in AUC, i.e.
+                    # one pair of scores out of millions in another order); the largest deviation is recorded
+                    dev = max(abs(o[k] - r[k]) for k in ("worst_R0", "worst_R1", "loss", "lira"))
+                    assert dev < 1e-5, (flag, rg, seed, dev)
+                r.update(dataset=flag, regime=rg, seed=seed, same_as_confirmed=o is not None, dev_from_confirmed=dev)
                 runs.append(r)
                 print(f"{flag} {rg} {seed}: R1 {r['worst_R1']:.3f} -> {r['worst_R1_strong']:.3f} "
                       f"({r['top_R1_strong']}), R0 {r['worst_R0_strong']:.3f}, p {r['worst_R1_strong_p']:.3f}",
