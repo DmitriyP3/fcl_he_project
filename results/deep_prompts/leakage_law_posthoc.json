@@ -1,0 +1,788 @@
+{
+ "shift": {
+  "organamnist<-tissuemnist": {
+   "mae": 0.05987212592592592,
+   "max_abs": 0.21390300000000007,
+   "signed_pred_minus_meas": -0.05987212592592592,
+   "safe_side_share": 0.3333333333333333,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organcmnist<-tissuemnist": {
+   "mae": 0.07262589312169314,
+   "max_abs": 0.25571100000000024,
+   "signed_pred_minus_meas": -0.07262589312169314,
+   "safe_side_share": 0.19047619047619047,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organsmnist<-tissuemnist": {
+   "mae": 0.06876031851851853,
+   "max_abs": 0.23921499999999996,
+   "signed_pred_minus_meas": -0.06876031851851853,
+   "safe_side_share": 0.2857142857142857,
+   "cells": 21,
+   "same_modality": false
+  },
+  "dermamnist<-tissuemnist": {
+   "mae": 0.02210530493827162,
+   "max_abs": 0.07298300000000002,
+   "signed_pred_minus_meas": -0.01931763827160495,
+   "safe_side_share": 0.5555555555555556,
+   "cells": 18,
+   "same_modality": false
+  },
+  "octmnist<-tissuemnist": {
+   "mae": 0.020275168253968263,
+   "max_abs": 0.08487100000000014,
+   "signed_pred_minus_meas": -0.0196125396825397,
+   "safe_side_share": 0.7619047619047619,
+   "cells": 21,
+   "same_modality": false
+  },
+  "tissuemnist<-organamnist": {
+   "mae": 0.08165995343915344,
+   "max_abs": 0.2805310000000001,
+   "signed_pred_minus_meas": 0.08165995343915344,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organcmnist<-organamnist": {
+   "mae": 0.012095312169312181,
+   "max_abs": 0.035078399999999954,
+   "signed_pred_minus_meas": -0.0006910835978836127,
+   "safe_side_share": 0.8571428571428571,
+   "cells": 21,
+   "same_modality": true
+  },
+  "organsmnist<-organamnist": {
+   "mae": 0.011588480423280418,
+   "max_abs": 0.04693399999999981,
+   "signed_pred_minus_meas": 0.0031744910052910018,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": true
+  },
+  "dermamnist<-organamnist": {
+   "mae": 0.060395528395061716,
+   "max_abs": 0.175315,
+   "signed_pred_minus_meas": 0.060395528395061716,
+   "safe_side_share": 1.0,
+   "cells": 18,
+   "same_modality": false
+  },
+  "octmnist<-organamnist": {
+   "mae": 0.05251649841269839,
+   "max_abs": 0.16342699999999988,
+   "signed_pred_minus_meas": 0.05232226984126981,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": false
+  },
+  "tissuemnist<-organcmnist": {
+   "mae": 0.0897401439153439,
+   "max_abs": 0.31108500000000006,
+   "signed_pred_minus_meas": 0.0897401439153439,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organamnist<-organcmnist": {
+   "mae": 0.020524816931216914,
+   "max_abs": 0.07547255555555554,
+   "signed_pred_minus_meas": 0.02014287407407407,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": true
+  },
+  "organsmnist<-organcmnist": {
+   "mae": 0.01242918095238094,
+   "max_abs": 0.03963700000000003,
+   "signed_pred_minus_meas": 0.011254681481481465,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": true
+  },
+  "dermamnist<-organcmnist": {
+   "mae": 0.06954658395061725,
+   "max_abs": 0.20586899999999997,
+   "signed_pred_minus_meas": 0.06954658395061725,
+   "safe_side_share": 1.0,
+   "cells": 18,
+   "same_modality": false
+  },
+  "octmnist<-organcmnist": {
+   "mae": 0.06040246031746028,
+   "max_abs": 0.19398099999999985,
+   "signed_pred_minus_meas": 0.06040246031746028,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": false
+  },
+  "tissuemnist<-organsmnist": {
+   "mae": 0.0875010962962963,
+   "max_abs": 0.29897600000000013,
+   "signed_pred_minus_meas": 0.0875010962962963,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organamnist<-organsmnist": {
+   "mae": 0.01822272169312169,
+   "max_abs": 0.06538055555555555,
+   "signed_pred_minus_meas": 0.01790382645502646,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": true
+  },
+  "organcmnist<-organsmnist": {
+   "mae": 0.0065901629629629395,
+   "max_abs": 0.023898399999999986,
+   "signed_pred_minus_meas": 0.005150059259259239,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": true
+  },
+  "dermamnist<-organsmnist": {
+   "mae": 0.06682525061728395,
+   "max_abs": 0.19376000000000004,
+   "signed_pred_minus_meas": 0.06682525061728395,
+   "safe_side_share": 1.0,
+   "cells": 18,
+   "same_modality": false
+  },
+  "octmnist<-organsmnist": {
+   "mae": 0.058163412698412666,
+   "max_abs": 0.18187199999999992,
+   "signed_pred_minus_meas": 0.058163412698412666,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": false
+  },
+  "tissuemnist<-dermamnist": {
+   "mae": 0.03223926772486774,
+   "max_abs": 0.12760700000000014,
+   "signed_pred_minus_meas": 0.03188500105820108,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organamnist<-dermamnist": {
+   "mae": 0.03771226878306876,
+   "max_abs": 0.118529,
+   "signed_pred_minus_meas": -0.03771226878306876,
+   "safe_side_share": 0.38095238095238093,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organcmnist<-dermamnist": {
+   "mae": 0.050755807407407406,
+   "max_abs": 0.16033700000000017,
+   "signed_pred_minus_meas": -0.05046603597883597,
+   "safe_side_share": 0.3333333333333333,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organsmnist<-dermamnist": {
+   "mae": 0.04660046137566137,
+   "max_abs": 0.14384099999999989,
+   "signed_pred_minus_meas": -0.04660046137566137,
+   "safe_side_share": 0.3333333333333333,
+   "cells": 21,
+   "same_modality": false
+  },
+  "octmnist<-dermamnist": {
+   "mae": 0.0048716984126984005,
+   "max_abs": 0.017338333333333344,
+   "signed_pred_minus_meas": 0.0025473174603174546,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": false
+  },
+  "tissuemnist<-octmnist": {
+   "mae": 0.034371124867724874,
+   "max_abs": 0.11819900000000005,
+   "signed_pred_minus_meas": 0.033905620105820114,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organamnist<-octmnist": {
+   "mae": 0.03569164973544973,
+   "max_abs": 0.12793700000000008,
+   "signed_pred_minus_meas": -0.03569164973544973,
+   "safe_side_share": 0.42857142857142855,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organcmnist<-octmnist": {
+   "mae": 0.04871661693121694,
+   "max_abs": 0.16974500000000026,
+   "signed_pred_minus_meas": -0.04844541693121694,
+   "safe_side_share": 0.38095238095238093,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organsmnist<-octmnist": {
+   "mae": 0.04457984232804234,
+   "max_abs": 0.15324899999999997,
+   "signed_pred_minus_meas": -0.04457984232804234,
+   "safe_side_share": 0.3333333333333333,
+   "cells": 21,
+   "same_modality": false
+  },
+  "dermamnist<-octmnist": {
+   "mae": 0.011819583950617281,
+   "max_abs": 0.040555599999999914,
+   "signed_pred_minus_meas": 0.007852806172839491,
+   "safe_side_share": 1.0,
+   "cells": 18,
+   "same_modality": false
+  },
+  "tissuemnist<-bloodmnist": {
+   "mae": 0.025290648677248687,
+   "max_abs": 0.09002399999999999,
+   "signed_pred_minus_meas": 0.024040001058201064,
+   "safe_side_share": 1.0,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organamnist<-bloodmnist": {
+   "mae": 0.045557268783068774,
+   "max_abs": 0.183253,
+   "signed_pred_minus_meas": -0.045557268783068774,
+   "safe_side_share": 0.38095238095238093,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organcmnist<-bloodmnist": {
+   "mae": 0.05841290264550266,
+   "max_abs": 0.22506100000000018,
+   "signed_pred_minus_meas": -0.05831103597883599,
+   "safe_side_share": 0.2857142857142857,
+   "cells": 21,
+   "same_modality": false
+  },
+  "organsmnist<-bloodmnist": {
+   "mae": 0.05444546137566139,
+   "max_abs": 0.2085649999999999,
+   "signed_pred_minus_meas": -0.05444546137566139,
+   "safe_side_share": 0.2857142857142857,
+   "cells": 21,
+   "same_modality": false
+  },
+  "dermamnist<-bloodmnist": {
+   "mae": 0.015528704938271612,
+   "max_abs": 0.042332999999999954,
+   "signed_pred_minus_meas": -0.003435304938271618,
+   "safe_side_share": 0.7222222222222222,
+   "cells": 18,
+   "same_modality": false
+  },
+  "octmnist<-bloodmnist": {
+   "mae": 0.010349339682539684,
+   "max_abs": 0.054221000000000075,
+   "signed_pred_minus_meas": -0.005297682539682557,
+   "safe_side_share": 0.8571428571428571,
+   "cells": 21,
+   "same_modality": false
+  }
+ },
+ "own_direct": {
+  "own150": {
+   "mae": 0.06235012375790425,
+   "max_abs": 0.44885137777777784,
+   "signed_pred_minus_meas": 0.061330615176151765,
+   "safe_side_share": 1.0,
+   "cells": 123,
+   "per_dataset": {
+    "tissuemnist": {
+     "mae": 0.0709951322751323,
+     "max_abs": 0.44885137777777784,
+     "signed_pred_minus_meas": 0.06970160423280423,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "organamnist": {
+     "mae": 0.06170137142857145,
+     "max_abs": 0.42828960000000005,
+     "signed_pred_minus_meas": 0.06170137142857145,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "organcmnist": {
+     "mae": 0.0632942708994709,
+     "max_abs": 0.4208407999999999,
+     "signed_pred_minus_meas": 0.0632942708994709,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "organsmnist": {
+     "mae": 0.06341730582010581,
+     "max_abs": 0.43225840000000004,
+     "signed_pred_minus_meas": 0.06311201481481482,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "dermamnist": {
+     "mae": 0.05301654074074077,
+     "max_abs": 0.398652,
+     "signed_pred_minus_meas": 0.050552219753086436,
+     "safe_side_share": 1.0,
+     "cells": 18
+    },
+    "octmnist": {
+     "mae": 0.06034275238095239,
+     "max_abs": 0.4475192,
+     "signed_pred_minus_meas": 0.05808243915343915,
+     "safe_side_share": 1.0,
+     "cells": 21
+    }
+   }
+  },
+  "own300": {
+   "mae": 0.05372894074074074,
+   "max_abs": 0.4321228444444445,
+   "signed_pred_minus_meas": 0.05253238572719059,
+   "safe_side_share": 1.0,
+   "cells": 123,
+   "per_dataset": {
+    "tissuemnist": {
+     "mae": 0.04816853756613758,
+     "max_abs": 0.2625558222222223,
+     "signed_pred_minus_meas": 0.046454514285714295,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "organamnist": {
+     "mae": 0.05474833862433863,
+     "max_abs": 0.4255184888888889,
+     "signed_pred_minus_meas": 0.05425883174603176,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "organcmnist": {
+     "mae": 0.05772644021164021,
+     "max_abs": 0.41992524444444435,
+     "signed_pred_minus_meas": 0.05772644021164021,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "organsmnist": {
+     "mae": 0.05697889312169312,
+     "max_abs": 0.4321228444444445,
+     "signed_pred_minus_meas": 0.05661645925925925,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "dermamnist": {
+     "mae": 0.04957444197530865,
+     "max_abs": 0.3840297777777777,
+     "signed_pred_minus_meas": 0.04689925679012345,
+     "safe_side_share": 1.0,
+     "cells": 18
+    },
+    "octmnist": {
+     "mae": 0.05458349312169312,
+     "max_abs": 0.3947658666666666,
+     "signed_pred_minus_meas": 0.05243407936507935,
+     "safe_side_share": 1.0,
+     "cells": 21
+    }
+   }
+  },
+  "own1000": {
+   "mae": 0.0165883884372177,
+   "max_abs": 0.09386060000000007,
+   "signed_pred_minus_meas": 0.014993657813911472,
+   "safe_side_share": 1.0,
+   "cells": 123,
+   "per_dataset": {
+    "tissuemnist": {
+     "mae": 0.016606991534391543,
+     "max_abs": 0.05563499999999999,
+     "signed_pred_minus_meas": 0.014298515343915342,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "organamnist": {
+     "mae": 0.01887622539682538,
+     "max_abs": 0.09386060000000007,
+     "signed_pred_minus_meas": 0.017542045502645525,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "organcmnist": {
+     "mae": 0.01669845925925923,
+     "max_abs": 0.0826772,
+     "signed_pred_minus_meas": 0.016422706878306863,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "organsmnist": {
+     "mae": 0.016521161904761918,
+     "max_abs": 0.08260300000000009,
+     "signed_pred_minus_meas": 0.01582950052910055,
+     "safe_side_share": 1.0,
+     "cells": 21
+    },
+    "dermamnist": {
+     "mae": 0.017750172839506178,
+     "max_abs": 0.07787339999999987,
+     "signed_pred_minus_meas": 0.014484906172839492,
+     "safe_side_share": 1.0,
+     "cells": 18
+    },
+    "octmnist": {
+     "mae": 0.01324328888888888,
+     "max_abs": 0.08536479999999991,
+     "signed_pred_minus_meas": 0.011311593650793636,
+     "safe_side_share": 1.0,
+     "cells": 21
+    }
+   }
+  },
+  "direct": {
+   "mae": 0.007819654526748963,
+   "max_abs": 0.0359236,
+   "signed_pred_minus_meas": 0.00015027674897119073,
+   "safe_side_share": 0.9537037037037037,
+   "cells": 108
+  },
+  "p2_same_cells": {
+   "mae": 0.009994520164609057,
+   "max_abs": 0.041805800000000004,
+   "signed_pred_minus_meas": 0.008041339917695473,
+   "safe_side_share": 1.0,
+   "cells": 108
+  },
+  "direct_cells_n_max": 2400
+ },
+ "rule": {
+  "tissuemnist": [
+   {
+    "n_star_grid3": 5647,
+    "n_star_grid5": 5998,
+    "measured_grid3": {
+     "0.0001": 0.529428,
+     "0.001": 0.542108,
+     "0.01": 0.563996,
+     "1.0": 0.50632,
+     "10.0": 0.50922
+    },
+    "measured_worst_grid3": 0.563996,
+    "measured_grid5": {
+     "0.0001": 0.513004,
+     "0.001": 0.55712,
+     "0.01": 0.57868,
+     "1.0": 0.537568,
+     "10.0": 0.528676
+    },
+    "measured_worst_grid5": 0.57868
+   },
+   {
+    "n_star_grid3": 5317,
+    "n_star_grid5": 5647,
+    "measured_grid3": {
+     "0.0001": 0.563116,
+     "0.001": 0.538884,
+     "0.01": 0.534588,
+     "1.0": 0.525052,
+     "10.0": 0.500012
+    },
+    "measured_worst_grid3": 0.563116,
+    "measured_grid5": {
+     "0.0001": 0.544128,
+     "0.001": 0.510992,
+     "0.01": 0.52762,
+     "1.0": 0.520984,
+     "10.0": 0.500852
+    },
+    "measured_worst_grid5": 0.544128
+   },
+   {
+    "n_star_grid3": 5647,
+    "n_star_grid5": 5820,
+    "measured_grid3": {
+     "0.0001": 0.51572,
+     "0.001": 0.551904,
+     "0.01": 0.546524,
+     "1.0": 0.5014,
+     "10.0": 0.514212
+    },
+    "measured_worst_grid3": 0.551904,
+    "measured_grid5": {
+     "0.0001": 0.545148,
+     "0.001": 0.5313,
+     "0.01": 0.54084,
+     "1.0": 0.497052,
+     "10.0": 0.48404
+    },
+    "measured_worst_grid5": 0.545148
+   },
+   {
+    "n_star_grid3": 5317,
+    "n_star_grid5": 5647,
+    "measured_grid3": {
+     "0.0001": 0.55394,
+     "0.001": 0.555832,
+     "0.01": 0.508508,
+     "1.0": 0.529248,
+     "10.0": 0.471024
+    },
+    "measured_worst_grid3": 0.555832,
+    "measured_grid5": {
+     "0.0001": 0.539448,
+     "0.001": 0.531564,
+     "0.01": 0.5304,
+     "1.0": 0.52232,
+     "10.0": 0.487596
+    },
+    "measured_worst_grid5": 0.539448
+   },
+   {
+    "n_star_grid3": 5480,
+    "n_star_grid5": 5820,
+    "measured_grid3": {
+     "0.0001": 0.553112,
+     "0.001": 0.583492,
+     "0.01": 0.548172,
+     "1.0": 0.51544,
+     "10.0": 0.464836
+    },
+    "measured_worst_grid3": 0.583492,
+    "measured_grid5": {
+     "0.0001": 0.551028,
+     "0.001": 0.533044,
+     "0.01": 0.518848,
+     "1.0": 0.517988,
+     "10.0": 0.51602
+    },
+    "measured_worst_grid5": 0.551028
+   }
+  ],
+  "organamnist": [
+   {
+    "n_star_grid3": 8871,
+    "n_star_grid5": 8871
+   },
+   {
+    "n_star_grid3": 9142,
+    "n_star_grid5": 9142
+   },
+   {
+    "n_star_grid3": 9142,
+    "n_star_grid5": 9142
+   },
+   {
+    "n_star_grid3": 8608,
+    "n_star_grid5": 8608
+   },
+   {
+    "n_star_grid3": 8353,
+    "n_star_grid5": 8608,
+    "measured_grid3": {
+     "0.0001": 0.548844,
+     "0.001": 0.527116,
+     "0.01": 0.531916,
+     "1.0": 0.548368,
+     "10.0": 0.506208
+    },
+    "measured_worst_grid3": 0.548844
+   }
+  ],
+  "organcmnist": [
+   {
+    "n_star_grid3": 8608,
+    "n_star_grid5": 8608
+   },
+   {
+    "n_star_grid3": 9142,
+    "n_star_grid5": 9142
+   },
+   {
+    "n_star_grid3": 8608,
+    "n_star_grid5": 8871
+   },
+   {
+    "n_star_grid3": 8608,
+    "n_star_grid5": 8608
+   },
+   {
+    "n_star_grid3": 8871,
+    "n_star_grid5": 8871
+   }
+  ],
+  "organsmnist": [
+   {
+    "n_star_grid3": 8871,
+    "n_star_grid5": 8871
+   },
+   {
+    "n_star_grid3": 8353,
+    "n_star_grid5": 8608,
+    "measured_grid3": {
+     "0.0001": 0.546352,
+     "0.001": 0.515932,
+     "0.01": 0.507628,
+     "1.0": 0.556172,
+     "10.0": 0.506636
+    },
+    "measured_worst_grid3": 0.556172
+   },
+   {
+    "n_star_grid3": 8608,
+    "n_star_grid5": 8608
+   },
+   {
+    "n_star_grid3": 8353,
+    "n_star_grid5": 8353,
+    "measured_grid3": {
+     "0.0001": 0.536544,
+     "0.001": 0.572576,
+     "0.01": 0.548416,
+     "1.0": 0.524064,
+     "10.0": 0.523552
+    },
+    "measured_worst_grid3": 0.572576,
+    "measured_grid5": {
+     "0.0001": 0.536544,
+     "0.001": 0.572576,
+     "0.01": 0.548416,
+     "1.0": 0.524064,
+     "10.0": 0.523552
+    },
+    "measured_worst_grid5": 0.572576
+   },
+   {
+    "n_star_grid3": 8871,
+    "n_star_grid5": 8871
+   }
+  ],
+  "dermamnist": [
+   {
+    "n_star_grid3": 5317,
+    "n_star_grid5": 5480
+   },
+   {
+    "n_star_grid3": 5317,
+    "n_star_grid5": 5480
+   },
+   {
+    "n_star_grid3": 5647,
+    "n_star_grid5": 5820
+   },
+   {
+    "n_star_grid3": 5480,
+    "n_star_grid5": 5480
+   },
+   {
+    "n_star_grid3": 5647,
+    "n_star_grid5": 5820
+   }
+  ],
+  "octmnist": [
+   {
+    "n_star_grid3": 6181,
+    "n_star_grid5": 6370,
+    "measured_grid3": {
+     "0.0001": 0.523762,
+     "0.001": 0.55488,
+     "0.01": 0.58224,
+     "1.0": 0.494092,
+     "10.0": 0.528506
+    },
+    "measured_worst_grid3": 0.58224,
+    "measured_grid5": {
+     "0.0001": 0.551012,
+     "0.001": 0.538678,
+     "0.01": 0.544728,
+     "1.0": 0.541188,
+     "10.0": 0.532288
+    },
+    "measured_worst_grid5": 0.551012
+   },
+   {
+    "n_star_grid3": 6181,
+    "n_star_grid5": 6370,
+    "measured_grid3": {
+     "0.0001": 0.54577,
+     "0.001": 0.523828,
+     "0.01": 0.538932,
+     "1.0": 0.489168,
+     "10.0": 0.497224
+    },
+    "measured_worst_grid3": 0.54577,
+    "measured_grid5": {
+     "0.0001": 0.548876,
+     "0.001": 0.560534,
+     "0.01": 0.546684,
+     "1.0": 0.530752,
+     "10.0": 0.526448
+    },
+    "measured_worst_grid5": 0.560534
+   },
+   {
+    "n_star_grid3": 6370,
+    "n_star_grid5": 6565,
+    "measured_grid3": {
+     "0.0001": 0.56664,
+     "0.001": 0.558376,
+     "0.01": 0.562528,
+     "1.0": 0.519106,
+     "10.0": 0.534566
+    },
+    "measured_worst_grid3": 0.56664,
+    "measured_grid5": {
+     "0.0001": 0.544356,
+     "0.001": 0.535472,
+     "0.01": 0.521124,
+     "1.0": 0.494184,
+     "10.0": 0.520032
+    },
+    "measured_worst_grid5": 0.544356
+   },
+   {
+    "n_star_grid3": 6181,
+    "n_star_grid5": 6370,
+    "measured_grid3": {
+     "0.0001": 0.545036,
+     "0.001": 0.524196,
+     "0.01": 0.563008,
+     "1.0": 0.505174,
+     "10.0": 0.543744
+    },
+    "measured_worst_grid3": 0.563008,
+    "measured_grid5": {
+     "0.0001": 0.53372,
+     "0.001": 0.528902,
+     "0.01": 0.571172,
+     "1.0": 0.514814,
+     "10.0": 0.533304
+    },
+    "measured_worst_grid5": 0.571172
+   },
+   {
+    "n_star_grid3": 6370,
+    "n_star_grid5": 6565,
+    "measured_grid3": {
+     "0.0001": 0.515404,
+     "0.001": 0.555636,
+     "0.01": 0.538288,
+     "1.0": 0.541364,
+     "10.0": 0.496776
+    },
+    "measured_worst_grid3": 0.555636,
+    "measured_grid5": {
+     "0.0001": 0.54374,
+     "0.001": 0.564016,
+     "0.01": 0.557228,
+     "1.0": 0.532004,
+     "10.0": 0.499748
+    },
+    "measured_worst_grid5": 0.564016
+   }
+  ]
+ }
+}
