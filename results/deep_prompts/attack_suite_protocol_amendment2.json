@@ -1,0 +1,7 @@
+{
+ "name": "attack_suite_amendment_2",
+ "amends": "results/deep_prompts/attack_suite_protocol.json (with amendment 1)",
+ "fixed_at": "2026-12-05 (the commit that adds this file; pushed before part B is restarted again)",
+ "what_happened": "The four part-B processes of amendment 1 started together kept their images on the GPU (8 GB) at the same time; the memory overflowed into shared memory and the runs crawled (no run finished in 33 minutes, nothing was computed or seen). They were stopped.",
+ "change": "Execution only: part B runs as two streams of two datasets each (tissue then organ; organc then organs), primary then replication per dataset; queue local/paper/queue_attack_suite_B.sh. No change of code, method, seeds or criteria."
+}
