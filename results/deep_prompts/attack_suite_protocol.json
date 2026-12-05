@@ -1,0 +1,106 @@
+{
+ "name": "attack_suite",
+ "status": "self-initiated after review 12 (the user asked why our theories were not attacked before the reviewers did); written after development runs (see seen_before); fixed, committed and pushed to GitHub before the runs below (the push time recorded by GitHub is the proof of time)",
+ "fixed_at": "2026-12-05 (the commit that adds this file; pushed before any run in commands)",
+ "why": "Three reviews (9, 11, 12) found attacks we had not tried. Here every quantity a participant decrypts in the two protocols the paper still recommends is attacked by a red-team pass: (A) the two-sided masked solve (R A S, review 12), (B) the shared class means under DP (confirm_means_dp_protocol.json). The attacks were proposed by a separate agent that saw only the code that builds the releases, not our results or conclusions (online LiRA with exact IN/OUT shadows, matched-filter tracing with the exact in-span part of the class sums, restricted quadratic forms of A, the known-noise log-likelihood ratio with a public reference), plus attacks of the author (the classifier-only twin mfc, the combination of online LiRA with each tracing variant and its classifier-only twin, the known-noise Neyman-Pearson z statistics np*).",
+ "red_team_findings_without_runs": [
+  "A: (M, V, Z) depend on the data only through the spectrum of A_t and the class sums in its eigenbasis up to signs; with W1 this is the compression of f(A_t) onto span(W1_t) and C^T f(A_t) C for every f; Q C adds nothing beyond V^T V = C^T C; aligning eigenvectors with public ones (Procrustes) cannot add information because R U and U^T S are Haar and independent of the data",
+  "A: the attack 'zspan_ratio' of decrypt_model_mask.py (review 12) tested only mu^T mu (M Z = V), not S on span(Z) as described",
+  "B: the DP ceiling of this mechanism for an attacker who knows every other member is Phi(mu / sqrt 2), mu = sqrt(1/s_C^2 + 1/s_n^2): 0.568 at eps 1, 0.626 at eps 2 (the paper's 0.567 used s_C only)"
+ ],
+ "seen_before": [
+  "A, development only: PathMNIST and BloodMNIST (not among the six confirmation datasets), regimes n1000, n150_noniid, n150_c10, cls_n1000, cls_n150_noniid, seeds 1-3 (30 runs, four code iterations): strongest classifier attack 0.641 (attacks of decrypt_model_privacy and decrypt_model_lira) -> 0.690 with online LiRA (strongest in 28 of 30 runs); AS1 delta +0.009 [0.004; 0.015] (with the combined attacks; +0.0 to +0.013 without); mf - mfc +0.082; old mask attacks p < 0.05 in 1 of 30; AS3 rho 0.43 [0.40; 0.46]",
+  "B, development: TissueMNIST and OrganCMNIST with the development test images (--test check), the SAME training pools as the confirmation but seeds 1-2 (other federations), 30 and 50 clinics, eps 1 and 2: at 30 clinics eps 1 the pre-specified attack w0.5 mean AUC 0.510, the strongest new variant (llr_pubown) about 0.55; criterion met for w0.5, not for every variant",
+  "B primary seeds 101-110 are the releases of the confirmed DP protocol whose attack AUCs are in the paper; the new attacks were designed knowing those numbers; seeds 111-115 were never run",
+  "A: the federations of seeds 211-220 were never run; the features are the same fixed picks of 12000 training images per dataset as decrypt_model_privacy (other images of the same pick, other clinics)"
+ ],
+ "part_A": {
+  "script": "experiments/attack_suite.py",
+  "datasets": [
+   "tissuemnist",
+   "organamnist",
+   "organcmnist",
+   "organsmnist",
+   "dermamnist",
+   "octmnist"
+  ],
+  "regimes_primary": [
+   "n1000",
+   "n150_noniid",
+   "n150_c10",
+   "cls_n1000",
+   "cls_n150_noniid"
+  ],
+  "regimes_secondary": [
+   "n150_c50"
+  ],
+  "seeds": [
+   211,
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219,
+   220
+  ],
+  "masks": "rng(400000 + 100 seed + 10 t + j), j = 0 Q, 1 R, 2 S (Haar)",
+  "hypotheses": {
+   "AS1": "the extra decryptions of the two-sided mask add nothing found to the strongest attack on the released classifiers: mean over the 30 primary settings of worst_all - worst_classifier (bootstrap over seeds within settings, 5000), supported if the upper end of the 95 % interval <= 0.01. Expected from development: NOT supported (about +0.01)",
+   "AS2": "the old mask attacks of review 12 replicate TS1: share of primary runs with permutation p < 0.05 (null of the maximum over the old attacks, 200 permutations) <= 0.10",
+   "AS3": "rho_all = (worst_all - 1/2) / (worst_R0_all - 1/2), worst_R0_all = max(worst_R0 of decrypt_model_privacy, worst_all); wording fixed in advance: upper end < 0.5 'more than halves', interval containing 0.5 'about halves', lower end > 0.5 'reduces by less than half'"
+  },
+  "descriptive": [
+   "worst_classifier before and after the new classifier attacks",
+   "mf - mfc",
+   "runs where an extra attack is the strongest",
+   "TPR at 1 % FPR",
+   "per regime"
+  ],
+  "consequence": "the paper's residual leakage of the released classifiers (0.73) and rho (about half) are replaced by the AS3 numbers whatever they are; if AS1 is not supported, 'the second mask removes the leakage of the masked matrices' becomes 'leaves about delta AUC beyond the classifier'"
+ },
+ "part_B": {
+  "script": "experiments/dp_means_attacks.py (reruns confirm_means_dp.py unchanged, --test fresh6, space c384, regimes n150_noniid_c30 and n150_noniid_c50, eps 1 and 2)",
+  "datasets": [
+   "tissue",
+   "organ",
+   "organc",
+   "organs"
+  ],
+  "seeds_primary": [
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110
+  ],
+  "seeds_replication": [
+   111,
+   112,
+   113,
+   114,
+   115
+  ],
+  "hypotheses": {
+   "BS1": "on the primary seeds, at 30 clinics and eps 1, the protection criterion of the DP confirmation (upper end of the 95 % bootstrap interval of the mean AUC over runs <= 0.53 and mean TPR at 1 % FPR <= 2 %) holds for EVERY attack variant (w0.5, w0.1, plain, np01, np05, np01_own, np01_t, llr_pub, llr_pub_z, llr_pubown). Expected from development: NOT supported",
+   "BS2": "the same on the replication seeds 111-115"
+  },
+  "check": "the AUC of the pre-specified attack w0.5 must equal confirm_means_dp.json on seeds 101-110 (assert)",
+  "consequence": "if BS1 fails, the paper no longer says the attack criterion is met at 30 clinics eps 1; it states the strongest measured AUC and the DP ceiling of the mechanism"
+ },
+ "commands": [
+  "bash local/paper/queue_attack_suite.sh (part A: 8 processes, one BLAS thread each; part B: one process per dataset in sequence)"
+ ],
+ "code_sha256": {
+  "experiments/attack_suite.py": "d06f0919097958fe2c7133be8e1505a6eddee0838071198ba1f73e3e9588e3ef",
+  "experiments/dp_means_attacks.py": "caa16ce41bba8ae030271d933b465d0a991a26b4c58b37b208f251bce782fe47",
+  "tests/test_attack_suite.py": "65a2fa4c4180007dec539bf9bd946b8a429adbcbdbe328f5905f12b40c9a31ba"
+ }
+}
