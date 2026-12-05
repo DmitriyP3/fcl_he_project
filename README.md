@@ -1,76 +1,108 @@
 # Homomorphic encryption for federated continual learning on medical images
 
-Clinics learn a sequence of diagnostic tasks together. Images never leave a
-clinic; the aggregation server only adds CKKS ciphertexts and never holds a
-secret key. The code compares two choices of *what* to encrypt:
+Clinics learn a sequence of diagnostic tasks together (federated continual
+learning, FCL). Images never leave a clinic. The aggregation server only adds
+CKKS ciphertexts and holds no secret key. In the threshold mode (Lattigo
+multiparty CKKS) every clinic holds a share of the key, and no party holds the
+whole key.
 
-- **Method 1, prompt-pool exchange.** Clinics share updates of an L2P-style
-  prompt pool (11 520 values, 3 ciphertexts per round, tens of rounds per task).
-- **Method 2, sufficient statistics.** Clinics share the sums
-  `G = Σ f fᵀ` and `C = Σ f yᵀ` of frozen ViT-Tiny features (about 20 000
-  values, 5–6 ciphertexts, one exchange per task) and solve the ridge system
-  `W = (G + λI)⁻¹ C` after decryption. The result equals training on the pooled
-  data of all clinics and tasks and does not depend on the task order. The same
-  sums plus the class counts also give LDA with equal class priors, which is
-  more accurate on small, imbalanced clinics.
-- **Method 1 with deep prompts and the hybrid, for new patients with the same
-  diagnoses** (`experiments/deep_prompts.py`). When every task is a new portion
-  of images of all classes, clinics exchange deep prompts (VPT-deep: 5 tokens in
-  each of the 12 blocks, 11 520 values, the size of the L2P pool) and a cosine
-  head every round. The hybrid then runs method 2 on the prompt-adapted features
-  and keeps method 1 only if it beats method 2 on the clinics' validation images
-  by more than one standard error (counts added through the same encrypted
-  aggregator). Learning rate, head initialisation and number of rounds are
-  chosen by a pilot seed on validation images; the test split takes no part.
-  When every task brings new classes, prompts do not help and method 2 with LDA
-  is used.
-- **Earlier hybrid.** A real L2P pool trained on the first task only, then
-  method 2 on the prompt-adapted features (`l2p_real.py --hybrid`).
+The backbone is a frozen ViT-Small (384-d CLS feature) on MedMNIST+ images at
+224×224 (profile `FCL_PROFILE=v2`). The older ViT-Tiny / 28×28 profile `v1` is
+the default only so that the original regression tests keep their numbers.
 
-Method 2 also runs under threshold CKKS (Lattigo multiparty): every clinic
-holds a share of the secret key, decryption needs `t` of `N` shares, and the
-clinic updates are signed so that the server cannot substitute or replay them.
+The repository studies three questions:
+
+1. **What to encrypt.** There are three options:
+   - **Iterative updates (method 1):** deep prompts (VPT-deep) or LoRA,
+     several encrypted rounds per task.
+   - **One-shot sufficient statistics (method 2):** clinics send
+     `G = Σ f fᵀ`, `C = Σ f yᵀ` and the class counts once per task. After
+     decryption they solve LDA or ridge. This equals training on the pooled
+     data of all clinics and tasks.
+   - **The hybrid:** prompts or LoRA trained iteratively, mixed with the
+     one-shot classifier by a validation-likelihood rule (`mix-r2`).
+2. **How much leaks to a participating clinic** that decrypts the sums, and
+   can it be predicted before the exchange?
+3. **What to decrypt.** The options are the sums themselves, or only the
+   solved classifier. In the second case (the *masked solve*) the sums stay
+   encrypted and the clinics decrypt randomly masked products. Differential
+   privacy (DP) on top is also studied.
+
+## Main findings
+
+The summaries come from `results/deep_prompts/*_stats.json`. Every confirmatory
+claim has a pre-specified protocol file next to it.
+
+- **New classes per task.** One exchange of sums per task is the best option
+  we found. Prompt pools and L2P lose accuracy because they forget.
+- **New patients, same diagnoses (adding sums).** Adding the one-shot sums to
+  iteratively trained prompts raised the final average accuracy in all four
+  protocols (+2.5 to +6.4 percentage points). Adding them to LoRA raised it in
+  four of five protocols (+1.1 to +4.9).
+- **New patients, same diagnoses (against LoRA).** No difference from LoRA was
+  found when LoRA was trained on the same images. This includes the
+  validation images that the hybrid uses.
+- **Encryption hides the clinics' data from the server, not from
+  participants.** A clinic that decrypts the sums can detect the other clinics'
+  members, up to AUC 1.00 for small clinics.
+- **Leakage predictor.** A random-matrix predictor (`leakage_law.py`, P2)
+  forecast the AUC of the leverage attack on the Gram sum. Its mean absolute
+  error was 0.0095 on six held-out datasets. This is the AUC of a specific
+  attack, a lower bound on leakage, not a certificate.
+- **Masked solve.** It gives the same classifier, checked under threshold
+  CKKS, but reduces membership leakage by **less than half**: ρ = 0.593, and
+  the strongest attack's AUC falls from 0.97 to 0.78. Small non-IID clinics
+  stay at about 0.87–0.88.
+- **DP and the hybrid.** Under DP, the hybrid was worse than a clinic working
+  alone at every ε we tried.
+- **DP class means.** They gave +12.6 to +14.0 percentage points over working
+  alone with 30–50 clinics. However, no setting with a gain withstood all of
+  our attacks.
+- **Attack AUCs are lower bounds.** Every new round of attacks so far found
+  more leakage.
 
 ## Repository layout
 
 ```
 core/                     library code (NumPy + TenSEAL only)
-  config.py               all parameters: pool, training, CKKS, DP-SGD, protocol
-  data.py                 features -> clinics -> sequential tasks
-  datasets.py             federations (MedMNIST subsets per clinic)
-  pool.py                 method 1: simplified prompt pool, clinic model, DP-SGD step
-  federation.py           method 1: tasks -> rounds -> evaluation
-  crypto.py               plaintext or CKKS aggregation; the server has no secret key
-  analytic.py             method 2: statistics, packing, DP, FCL loop, participant attack
-  align.py                gradient-trained head with classifier alignment (iterative exchange)
-  he_files.py             CKKS over files for separate processes (npz, no pickle)
+  profile.py              backbone profile v1 / v2 (FCL_PROFILE)
+  analytic.py             method 2: statistics, packing, ridge / LDA / prototypes, DP, FCL loop
+  crypto.py, he_files.py  CKKS aggregation (TenSEAL); CKKS over files for separate processes
   mhe.py                  threshold CKKS: wrapper around the Go program in mhe/
-  metrics.py              average accuracy, forgetting, BWT, update clipping
-  attack.py               membership inference against prompt updates
-  leakage.py              task-schedule leakage, permutation test, bootstrap
+  masks.py                secret masks of the masked solve (CSPRNG, Haar), mask checks
   dp_accountant.py        (eps, delta) accounting via RDP
-mhe/                      threshold CKKS (Go, Lattigo v6): key shares, decryption
-                          shares, t-of-N, Ed25519-signed updates
+  metrics.py              average accuracy, forgetting, BWT, update clipping
+  config.py, data.py, datasets.py
+  pool.py, federation.py, attack.py, leakage.py, align.py   method 1 of profile v1 (baselines)
+mhe/                      threshold CKKS (Go, Lattigo v6): key shares, t-of-N, Ed25519-signed
+                          updates and keys, sealed decryption shares, masked solve (solve.go)
 apps/
   clinic_tool.py          method 2 as a tool: clinics and server as separate processes
-  system.py               method 1 as a system: train, save the model, diagnose an image
-  featurizer.py           image -> frozen ViT-Tiny feature
-experiments/
-  run_experiment.py       method 1: all scenarios
-  run_analytic.py         method 2: all parts (A-H, L, S, T)
-  ablation_pool.py        is the shared pool needed? (fed / local / frozen / zero)
-  l2p_real.py             full L2P with prompts inside ViT-Tiny (GPU); --hybrid, --classifiers, --aligned
-  deep_prompts.py         method 1 with deep prompts and the hybrid, new patients per task (GPU);
-                          baselines LoRA / whole network / L2P pool, CKKS and threshold CKKS
-  prompt_privacy.py       membership inference against deep-prompt updates; DP-SGD
-  compare_temporal.py     task-schedule leakage: main run vs. control
-  comm_compare.py         ciphertext sizes: pool vs. whole model vs. features
-  bench_server.py         aggregation server load test
-scripts/                  feature extraction, dataset preparation, figures, checks
+  system.py               method 1 (profile v1) as a service
+  featurizer.py           image -> frozen ViT feature
+experiments/              one script per study; see the table below
+scripts/                  feature extraction, dataset preparation, mhe build, checks
 tests/                    pytest: unit, regression, integration, end-to-end
-run_all.py                every experiment in one command
-smoke_test.py             the whole pipeline on small synthetic data
+local/paper/queue_*.sh    run queues referenced by the protocols (kept at these paths)
+run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on synthetic data
 ```
+
+| Study | Scripts | Protocols and results (`results/deep_prompts/`) |
+|---|---|---|
+| New patients: prompts, LoRA, whole network, hybrid | `deep_prompts.py`, `hybrid_rules.py`, `confirm_stats.py`, `multicentre.py`, `posthoc_lorabig.py` | `confirm*_protocol.json`, `confirm*_stats.json` |
+| Method 2 classifiers, CKKS error, DP cost | `run_analytic.py` | `results/analytic/` |
+| Leakage of prompt updates | `prompt_privacy.py` | `privacy_confirm.json` |
+| Leakage of the hybrid, DP | `hybrid_privacy.py`, `hybrid_personal.py`, `hybrid_dp_tuned.py` | `hybrid_*protocol.json` |
+| Class sums and DP class means | `confirm_means_only.py`, `confirm_means_dp.py`, `means_privacy.py`, `means_dp_stats*.py`, `dp_means_attacks.py` | `confirm_means_*`, `attack_suite_B_*` |
+| What to decrypt: masked solve | `decrypt_model_privacy.py`, `masked_solve_check.py`, `decrypt_model_lira.py`, `decrypt_model_mask.py`, `masked_solve_twosided_check.py`, `attack_suite.py` | `decrypt_model_*`, `attack_suite_*` |
+| Leakage predictor | `leakage_law.py`, `leakage_law_posthoc.py` | `leakage_law_*` |
+| Profile v1: prompt pool, L2P, ablation | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders) |
+
+Each protocol file records when it was fixed, the hypotheses, the seeds and
+test images, the exact commands or queue, and the sha256 of the code it was
+run with. Protocols from commit 70a48ea (1 December 2026) onward were
+committed before their runs, and those since 4 December were also pushed
+before their runs. Earlier protocols can only be dated by their file times.
 
 ## Installation
 
@@ -84,79 +116,54 @@ python scripts/build_mhe.py          # threshold CKKS; downloads Go into .tools/
 python scripts/check_setup.py
 ```
 
-`requirements-lock.txt` pins the exact environment used for the reported
-numbers. `core/` and `tests/` need only NumPy and TenSEAL; torch, timm and
-medmnist are used to turn images into features and for full L2P.
+`requirements-lock.txt` pins the exact environment. `core/` and `tests/` need
+only NumPy, SciPy and TenSEAL. torch, timm and medmnist are needed to turn
+images into features and to train prompts or LoRA (GPU).
 
 ## Data
 
-Features are 192-d CLS tokens of a frozen, ImageNet-pretrained ViT-Tiny
-(`vit_tiny_patch16_224`, timm).
-
-```bash
-python scripts/prepare_features.py --federation primary  --mode real
-python scripts/prepare_features.py --federation external --mode real
-```
-
 | Data | Used for | Source |
 |---|---|---|
-| MedMNIST v2 (PathMNIST, PneumoniaMNIST, BloodMNIST, DermaMNIST, OrganAMNIST, TissueMNIST) | main experiments | https://medmnist.com |
-| Kather et al. 2016, colorectal histology, 8 classes, 10 slides (CC BY 4.0) | independent check of method 2, split by slide | https://zenodo.org/records/53169 |
-| NLM malaria cell images, 200 patients (public domain) | independent check of method 2, split by patient | https://lhncbc.nlm.nih.gov/LHC-research/LHC-projects/image-processing/malaria-datasheet.html |
-| CRC-VAL-HE-7K, COVID-19 Radiography Database | native-resolution images (not independent of MedMNIST) | `python scripts/prepare_external_cohort.py --list` |
+| MedMNIST+ 224×224 (Path, Blood, Derma, OCT, Pneumonia, Tissue, OrganA/C/S) | main experiments | https://medmnist.com, Zenodo 10519652 |
+| PBC (Barcelona) and Raabin-WBC (split by smear); Kather 2016 and CRC-VAL-HE-7K | two-institution federations | `experiments/multicentre.py` |
+| Kather et al. 2016, 8 classes, 10 slides (CC BY 4.0) | independent check of method 2, split by slide | https://zenodo.org/records/53169 |
+| NLM malaria cell images, 200 patients | independent check of method 2, split by patient | https://lhncbc.nlm.nih.gov/LHC-research/LHC-projects/image-processing/malaria-datasheet.html |
 
-Independent datasets are unpacked into `data/independent/` and processed with
-`python scripts/prepare_independent.py`. Train and test are split by slide or
-patient, so no group appears in both.
+Features: `FCL_PROFILE=v2 python scripts/prepare_features.py` (images streamed by
+`scripts/medmnist_images.py`, files `data/features_*_v2.npz`); without the
+variable the same script gives the profile-v1 features.
 
-## Reproducing the results
+## Reproducing
 
-```bash
-python run_all.py                    # everything, a few hours (GPU used for L2P)
-python run_all.py --skip-l2p         # without the GPU part
-python run_all.py --quick            # rehearsal in minutes; numbers are not for reporting
-```
-
-Results are written to `results/` as JSON, logs to `logs/`, figures to
-`figures/`. Individual experiments:
+Every confirmatory result is reproduced by the commands in its protocol file,
+for example:
 
 ```bash
-python experiments/run_experiment.py --scenario crypto --protocol cil --seeds 1 2 3
-python experiments/run_analytic.py --parts A B T
-python experiments/ablation_pool.py --part single
-python experiments/l2p_real.py --hybrid --modes fed local --seeds 1 2 3 4 5
-python experiments/deep_prompts.py --seeds 0 --lrs 0.001 0.003 0.01 --out results/deep_prompts/pilot.json
-python experiments/deep_prompts.py --pilot results/deep_prompts/pilot.json --seeds 1 2 3 4 5
+python -c "import json; print(json.load(open('results/deep_prompts/attack_suite_protocol.json'))['commands'])"
 ```
 
-DP class sums (confirmation protocol `results/deep_prompts/confirm_means_dp_protocol.json`,
-fixed in commit d5d674b before the runs). The runs (CPU, several hours) and the statistics:
+Commands for some of the studies:
 
 ```bash
-python experiments/confirm_means_dp.py --test fresh6 --regimes n150_noniid n150_noniid_c10 n150_noniid_c30 n150_noniid_c50 n1000 --spaces c384 d384 --eps 0.5 1 2 4 --n-perm 1000 --out results/deep_prompts/confirm_means_dp.json
-python experiments/means_dp_stats.py --runs results/deep_prompts/confirm_means_dp_runs.npz --summary results/deep_prompts/confirm_means_dp.json --out results/deep_prompts/confirm_means_dp_stats.json
+FCL_PROFILE=v2 python experiments/leakage_law.py --help
+FCL_PROFILE=v2 python experiments/attack_suite.py --help
+FCL_PROFILE=v2 python experiments/deep_prompts.py --help        # GPU
+python experiments/run_analytic.py --parts L                     # method 2 classifiers
+python run_all.py --quick                                        # profile-v1 rehearsal
 ```
 
-The pre-registered `means_dp_stats.py` takes about eleven hours; `means_dp_stats_fast.py` draws the same
-random numbers in matrix form and gives the same file (checked by `tests/test_means_privacy.py`), so the
-statistics of the paper (P1: +12.6 pp with fifty clinics at ε = 1) are reproduced from the stored runs by
+DP class sums (the protocol `confirm_means_dp_protocol.json` was committed
+before the runs in d5d674b). The pre-registered `means_dp_stats.py` takes about
+eleven hours. `means_dp_stats_fast.py` draws the same random numbers in matrix
+form and gives the same file; `tests/test_means_privacy.py` checks this.
 
 ```bash
 python experiments/means_dp_stats_fast.py --runs results/deep_prompts/confirm_means_dp_runs.npz --summary results/deep_prompts/confirm_means_dp.json --out results/deep_prompts/confirm_means_dp_stats.json
 ```
 
-Method 1 scenarios: `single`, `crypto`, `sensitivity`, `attack`, `defense`,
-`external`, `temporal`, `aggregation`, `dpsgd`. Method 2 parts: A (clinics of
-different specialties), B (one specialty; plaintext vs. CKKS; independent
-data), C (DP cost), E (number of clinics), F (CKKS error margin), G (membership
-inference by a participating clinic), H (five tasks, sensitivity to λ),
-L (ridge and LDA from the sums against the gradient-trained head with and
-without classifier alignment), S (large scale), T (threshold CKKS).
-
-Plaintext CPU experiments are deterministic for a given seed; CKKS adds small
-random encryption noise, so encrypted runs may differ in the last digits. GPU training in
-`l2p_real.py` is not bit-exact between runs; differences stay within the
-spread over seeds.
+Plaintext runs of profile v2 (deterministic GPU mode) repeat bit for bit for
+a given seed. CKKS adds random encryption noise, so encrypted runs differ
+slightly between repetitions.
 
 ## Method 2 as a tool
 
@@ -174,53 +181,57 @@ python apps/clinic_tool.py predict   --dir cons --state stateA --image scan.png
 ```
 
 Threshold mode: `init --scheme threshold --parties N [--threshold-t t]`; see
-`python apps/clinic_tool.py --help`.
+`python apps/clinic_tool.py --help`. The masked solve is implemented in `mhe/`
+and the experiments, but is not yet built into `clinic_tool.py`.
 
 ## Tests
 
 ```bash
-python -m pytest -v
+python -m pytest -q                  # also with FCL_PROFILE=v2
 python smoke_test.py
 ```
 
-The tests cover: equality of method 2 with pooled training and its independence
-of the task order; identical results under CKKS; absence of the secret key on
-the server; LDA from the sums against LDA on pooled data; classifier
-alignment of the gradient head; the threshold scheme (exact sum, no decryption without a share,
-3-of-5 with two clinics offline, rejection of substituted or replayed
-ciphertexts); the privacy accountant against reference values; a regression
-test of the DP-SGD step; and end-to-end runs of `clinic_tool.py` as separate
-processes. CI runs lint, the tests on Linux and Windows, and the smoke test.
+The tests check the following:
+- method 2 equals pooled training and does not depend on the task order;
+- CKKS gives identical results, and the server holds no secret key;
+- the threshold scheme works:
+  - the sum is exact;
+  - nothing decrypts without a share;
+  - 3-of-5 works with two clinics offline;
+  - substituted or replayed ciphertexts and keys are rejected;
+  - sealed decryption shares cannot be combined by the server;
+- the masked solve returns the exact LDA;
+- the attacks and the leakage predictor behave as specified;
+- the privacy accountant matches reference values;
+- `clinic_tool.py` runs end to end as separate processes.
+
+CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
 
 ## Threat model and limitations
 
-- The server sees only ciphertexts. A participating clinic decrypts the sum and
-  therefore sees the sum of the other clinics' contributions; only differential
-  privacy protects against it, at a cost in accuracy that is large for small
-  clinics.
-- With the single-key CKKS mode (method 1 and the default mode of method 2) all
-  clinics share one secret key. The threshold mode removes the shared key for
-  method 2 only. Signatures prevent substitution and replay by the server but
-  not denial of service or collusion of `t` clinics; signing keys are assumed to
-  be exchanged authentically when the consortium is created.
-- `core/pool.py` is a simplified prompt pool (prompts are added to the CLS
-  feature), not full L2P; full L2P is in `experiments/l2p_real.py`.
-- The iterative method forgets because its head is trained task by task.
-  `core/align.py` repairs this with classifier alignment (SLCA) on class
-  statistics that stay inside the clinic; the membership and schedule attacks
-  were measured for pool updates, not for the head updates exchanged there.
-- Deep prompts (`deep_prompts.py`) need 15 encrypted exchanges per task against
-  one for method 2, and validation images in every clinic for the hybrid's
-  choice; with small clinics this choice rests on few images. Under CKKS the
-  accuracy of method 1 is close to, but not identical with, the plaintext run:
-  training amplifies the encryption error. The threshold mode of method 1 is a
-  simulation of the key shares on one machine.
-- Method 2 is a linear classifier on a frozen backbone; its accuracy is bounded
-  by the features. The analytic classifier itself is known (AFL, AFCL); this
-  work studies its combination with HE and DP, the CKKS error and the leakage
-  to participants.
-- Federation helps clinics of the same specialty, not clinics of different ones.
-- Clinics are simulated on one machine; `clinic_tool.py` uses separate
-  processes and files but no network.
-- MedMNIST images are 28×28 upscaled to 224. The two independent datasets come
-  from one laboratory each; this is not a clinical external validation.
+- **What the server and the participants see.** The server sees only
+  ciphertexts. A participating clinic that decrypts sums sees the sum of the
+  other clinics' contributions; with the masked solve it sees the released
+  classifiers. Both leak membership, measured above. Only DP bounds this
+  leakage, and in our settings DP cost more accuracy than the federation
+  gained, or did not withstand all attacks.
+- **Keys and collusion.**
+  - In the single-key CKKS mode all clinics share one secret key.
+  - Threshold mode removes the shared key for method 2.
+  - Collusion of `t` clinics (or, for the masked solve, the server with one
+    clinic) reveals the sums.
+  - Signatures prevent substitution and replay, but not denial of service.
+  - Signing keys and key fingerprints are assumed to be exchanged
+    authentically.
+- **Method 2 is not new.** It is a linear classifier on a frozen backbone, and
+  the analytic classifier itself is known (AFL, AFCL, Fed3R). The work studies
+  its use with HE in continual learning, the leakage to participants, and what
+  to decrypt.
+- **"New patients" are random portions of one distribution.** Domain shift was
+  tested separately: CT views and two hospitals.
+- **Federation helps clinics of the same specialty**, not clinics of different
+  ones.
+- **Simulated clinics.** Clinics are simulated on one machine. `clinic_tool.py`
+  uses separate processes and files, but no network.
+- **Public datasets only.** The data are public, curated 2D datasets. This is
+  not a clinical external validation.

@@ -24,8 +24,10 @@ mhe/mhe
 mhe/mhe.exe
 .tools/
 
-# Local working notes, thesis drafts and report tooling
+# Local working notes, thesis drafts, the paper and downloaded literature
 local/
+paper/
+literature/
 docs/
 CLAUDE.md
 RESULTS.md
