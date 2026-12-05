@@ -1,0 +1,1398 @@
+{
+ "part": "audit",
+ "runs": [
+  {
+   "dataset": "organamnist",
+   "seed": 331,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9404,
+     "stsaE_tracing": 0.9902
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8611444444444445,
+     "stsaE_tracing": 0.9316
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.998656,
+     "sums_tracing": 0.71038,
+     "stsaE_tracing": 0.822272
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.914524,
+     "sums_tracing": 0.5899,
+     "stsaE_tracing": 0.675096
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9898,
+     "stsaE_tracing": 0.9955
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9343333333333333,
+     "stsaE_tracing": 0.9675666666666667
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.816804,
+     "stsaE_tracing": 0.908304
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.996704,
+     "sums_tracing": 0.682272,
+     "stsaE_tracing": 0.789608
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.976,
+     "stsaE_tracing": 0.9944
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9433444444444444,
+     "stsaE_tracing": 0.9734444444444444
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 1.0,
+     "sums_tracing": 0.822864,
+     "stsaE_tracing": 0.903876
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 0.999996,
+     "fedran_r512": 0.882332,
+     "sums_tracing": 0.697292,
+     "stsaE_tracing": 0.791196
+    }
+   ]
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 332,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9685,
+     "stsaE_tracing": 0.9932
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8545555555555555,
+     "stsaE_tracing": 0.9318444444444445
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.998628,
+     "sums_tracing": 0.712228,
+     "stsaE_tracing": 0.829444
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.900568,
+     "sums_tracing": 0.572928,
+     "stsaE_tracing": 0.641376
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.992,
+     "stsaE_tracing": 0.9931
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9435888888888889,
+     "stsaE_tracing": 0.9775
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.818696,
+     "stsaE_tracing": 0.911916
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.995376,
+     "sums_tracing": 0.67544,
+     "stsaE_tracing": 0.7852
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9847,
+     "stsaE_tracing": 0.9963
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9467333333333333,
+     "stsaE_tracing": 0.9719666666666666
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 1.0,
+     "sums_tracing": 0.843088,
+     "stsaE_tracing": 0.929132
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 0.99996,
+     "fedran_r512": 0.877128,
+     "sums_tracing": 0.7078,
+     "stsaE_tracing": 0.797288
+    }
+   ]
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 333,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9828,
+     "stsaE_tracing": 0.9918
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8849777777777778,
+     "stsaE_tracing": 0.9217333333333333
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.99572,
+     "sums_tracing": 0.69476,
+     "stsaE_tracing": 0.814964
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.923576,
+     "sums_tracing": 0.595364,
+     "stsaE_tracing": 0.669692
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9839,
+     "stsaE_tracing": 0.9855
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9504222222222222,
+     "stsaE_tracing": 0.9510444444444445
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.83486,
+     "stsaE_tracing": 0.915636
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.997988,
+     "sums_tracing": 0.678456,
+     "stsaE_tracing": 0.785132
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9913,
+     "stsaE_tracing": 0.9969
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9516444444444444,
+     "stsaE_tracing": 0.9785222222222222
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 1.0,
+     "sums_tracing": 0.840952,
+     "stsaE_tracing": 0.927784
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 0.999964,
+     "fedran_r512": 0.905216,
+     "sums_tracing": 0.699588,
+     "stsaE_tracing": 0.800488
+    }
+   ]
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 331,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9734,
+     "stsaE_tracing": 0.996
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8743555555555556,
+     "stsaE_tracing": 0.9425666666666667
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.999508,
+     "sums_tracing": 0.692252,
+     "stsaE_tracing": 0.805308
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.932888,
+     "sums_tracing": 0.595648,
+     "stsaE_tracing": 0.658108
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9913,
+     "stsaE_tracing": 0.9934
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9589444444444445,
+     "stsaE_tracing": 0.9713888888888889
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.819976,
+     "stsaE_tracing": 0.910676
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.998716,
+     "sums_tracing": 0.70278,
+     "stsaE_tracing": 0.810876
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9951,
+     "stsaE_tracing": 0.9977
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9646777777777777,
+     "stsaE_tracing": 0.9812111111111111
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 1.0,
+     "sums_tracing": 0.84008,
+     "stsaE_tracing": 0.926128
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 0.999992,
+     "fedran_r512": 0.91178,
+     "sums_tracing": 0.689536,
+     "stsaE_tracing": 0.80674
+    }
+   ]
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 332,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9323,
+     "stsaE_tracing": 0.9772
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8703555555555555,
+     "stsaE_tracing": 0.9312444444444444
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.99874,
+     "sums_tracing": 0.706488,
+     "stsaE_tracing": 0.837476
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.932152,
+     "sums_tracing": 0.589452,
+     "stsaE_tracing": 0.671252
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9808,
+     "stsaE_tracing": 0.9963
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9449111111111111,
+     "stsaE_tracing": 0.9757555555555556
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.823608,
+     "stsaE_tracing": 0.910308
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.998356,
+     "sums_tracing": 0.68956,
+     "stsaE_tracing": 0.813076
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9867,
+     "stsaE_tracing": 0.9949
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9679111111111112,
+     "stsaE_tracing": 0.9897333333333334
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 1.0,
+     "sums_tracing": 0.84904,
+     "stsaE_tracing": 0.935472
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 0.999988,
+     "fedran_r512": 0.884524,
+     "sums_tracing": 0.729112,
+     "stsaE_tracing": 0.837716
+    }
+   ]
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 333,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9598,
+     "stsaE_tracing": 0.998
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8808888888888889,
+     "stsaE_tracing": 0.9577
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.997756,
+     "sums_tracing": 0.68914,
+     "stsaE_tracing": 0.81094
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.914812,
+     "sums_tracing": 0.572448,
+     "stsaE_tracing": 0.652468
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9725,
+     "stsaE_tracing": 0.9914
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9545,
+     "stsaE_tracing": 0.9758888888888889
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.823512,
+     "stsaE_tracing": 0.902744
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.999032,
+     "sums_tracing": 0.68842,
+     "stsaE_tracing": 0.7952
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9983,
+     "stsaE_tracing": 0.9997
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9591888888888889,
+     "stsaE_tracing": 0.9799111111111111
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 1.0,
+     "sums_tracing": 0.857276,
+     "stsaE_tracing": 0.941412
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 0.99996,
+     "fedran_r512": 0.915136,
+     "sums_tracing": 0.708636,
+     "stsaE_tracing": 0.817432
+    }
+   ]
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 331,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9658,
+     "stsaE_tracing": 0.9922
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8567333333333333,
+     "stsaE_tracing": 0.9190111111111111
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.998576,
+     "sums_tracing": 0.69042,
+     "stsaE_tracing": 0.804424
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.93018,
+     "sums_tracing": 0.595576,
+     "stsaE_tracing": 0.679612
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9895,
+     "stsaE_tracing": 0.9933
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9560888888888889,
+     "stsaE_tracing": 0.9778222222222223
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.81716,
+     "stsaE_tracing": 0.925048
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.995776,
+     "sums_tracing": 0.669576,
+     "stsaE_tracing": 0.775824
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9955,
+     "stsaE_tracing": 0.9993
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9609888888888889,
+     "stsaE_tracing": 0.9744444444444444
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 1.0,
+     "sums_tracing": 0.860008,
+     "stsaE_tracing": 0.925984
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 0.999984,
+     "fedran_r512": 0.9037,
+     "sums_tracing": 0.715216,
+     "stsaE_tracing": 0.8052
+    }
+   ]
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 332,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9668,
+     "stsaE_tracing": 0.9904
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8861111111111111,
+     "stsaE_tracing": 0.9390111111111111
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.998292,
+     "sums_tracing": 0.706048,
+     "stsaE_tracing": 0.814308
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.927708,
+     "sums_tracing": 0.5878,
+     "stsaE_tracing": 0.6574
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9873,
+     "stsaE_tracing": 0.9924
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9434555555555556,
+     "stsaE_tracing": 0.9676888888888889
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.842468,
+     "stsaE_tracing": 0.90116
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.99618,
+     "sums_tracing": 0.690008,
+     "stsaE_tracing": 0.78006
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9959,
+     "stsaE_tracing": 0.9996
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9600111111111111,
+     "stsaE_tracing": 0.9785666666666667
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 1.0,
+     "sums_tracing": 0.8377,
+     "stsaE_tracing": 0.921168
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 0.999988,
+     "fedran_r512": 0.898928,
+     "sums_tracing": 0.701528,
+     "stsaE_tracing": 0.80724
+    }
+   ]
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 333,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9444,
+     "stsaE_tracing": 0.9664
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8720333333333333,
+     "stsaE_tracing": 0.9285555555555556
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.996032,
+     "sums_tracing": 0.690164,
+     "stsaE_tracing": 0.778336
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.919412,
+     "sums_tracing": 0.590036,
+     "stsaE_tracing": 0.654056
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9796,
+     "stsaE_tracing": 0.9877
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9425555555555556,
+     "stsaE_tracing": 0.9672777777777778
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.826364,
+     "stsaE_tracing": 0.900484
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.993972,
+     "sums_tracing": 0.676796,
+     "stsaE_tracing": 0.771108
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9962,
+     "stsaE_tracing": 0.9997
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.9544888888888889,
+     "stsaE_tracing": 0.9742555555555555
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 1.0,
+     "sums_tracing": 0.836448,
+     "stsaE_tracing": 0.909392
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 1.0,
+     "fedran_r512": 0.89704,
+     "sums_tracing": 0.718064,
+     "stsaE_tracing": 0.8205
+    }
+   ]
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 331,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.859,
+     "stsaE_tracing": 0.9365
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.7802888888888889,
+     "stsaE_tracing": 0.7982777777777778
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.999364,
+     "sums_tracing": 0.631712,
+     "stsaE_tracing": 0.647316
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.94184,
+     "sums_tracing": 0.566904,
+     "stsaE_tracing": 0.57142
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.8952,
+     "stsaE_tracing": 0.9308
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8384555555555555,
+     "stsaE_tracing": 0.8309777777777778
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.738264,
+     "stsaE_tracing": 0.733764
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.995696,
+     "sums_tracing": 0.627096,
+     "stsaE_tracing": 0.628
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9009,
+     "stsaE_tracing": 0.9594
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8567,
+     "stsaE_tracing": 0.8654666666666667
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 1.0,
+     "sums_tracing": 0.750812,
+     "stsaE_tracing": 0.718636
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 0.998656,
+     "fedran_r512": 0.779872,
+     "sums_tracing": 0.626088,
+     "stsaE_tracing": 0.610948
+    }
+   ]
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 332,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.8637,
+     "stsaE_tracing": 0.9169
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.7531666666666667,
+     "stsaE_tracing": 0.7616777777777778
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.998264,
+     "sums_tracing": 0.625032,
+     "stsaE_tracing": 0.637708
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.9179236947791165,
+     "sums_tracing": 0.5793895582329317,
+     "stsaE_tracing": 0.5657510040160643
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9125,
+     "stsaE_tracing": 0.9444
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8339333333333333,
+     "stsaE_tracing": 0.8206555555555556
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.71906,
+     "stsaE_tracing": 0.726908
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.996432,
+     "sums_tracing": 0.625656,
+     "stsaE_tracing": 0.616268
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9271,
+     "stsaE_tracing": 0.9518
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8592555555555556,
+     "stsaE_tracing": 0.8672
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 0.999996,
+     "sums_tracing": 0.735084,
+     "stsaE_tracing": 0.731344
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 0.998732,
+     "fedran_r512": 0.784128,
+     "sums_tracing": 0.654276,
+     "stsaE_tracing": 0.615704
+    }
+   ]
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 333,
+   "cells": [
+    {
+     "M": null,
+     "n": 100,
+     "dim": 384,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.8439,
+     "stsaE_tracing": 0.9115
+    },
+    {
+     "M": null,
+     "n": 300,
+     "dim": 384,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.7759444444444444,
+     "stsaE_tracing": 0.7734777777777778
+    },
+    {
+     "M": null,
+     "n": 1000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.994352,
+     "sums_tracing": 0.64464,
+     "stsaE_tracing": 0.648804
+    },
+    {
+     "M": null,
+     "n": 3000,
+     "dim": 384,
+     "members": 500,
+     "leverage_cal": 0.9282,
+     "sums_tracing": 0.583584,
+     "stsaE_tracing": 0.580792
+    },
+    {
+     "M": 1250,
+     "n": 100,
+     "dim": 1250,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.9263,
+     "stsaE_tracing": 0.9552
+    },
+    {
+     "M": 1250,
+     "n": 300,
+     "dim": 1250,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8092222222222222,
+     "stsaE_tracing": 0.8385777777777778
+    },
+    {
+     "M": 1250,
+     "n": 1000,
+     "dim": 1250,
+     "members": 500,
+     "range": 1.0,
+     "sums_tracing": 0.707692,
+     "stsaE_tracing": 0.714448
+    },
+    {
+     "M": 1250,
+     "n": 3000,
+     "dim": 1250,
+     "members": 500,
+     "leverage_cal": 0.991524,
+     "sums_tracing": 0.614356,
+     "stsaE_tracing": 0.61558
+    },
+    {
+     "M": 2048,
+     "n": 100,
+     "dim": 2048,
+     "members": 100,
+     "range": 1.0,
+     "sums_tracing": 0.882,
+     "stsaE_tracing": 0.9558
+    },
+    {
+     "M": 2048,
+     "n": 300,
+     "dim": 2048,
+     "members": 300,
+     "range": 1.0,
+     "sums_tracing": 0.8246111111111111,
+     "stsaE_tracing": 0.8342444444444445
+    },
+    {
+     "M": 2048,
+     "n": 1000,
+     "dim": 2048,
+     "members": 500,
+     "range": 1.0,
+     "fedran_r512": 0.999984,
+     "sums_tracing": 0.71188,
+     "stsaE_tracing": 0.707248
+    },
+    {
+     "M": 2048,
+     "n": 3000,
+     "dim": 2048,
+     "members": 500,
+     "leverage_cal": 0.999032,
+     "fedran_r512": 0.76356,
+     "sums_tracing": 0.63372,
+     "stsaE_tracing": 0.630592
+    }
+   ]
+  }
+ ],
+ "seconds": 3521.216132879257
+}

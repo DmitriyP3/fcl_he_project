@@ -27,6 +27,7 @@ mhe/mhe.exe
 # Local working notes, thesis drafts, the paper and downloaded literature
 local/
 paper/
+paper_v2/
 literature/
 docs/
 CLAUDE.md
