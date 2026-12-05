@@ -96,13 +96,32 @@ run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on 
 | Class sums and DP class means | `confirm_means_only.py`, `confirm_means_dp.py`, `means_privacy.py`, `means_dp_stats*.py`, `dp_means_attacks.py` | `confirm_means_*`, `attack_suite_B_*` |
 | What to decrypt: masked solve | `decrypt_model_privacy.py`, `masked_solve_check.py`, `decrypt_model_lira.py`, `decrypt_model_mask.py`, `masked_solve_twosided_check.py`, `attack_suite.py` | `decrypt_model_*`, `attack_suite_*` |
 | Leakage predictor | `leakage_law.py`, `leakage_law_posthoc.py` | `leakage_law_*` |
-| Profile v1: prompt pool, L2P, ablation | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders) |
+| Prompt pool and its ablation (profile v1); L2P (profiles v1 and v2) | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders), `results/l2p_real/` |
 
 Each protocol file records when it was fixed, the hypotheses, the seeds and
 test images, the exact commands or queue, and the sha256 of the code it was
 run with. Protocols from commit 70a48ea (1 December 2026) onward were
 committed before their runs, and those since 4 December were also pushed
 before their runs. Earlier protocols can only be dated by their file times.
+
+Seven hashed scripts were later extended for other protocols, so 12 of the 63
+hashes in the protocols no longer match the current code; the hashed versions are in the
+git history (`git show <commit>:<path>`):
+
+| Protocol (`*.sha256`) | Script | Commit with the hashed version |
+|---|---|---|
+| `hybrid_privacy_protocol` | `experiments/hybrid_privacy.py` | 7c0dcb8 |
+| `hybrid_privacy_full_protocol` | `experiments/hybrid_privacy.py`, `experiments/deep_prompts.py` | cef5220 |
+| `hybrid_privacy_noisefix_protocol` | `experiments/hybrid_privacy.py` | ef8af5d |
+| `hybrid_privacy_eps_protocol` | `experiments/hybrid_privacy.py`; `experiments/hybrid_personal.py` | ef8af5d; c8dcf20 |
+| `hybrid_dp_more_protocol` | `experiments/hybrid_dp_tuned.py`, `experiments/hybrid_personal.py` | 0c65865 |
+| `hybrid_means_only_protocol` | `experiments/hybrid_means_only.py` | fa9b376 |
+| `lorabig_protocol` | `experiments/deep_prompts.py` | c1afd6d |
+| `review11_posthoc_protocol` | `experiments/decrypt_model_lira.py` | d930443 (then amended) |
+| `attack_suite_protocol` | `experiments/dp_means_attacks.py` | 6d853f3 (then amended) |
+
+`hybrid_privacy_eps_protocol.sha256` also hashes the starting state of
+`hybrid_privacy_full_eps.json`, a result file that the runs then extended.
 
 ## Installation
 
