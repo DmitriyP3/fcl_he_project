@@ -1,0 +1,88 @@
+{
+ "name": "gram_tracing",
+ "fixed_at": "2026-12-06 00:45 (local time; the commit that adds this file is the proof of time)",
+ "question": "(i) Does a per-candidate calibrated leverage attack on a released Gram sum leak far more than the uncalibrated attack that P2 and the design rule n* of leakage_law_protocol.json describe, and can its AUC be predicted before any exchange from public images only (predictor PG, with the attacker's number of reference images)? (ii) What does an honest-but-curious server learn about membership from what analytic-FL methods (AFL, AFCL, Fed3R, FedHiP, STSA/STSA-E, FedRAN) upload in the clear?",
+ "development": {
+  "data": "PathMNIST, BloodMNIST, TissueMNIST, OCTMNIST v2 features (data/decrypt_model), seeds 901-909 and 941-942; the development half of the full PathMNIST training features (the 12 000 rows of data/decrypt_model plus a seeded half of the rest, seed 2026)",
+  "history": [
+   "audit screen (Path, Blood): range test AUC 1.00 whenever n < dimension (raw 384, random features 1250/2048); FedRAN rank-512 summary 1.00 at n 1000, 0.76-0.83 at n 3000; STSA-E dummy clients raise tracing AUC",
+   "calibrated leverage (Tissue, OCT, Path, seeds 901-902): at the earlier rule's n* (5007-6181) AUC 0.82-0.85 against 0.53-0.56 uncalibrated",
+   "PG with eta from a public split that included the scored points under-predicted by 0.03-0.05; a three-way split (reference / Gram / scored) fixed it: |error| <= 0.02 at lambda <= 0.01 with 3000 reference images; lambda 1 over-predicts by up to 0.09 (descriptive only); 1000 reference images too few for the split (predictor needs m_ref >= 3000)",
+   "transfer to 6000 reference images (Path, Blood): |error| <= 0.025; large n (Path development half, n 5000-40000, m_ref 3000/9000): errors mostly <= 0.03, at most 0.053",
+   "random features change ridge accuracy by +0.0 to +0.9 points (Path, Blood, n 450/3000, oracle lambda)",
+   "script check (Tissue seeds 941-942, Blood audit seed 941): PG MAE 0.013; corrected n* 65 000-70 000 (m_ref 3000) and 1.7-1.9 million (unlimited reference) against 5317"
+  ]
+ },
+ "confirmation": {
+  "law": {
+   "datasets": [
+    "organamnist",
+    "organcmnist",
+    "organsmnist",
+    "dermamnist"
+   ],
+   "seeds": [
+    311,
+    312,
+    313,
+    314,
+    315
+   ],
+   "settings": "3000 public images (the attacker's reference and the predictor's input), n in {600, 1200, 2400, 4800, 8000} where n + 500 fits the pool, lambda in {1e-4, 1e-2} (primary) and 1 (descriptive), 500 members vs 500 non-members; the earlier rule n* (leakage_law.rule_n, unchanged) and the calibrated attack at n*, worst over lambda in {1e-4, 1e-2, 0.01, 1, 10}",
+   "note_on_data": "none of these four datasets was used in developing the calibrated attack or PG; they were confirmation data of leakage_law_protocol.json (seeds 301-305), whose published numbers this protocol does not change"
+  },
+  "large": {
+   "data": "the confirmation half of the full PathMNIST training features (38 998 images; gram_tracing.path_confirm_half), never used in development",
+   "seeds": [
+    321,
+    322,
+    323
+   ],
+   "settings": "lambda 1e-4, m_ref in {3000, 9000}, n in {10000, 20000, 28000}, 1000 members vs 1000 non-members"
+  },
+  "audit": {
+   "datasets": [
+    "organamnist",
+    "organcmnist",
+    "organsmnist",
+    "dermamnist"
+   ],
+   "seeds": [
+    331,
+    332,
+    333
+   ],
+   "settings": "one client of n in {100, 300, 1000, 3000} images; raw 384-d or ReLU random features M in {1250, 2048} (seeded); FedRAN summary rank 512 with M 2048; STSA-E with 10 dummy clients; 3000 public images"
+  },
+  "commands": [
+   "FCL_PROFILE=v2 python experiments/gram_tracing.py --part law --out results/deep_prompts/gram_tracing_law.json",
+   "FCL_PROFILE=v2 python experiments/gram_tracing.py --part large --out results/deep_prompts/gram_tracing_large.json",
+   "FCL_PROFILE=v2 python experiments/gram_tracing.py --part audit --out results/deep_prompts/gram_tracing_audit.json",
+   "python experiments/gram_tracing.py --stats results/deep_prompts/gram_tracing_law.json results/deep_prompts/gram_tracing_large.json results/deep_prompts/gram_tracing_audit.json"
+  ]
+ },
+ "hypotheses": {
+  "T1": "the earlier design rule fails against the calibrated attack: at n* of leakage_law.rule_n the calibrated attack (worst over lambda, mean over the seeds where n* fits the data) has AUC >= 0.65 on every confirmation dataset where n* fits, and at least two datasets are testable",
+  "T2": "PG predicts the calibrated attack: over the primary cells (dataset, n, lambda in {1e-4, 1e-2}; seed-averaged), the upper end of the 95 % interval of the MAE (bootstrap over cells, stratified by dataset) <= 0.03, and the prediction is >= measured - 0.03 in at least 90 % of cells",
+  "T3": "at large n (Path confirmation half): MAE of PG over the (n, m_ref) cells <= 0.04, and the measured calibrated AUC at n 20 000 with 9000 reference images >= 0.55 (a sum of about four times the earlier n* still leaks)",
+  "A1": "range test: AUC >= 0.999 in every audit cell with n < dimension (raw n 100/300; random features n 100-1000)",
+  "A2": "FedRAN rank-512 summary (M 2048), n 1000: AUC >= 0.99 in every run",
+  "A3": "STSA-E dummy clients (KD 10) raise the tracing AUC over class sums of the whole client: mean difference over audit cells > 0, lower 95 % bound > 0 (bootstrap stratified by dataset)"
+ },
+ "descriptive": [
+  "uncalibrated attack and P2 in the same cells",
+  "lambda 1 cells",
+  "PG with unlimited reference images",
+  "corrected cohort size n*_cal for m_ref 3000 and unlimited (predicted only; far beyond the data)",
+  "calibrated leverage on the full Gram at n 3000 in the audit",
+  "eta per dataset"
+ ],
+ "reporting": "all hypotheses and per-dataset numbers are reported whatever the outcome; no setting, threshold or dataset is changed after the runs; every AUC is one attacker's and a lower bound on the leakage",
+ "code_sha256": {
+  "experiments/gram_tracing.py": "4e06e42d3f16f94241b6eb52eb13d528a8ed55bf975b1d0d7603a08a0a55c55a",
+  "tests/test_gram_tracing.py": "1227fd914a01d3997be17ca4eb01545522d88aa5cd478f2e7b1b9b9664cb98ce",
+  "experiments/leakage_law.py": "042aefdf856f528f1fe28ab9c8e684ccff5ab419847d8707b3f9edf56c92cfa0",
+  "experiments/decrypt_model_privacy.py": "0a8731a3f83daadc4483a0c8f32a7c3128a269d8e7ef5f281f848e5c7e3489fc",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4"
+ }
+}
