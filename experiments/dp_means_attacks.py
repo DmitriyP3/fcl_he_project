@@ -38,7 +38,8 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 NEW = ("np01", "np05", "np01_own", "np01_t", "llr_pub", "llr_pub_z", "llr_pubown")
@@ -255,7 +256,8 @@ def main():
                 aucs = {k: float(HP.auc_fast(v, lab)) for k, v in sc.items()}
                 tprs = {k: float(tpr_at(v, lab)) for k, v in sc.items()}
                 if eps is not None and a.test == "fresh6":
-                    conf = json.load(open(os.path.join(os.path.dirname(a.out), "confirm_means_dp.json"),
+                    # amendment 1: the path was relative to the output folder and failed for a subfolder
+                    conf = json.load(open(os.path.join(ROOT, "results", "deep_prompts", "confirm_means_dp.json"),
                                           encoding="utf-8"))
                     ref = conf["per_setting"].get(key, {}).get("c384", {}).get("attack", {}).get(f"{eps:g}")
                     if ref is not None and seed in range(101, 111):

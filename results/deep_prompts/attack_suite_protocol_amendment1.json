@@ -1,0 +1,11 @@
+{
+ "name": "attack_suite_amendment_1",
+ "amends": "results/deep_prompts/attack_suite_protocol.json",
+ "fixed_at": "2026-12-05 (the commit that adds this file; pushed before part B is restarted)",
+ "what_happened": "Part B of the queue (local/paper/queue_attack_suite.sh) crashed for TissueMNIST primary after the rerun of the confirmation: experiments/dp_means_attacks.py looked for confirm_means_dp.json next to its output file, which the queue put in a subfolder. The captured scores were lost (nothing was summarised or seen apart from the per-run AUC lines in logs/attack_suite_B_tissue_primary.log, which list the TissueMNIST primary runs). Part B was stopped; part A was not touched and continues.",
+ "change": "dp_means_attacks.py reads confirm_means_dp.json from results/deep_prompts (path only; no change of method, attacks, seeds or criteria). Part B is restarted from scratch: one process per dataset in parallel (primary seeds 101-110, then replication 111-115), queue local/paper/queue_attack_suite_B.sh; the summary steps of the original queue are run after both parts.",
+ "seen_after_fix": "one small end-to-end check of the fixed script: OrganSMNIST, 30 clinics, eps 1, seed 101 (a primary run): w0.5 0.505, strongest new variant llr_pubown 0.548",
+ "code_sha256": {
+  "experiments/dp_means_attacks.py": "476fa04b1bf97963533a230794681ad52455c0377d836558a46adaf3519430f5"
+ }
+}
