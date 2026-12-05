@@ -237,7 +237,9 @@ def main():
                 else:
                     sig_c = CD.budget(noise_for_epsilon(1.0, 1, CD.DELTA, eps), "c384")[0]
                 Xp, yp, Xo, yo = cpl["pub"]
-                Pm, Pc, Pn = class_stats(Xp, yp, int(max(yp.max(), c05["yc"].max())) + 1)
+                # amendment 3: the attacker's own images may hold a class absent from the public images and the
+                # candidates; count it (identical K, hence identical scores, in every run that did not fail)
+                Pm, Pc, Pn = class_stats(Xp, yp, int(max(yp.max(), c05["yc"].max(), yo.max())) + 1)
                 Pm2, Pc2, Pn2 = class_stats(np.concatenate([Xp, Xo]), np.concatenate([yp, yo]), Pm.shape[1])
                 sig_n = 0.0 if eps is None else CD.budget(noise_for_epsilon(1.0, 1, CD.DELTA, eps), "c384")[1]
                 Ga, Ca, Na = c05["own"]

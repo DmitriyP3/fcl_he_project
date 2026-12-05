@@ -1,0 +1,10 @@
+{
+ "name": "attack_suite_amendment_3",
+ "amends": "results/deep_prompts/attack_suite_protocol.json (with amendments 1-2)",
+ "fixed_at": "2026-12-05 (the commit that adds this file; pushed before OrganAMNIST of part B is rerun)",
+ "what_happened": "Part B crashed for OrganAMNIST primary at 50 clinics, seed 107 (IndexError in class_stats): dp_means_attacks.py set the number of classes from the public images and the candidates, and the attacker's own images held class 10, absent from both. The per-run AUC lines of OrganAMNIST primary (30 clinics, seeds 101-110; 50 clinics, seeds 101-106) were printed in logs/attack_suite_B2_organ_primary.log and seen; no summary of OrganAMNIST was computed. TissueMNIST and OrganCMNIST (primary and replication) had finished and their summaries over two datasets were looked at (BS1 not met there for llr_pubown).",
+ "change": "dp_means_attacks.py counts the classes of the attacker's own images too (one line). In every run that did not fail the number of classes, hence every score, is unchanged. OrganAMNIST primary and replication are rerun from scratch with the fixed code after the running queue ends (queue local/paper/queue_attack_suite_B3.sh); the summary steps are run again over all four datasets. No change of method, attacks, seeds or criteria.",
+ "code_sha256_lf": {
+  "experiments/dp_means_attacks.py": "3c6a2c07f0a3c8de67fd4ddbd5e70c86f3b5bfc519246d59323437939417ec97"
+ }
+}
