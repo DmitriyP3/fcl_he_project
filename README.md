@@ -58,6 +58,13 @@ claim has a pre-specified protocol file next to it.
   The Gram matrices that analytic FL methods send to the server in the clear
   reveal membership exactly (AUC 1.000) when a client has fewer images than
   feature dimensions.
+- **Recheck with stronger attacks** (`recheck_strong.py`, protocol
+  `recheck_strong_protocol.json`, pushed before the runs, all hypotheses
+  supported). The calibrated attack raises the leakage of the decrypted sums
+  from 0.97 to 1.00 (0.65 to 0.76 with fifty clinics), which lowers ρ of the
+  masked solve to 0.563. Tracing on class sums whitened with public images
+  leaks 0.12 AUC more than the predictor PM describes; the new predictor PMW
+  forecasts it with mean absolute error 0.007.
 - **Masked solve.** It gives the same classifier, checked under threshold
   CKKS, but reduces membership leakage by **less than half**: ρ = 0.593, and
   the strongest attack's AUC falls from 0.97 to 0.78. Small non-IID clinics
@@ -106,6 +113,7 @@ run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on 
 | What to decrypt: masked solve | `decrypt_model_privacy.py`, `masked_solve_check.py`, `decrypt_model_lira.py`, `decrypt_model_mask.py`, `masked_solve_twosided_check.py`, `attack_suite.py` | `decrypt_model_*`, `attack_suite_*` |
 | Leakage predictor | `leakage_law.py`, `leakage_law_posthoc.py` | `leakage_law_*` |
 | Calibrated Gram attack, audit of analytic FL uploads | `gram_tracing.py` | `gram_tracing_*` |
+| Recheck of R0/ρ and whitened tracing (PMW) | `recheck_strong.py` | `recheck_strong_*` |
 | Prompt pool and its ablation (profile v1); L2P (profiles v1 and v2) | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders), `results/l2p_real/` |
 
 Each protocol file records when it was fixed, the hypotheses, the seeds and
