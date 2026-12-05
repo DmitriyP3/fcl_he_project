@@ -49,6 +49,15 @@ claim has a pre-specified protocol file next to it.
   forecast the AUC of the leverage attack on the Gram sum. Its mean absolute
   error was 0.0095 on six held-out datasets. This is the AUC of a specific
   attack, a lower bound on leakage, not a certificate.
+- **Calibrated attack on the Gram sum** (`gram_tracing.py`, protocol
+  `gram_tracing_protocol.json`, all six hypotheses supported). Dividing each
+  candidate's leverage by its expected value under public images makes the
+  attack much stronger: at the cohort size n* of the earlier rule it reached
+  AUC 0.73–0.74, so **n* is not a safe size**. Its own predictor (PG) had mean
+  absolute error 0.006 on four held-out datasets and 0.010 up to 28 000 images.
+  The Gram matrices that analytic FL methods send to the server in the clear
+  reveal membership exactly (AUC 1.000) when a client has fewer images than
+  feature dimensions.
 - **Masked solve.** It gives the same classifier, checked under threshold
   CKKS, but reduces membership leakage by **less than half**: ρ = 0.593, and
   the strongest attack's AUC falls from 0.97 to 0.78. Small non-IID clinics
@@ -96,6 +105,7 @@ run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on 
 | Class sums and DP class means | `confirm_means_only.py`, `confirm_means_dp.py`, `means_privacy.py`, `means_dp_stats*.py`, `dp_means_attacks.py` | `confirm_means_*`, `attack_suite_B_*` |
 | What to decrypt: masked solve | `decrypt_model_privacy.py`, `masked_solve_check.py`, `decrypt_model_lira.py`, `decrypt_model_mask.py`, `masked_solve_twosided_check.py`, `attack_suite.py` | `decrypt_model_*`, `attack_suite_*` |
 | Leakage predictor | `leakage_law.py`, `leakage_law_posthoc.py` | `leakage_law_*` |
+| Calibrated Gram attack, audit of analytic FL uploads | `gram_tracing.py` | `gram_tracing_*` |
 | Prompt pool and its ablation (profile v1); L2P (profiles v1 and v2) | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders), `results/l2p_real/` |
 
 Each protocol file records when it was fixed, the hypotheses, the seeds and
