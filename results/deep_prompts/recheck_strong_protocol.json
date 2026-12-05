@@ -1,0 +1,37 @@
+{
+ "name": "recheck_strong",
+ "fixed_at": "2026-12-06 (local time; the commit and push that add this file are the proof of time)",
+ "kind": "post hoc recheck of published leakage numbers with stronger attacks; protocol fixed and pushed before the runs",
+ "question": "(R) With the calibrated leverage attack of gram_tracing on the decrypted sums, how much larger is the leakage of the sums (R0) in the attack-suite releases, and does the AS3 reading of rho (the masked solve removes less than half of the excess AUC) still hold? (W) The predictor PM of leakage_law describes the unwhitened tracing attack on class sums; a participant can whiten with public images of the class. How much stronger is that, and does the predictor PMW (PM with A = W S and one scale eta fitted on a simulated attack on public images) predict it before any exchange?",
+ "development": {
+  "R": "calibrated leverage on the others' cumulative sums and last-task increment, development seeds 1-2 (attack_suite development setting): about 1.00 in the primary regimes against 0.83-0.98 for the pre-specified attacks, 0.72-0.76 with fifty clinics against 0.61; code check on OrganAMNIST seed 1",
+  "W": "PathMNIST, BloodMNIST v2 features, seeds 953-954 (scratch) and 953 (this script): whitened tracing 0.12 AUC above PM on average; PMW MAE 0.013-0.015, signed +0.003, under-predicting by more than 0.02 in 12 % of the informative cells; shrinkage 0.1 and the eta simulation (100 members, 100 reference, 20 repetitions) fixed there"
+ },
+ "confirmation": {
+  "R": {
+   "data": "the releases of attack_suite part A: tissue-, organa-, organc-, organs-, derma-, octmnist, the five primary regimes and n150_c50, seeds 211-220 (every run stored in results/deep_prompts/attack_suite/A_*.json)",
+   "attack": "experiments/recheck_strong.py r0_calibrated: the participant's public reference images exactly as attack_suite.context (pool minus non-members, permuted with seed 80000 + seed, minus the calibration slice); lambda in {1e-4, 1e-2, 1}; cumulative sums after the last task and last-task increment; worst of the six",
+   "note": "post hoc: R1 (worst_all) of these runs is published (AS3 rho 0.593); only R0 is recomputed. The direction is known from development: a stronger R0 lowers rho"
+  },
+  "W": {
+   "data": "the six datasets of leakage_law (tissue-, organa-, organc-, organs-, derma-, octmnist), new seeds 341-345",
+   "cells": "as leakage_law part means: d 384 and the public projection to 64; every class with 600 public images; n in {25, 50, 150, 300, 1000}, n_ref in {100, 500} where they fit; whitened and unwhitened scores on the same draws",
+   "note": "the six datasets were confirmation data of leakage_law L3 (seeds 301-305); PMW was developed on Path- and BloodMNIST only"
+  }
+ },
+ "hypotheses": {
+  "RC1": "calibrated attack stronger on the sums: mean over the 30 primary settings of (R0_cal - worst_R0_all), bootstrap over seeds within settings; supported if the lower end of the 95 % interval > 0",
+  "RC2": "rho_new = (worst_all - 1/2) / (max(worst_R0_all, R0_cal) - 1/2), same bootstrap; reading of AS3: upper end < 0.5 'more than halves', interval containing 0.5 'about halves', lower end > 0.5 'reduces by less than half'. Expected from development: 'reduces by less than half'",
+  "WC1": "whitened tracing above PM: mean over cells (averaged over seeds) of (measured_w - PM), supported if the lower end of the 95 % bootstrap interval over cells > 0.02",
+  "WC2": "PMW: MAE <= 0.03 with the upper end of its 95 % interval <= 0.035 (thresholds of L3)",
+  "WC3": "PMW safe-side on informative cells (measured whitened AUC 0.55-0.95): share of cells with PMW below the measurement by more than 0.02 <= 0.25"
+ },
+ "descriptive": "per regime and dataset R0 old / new, rho per regime, runs with R1 below the new R0 (also with fifty clinics); PMW signed error and largest error, PM error against the unwhitened attack, examples at d 384 n_ref 500",
+ "consequences_fixed_in_advance": "If RC1 is supported the published R0 numbers (0.97, 0.93 / 1.00 / 0.65) are lower than what the sums leak and the paper states that; rho is reported with the reading of RC2 whatever it is. If WC1 is supported the paper states that PM describes the unwhitened attack and under-states what class sums leak; PMW is reported (supported or not) only in paper_v2.",
+ "commands": [
+  "FCL_PROFILE=v2 python experiments/recheck_strong.py --part R --out results/deep_prompts/recheck_strong_R.json",
+  "FCL_PROFILE=v2 python experiments/recheck_strong.py --part W --out results/deep_prompts/recheck_strong_W.json",
+  "python experiments/recheck_strong.py --part R --stats results/deep_prompts/recheck_strong_R.json --stats-out results/deep_prompts/recheck_strong_R_stats.json",
+  "python experiments/recheck_strong.py --part W --stats results/deep_prompts/recheck_strong_W.json --stats-out results/deep_prompts/recheck_strong_W_stats.json"
+ ]
+}
