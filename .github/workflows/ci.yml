@@ -60,6 +60,8 @@ jobs:
           cache-dependency-path: mhe/go.sum
       - name: Build the threshold-CKKS program
         run: python scripts/build_mhe.py --no-download
+      - name: Build the post-quantum helper (mhe/pq)
+        run: python scripts/build_pq.py --no-download
       - name: Sanity checks
         run: python scripts/verify.py
       - name: Unit, regression and integration tests
@@ -87,6 +89,8 @@ jobs:
           cache-dependency-path: mhe/go.sum
       - name: Build the threshold-CKKS program
         run: python scripts/build_mhe.py --no-download
+      - name: Build the post-quantum helper (mhe/pq)
+        run: python scripts/build_pq.py --no-download
       - name: Run every experiment on synthetic features
         run: python smoke_test.py
       - name: Upload smoke-test results

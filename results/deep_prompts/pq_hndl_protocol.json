@@ -1,0 +1,95 @@
+{
+ "name": "pq_hndl",
+ "fixed_at": "2026-12-06 19:43 (local time; the commit that adds this file is the proof of time)",
+ "question": "Is threshold-CKKS aggregation for federated continual learning, as built in mhe/clinic_tool, safe against harvest-now-decrypt-later (HNDL): an attacker who records everything relayed through the server's folder during the stream and can later compute X25519 private keys from the recorded public keys (a large quantum computer)? CKKS (Ring-LWE) is believed quantum-safe, but the Shamir shares of the secret key (t-of-N), the decryption shares sealed for the clinics and the seeds of the pairwise masks are protected by X25519 alone. Does a hybrid layer (X25519 + ML-KEM-768, FIPS 203; mhe/pq) close this, at what cost?",
+ "threat_model": {
+  "attacker": "records the server's folder (all files the clinics publish) during the stream; later obtains the clinics' X25519 private keys. Simulated by handing over the X25519 private keys (mhe_box.key) and nothing else: no CKKS key share, no Ed25519 key, no ML-KEM key. Ring-LWE at the aggregation parameters, ML-KEM-768, AES-256-GCM and SHA-256 are assumed unbroken.",
+  "colluders": "variant: clinics 0..t-1 follow the protocol during the stream and later collude, with their real states (key shares included) and the same X25519 capability; target: the last clinic's recorded update (t < N only).",
+  "what_is_simulated": "the quantum break itself is not demonstrated; only what follows from it in this protocol is measured."
+ },
+ "development": {
+  "data": "OrganAMNIST v2 features, seed 0, N = 3 with t = 2 and t = 3",
+  "history": [
+   "classical sealing, 2-of-3: with the recorded folder and X25519 keys the attacker decrypted the sum (rel. error 7.5e-11) and rebuilt the key shares of 2 clinics from the sealed Shamir shares, removed the X25519 masks and decrypted every single update (max rel. error 2.5e-10); 3-of-3: the sum only",
+   "hybrid: the same attacker opened nothing (ML-KEM decapsulation with a wrong key, AES-GCM refuses); honest rounds decrypt as before (8.9e-11 against 8.8e-11)",
+   "bug fixed before the protocol: the signature file of the box key is mhe_box_<i>.sig (not .pub.sig)",
+   "added after the first dev run, before the protocol: (a) the colluders variant, which tests the ML-KEM mask layer on its own (classical: victim decrypted 2.8e-10; hybrid: noise, rel. error 4e24); (b) a control in which the ML-KEM keys are broken as well, so that the hybrid's failures are shown to come from ML-KEM and not from the plumbing (all attacks then succeed)",
+   "cost on dev: ML-KEM steps 0.18 s per clinic and round, 0.17 s per clinic at setup; share files +0.03 %"
+  ]
+ },
+ "confirmation": {
+  "dataset": "organamnist",
+  "images_per_clinic": 150,
+  "seeds": [
+   361,
+   362
+  ],
+  "grid_N_t": [
+   [
+    3,
+    2
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  "settings": "every (N, t) and seed, classical and hybrid: one honest round (every clinic encrypts its statistics G, C, n; X25519 pairwise masks; with hybrid also the ML-KEM layer; sum; decryption shares of clinics 0..t-1 sealed for every clinic; clinic 0 decrypts), then the HNDL attacker, the colluders (t < N) and, for hybrid runs, the control; 24 runs",
+  "command": "python scripts/build_mhe.py; python scripts/build_pq.py; FCL_PROFILE=v2 python experiments/pq_hndl.py --part run; ... --part stats"
+ },
+ "hypotheses": {
+  "H1": "classical sealing: with ONE clinic's X25519 key the recorded sealed decryption shares give the sum of the round, rel. error <= 1e-6, in all 12 classical runs",
+  "H2": "classical, t < N: from the recorded Shamir shares and X25519 keys the attacker rebuilds t key shares and decrypts EVERY clinic's single update, rel. error <= 1e-6, in all 6 runs",
+  "H3": "classical, t < N: t colluding clinics with the X25519 capability remove the last clinic's X25519 masks and decrypt its update, rel. error <= 1e-6, in all 6 runs",
+  "H4": "hybrid: the same attackers get nothing - no sum (12/12 runs), no key share (6/6), and the colluders' decryption of the victim's update is noise (rel. error >= 1e6) in 6/6",
+  "H5": "control, hybrid with ML-KEM broken as well: the sum (12/12) and every single update (6/6) are decrypted with rel. error <= 1e-6",
+  "H6": "hybrid honest rounds decrypt with rel. error <= 1e-6 in all 12 runs",
+  "H7": "cost of the hybrid layer: <= 1 s per clinic and round (ML-KEM mask layer + sealing one decryption share + opening t shares), <= 5 s per clinic at setup (keys, pair secrets, sealing and opening the Shamir shares), update files unchanged in size, published share files <= 0.1 % larger"
+ },
+ "fixed_facts": {
+  "P1": "the CKKS parameters are compared with the HomomorphicEncryption.org security standard (Albrecht et al. 2018), n = 8192, ternary secret, 128 bits: log q <= 218 (BKZ.sieve, classical) and <= 202 (BKZ.qsieve, 'post-quantum'); aggregation uses logQP 180, the masked solve 218 (read from mhe setup in --part stats). Lattigo v6.2 default secret: uniform ternary, sigma 3.2. Under the more conservative ADPS16 model the standard gives 177 (classical) and 165 (quantum), which 180 exceeds."
+ },
+ "descriptive": [
+  "per-run cost of every step",
+  "file sizes",
+  "X25519 mask time for comparison",
+  "what the HNDL attacker learns about patients: each clinic's statistics of every task, i.e. the victim view of cancel_attack (membership AUC 1.000 when n < d = 384; L1/L2 there), not re-run"
+ ],
+ "limitations": [
+  "the quantum break is simulated by handing over X25519 private keys",
+  "Ed25519 signatures are not post-quantum; they matter only against an attacker active at the time of the round (forgery), not for HNDL; a stream that runs once quantum computers exist needs ML-DSA (FIPS 204)",
+  "the masked solve's parameters (logQP 218) meet the classical, not the quantum, 128-bit bound of the standard; fixing that (e.g. N = 2^14) changes hashed code and is not part of this protocol",
+  "mhe/pq is used by this experiment only; clinic_tool (hashed in earlier protocols) is not changed"
+ ],
+ "reporting": "all hypotheses and numbers are reported whatever the outcome; no setting, threshold or dataset is changed after the runs. Novelty (literature check 06.12): that t-of-N threshold MHE needs confidential channels at setup while N-of-N has a public transcript is stated by Mouchet, Bertrand, Hubaux (J. Cryptology 2023), without any link to quantum attacks; Lattigo leaves the channels to the application; post-quantum secure aggregation with Kyber exists (Beskar, IEEE TDSC 2025; PQSF, Sci. Rep. 2024; arXiv 2601.01053; SecAgg++ ePrint 2026/2497, full text not read); HNDL as the motivation for PQ channels in FL exists (PQBFL arXiv 2502.14464, hybrid ECDH+Kyber, client-server channel only; ZKFL-PQ arXiv 2603.03398); Hyb-Agg (arXiv 2511.23252) claims security against quantum adversaries while deriving its masks by ECDH. Hybrid KEM combiners are known (X-Wing; TLS X25519MLKEM768). Claimed here: the HNDL analysis of threshold-HE aggregation in FL - t-of-N exposes every single update of the whole stream to whoever recorded the setup, N-of-N only the sums, X25519 pairwise masks fail against clinics that collude later - measured on a working system, and the hybrid hardening with its cost. Not claimed: new cryptography; PQ TLS to the server does not help, since the server relays and records the end-to-end sealed files.",
+ "code_sha256": {
+  "experiments/pq_hndl.py": "f9ae3d2727631d2a20a24e726d95aa7ad5a4fb98b14b012891cc833f2eee7ada",
+  "mhe/pq/main.go": "1c7de2c499c847c927139d9f1a0ee7394badb6b415b420f2a96f52397357bfa3",
+  "scripts/build_pq.py": "badc164b5d285e697f2b45bbedda17dd5a0c7d975c1ddce619fb60c0306d1213",
+  "tests/test_pq_hndl.py": "40a06ba6cc2ad143e84fa0df7d14f097cee5206a1263444a61acf8464d5787c6",
+  "mhe/main.go": "2bdc4e46874ae43f18ef88e8485d9bc0769cb80a17442a2f0c5e14049541f284",
+  "mhe/pairmask/main.go": "e0ccd4fbb4dfa2968d1506ff6be7d80c4c41fe504d2e83c8d32021fe79d9643f",
+  "mhe/cancel/main.go": "cc7ebe5701d4a7bbc27303d4c5fcc15dacfc9217a917a45f6eda1955c85c21c4",
+  "core/mhe.py": "1e06fe9d68472d19be73bf33f21a45883d11943517a56b422ecd9bd1c533d866",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4",
+  "experiments/gram_tracing.py": "4477dd70d0c8c9ad3f91fa485e997543073fca5084a8f82221e5af352dd867ad",
+  "experiments/decrypt_model_privacy.py": "0a8731a3f83daadc4483a0c8f32a7c3128a269d8e7ef5f281f848e5c7e3489fc",
+  "scripts/build_mhe.py": "936f75beda9ab502a349c2186a99e96040dda2bc021826fa600204dcd7de87a5"
+ }
+}

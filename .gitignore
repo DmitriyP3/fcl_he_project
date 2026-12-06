@@ -49,3 +49,5 @@ temp*.txt
 .vscode/
 .DS_Store
 Thumbs.db
+mhe/mhe_pq
+mhe/mhe_pq.exe
