@@ -1,0 +1,89 @@
+{
+ "name": "web_clinic",
+ "fixed_at": "2026-12-06 21:29 (local time; the commit that adds this file is the proof of time)",
+ "question": "Can a clinic take part in the encrypted federation (method 2: one-shot sums G, C, n under threshold CKKS, with pairwise masks and, optionally, the hybrid X25519 + ML-KEM-768 layer) from an ordinary browser tab, with nothing installed: images -> frozen ViT-S (ONNX Runtime Web, WASM) -> sums -> the same mhe / pairmask / pq programs compiled from the unchanged Go sources to WASM - interoperating with clinics that run the native programs, with its secrets never leaving the tab, at what cost?",
+ "design": {
+  "consortium": "mixed: clinic 0 in headless Microsoft Edge (apps/web_clinic), clinics 1..N-1 native; N-of-N; one honest round: keyshare, combinekeys, signkey, pin, [pq keygen, pairgen, pairopen], features, encrypt, pairmask, [pq mask], add, decryption shares sealed for every clinic (classical: decshare -seal; pq: hseal), decryption by the browser clinic",
+  "origins": "the page (HTML, JS, WASM, ONNX model) is served by a static server on one port (stands for the hospital or a release host); the aggregator, another origin (other port, CORS), only relays files and jobs and never serves code. Everything the aggregator receives is recorded.",
+  "native_clinics": "use the stored PyTorch features of their images (profile v2)",
+  "test_channel": "for the checks only, the page sends its features, plaintext vector, decrypted sum, masked update and state files to the page's own origin (/debug), never to the aggregator",
+  "build": "python scripts/build_web.py (Go 1.27.4 GOOS=js; ONNX Runtime Web 1.22.0 pinned by SHA-256; timm vit_small_patch16_224 exported to ONNX, opset 17, checked against PyTorch, max abs diff 1.4e-5)"
+ },
+ "development": {
+  "data": "OrganAMNIST (gray) and BloodMNIST (RGB), image seeds 777, 900, 910, N 3 and 5",
+  "history": [
+   "same-origin prototype: browser decryption rel. error 8.2e-11 (classical) and 8.6e-11 (pq), equal to the native one; features cos >= 0.999994 (Organ), >= 0.99998 (Blood); LDA 0.875 / 0.943 held-out",
+   "then page and aggregator split into two origins; added: a search of all bytes received by the aggregator for the browser clinic's secrets, with a positive control (windows of the browser's own masked update must be found)",
+   "dev with two origins (Organ N 3, Blood N 5, classical and pq): browser and native decryptions of the same sum identical (difference 0.0); rel. error 5.6e-11 to 9.8e-11; LDA predictions agree on >= 99.9 % of held-out images; no secret found, control found in 3/3; round of the browser clinic 29.8-30.8 s (features of 150 images 21.5-21.8 s, crypto 7.5-8.3 s); one inference thread: 68 s (features 59.6 s); download 127.9 MB (ONNX model 86.7 MB)"
+  ]
+ },
+ "confirmation": {
+  "datasets": [
+   "pathmnist",
+   "dermamnist",
+   "octmnist",
+   "tissuemnist"
+  ],
+  "N": [
+   3,
+   5
+  ],
+  "pq": [
+   false,
+   true
+  ],
+  "images_per_clinic": 150,
+  "image_seeds": "401 + run index (plan order: dataset, N, pq), then 2 descriptive runs with 1 and 4 inference threads (pathmnist, N 3, classical)",
+  "held_out": "3000 training-split images of the same dataset not used by any clinic (stored features)",
+  "command": "python scripts/build_web.py; FCL_PROFILE=v2 python experiments/web_clinic.py --part run; ... --part stats",
+  "machine": "i5-10500 (12 threads), Windows 11, Microsoft Edge 158 headless"
+ },
+ "hypotheses": {
+  "H1": "in all 16 main runs the browser clinic decrypts the sum with rel. error <= 1e-6 against the sum of the clinics' plaintext vectors; in the 8 classical runs the native decryption of the same sum by clinic 1 equals the browser's within 1e-6 (relative to max |sum|)",
+  "H2": "browser features vs the stored PyTorch features of the same images: cosine >= 0.9999 for every image of every main run",
+  "H3": "LDA from the browser-decrypted sum vs the same consortium computed only in Python (PyTorch features for clinic 0 as well): same prediction on >= 99 % of held-out images and accuracy within 0.5 p.p., in every main run",
+  "H4": "no secret of the browser clinic (key share mhe_sk.bin: three 64-byte windows; box key; Ed25519 seed; ML-KEM key and pair secrets) and no 64-byte window of its plaintext vector appears in anything the aggregator received or holds, in every main run; the aggregator never served code; positive control (windows of the browser's own masked update) found in every main run",
+  "H5": "cost on this PC with all threads: one round of the browser clinic (features of 150 images, encryption, masks, decryption share, opening and combining) <= 120 s in every main run, its cryptographic steps <= 15 s, first download <= 150 MB"
+ },
+ "built_artifacts_sha256": {
+  "mhe.wasm": "2def1a428538c4f9e6ac3d2d5448977ab14a54fcc7fe9158e5f1cd297d54610a",
+  "ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+  "ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+  "ort.wasm.min.js": "65e09376df69107e881b5c34d2d37aed333a366b6d941073ec518168e269b87d",
+  "pairmask.wasm": "92ee76c4ce93ff81f7ba37501c4547ffa31ce974703181e61a4ead8c2a4dce6f",
+  "pq.wasm": "81ad0ce3dedd0a7a3fb294735d84bd93811c82c1951289e3cfccf327fb3a22c3",
+  "vit_small_patch16_224.onnx": "b868cbc84e153c3eef64f89565cf836ff5982bc1fdb3070edca409c946300e95",
+  "wasm_exec.js": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14"
+ },
+ "descriptive": [
+  "per-step times in the browser and natively",
+  "1 and 4 inference threads",
+  "setup time",
+  "update size (same file format as native)"
+ ],
+ "limitations": [
+  "only method 2 (sums) runs in the browser; the gradient part of the hybrid (prompts / LoRA training) does not",
+  "the coordinator drives the page through jobs; a clinic-facing interface (file picker, buttons) and keeping the key share across sessions (IndexedDB plus an exported backup) are not built; with N-of-N a lost tab state stops decryption for the consortium",
+  "trust in the page's code: whoever serves the page can serve code that exfiltrates images or keys; here the aggregator is a different origin and never serves code, but the page host (hospital IT or a release host with published hashes) must be trusted; browser extensions with page access are out of scope",
+  "headless Edge on one desktop PC; other browsers, laptops and real hospital networks not measured",
+  "t < N (Shamir shares) not run in the browser here",
+  "the leak search finds verbatim copies of the secrets only, not encoded or derived forms; the protocol code was not changed, so the security analysis of the native clinics (cancel_attack, pq_hndl) applies"
+ ],
+ "reporting": "all hypotheses and numbers are reported whatever the outcome; nothing is changed after the runs. Literature (06.12): browser-based asynchronous FL for OCT images exists as a proof of concept (Alam et al., J. Medical Imaging 13(1) 014501, 2026; abstract read: browser training, limited by local computation and communication; no encryption mentioned in the abstract; full text not read); in-browser FL training (FWeb3, arXiv 2603.00666); Lattigo states that it compiles to WASM for browser clients; SEAL in WASM (node-seal) and Prio in Firefox exist. Not found: a clinic of threshold-HE federated (continual) learning running entirely in a browser and interoperating with native clinics. Claimed: that system, measured, with the secrets-stay-in-the-tab check and the separation of page and aggregator. Not claimed: new cryptography, a new learning method, clinical deployment, protection against a malicious page host.",
+ "code_sha256": {
+  "experiments/web_clinic.py": "482f15667c859d455b8e1a46e92751f2dadf0ae37912c21853f2481ff6cf4474",
+  "apps/web_clinic/index.html": "2c38c8d811c02980b3171440e351ae57c1c9be2b50fbfdefa234b56a82efcaf9",
+  "apps/web_clinic/clinic.js": "c8e64e6018726a5ded10b244455cb04c3cc1f422931f9cc00c072c606d245f20",
+  "apps/web_clinic/memfs.js": "fde75e68459a9fedaa69c702ca560dbf5556edeb642f055ea01fdf762430749a",
+  "scripts/build_web.py": "147429c18c33e9ff939e34be33ea4c6a69e07e9906a3cbd2a6aa81de72a703c2",
+  "tests/test_web_clinic.py": "a6a534c130e5c0709f4143a0e52edad825fa44e05bfedfeed05c3ea8a972cc30",
+  "mhe/main.go": "2bdc4e46874ae43f18ef88e8485d9bc0769cb80a17442a2f0c5e14049541f284",
+  "mhe/solve.go": "ec3caf9585e8e71d5a828b57750d0745775a97261b836b4bfc50a1863fab08ec",
+  "mhe/pairmask/main.go": "e0ccd4fbb4dfa2968d1506ff6be7d80c4c41fe504d2e83c8d32021fe79d9643f",
+  "mhe/pq/main.go": "1c7de2c499c847c927139d9f1a0ee7394badb6b415b420f2a96f52397357bfa3",
+  "core/mhe.py": "1e06fe9d68472d19be73bf33f21a45883d11943517a56b422ecd9bd1c533d866",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4",
+  "scripts/build_mhe.py": "936f75beda9ab502a349c2186a99e96040dda2bc021826fa600204dcd7de87a5",
+  "scripts/medmnist_images.py": "8f7197f9c0447d0df196b6a396dc3f31fa33ef1dba0ed70b3d6682fe438e6afc"
+ }
+}
