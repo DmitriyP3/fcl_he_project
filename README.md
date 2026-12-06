@@ -102,6 +102,31 @@ claim has a pre-specified protocol file next to it.
   solve (218) meet only the classical one. Post-quantum secure aggregation and
   hybrid KEMs are known; the HNDL analysis of threshold-HE aggregation in FL
   was not found in the literature we checked.
+- **A clinic in a browser tab** (`web_clinic.py`, `apps/web_clinic`, protocol
+  `web_clinic_protocol.json`, pushed before the runs, all five hypotheses
+  supported). A clinic takes part in the encrypted federation (method 2) from
+  an ordinary browser tab with nothing installed: its images go through the
+  frozen ViT-S in ONNX Runtime Web, and its sums are encrypted, masked and
+  decrypted by the same `mhe`, `pairmask` and `pq` programs, compiled from
+  the unchanged Go sources to WebAssembly and run on an in-memory file
+  system. In a mixed consortium with native clinics (headless Edge; Path,
+  Derma, OCT, Tissue; N 3 and 5; with and without the ML-KEM layer; 16 runs)
+  the browser and a native clinic decrypted the same sum to identical values;
+  the error against the plaintext sum was at most 1.1e-10; the browser's
+  features matched PyTorch (cosine >= 0.99994); the LDA from the decrypted sum
+  gave the same prediction as the all-Python run on >= 99.3 % of held-out
+  images (accuracy within 0.1 p.p.). The page is served from its own origin
+  and the aggregator, another origin, never serves code; none of the browser
+  clinic's secrets (key share, box, signing and ML-KEM keys) and no part of
+  its plaintext appeared in anything the aggregator received (a positive
+  control was found every time). One round in the browser took <= 30 s for
+  150 images (features about 21 s, cryptography <= 8.2 s; 64 s with one
+  inference thread); the first download is 128 MB, 87 MB of it the model.
+  Browser-based FL exists (a proof of concept for OCT images, Alam et al.
+  2026) and HE libraries compile to WASM; a threshold-HE clinic running
+  entirely in a browser and interoperating with native clinics was not found
+  in the literature we checked. Only method 2 runs in the browser, not the
+  gradient part of the hybrid.
 - **Masked solve.** It gives the same classifier, checked under threshold
   CKKS, but reduces membership leakage by **less than half**: ρ = 0.593, and
   the strongest attack's AUC falls from 0.97 to 0.78. Small non-IID clinics
@@ -135,6 +160,8 @@ apps/
   clinic_tool.py          method 2 as a tool: clinics and server as separate processes
   system.py               method 1 (profile v1) as a service
   featurizer.py           image -> frozen ViT feature
+  web_clinic/             a clinic in a browser tab: ONNX features, sums, mhe/pairmask/pq in WASM
+                          (build: scripts/build_web.py -> apps/web_clinic/build/, not in git)
 experiments/              one script per study; see the table below
 scripts/                  feature extraction, dataset preparation, mhe build, checks
 tests/                    pytest: unit, regression, integration, end-to-end
@@ -155,6 +182,7 @@ run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on 
 | Recheck of R0/ρ and whitened tracing (PMW) | `recheck_strong.py` | `recheck_strong_*` |
 | Ciphertext cancellation and pairwise masks | `cancel_attack.py`, `mhe/cancel`, `mhe/pairmask` | `cancel_*` |
 | Harvest now, decrypt later; hybrid ML-KEM | `pq_hndl.py`, `mhe/pq` | `pq_hndl_*` |
+| Clinic in a browser tab (mixed consortium) | `web_clinic.py`, `apps/web_clinic`, `scripts/build_web.py` | `web_clinic_*` |
 | Prompt pool and its ablation (profile v1); L2P (profiles v1 and v2) | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders), `results/l2p_real/` |
 
 Each protocol file records when it was fixed, the hypotheses, the seeds and
@@ -258,6 +286,12 @@ python apps/clinic_tool.py apply     --dir cons --state stateA --sum sum.npz
 python apps/clinic_tool.py predict   --dir cons --state stateA --image scan.png
 ```
 
+The same clinic can run in a browser tab (`apps/web_clinic`, built by
+`python scripts/build_web.py`, which needs Go and the packages onnx,
+onnxscript and onnxruntime). So far the page is driven by the experiment's
+coordinator (`experiments/web_clinic.py`); a file picker and keeping the key
+share between sessions are not built.
+
 Threshold mode: `init --scheme threshold --parties N [--threshold-t t]`; see
 `python apps/clinic_tool.py --help`. The masked solve is implemented in `mhe/`
 and the experiments, but is not yet built into `clinic_tool.py`.
@@ -283,6 +317,9 @@ The tests check the following:
   - with X25519 keys alone the recorded folder gives every sum and, for
     t < N, every single update; with the hybrid ML-KEM layer it gives
     nothing, and a hybrid-sealed file needs both keys of its recipient;
+- a clinic in headless Edge takes part in a round with a native clinic and
+  leaks no secret to the aggregator (opt-in: `FCL_WEB_TEST=1`; needs Edge and
+  `scripts/build_web.py`);
 - the masked solve returns the exact LDA;
 - the attacks and the leakage predictor behave as specified;
 - the privacy accountant matches reference values;
@@ -323,6 +360,14 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     alone. Ed25519 signatures are not post-quantum (this matters for an
     attacker who is active during the stream, not for recorded traffic). The
     masked solve's parameters are 128-bit only classically.
+  - Browser clinic: whoever serves the page can serve code that takes the
+    images or the key share. The aggregator is kept on another origin and
+    never serves code, but the page's host (hospital IT or a release host with
+    published hashes) must be trusted; browser extensions with access to the
+    page are out of scope. The key share lives in the tab's memory: with
+    N-of-N, a closed tab stops decryption until persistence and a backup are
+    added. Measured in headless Edge on one desktop PC only; t < N was not run
+    in the browser.
 - **Method 2 is not new.** It is a linear classifier on a frozen backbone, and
   the analytic classifier itself is known (AFL, AFCL, Fed3R). The work studies
   its use with HE in continual learning, the leakage to participants, and what
