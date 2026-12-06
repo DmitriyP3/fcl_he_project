@@ -65,6 +65,18 @@ claim has a pre-specified protocol file next to it.
   masked solve to 0.563. Tracing on class sums whitened with public images
   leaks 0.12 AUC more than the predictor PM describes; the new predictor PMW
   forecasts it with mean absolute error 0.007.
+- **Ciphertext cancellation** (`cancel_attack.py`, protocol
+  `cancel_attack_protocol.json`, pushed before the runs, all six hypotheses
+  supported). Signatures do not stop a deviating clinic from submitting its
+  own ciphertext minus the other honest clinics' ciphertexts: the honest
+  threshold decryption then gave it one victim's statistics exactly (relative
+  error <= 8e-9, 3-10 clinics), and `clinic_tool.py` was vulnerable. Membership
+  stays at AUC 1.000 for any number of clinics, against 0.80 for an honest
+  participant (20 clinics of 300 images). Pairwise one-time masks in R_Q
+  (`mhe/pairmask`, now the default) reduce the attack to noise, which `apply`
+  refuses, at <= 0.19 s per clinic and no loss of precision. The mask
+  mechanism itself is known (Bonawitz et al. 2017; Hyb-Agg); the attack on
+  threshold-HE aggregation is what we found.
 - **Masked solve.** It gives the same classifier, checked under threshold
   CKKS, but reduces membership leakage by **less than half**: ρ = 0.593, and
   the strongest attack's AUC falls from 0.97 to 0.78. Small non-IID clinics
@@ -91,7 +103,8 @@ core/                     library code (NumPy + TenSEAL only)
   config.py, data.py, datasets.py
   pool.py, federation.py, attack.py, leakage.py, align.py   method 1 of profile v1 (baselines)
 mhe/                      threshold CKKS (Go, Lattigo v6): key shares, t-of-N, Ed25519-signed
-                          updates and keys, sealed decryption shares, masked solve (solve.go)
+                          updates and keys, sealed decryption shares, masked solve (solve.go);
+                          pairmask/ (pairwise masks, used by clinic_tool), cancel/ (the attack, tests only)
 apps/
   clinic_tool.py          method 2 as a tool: clinics and server as separate processes
   system.py               method 1 (profile v1) as a service
@@ -114,6 +127,7 @@ run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on 
 | Leakage predictor | `leakage_law.py`, `leakage_law_posthoc.py` | `leakage_law_*` |
 | Calibrated Gram attack, audit of analytic FL uploads | `gram_tracing.py` | `gram_tracing_*` |
 | Recheck of R0/ρ and whitened tracing (PMW) | `recheck_strong.py` | `recheck_strong_*` |
+| Ciphertext cancellation and pairwise masks | `cancel_attack.py`, `mhe/cancel`, `mhe/pairmask` | `cancel_*` |
 | Prompt pool and its ablation (profile v1); L2P (profiles v1 and v2) | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders), `results/l2p_real/` |
 
 Each protocol file records when it was fixed, the hypotheses, the seeds and
@@ -236,6 +250,8 @@ The tests check the following:
   - nothing decrypts without a share;
   - 3-of-5 works with two clinics offline;
   - substituted or replayed ciphertexts and keys are rejected;
+  - a clinic that cancels other clinics' ciphertexts gets the victim's
+    statistics without pairwise masks and noise (refused) with them;
   - sealed decryption shares cannot be combined by the server;
 - the masked solve returns the exact LDA;
 - the attacks and the leakage predictor behave as specified;
@@ -258,6 +274,11 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
   - Collusion of `t` clinics (or, for the masked solve, the server with one
     clinic) reveals the sums.
   - Signatures prevent substitution and replay, but not denial of service.
+  - Pairwise masks stop ciphertext cancellation and the decryption of single
+    updates by `t` colluders; they do not stop a clinic from sending garbage,
+    and if only one honest clinic has new data in a round, the sum is its
+    data. A clinic listed for a round that sends nothing forces the round to
+    be repeated (`--peers`).
   - Signing keys and key fingerprints are assumed to be exchanged
     authentically.
 - **Method 2 is not new.** It is a linear classifier on a frozen backbone, and
