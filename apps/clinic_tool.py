@@ -51,6 +51,19 @@ Decryption shares are sealed for every clinic (X25519 + AES-GCM), so they can tr
 through the server, which cannot combine them. The server only sees ciphertexts. After
 decryption a clinic knows the sum of the others' statistics; only DP noise (--dp-eps)
 limits what it can infer from it.
+
+Pairwise masks (default in threshold mode; --no-pairmask at init turns them off). Signatures
+do not stop a deviating clinic from submitting own - (other clinics' ciphertexts): RLWE
+ciphertexts are malleable, the forged update is valid and signed by its sender, every check
+above passes, and the honest decryption then hands it the statistics of the one clinic it did
+not cancel (mhe/cancel). So before signing, every clinic adds to its ciphertext a uniform
+polynomial of R_Q for each other clinic of the round, derived from the X25519 secret of the
+pair (pinned keys), the round and the pair, with opposite signs at the two ends
+(mhe/pairmask). In the honest sum of a round all masks cancel exactly; any other combination
+of ciphertexts - a cancelled one, a single clinic's ciphertext decrypted by a coalition of t
+clinics, a ciphertext of an earlier round - decrypts to noise, which apply detects and
+refuses. With --threshold-t the clinics that submit in a round must be listed at encrypt
+(--peers); the sum must contain exactly them.
 """
 from __future__ import annotations
 
@@ -121,6 +134,7 @@ def cmd_init(a):
     cons = {"classes": a.classes, "feature_dim": a.dim, "lam": a.lam, "scheme": a.scheme,
             "parties": a.parties if a.scheme == "threshold" else None,
             "threshold_t": (a.threshold_t or a.parties) if a.scheme == "threshold" else None,
+            "pairmask": a.scheme == "threshold" and not a.no_pairmask,
             "backbone": f"{BACKBONE} (timm, frozen)", "channels": a.channels,
             "downscale_to_28": bool(a.downscale28),
             "created": time.strftime("%Y-%m-%d %H:%M:%S")}
@@ -190,6 +204,16 @@ def _party(a):
     return int(open(p).read().strip())
 
 
+def _mask_peers(a, cons, own):
+    n, t = cons["parties"], _t(cons)
+    peers = sorted(set(a.peers)) if a.peers else list(range(n))
+    if own not in peers or not set(peers) <= set(range(n)):
+        raise SystemExit(f"--peers must list clinics 0..{n - 1} including this clinic ({own})")
+    if len(peers) < t or (t == n and len(peers) != n):
+        raise SystemExit(f"a round needs updates of at least {t} of {n} clinics; --peers lists {len(peers)}")
+    return peers
+
+
 def _sig_context(party, rnd):
     return f"update|party={party}|round={rnd}"
 
@@ -244,6 +268,10 @@ def _mhe_sum(a, tmp, update_files, cons, verify=True):
     return out, metas, hashlib.sha256(_read(out)).hexdigest(), rounds.pop(), hashes
 
 
+def _metas(update_files):
+    return [hf.load_update(f)[1] for f in update_files]
+
+
 def cmd_decshare(a):
     cons = _cons(a)
     if not _threshold(cons):
@@ -266,6 +294,13 @@ def cmd_decshare(a):
             raise SystemExit("this clinic's own update is not in the sum; no share issued")
         if int(own_round) != rnd and t == n:
             raise SystemExit("this clinic has not sent an update in the current round (encrypt)")
+        pf = os.path.join(a.state, f"mask_peers_round_{rnd}.txt")
+        if cons.get("pairmask") and int(own_round) == rnd and os.path.exists(pf):
+            peers = sorted(int(x) for x in open(pf).read().split())
+            got = sorted(int(m["party"]) for m in _metas(a.updates))
+            if got != peers:
+                raise SystemExit(f"the sum holds updates of clinics {got}, but this clinic masked its update "
+                                 f"for clinics {peers}: the masks would not cancel; no share issued")
         mark = os.path.join(a.state, f"share_round_{rnd}.txt")
         if os.path.exists(mark) and open(mark).read().strip() != digest:
             raise SystemExit("a share for a DIFFERENT sum was already issued in this round")
@@ -372,6 +407,18 @@ def cmd_encrypt(a):
             mhe.write_vec(os.path.join(tmp, "v.f64"), v)
             mhe.run("encrypt", "-dir", a.dir, "-in", os.path.join(tmp, "v.f64"),
                     "-out", os.path.join(tmp, "v.ct"))
+            if cons.get("pairmask"):
+                peers = _mask_peers(a, cons, meta["party"])
+                rec = os.path.join(a.state, f"mask_peers_round_{meta['round']}.txt")
+                if os.path.exists(rec) and open(rec).read().split() == [str(x) for x in peers]:
+                    raise SystemExit(f"this clinic already sent a masked update for round {meta['round']} and clinics "
+                                     f"{peers}: send the same update file again (a second update under the same "
+                                     "masks would reveal the difference of the two)")
+                mhe.run_helper("pairmask", "-dir", a.dir, "-state", a.state, "-round", meta["round"],
+                               "-peers", ",".join(map(str, peers)), "-in", os.path.join(tmp, "v.ct"),
+                               "-out", os.path.join(tmp, "v.ct"))
+                with open(os.path.join(a.state, f"mask_peers_round_{meta['round']}.txt"), "w") as fh:
+                    fh.write(" ".join(map(str, peers)))
             mhe.run("sign", "-state", a.state, "-in", os.path.join(tmp, "v.ct"),
                     "-context", _sig_context(meta["party"], meta["round"]),
                     "-out", os.path.join(tmp, "v.sig"))
@@ -464,6 +511,12 @@ def cmd_apply(a):
                     os.path.join(tmp, "v.f64"), *files)
             v = mhe.read_vec(os.path.join(tmp, "v.f64"))
         meta = dict(metas[0], dp=[m["dp"] for m in metas])
+        # Every image adds at most 1 to each statistic (||f|| = 1). A sum that is not the honest sum of the round
+        # (a cancelled or replayed ciphertext under pairwise masks) decrypts to values of order 2^80 or more.
+        if not np.all(np.isfinite(v)) or np.abs(v).max() > 1e9:
+            raise SystemExit("the sum does not decrypt to statistics (values up to "
+                             f"{np.abs(v[np.isfinite(v)]).max():.1e}): some update is not a fresh masked encryption "
+                             "of the round, e.g. a cancelled or replayed ciphertext; nothing applied")
     else:
         if not a.sum:
             raise SystemExit("apply --sum <file from the server> is required")
@@ -554,6 +607,8 @@ def main():
                    help="clinics needed to decrypt (default: all)")
     p.add_argument("--downscale28", action="store_true",
                    help="downscale images to 28x28 as in MedMNIST")
+    p.add_argument("--no-pairmask", action="store_true",
+                   help="threshold mode without pairwise masks (vulnerable to ciphertext cancellation; tests only)")
     add("keygen")
     p = add("keyshare", state=True)
     p.add_argument("--party", type=int, required=True, help="clinic index 0..N-1")
@@ -581,6 +636,8 @@ def main():
     p.add_argument("--dp-delta", type=float, default=1e-5)
     p.add_argument("--empty", action="store_true",
                    help="no new images: send an encryption of zeros")
+    p.add_argument("--peers", nargs="+", type=int, default=None,
+                   help="clinics that submit updates in this round (pairwise masks; default all)")
     p = add("aggregate")
     p.add_argument("--updates", nargs="+", required=True)
     p.add_argument("--out", required=True)

@@ -1,4 +1,5 @@
 """End-to-end tests of apps/clinic_tool.py: separate processes exchanging files."""
+import hashlib
 import os
 import subprocess
 import sys
@@ -250,7 +251,8 @@ def test_active_server_cannot_substitute_or_replay_updates(tmp_path):
     new = [new0] + [_submit(tmp_path, cons, c, 11 + c, "b") for c in (1, 2)]
     assert tool("decshare", "--dir", cons, "--state", st0, "--updates", *new,
                 "--out", tmp_path / "ok.npz")[0] == 0
-    alt2 = _submit(tmp_path, cons, 2, 99, "c")           # colluding clinic 2 sends another update
+    (tmp_path / "s2" / "mask_peers_round_2.txt").unlink()  # colluding clinic 2 bypasses its own tool
+    alt2 = _submit(tmp_path, cons, 2, 99, "c")           # and sends another update
     rc, out = tool("decshare", "--dir", cons, "--state", st0, "--updates", new[0], new[1], alt2,
                    "--out", tmp_path / "x.npz")
     assert rc != 0 and "DIFFERENT sum" in out
@@ -280,7 +282,8 @@ def test_fault_tolerance_three_of_five(tmp_path):
         f = tmp_path / f"f{c}.npz"
         np.savez(f, X=X, y=y)
         u = tmp_path / f"u{c}.npz"
-        assert tool("encrypt", "--dir", cons, "--state", st[c], "--features", f, "--out", u)[0] == 0
+        assert tool("encrypt", "--dir", cons, "--state", st[c], "--features", f, "--out", u,
+                    "--peers", *online)[0] == 0
         ups.append(u)
     # two updates are not enough: a sum of two would reveal each one to the other
     rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", ups[0], ups[1],
@@ -395,3 +398,104 @@ def test_server_cannot_substitute_all_keys_of_a_clinic(tmp_path):
     rc, out = tool("pin", "--dir", cons, "--state", st3)
     assert rc != 0 and "fingerprints" in out
 
+
+
+def _cancel_attack(tmp_path, cons, tag):
+    """Clinics 0 (victim) and 1 are honest; clinic 2 submits Enc(own) - ct_1, signed with its own key."""
+    from core import he_files as hf
+    from core import mhe
+    ups = [_submit(tmp_path, cons, c, c + 1, tag) for c in range(3)]
+    blobs1, _ = hf.load_update(ups[1])
+    blobs2, meta2 = hf.load_update(ups[2])
+    for name, b in (("own.ct", blobs2[0]), ("c1.ct", blobs1[0])):
+        (tmp_path / f"{tag}{name}").write_bytes(b)
+    forged = tmp_path / f"{tag}forged.ct"
+    mhe.run_helper("cancel", "-dir", cons, "-own", tmp_path / f"{tag}own.ct", "-out", forged, tmp_path / f"{tag}c1.ct")
+    mhe.run("sign", "-state", tmp_path / "s2", "-in", forged,
+            "-context", f"update|party={meta2['party']}|round={meta2['round']}", "-out", tmp_path / f"{tag}forged.sig")
+    hf.save_update(str(ups[2]), [forged.read_bytes(), (tmp_path / f"{tag}forged.sig").read_bytes()], meta2)
+    # the deviating clinic records the forged update as its own
+    digest = hashlib.sha256(forged.read_bytes()).hexdigest()
+    (tmp_path / "s2" / "last_update.txt").write_text(f"{meta2['round']} {digest}")
+    shares = []
+    for c in range(3):                         # every check before decryption passes
+        sh = tmp_path / f"{tag}sh{c}.npz"
+        rc, out = tool("decshare", "--dir", cons, "--state", tmp_path / f"s{c}", "--updates", *ups, "--out", sh)
+        assert rc == 0, out
+        shares.append(sh)
+    return ups, shares
+
+
+def test_ciphertext_cancellation_is_defeated_by_pairwise_masks(tmp_path):
+    """Without masks a deviating clinic that submits own - ct_1 obtains clinic 0's exact statistics from the honest
+    decryption; with pairwise masks (the default) the sum decrypts to noise, which apply refuses."""
+    from core import mhe
+    if not (mhe.available() and mhe.helper("cancel") and mhe.helper("pairmask")):
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    G0, C0 = client_stats(feature_map(_data(1, 30)[0]), _data(1, 30)[1], 3)
+    G2, C2 = client_stats(feature_map(_data(3, 30)[0]), _data(3, 30)[1], 3)
+    # 1) the attack on a consortium without masks
+    plain = tmp_path / "plain"
+    plain.mkdir()
+    cons = plain / "cons"
+    assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
+                "--parties", 3, "--no-pairmask")[0] == 0
+    _keyshares(cons, [plain / f"s{c}" for c in range(3)])
+    assert tool("combinekeys", "--dir", cons)[0] == 0
+    ups, shares = _cancel_attack(plain, cons, "a")
+    assert tool("apply", "--dir", cons, "--state", plain / "s2", "--updates", *ups, "--shares", *shares)[0] == 0
+    m = np.load(plain / "s2" / "model.npz")
+    np.testing.assert_allclose(m["G"] - G2, G0, atol=1e-6)       # the victim's statistics, exactly
+    np.testing.assert_allclose(m["C"] - C2, C0, atol=1e-6)
+    # 2) the same attack with pairwise masks
+    cons = _threshold_consortium(tmp_path)
+    ups, shares = _cancel_attack(tmp_path, cons, "b")
+    for c in range(3):
+        rc, out = tool("apply", "--dir", cons, "--state", tmp_path / f"s{c}", "--updates", *ups, "--shares", *shares)
+        assert rc != 0 and "does not decrypt to statistics" in out
+        assert not (tmp_path / f"s{c}" / "model.npz").exists()
+
+
+def test_pairwise_masks_hide_a_single_update_from_a_decrypting_coalition(tmp_path):
+    """Even if a coalition holding enough key shares decrypts one clinic's ciphertext alone, it gets noise."""
+    from core import he_files as hf
+    from core import mhe
+    if not (mhe.available() and mhe.helper("pairmask")):
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    cons = _threshold_consortium(tmp_path)
+    ups = [_submit(tmp_path, cons, c, c + 1, "a") for c in range(3)]
+    blobs, meta = hf.load_update(ups[0])
+    ct = tmp_path / "x.ct"
+    ct.write_bytes(blobs[0])
+    files = []
+    for c in range(3):
+        files.append(tmp_path / f"x{c}.sh")
+        mhe.run("decshare", "-dir", cons, "-state", tmp_path / f"s{c}", "-in", ct, "-out", files[-1])
+    mhe.run("combinedec", "-dir", cons, "-in", ct, "-out", tmp_path / "x.f64", *files)
+    v = mhe.read_vec(str(tmp_path / "x.f64"))[:meta["n_floats"]]
+    assert np.abs(v).max() > 1e12
+    # the honest round still decrypts exactly
+    shares = []
+    for c in range(3):
+        sh = tmp_path / f"sh{c}.npz"
+        assert tool("decshare", "--dir", cons, "--state", tmp_path / f"s{c}", "--updates", *ups, "--out", sh)[0] == 0
+        shares.append(sh)
+    assert tool("apply", "--dir", cons, "--state", tmp_path / "s0", "--updates", *ups, "--shares", *shares)[0] == 0
+    X = np.vstack([_data(c + 1, 30)[0] for c in range(3)])
+    y = np.concatenate([_data(c + 1, 30)[1] for c in range(3)])
+    G, C = client_stats(feature_map(X), y, 3)
+    m = np.load(tmp_path / "s0" / "model.npz")
+    np.testing.assert_allclose(m["G"], G, atol=1e-6)
+
+
+def test_a_clinic_does_not_mask_two_updates_for_the_same_round(tmp_path):
+    from core import mhe
+    if not (mhe.available() and mhe.helper("pairmask")):
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    cons = _threshold_consortium(tmp_path)
+    _submit(tmp_path, cons, 0, 1, "a")
+    X, y = _data(5, 30)
+    f = tmp_path / "again.npz"
+    np.savez(f, X=X, y=y)
+    rc, out = tool("encrypt", "--dir", cons, "--state", tmp_path / "s0", "--features", f, "--out", tmp_path / "x.npz")
+    assert rc != 0 and "already sent a masked update" in out

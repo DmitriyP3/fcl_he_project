@@ -1,0 +1,75 @@
+{
+ "name": "cancel_attack",
+ "fixed_at": "2026-12-06 18:13 (local time; the commit that adds this file is the proof of time)",
+ "question": "(i) Does a single deviating clinic defeat threshold-CKKS aggregation by ciphertext cancellation (submitting Enc(own) minus the other honest clinics' ciphertexts, signed with its own key), so that the honest joint decryption gives it one victim's statistics exactly for any number of clinics N, and what is that worth for membership compared with what a participant learns by design (the sum of the others)? (ii) Do pairwise one-time masks in R_Q added before signing (mhe/pairmask, now the default of apps/clinic_tool.py) reduce the attacker to noise, at no cost in precision, size or rounds?",
+ "development": {
+  "data": "PathMNIST v2 features (data/decrypt_model/pathmnist_train_v2.npz), seed 0",
+  "history": [
+   "real threshold CKKS through the unmodified tool, 3 clinics x 150: attacker's estimate of the victim's statistics, relative error 4.3e-9; every check (signatures, distinct clinics, round, own update included) passed; range-test membership on the isolated sums AUC 1.000",
+   "pairwise masks: honest sum relative error 1.55e-9 with and without masks; the cancelled sum decrypts to values ~1e25 (victim sees eigenvalues +-6e26); a coalition decrypting one clinic's ciphertext alone gets noise; pairmask 0.07-0.15 s per clinic",
+   "script check (N 3, 5): C1-C3 supported; leak part: the honest participant view falls with N (n 300: 1.000 at N 3, 0.769 at N 20) while the cancel view stays 1.000; PG MAE 0.0075 (cancel view, n 1000) and 0.0072 (honest view)",
+   "L1 was first drafted as 'mean gain >= 0.10 over N >= 5'; on development data it was 0.074 because at N 5, n 150 the honest view is also ~1.0; it is fixed below on N = 20 before any confirmation run",
+   "review of the defence: masks reused for two different plaintexts of the same round would cancel in their difference; the seed now covers the round's set of clinics and the tool refuses a second masked update for the same round and set"
+  ]
+ },
+ "confirmation": {
+  "crypto": {
+   "datasets": [
+    "organamnist"
+   ],
+   "seeds": [
+    351,
+    352
+   ],
+   "clinics": [
+    3,
+    5,
+    10
+   ],
+   "images_per_clinic": 150,
+   "settings": "every N with and without masks, each with the attack (clinic N-1 cancels clinics 1..N-2; victim clinic 0) and as an honest round; 24 runs"
+  },
+  "leak": {
+   "datasets": [
+    "organamnist",
+    "organcmnist",
+    "organsmnist",
+    "dermamnist"
+   ],
+   "seeds": [
+    341,
+    342,
+    343,
+    344,
+    345
+   ],
+   "settings": "3000 public images (attacker's reference, predictor input), 500 held-out non-members, N in {3, 5, 10, 20}, n per clinic in {150, 300, 1000} where N*n fits the pool; calibrated leverage best over lambda in {1e-4, 1e-2}, range test when the view has fewer images than 384"
+  }
+ },
+ "hypotheses": {
+  "C1": "without masks the attack gives the attacker the victim's statistics: relative error <= 1e-6 in every crypto run, and no clinic refuses a share or apply",
+  "C2": "with masks every clinic's apply refuses the attacked round, the decrypted attacked sum has max |value| >= 1e12 in every run, and every honest masked round decrypts with relative error <= 1e-6",
+  "C3": "pairmask takes <= 1 s per clinic in every masked run and the update file has the same size with and without masks",
+  "L1": "victims with fewer images than dimensions (n 150, 300): the cancel view gives AUC >= 0.999 in every cell, and at N = 20 the mean gain over the honest participant view is >= 0.10",
+  "L2": "n 1000 per clinic, N >= 5: mean gain of the cancel view over the honest view >= 0.05",
+  "L3": "the leakage law still predicts both views: PG MAE <= 0.03 for the cancel view (n > 384) and for the honest view (n of the view > 384)"
+ },
+ "descriptive": [
+  "per-cell AUC table (honest, cancel, PG of each)",
+  "encrypt time per clinic",
+  "the honest view's calibrated and range scores separately"
+ ],
+ "reporting": "all hypotheses and numbers are reported whatever the outcome; no setting, threshold or dataset is changed after the runs; every AUC is one attacker's and a lower bound. Novelty: the defence mechanism (pairwise masks over multiparty HE) is published (DMSA-FL 2026; Hyb-Agg, arXiv 2511.23252); claimed here are the cancellation attack on threshold-HE aggregation as used in FL (including the claim of xMK-CKKS that k < N-1 colluders learn nothing), its effect on the leakage law, and the hardening of the tool.",
+ "code_sha256": {
+  "experiments/cancel_attack.py": "08f595b5df3089e16cf0cda63faa680a65d5e737dd2914f6e1a8a19c9a6b7f85",
+  "apps/clinic_tool.py": "41d954d03a6a65e83d2ed6fc4a3494de385b322d73088a497de8ad9e99ec9126",
+  "core/mhe.py": "1e06fe9d68472d19be73bf33f21a45883d11943517a56b422ecd9bd1c533d866",
+  "scripts/build_mhe.py": "936f75beda9ab502a349c2186a99e96040dda2bc021826fa600204dcd7de87a5",
+  "mhe/pairmask/main.go": "e0ccd4fbb4dfa2968d1506ff6be7d80c4c41fe504d2e83c8d32021fe79d9643f",
+  "mhe/cancel/main.go": "cc7ebe5701d4a7bbc27303d4c5fcc15dacfc9217a917a45f6eda1955c85c21c4",
+  "tests/test_clinic_tool.py": "4369787b0fa41cba7bc00808b8d416f8bfdd0c573acd34e9c1dd6ea5c7db974d",
+  "experiments/gram_tracing.py": "4477dd70d0c8c9ad3f91fa485e997543073fca5084a8f82221e5af352dd867ad",
+  "experiments/leakage_law.py": "042aefdf856f528f1fe28ab9c8e684ccff5ab419847d8707b3f9edf56c92cfa0",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4"
+ }
+}

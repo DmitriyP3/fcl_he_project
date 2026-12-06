@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the threshold-CKKS program in mhe/ (Go, Lattigo).
+"""Build the threshold-CKKS programs in mhe/ (Go, Lattigo): mhe, pairmask and cancel.
 
     python scripts/build_mhe.py
     python scripts/build_mhe.py --no-download
@@ -70,12 +70,17 @@ def main():
     env = dict(os.environ)
     if go.startswith(TOOLS):
         env.update(GOPATH=os.path.join(TOOLS, "gopath"), GOCACHE=os.path.join(TOOLS, "gocache"))
-    out = os.path.join(ROOT, "mhe", "mhe.exe" if os.name == "nt" else "mhe")
     print(subprocess.run([go, "version"], capture_output=True, text=True).stdout.strip())
-    r = subprocess.run([go, "build", "-o", out, "."], cwd=os.path.join(ROOT, "mhe"), env=env)
-    if r.returncode != 0:
-        raise SystemExit("building mhe failed")
-    print(f"built: {os.path.relpath(out, ROOT)}")
+    ext = ".exe" if os.name == "nt" else ""
+    # mhe itself; pairmask (pairwise one-time masks that clinic_tool adds to every update); cancel (the
+    # ciphertext-cancellation attack, used only by the tests and experiments of the defence)
+    for pkg, out in ((".", os.path.join(ROOT, "mhe", "mhe" + ext)),
+                     ("./pairmask", os.path.join(ROOT, "mhe", "mhe_pairmask" + ext)),
+                     ("./cancel", os.path.join(ROOT, "mhe", "mhe_cancel" + ext))):
+        r = subprocess.run([go, "build", "-o", out, pkg], cwd=os.path.join(ROOT, "mhe"), env=env)
+        if r.returncode != 0:
+            raise SystemExit(f"building {pkg} failed")
+        print(f"built: {os.path.relpath(out, ROOT)}")
 
 
 if __name__ == "__main__":

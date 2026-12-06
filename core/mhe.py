@@ -36,6 +36,26 @@ def available() -> bool:
     return bool(binary())
 
 
+def helper(name: str) -> str:
+    """Path to a helper program built next to mhe ("pairmask" or "cancel"), or an empty string."""
+    for f in (f"mhe_{name}.exe", f"mhe_{name}"):
+        p = os.path.join(ROOT, "mhe", f)
+        if os.path.isfile(p):
+            return p
+    return ""
+
+
+def run_helper(name: str, *args) -> str:
+    exe = helper(name)
+    if not exe:
+        raise RuntimeError(f"mhe_{name} is not built: python scripts/build_mhe.py")
+    r = subprocess.run([exe, *map(str, args)], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        raise RuntimeError(f"mhe_{name}: {r.stderr.strip() or r.stdout.strip()}")
+    return r.stdout.strip()
+
+
 def run(*args) -> str:
     exe = binary()
     if not exe:

@@ -22,6 +22,10 @@ _smoke/
 # Threshold-CKKS binary and the local Go toolchain (scripts/build_mhe.py)
 mhe/mhe
 mhe/mhe.exe
+mhe/mhe_pairmask
+mhe/mhe_pairmask.exe
+mhe/mhe_cancel
+mhe/mhe_cancel.exe
 .tools/
 
 # Local working notes, thesis drafts, the paper and downloaded literature
