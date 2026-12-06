@@ -1,0 +1,25 @@
+organamnist seed 351 N 3 masks False attack True: attacker's rel. error 4.55e-09, apply refused 0/3, 15 s
+organamnist seed 351 N 3 masks False attack False: honest round rel. error 1.54e-09, 10 s
+organamnist seed 351 N 3 masks True attack True: attacker's rel. error 6.30e+25, apply refused 3/3, 15 s
+organamnist seed 351 N 3 masks True attack False: honest round rel. error 1.53e-09, 11 s
+organamnist seed 351 N 5 masks False attack True: attacker's rel. error 5.96e-09, apply refused 0/5, 27 s
+organamnist seed 351 N 5 masks False attack False: honest round rel. error 1.20e-09, 17 s
+organamnist seed 351 N 5 masks True attack True: attacker's rel. error 6.38e+25, apply refused 5/5, 27 s
+organamnist seed 351 N 5 masks True attack False: honest round rel. error 1.19e-09, 18 s
+organamnist seed 351 N 10 masks False attack True: attacker's rel. error 8.36e-09, apply refused 0/10, 71 s
+organamnist seed 351 N 10 masks False attack False: honest round rel. error 8.43e-10, 38 s
+organamnist seed 351 N 10 masks True attack True: attacker's rel. error 6.37e+25, apply refused 10/10, 72 s
+organamnist seed 351 N 10 masks True attack False: honest round rel. error 8.38e-10, 40 s
+organamnist seed 352 N 3 masks False attack True: attacker's rel. error 4.53e-09, apply refused 0/3, 15 s
+organamnist seed 352 N 3 masks False attack False: honest round rel. error 1.54e-09, 10 s
+organamnist seed 352 N 3 masks True attack True: attacker's rel. error 6.26e+25, apply refused 3/3, 15 s
+organamnist seed 352 N 3 masks True attack False: honest round rel. error 1.54e-09, 11 s
+organamnist seed 352 N 5 masks False attack True: attacker's rel. error 5.85e-09, apply refused 0/5, 26 s
+organamnist seed 352 N 5 masks False attack False: honest round rel. error 1.19e-09, 17 s
+organamnist seed 352 N 5 masks True attack True: attacker's rel. error 6.29e+25, apply refused 5/5, 27 s
+organamnist seed 352 N 5 masks True attack False: honest round rel. error 1.19e-09, 18 s
+organamnist seed 352 N 10 masks False attack True: attacker's rel. error 8.34e-09, apply refused 0/10, 69 s
+organamnist seed 352 N 10 masks False attack False: honest round rel. error 8.42e-10, 37 s
+organamnist seed 352 N 10 masks True attack True: attacker's rel. error 6.39e+25, apply refused 10/10, 71 s
+organamnist seed 352 N 10 masks True attack False: honest round rel. error 8.45e-10, 40 s
+-> results/deep_prompts/cancel_crypto.json
