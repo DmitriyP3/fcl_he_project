@@ -1,0 +1,7838 @@
+[
+ {
+  "flag": "pathmnist",
+  "N": 3,
+  "pq": false,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 127.79500000178814,
+    "run_ms": 112.94999998807907,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 71.98499999940395,
+    "run_ms": 47.90999999642372,
+    "sync_in": {
+     "fetched": 5,
+     "bytes": 786664
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 44.88499999046326,
+    "run_ms": 29.54500000178814,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 192
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 22105.589999988675,
+    "model_load_ms": 1268.0499999970198,
+    "features_ms": 20837.265000000596,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1840.6899999976158,
+    "run_ms": 1834.0400000065565,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 264.07500000298023,
+    "run_ms": 258.70499999821186,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 32.435000002384186
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 1957.5849999934435,
+    "run_ms": 1889.6599999964237,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": [
+     [
+      "share0.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2576.2000000029802,
+    "run_ms": 2526.2150000035763,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 22418376
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.3700000047683716,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      214
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      619080
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sum.f64",
+      619080
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.bin",
+      11209188
+     ],
+     [
+      "/srv/share1.bin",
+      11209188
+     ],
+     [
+      "/srv/share2.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 88.92499999701977
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.07691999999224208,
+   "signkey": 0.0637544000055641,
+   "pin": 0.055409799999324605,
+   "encrypt": 1.2035845000064,
+   "pairmask": 0.2560947999882046,
+   "decshare": 0.35128740000072867
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 330.1950000077486
+  },
+  "setup_wall_s": 0.6413953999872319,
+  "browser_decrypt_rel_err": 1.1075179707757517e-10,
+  "native_decrypt_rel_err": 1.1075179707757517e-10,
+  "browser_vs_native_rel": 0.0,
+  "feature_cos_min": 0.9999941937093284,
+  "feature_maxabs": 0.0008870862879096775,
+  "sums_vs_python_rel": 0.00023123607447321203,
+  "lda_acc_browser": 0.9343333333333333,
+  "lda_acc_python": 0.9343333333333333,
+  "lda_agree": 1.0,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 83409778,
+  "aggregator_served_code": false,
+  "round_browser_s": 28.776574999988078,
+  "round_browser_crypto_s": 6.670984999999404,
+  "features_s": 20.837265000000595,
+  "setup_browser_s": 0.24466499999165536,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 401,
+  "wall_s": 35.01111479999963
+ },
+ {
+  "flag": "pathmnist",
+  "N": 3,
+  "pq": true,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 153.04999999701977,
+    "run_ms": 134.35500000417233,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 78.92500001192093,
+    "run_ms": 47.689999997615814,
+    "sync_in": {
+     "fetched": 5,
+     "bytes": 786664
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 50.945000007748604,
+    "run_ms": 34.355000004172325,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 192
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "keygen",
+    "ms": 76.7800000011921,
+    "run_ms": 63.26500000059605,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "mhe_pq_0.pub.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairgen",
+    "ms": 91.6550000011921,
+    "run_ms": 56.29999999701977,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 2496
+    },
+    "uploaded": [
+     [
+      "mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairopen",
+    "ms": 16.685000002384186,
+    "run_ms": 6.725000008940697,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 1152
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 20678.685000002384,
+    "model_load_ms": 1317.6899999976158,
+    "features_ms": 19360.739999994636,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1825.449999988079,
+    "run_ms": 1817.4399999976158,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 256.17000000178814,
+    "run_ms": 248.25,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "mask",
+    "ms": 208.5300000011921,
+    "run_ms": 201.36499999463558,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 38.00499999523163
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 1528.9249999970198,
+    "run_ms": 1497.765000000596,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hseal",
+    "ms": 569.7800000011921,
+    "run_ms": 513.2750000059605,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "share0.pq",
+      11212464
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 221.59999999403954,
+    "run_ms": 172.63500000536442,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 22424928
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 184.32999999821186,
+    "run_ms": 175.92000000178814,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 183.49500000476837,
+    "run_ms": 176.5249999910593,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2124.5399999916553,
+    "run_ms": 2116.469999998808,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.41499999165534973,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      214
+     ],
+     [
+      "/state/mhe_pq.key",
+      64
+     ],
+     [
+      "/state/mhe_pqpair_1.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_2.key",
+      32
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      619080
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sh.bin",
+      3736324
+     ],
+     [
+      "/p/o0.bin",
+      3736324
+     ],
+     [
+      "/p/o1.bin",
+      3736324
+     ],
+     [
+      "/p/o2.bin",
+      3736324
+     ],
+     [
+      "/p/sum.f64",
+      619080
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_0.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_1.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_1.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_2.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_2.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.pq",
+      11212464
+     ],
+     [
+      "/srv/share1.pq",
+      11212464
+     ],
+     [
+      "/srv/share2.pq",
+      11212464
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 61.014999985694885
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.08905740000773221,
+   "signkey": 0.06389350001700222,
+   "pin": 0.055630000002565794,
+   "pq keygen": 0.14242749998811632,
+   "pq pairgen": 0.05968469999788795,
+   "pq pairopen": 0.048998699989169836,
+   "encrypt": 1.4178973999951268,
+   "pairmask": 0.22333090000029188,
+   "pq mask": 0.29431389999808744,
+   "decshare": 0.386919399999897,
+   "pq hseal": 0.20144350001646671
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 353.7300000041723
+  },
+  "setup_wall_s": 1.1320085000043036,
+  "browser_decrypt_rel_err": 8.521087446755615e-11,
+  "feature_cos_min": 0.9999847278069237,
+  "feature_maxabs": 0.0014620772805397503,
+  "sums_vs_python_rel": 0.0002087154994364937,
+  "lda_acc_browser": 0.937,
+  "lda_acc_python": 0.937,
+  "lda_agree": 1.0,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "mhe_pq.key": false,
+   "mhe_pqpair_1.key": false,
+   "mhe_pqpair_2.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 83435669,
+  "aggregator_served_code": false,
+  "round_browser_s": 27.819509999975562,
+  "round_browser_crypto_s": 7.140824999973178,
+  "features_s": 19.360739999994635,
+  "setup_browser_s": 0.4680400000214577,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 402,
+  "wall_s": 34.898821000009775
+ },
+ {
+  "flag": "pathmnist",
+  "N": 5,
+  "pq": false,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 130.60500000417233,
+    "run_ms": 112.7199999988079,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 91.81000000238419,
+    "run_ms": 51.37999999523163,
+    "sync_in": {
+     "fetched": 9,
+     "bytes": 1180024
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 49.53000000119209,
+    "run_ms": 25.625,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 384
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 22011.040000006557,
+    "model_load_ms": 1356.7900000065565,
+    "features_ms": 20653.989999994636,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1843.640000000596,
+    "run_ms": 1814.2550000101328,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 365.94499999284744,
+    "run_ms": 358.9350000023842,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 31.41500000655651
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 2369.4149999916553,
+    "run_ms": 2225.3400000035763,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": [
+     [
+      "share0.bin",
+      18681972
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 3059.359999999404,
+    "run_ms": 2935.189999997616,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 74727888
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.28999999165534973,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      356
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      619080
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sum.f64",
+      619080
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_3.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_4.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_3.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_4.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_4.pub",
+      32
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.bin",
+      18681972
+     ],
+     [
+      "/srv/share1.bin",
+      18681972
+     ],
+     [
+      "/srv/share2.bin",
+      18681972
+     ],
+     [
+      "/srv/share3.bin",
+      18681972
+     ],
+     [
+      "/srv/share4.bin",
+      18681972
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 56.58499999344349
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.14171229999919888,
+   "signkey": 0.10882830001355615,
+   "pin": 0.0834797000134131,
+   "encrypt": 2.3110657000215724,
+   "pairmask": 0.5347280999849318,
+   "decshare": 0.734163900007843
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 338.4299999922514
+  },
+  "setup_wall_s": 0.8225765999959549,
+  "browser_decrypt_rel_err": 7.68742788207105e-11,
+  "native_decrypt_rel_err": 7.68742788207105e-11,
+  "browser_vs_native_rel": 0.0,
+  "feature_cos_min": 0.9999950888787431,
+  "feature_maxabs": 0.0008794318725917766,
+  "sums_vs_python_rel": 0.0002812458772987192,
+  "lda_acc_browser": 0.944,
+  "lda_acc_python": 0.944,
+  "lda_agree": 1.0,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 166014517,
+  "aggregator_served_code": false,
+  "round_browser_s": 29.680814999997615,
+  "round_browser_crypto_s": 7.669774999991059,
+  "features_s": 20.653989999994636,
+  "setup_browser_s": 0.2719450000077486,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 403,
+  "wall_s": 38.21602600000915
+ },
+ {
+  "flag": "pathmnist",
+  "N": 5,
+  "pq": true,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 126.25499999523163,
+    "run_ms": 110.66500000655651,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 79.45999999344349,
+    "run_ms": 40.78499999642372,
+    "sync_in": {
+     "fetched": 9,
+     "bytes": 1180024
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 45.189999997615814,
+    "run_ms": 25.069999992847443,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 384
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "keygen",
+    "ms": 77.72499999403954,
+    "run_ms": 64.92499999701977,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "mhe_pq_0.pub.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairgen",
+    "ms": 121.32999999821186,
+    "run_ms": 63.13000001013279,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 4992
+    },
+    "uploaded": [
+     [
+      "mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_3.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_3.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_4.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_4.bin.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairopen",
+    "ms": 38.31999999284744,
+    "run_ms": 6.385000005364418,
+    "sync_in": {
+     "fetched": 12,
+     "bytes": 6912
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 21762.22499999404,
+    "model_load_ms": 1357.5400000065565,
+    "features_ms": 20404.444999992847,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1957.219999998808,
+    "run_ms": 1937.4500000029802,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 374.4750000089407,
+    "run_ms": 361.64000000059605,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "mask",
+    "ms": 306.52000001072884,
+    "run_ms": 295.41499999165535,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 38.32500000298023
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 1463.2300000041723,
+    "run_ms": 1437.0850000083447,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hseal",
+    "ms": 951.2249999940395,
+    "run_ms": 819.7049999982119,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "share0.pq",
+      18687432
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 311.70000000298023,
+    "run_ms": 177.82500000298023,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 74749728
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 180.4450000077486,
+    "run_ms": 167.21499998867512,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 180.71500000357628,
+    "run_ms": 167.76999999582767,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 188.6899999976158,
+    "run_ms": 176.36499999463558,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 193.04500000178814,
+    "run_ms": 180.67499999701977,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 1971.5900000035763,
+    "run_ms": 1957.7450000047684,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.3200000077486038,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      356
+     ],
+     [
+      "/state/mhe_pq.key",
+      64
+     ],
+     [
+      "/state/mhe_pqpair_1.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_2.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_3.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_4.key",
+      32
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      619080
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sh.bin",
+      3736324
+     ],
+     [
+      "/p/o0.bin",
+      3736324
+     ],
+     [
+      "/p/o1.bin",
+      3736324
+     ],
+     [
+      "/p/o2.bin",
+      3736324
+     ],
+     [
+      "/p/o3.bin",
+      3736324
+     ],
+     [
+      "/p/o4.bin",
+      3736324
+     ],
+     [
+      "/p/sum.f64",
+      619080
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_3.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_4.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_3.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_4.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_0.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_1.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_1.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_2.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_2.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_3.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_3.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_4.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_4.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_3_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_3_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.pq",
+      18687432
+     ],
+     [
+      "/srv/share1.pq",
+      18687432
+     ],
+     [
+      "/srv/share2.pq",
+      18687432
+     ],
+     [
+      "/srv/share3.pq",
+      18687432
+     ],
+     [
+      "/srv/share4.pq",
+      18687432
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 83.08499999344349
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.1457500000105938,
+   "signkey": 0.11191910000343341,
+   "pin": 0.087188800011063,
+   "pq keygen": 0.21471940001356415,
+   "pq pairgen": 0.14636420000169892,
+   "pq pairopen": 0.10523909999756142,
+   "encrypt": 2.489613499987172,
+   "pairmask": 0.585782600013772,
+   "pq mask": 0.5861034999979893,
+   "decshare": 0.5612243999930797,
+   "pq hseal": 0.3235298000072362
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 338.7099999934435
+  },
+  "setup_wall_s": 1.5306094999978086,
+  "browser_decrypt_rel_err": 9.560308154625485e-11,
+  "feature_cos_min": 0.9999908717245807,
+  "feature_maxabs": 0.0012132037606994855,
+  "sums_vs_python_rel": 0.00025593961964765394,
+  "lda_acc_browser": 0.9466666666666667,
+  "lda_acc_python": 0.9463333333333334,
+  "lda_agree": 0.9996666666666667,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "mhe_pq.key": false,
+   "mhe_pqpair_1.key": false,
+   "mhe_pqpair_2.key": false,
+   "mhe_pqpair_3.key": false,
+   "mhe_pqpair_4.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 166074136,
+  "aggregator_served_code": false,
+  "round_browser_s": 29.879405000030996,
+  "round_browser_crypto_s": 8.117180000036955,
+  "features_s": 20.404444999992847,
+  "setup_browser_s": 0.48827999997138977,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 404,
+  "wall_s": 39.85041430000274
+ },
+ {
+  "flag": "dermamnist",
+  "N": 3,
+  "pq": false,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 135.38500000536442,
+    "run_ms": 120.02500000596046,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 67.58500000834465,
+    "run_ms": 41.71999999880791,
+    "sync_in": {
+     "fetched": 5,
+     "bytes": 786664
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 37.09499999880791,
+    "run_ms": 23.21500000357628,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 192
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 20883.67499999702,
+    "model_load_ms": 630.1850000023842,
+    "features_ms": 20253.185000002384,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 2152.189999997616,
+    "run_ms": 2144.375,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 258.6300000101328,
+    "run_ms": 253.15000000596046,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 34.394999995827675
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 1975.5400000065565,
+    "run_ms": 1905.2950000017881,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": [
+     [
+      "share0.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2634.734999999404,
+    "run_ms": 2531.3350000083447,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 22418376
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.3049999922513962,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      214
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      612920
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sum.f64",
+      612920
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.bin",
+      11209188
+     ],
+     [
+      "/srv/share1.bin",
+      11209188
+     ],
+     [
+      "/srv/share2.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 49.67499999701977
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.06193589999747928,
+   "signkey": 0.051451899998937733,
+   "pin": 0.050958199994056486,
+   "encrypt": 1.0620176999946125,
+   "pairmask": 0.15650569999706931,
+   "decshare": 0.33728079999855254
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 111.375
+  },
+  "setup_wall_s": 0.4605749000038486,
+  "browser_decrypt_rel_err": 2.5397419707641612e-11,
+  "native_decrypt_rel_err": 2.5397419707641612e-11,
+  "browser_vs_native_rel": 0.0,
+  "feature_cos_min": 0.9999861259792522,
+  "feature_maxabs": 0.001341421639098228,
+  "sums_vs_python_rel": 0.00011664465044619485,
+  "lda_acc_browser": 0.703,
+  "lda_acc_python": 0.703,
+  "lda_agree": 0.9986666666666667,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 83409753,
+  "aggregator_served_code": false,
+  "round_browser_s": 27.939165000006557,
+  "round_browser_crypto_s": 7.055490000009537,
+  "features_s": 20.253185000002386,
+  "setup_browser_s": 0.240065000012517,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 405,
+  "wall_s": 33.31512900000962
+ },
+ {
+  "flag": "dermamnist",
+  "N": 3,
+  "pq": true,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 159.9699999988079,
+    "run_ms": 142.74500000476837,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 63.11499999463558,
+    "run_ms": 34.33999998867512,
+    "sync_in": {
+     "fetched": 5,
+     "bytes": 786664
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 53.82999999821186,
+    "run_ms": 35.99000000953674,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 192
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "keygen",
+    "ms": 97.79000000655651,
+    "run_ms": 80.28499999642372,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "mhe_pq_0.pub.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairgen",
+    "ms": 102.85500000417233,
+    "run_ms": 60.20499999821186,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 2496
+    },
+    "uploaded": [
+     [
+      "mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairopen",
+    "ms": 17.905000001192093,
+    "run_ms": 7.25,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 1152
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 21517.409999996424,
+    "model_load_ms": 564.8499999940395,
+    "features_ms": 20952.22500000894,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1830.344999998808,
+    "run_ms": 1820.890000000596,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 255.28499999642372,
+    "run_ms": 247.85499998927116,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "mask",
+    "ms": 192.14499999582767,
+    "run_ms": 184.78999999165535,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 35.91499999165535
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 1450.2600000053644,
+    "run_ms": 1429.4200000017881,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hseal",
+    "ms": 545.8550000041723,
+    "run_ms": 494.81999999284744,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "share0.pq",
+      11212464
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 227.85999999940395,
+    "run_ms": 166.4699999988079,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 22424928
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 171.5249999910593,
+    "run_ms": 163.30000001192093,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 185.03499999642372,
+    "run_ms": 177.20499999821186,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2093.1599999964237,
+    "run_ms": 2085.565000012517,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.35999999940395355,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      214
+     ],
+     [
+      "/state/mhe_pq.key",
+      64
+     ],
+     [
+      "/state/mhe_pqpair_1.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_2.key",
+      32
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      612920
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sh.bin",
+      3736324
+     ],
+     [
+      "/p/o0.bin",
+      3736324
+     ],
+     [
+      "/p/o1.bin",
+      3736324
+     ],
+     [
+      "/p/o2.bin",
+      3736324
+     ],
+     [
+      "/p/sum.f64",
+      612920
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_0.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_1.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_1.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_2.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_2.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.pq",
+      11212464
+     ],
+     [
+      "/srv/share1.pq",
+      11212464
+     ],
+     [
+      "/srv/share2.pq",
+      11212464
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 58.87999999523163
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.04806869999447372,
+   "signkey": 0.05339800000365358,
+   "pin": 0.04857449998962693,
+   "pq keygen": 0.049823499997728504,
+   "pq pairgen": 0.04575089999707416,
+   "pq pairopen": 0.05194879999908153,
+   "encrypt": 1.0871853999997256,
+   "pairmask": 0.14686770000844263,
+   "pq mask": 0.14347869998891838,
+   "decshare": 0.26080359998741187,
+   "pq hseal": 0.1442930999910459
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 94.28999999165535
+  },
+  "setup_wall_s": 0.9008445000072243,
+  "browser_decrypt_rel_err": 2.46417170663613e-11,
+  "feature_cos_min": 0.9999581392665604,
+  "feature_maxabs": 0.0015911732755526237,
+  "sums_vs_python_rel": 0.00011623279684124173,
+  "lda_acc_browser": 0.713,
+  "lda_acc_python": 0.713,
+  "lda_agree": 0.9983333333333333,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "mhe_pq.key": false,
+   "mhe_pqpair_1.key": false,
+   "mhe_pqpair_2.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 83435665,
+  "aggregator_served_code": false,
+  "round_browser_s": 28.504794999971985,
+  "round_browser_crypto_s": 6.987384999975562,
+  "features_s": 20.95222500000894,
+  "setup_browser_s": 0.4954650000035763,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 406,
+  "wall_s": 33.66140359999554
+ },
+ {
+  "flag": "dermamnist",
+  "N": 5,
+  "pq": false,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 146.98499999940395,
+    "run_ms": 129.23000000417233,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 69.12000000476837,
+    "run_ms": 33.46000000834465,
+    "sync_in": {
+     "fetched": 9,
+     "bytes": 1180024
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 45.75,
+    "run_ms": 24,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 384
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 22011.730000004172,
+    "model_load_ms": 570.7950000017881,
+    "features_ms": 21440.640000000596,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 2218.1500000059605,
+    "run_ms": 2209.5849999934435,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 385.79999999701977,
+    "run_ms": 378.6899999976158,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 32.939999997615814
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 2360.2450000047684,
+    "run_ms": 2228.9450000077486,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": [
+     [
+      "share0.bin",
+      18681972
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2916.6949999928474,
+    "run_ms": 2774.079999998212,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 74727888
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.3800000101327896,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      356
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      612920
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sum.f64",
+      612920
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_3.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_4.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_3.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_4.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_4.pub",
+      32
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.bin",
+      18681972
+     ],
+     [
+      "/srv/share1.bin",
+      18681972
+     ],
+     [
+      "/srv/share2.bin",
+      18681972
+     ],
+     [
+      "/srv/share3.bin",
+      18681972
+     ],
+     [
+      "/srv/share4.bin",
+      18681972
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 98.81000000238419
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.10058409998600837,
+   "signkey": 0.11916209998889826,
+   "pin": 0.07916939999267925,
+   "encrypt": 2.2142524999799207,
+   "pairmask": 0.40977339999517426,
+   "decshare": 0.6640347000065958
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 80.59000000357628
+  },
+  "setup_wall_s": 0.6446804000006523,
+  "browser_decrypt_rel_err": 1.7303477902444657e-11,
+  "native_decrypt_rel_err": 1.7303477902444657e-11,
+  "browser_vs_native_rel": 0.0,
+  "feature_cos_min": 0.9999794168868108,
+  "feature_maxabs": 0.0014472572780417359,
+  "sums_vs_python_rel": 0.00010141184771982253,
+  "lda_acc_browser": 0.6986666666666667,
+  "lda_acc_python": 0.699,
+  "lda_agree": 0.9996666666666667,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 166014503,
+  "aggregator_served_code": false,
+  "round_browser_s": 29.925560000002385,
+  "round_browser_crypto_s": 7.913829999998212,
+  "features_s": 21.440640000000595,
+  "setup_browser_s": 0.26185500000417233,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 407,
+  "wall_s": 37.75299029999587
+ },
+ {
+  "flag": "dermamnist",
+  "N": 5,
+  "pq": true,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 138.9299999922514,
+    "run_ms": 121.49500000476837,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 71.33500000834465,
+    "run_ms": 38.23499999940395,
+    "sync_in": {
+     "fetched": 9,
+     "bytes": 1180024
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 61.875,
+    "run_ms": 35.07500000298023,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 384
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "keygen",
+    "ms": 87.95499999821186,
+    "run_ms": 73.07499998807907,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "mhe_pq_0.pub.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairgen",
+    "ms": 135.09000000357628,
+    "run_ms": 66.5300000011921,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 4992
+    },
+    "uploaded": [
+     [
+      "mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_3.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_3.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_4.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_4.bin.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairopen",
+    "ms": 47.21500000357628,
+    "run_ms": 6.929999992251396,
+    "sync_in": {
+     "fetched": 12,
+     "bytes": 6912
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 21003.27499999106,
+    "model_load_ms": 513.6749999970198,
+    "features_ms": 20489.364999994636,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1944.719999998808,
+    "run_ms": 1929.6450000107288,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 425.1650000065565,
+    "run_ms": 412.9350000023842,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "mask",
+    "ms": 306.9399999976158,
+    "run_ms": 296.125,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 34.625
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 1445.5799999982119,
+    "run_ms": 1420.6850000023842,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hseal",
+    "ms": 932.6599999964237,
+    "run_ms": 839.0399999916553,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "share0.pq",
+      18687432
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 300.18000000715256,
+    "run_ms": 178.0050000101328,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 74749728
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 179.78999999165535,
+    "run_ms": 166.91499999165535,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 180.55500000715256,
+    "run_ms": 167.42499999701977,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 190.65000000596046,
+    "run_ms": 178.02500000596046,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 179.13499999046326,
+    "run_ms": 166.21499998867512,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2007.3100000023842,
+    "run_ms": 1965.6700000017881,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.42000000178813934,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      356
+     ],
+     [
+      "/state/mhe_pq.key",
+      64
+     ],
+     [
+      "/state/mhe_pqpair_1.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_2.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_3.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_4.key",
+      32
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      612920
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sh.bin",
+      3736324
+     ],
+     [
+      "/p/o0.bin",
+      3736324
+     ],
+     [
+      "/p/o1.bin",
+      3736324
+     ],
+     [
+      "/p/o2.bin",
+      3736324
+     ],
+     [
+      "/p/o3.bin",
+      3736324
+     ],
+     [
+      "/p/o4.bin",
+      3736324
+     ],
+     [
+      "/p/sum.f64",
+      612920
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_3.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_4.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_3.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_4.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_0.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_1.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_1.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_2.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_2.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_3.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_3.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_4.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_4.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_3_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_3_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.pq",
+      18687432
+     ],
+     [
+      "/srv/share1.pq",
+      18687432
+     ],
+     [
+      "/srv/share2.pq",
+      18687432
+     ],
+     [
+      "/srv/share3.pq",
+      18687432
+     ],
+     [
+      "/srv/share4.pq",
+      18687432
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 69.86499999463558
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.10152490000473335,
+   "signkey": 0.0993185999977868,
+   "pin": 0.09711150001385249,
+   "pq keygen": 0.09021320000465494,
+   "pq pairgen": 0.13713420000567567,
+   "pq pairopen": 0.11604310000257101,
+   "encrypt": 2.1151044000143884,
+   "pairmask": 0.46449689999280963,
+   "pq mask": 0.38523579998582136,
+   "decshare": 0.5264405000052648,
+   "pq hseal": 0.24938350000593346
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 99.2800000011921
+  },
+  "setup_wall_s": 1.2572712999972282,
+  "browser_decrypt_rel_err": 1.6816863152569136e-11,
+  "feature_cos_min": 0.9999823058974903,
+  "feature_maxabs": 0.0014167660643175303,
+  "sums_vs_python_rel": 9.261221840489671e-05,
+  "lda_acc_browser": 0.7343333333333333,
+  "lda_acc_python": 0.734,
+  "lda_agree": 0.9993333333333333,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "mhe_pq.key": false,
+   "mhe_pqpair_1.key": false,
+   "mhe_pqpair_2.key": false,
+   "mhe_pqpair_3.key": false,
+   "mhe_pqpair_4.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 166074097,
+  "aggregator_served_code": false,
+  "round_browser_s": 29.130584999993445,
+  "round_browser_crypto_s": 8.127310000002383,
+  "features_s": 20.489364999994635,
+  "setup_browser_s": 0.5424000000059604,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 408,
+  "wall_s": 37.36242790000688
+ },
+ {
+  "flag": "octmnist",
+  "N": 3,
+  "pq": false,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 142.15000000596046,
+    "run_ms": 124.40000000596046,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 66.93500000238419,
+    "run_ms": 40.49000000953674,
+    "sync_in": {
+     "fetched": 5,
+     "bytes": 786664
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 37.24000000953674,
+    "run_ms": 24.115000009536743,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 192
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 21463.890000000596,
+    "model_load_ms": 669.5950000137091,
+    "features_ms": 20794.034999996424,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 2243.939999997616,
+    "run_ms": 2237.9099999964237,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 251.4350000023842,
+    "run_ms": 246.36499999463558,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 77.49500000476837
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 2006.7749999910593,
+    "run_ms": 1940.625,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": [
+     [
+      "share0.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2612.314999997616,
+    "run_ms": 2563.345000013709,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 22418376
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.35500000417232513,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      214
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      603680
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sum.f64",
+      603680
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.bin",
+      11209188
+     ],
+     [
+      "/srv/share1.bin",
+      11209188
+     ],
+     [
+      "/srv/share2.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 50.87999999523163
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.05602319999889005,
+   "signkey": 0.05655480000132229,
+   "pin": 0.04500769999867771,
+   "encrypt": 1.1011512999830302,
+   "pairmask": 0.1516225000086706,
+   "decshare": 0.3086933000013232
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 119.89000000059605
+  },
+  "setup_wall_s": 0.46339679999800865,
+  "browser_decrypt_rel_err": 3.589346722621123e-11,
+  "native_decrypt_rel_err": 3.589346722621123e-11,
+  "browser_vs_native_rel": 0.0,
+  "feature_cos_min": 0.9999910474285967,
+  "feature_maxabs": 0.0014974300249996526,
+  "sums_vs_python_rel": 0.0001811472532912449,
+  "lda_acc_browser": 0.8713333333333333,
+  "lda_acc_python": 0.8703333333333333,
+  "lda_agree": 0.999,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 83409764,
+  "aggregator_served_code": false,
+  "round_browser_s": 28.65584999999404,
+  "round_browser_crypto_s": 7.191959999993443,
+  "features_s": 20.794034999996423,
+  "setup_browser_s": 0.2463250000178814,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 409,
+  "wall_s": 34.04873709999083
+ },
+ {
+  "flag": "octmnist",
+  "N": 3,
+  "pq": true,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 136.11500000953674,
+    "run_ms": 119.43500000238419,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 63.09499999880791,
+    "run_ms": 37.394999995827675,
+    "sync_in": {
+     "fetched": 5,
+     "bytes": 786664
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 37.375,
+    "run_ms": 23.50499999523163,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 192
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "keygen",
+    "ms": 70.0300000011921,
+    "run_ms": 58.375,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "mhe_pq_0.pub.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairgen",
+    "ms": 94.66499999165535,
+    "run_ms": 59.439999997615814,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 2496
+    },
+    "uploaded": [
+     [
+      "mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairopen",
+    "ms": 17.990000009536743,
+    "run_ms": 6.939999997615814,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 1152
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 21400.905000001192,
+    "model_load_ms": 597.1050000041723,
+    "features_ms": 20803.54999999702,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 2298.1149999946356,
+    "run_ms": 2264.295000001788,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 256.0400000065565,
+    "run_ms": 249.25,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "mask",
+    "ms": 192.16999998688698,
+    "run_ms": 184.48499999940395,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 32.229999989271164
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 1423.8100000023842,
+    "run_ms": 1402.7250000089407,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hseal",
+    "ms": 549.4050000011921,
+    "run_ms": 497.9100000113249,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "share0.pq",
+      11212464
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 236.54500000178814,
+    "run_ms": 165.59999999403954,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 22424928
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 178.30000001192093,
+    "run_ms": 169.73000000417233,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 178.68000000715256,
+    "run_ms": 170.36500000953674,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2092.469999998808,
+    "run_ms": 2083.4749999940395,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.4150000065565109,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      214
+     ],
+     [
+      "/state/mhe_pq.key",
+      64
+     ],
+     [
+      "/state/mhe_pqpair_1.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_2.key",
+      32
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      603680
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sh.bin",
+      3736324
+     ],
+     [
+      "/p/o0.bin",
+      3736324
+     ],
+     [
+      "/p/o1.bin",
+      3736324
+     ],
+     [
+      "/p/o2.bin",
+      3736324
+     ],
+     [
+      "/p/sum.f64",
+      603680
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_0.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_1.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_1.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_2.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_2.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.pq",
+      11212464
+     ],
+     [
+      "/srv/share1.pq",
+      11212464
+     ],
+     [
+      "/srv/share2.pq",
+      11212464
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 68.82999999821186
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.05178179999347776,
+   "signkey": 0.05736150001757778,
+   "pin": 0.04224969999631867,
+   "pq keygen": 0.04342859997996129,
+   "pq pairgen": 0.0435116000007838,
+   "pq pairopen": 0.052326500008348376,
+   "encrypt": 1.050058299995726,
+   "pairmask": 0.14620000001741573,
+   "pq mask": 0.1317498999997042,
+   "decshare": 0.2609041999967303,
+   "pq hseal": 0.14076350000686944
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 105.19999998807907
+  },
+  "setup_wall_s": 0.7735505000164267,
+  "browser_decrypt_rel_err": 3.617349617125476e-11,
+  "feature_cos_min": 0.9999901121673023,
+  "feature_maxabs": 0.00123188756315982,
+  "sums_vs_python_rel": 0.00020879838590756594,
+  "lda_acc_browser": 0.8686666666666667,
+  "lda_acc_python": 0.8686666666666667,
+  "lda_agree": 0.999,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "mhe_pq.key": false,
+   "mhe_pqpair_1.key": false,
+   "mhe_pqpair_2.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 83435647,
+  "aggregator_served_code": false,
+  "round_browser_s": 28.838670000001787,
+  "round_browser_crypto_s": 7.437765000000596,
+  "features_s": 20.80354999999702,
+  "setup_browser_s": 0.41927000001072884,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 410,
+  "wall_s": 33.938474399998086
+ },
+ {
+  "flag": "octmnist",
+  "N": 5,
+  "pq": false,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 132.4599999934435,
+    "run_ms": 116.65999999642372,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 75.46500000357628,
+    "run_ms": 35.46500000357628,
+    "sync_in": {
+     "fetched": 9,
+     "bytes": 1180024
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 60.83999998867512,
+    "run_ms": 30.150000005960464,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 384
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 21215.184999987483,
+    "model_load_ms": 605.4699999988079,
+    "features_ms": 20609.44999998808,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 2273.6150000095367,
+    "run_ms": 2249.7100000083447,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 412.7900000065565,
+    "run_ms": 406.4099999964237,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 83.80999998748302
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 2293.935000002384,
+    "run_ms": 2190.280000001192,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": [
+     [
+      "share0.bin",
+      18681972
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2995.9600000083447,
+    "run_ms": 2836.4149999916553,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 74727888
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.36500000953674316,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      356
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      603680
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sum.f64",
+      603680
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_3.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_4.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_3.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_4.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_4.pub",
+      32
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.bin",
+      18681972
+     ],
+     [
+      "/srv/share1.bin",
+      18681972
+     ],
+     [
+      "/srv/share2.bin",
+      18681972
+     ],
+     [
+      "/srv/share3.bin",
+      18681972
+     ],
+     [
+      "/srv/share4.bin",
+      18681972
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 51.945000007748604
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.10569700002088211,
+   "signkey": 0.11043699999572709,
+   "pin": 0.10216459998628125,
+   "encrypt": 2.1746000999992248,
+   "pairmask": 0.426428799983114,
+   "decshare": 0.6719939000031445
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 112.54999999701977
+  },
+  "setup_wall_s": 0.6461892999941483,
+  "browser_decrypt_rel_err": 2.6372152609847414e-11,
+  "native_decrypt_rel_err": 2.6372152609847414e-11,
+  "browser_vs_native_rel": 0.0,
+  "feature_cos_min": 0.9999923943828304,
+  "feature_maxabs": 0.0011950612074949178,
+  "sums_vs_python_rel": 0.0001837217965791623,
+  "lda_acc_browser": 0.8816666666666667,
+  "lda_acc_python": 0.8816666666666667,
+  "lda_agree": 0.9993333333333333,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 166014529,
+  "aggregator_served_code": false,
+  "round_browser_s": 29.275295000001787,
+  "round_browser_crypto_s": 8.060110000014305,
+  "features_s": 20.60944999998808,
+  "setup_browser_s": 0.26876499998569486,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 411,
+  "wall_s": 37.033620800008066
+ },
+ {
+  "flag": "octmnist",
+  "N": 5,
+  "pq": true,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 131.78499999642372,
+    "run_ms": 116.68500000238419,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 72.82999999821186,
+    "run_ms": 37.770000010728836,
+    "sync_in": {
+     "fetched": 9,
+     "bytes": 1180024
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 64.58500000834465,
+    "run_ms": 33.37000000476837,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 384
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "keygen",
+    "ms": 83.09500001370907,
+    "run_ms": 67.1950000077486,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "mhe_pq_0.pub.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairgen",
+    "ms": 136.3200000077486,
+    "run_ms": 70.4299999922514,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 4992
+    },
+    "uploaded": [
+     [
+      "mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_3.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_3.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_4.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_4.bin.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairopen",
+    "ms": 50.070000007748604,
+    "run_ms": 6.899999991059303,
+    "sync_in": {
+     "fetched": 12,
+     "bytes": 6912
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 21044.810000002384,
+    "model_load_ms": 606.2550000101328,
+    "features_ms": 20438.22499999404,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1864.9350000023842,
+    "run_ms": 1851.890000000596,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 375.0049999952316,
+    "run_ms": 363.919999986887,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "mask",
+    "ms": 302.25,
+    "run_ms": 291.54500000178814,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 36.75500001013279
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 1473.5049999952316,
+    "run_ms": 1448.3350000083447,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hseal",
+    "ms": 981.8199999928474,
+    "run_ms": 850.2899999916553,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "share0.pq",
+      18687432
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 331.95499999821186,
+    "run_ms": 184.89000000059605,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 74749728
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 185.28499999642372,
+    "run_ms": 171.54500000178814,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 183.97000001370907,
+    "run_ms": 170.8449999988079,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 187.14499999582767,
+    "run_ms": 174.6650000065565,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 195.98499999940395,
+    "run_ms": 183.25499999523163,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 1995.1500000059605,
+    "run_ms": 1982.1950000077486,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.4299999922513962,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      356
+     ],
+     [
+      "/state/mhe_pq.key",
+      64
+     ],
+     [
+      "/state/mhe_pqpair_1.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_2.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_3.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_4.key",
+      32
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      603680
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sh.bin",
+      3736324
+     ],
+     [
+      "/p/o0.bin",
+      3736324
+     ],
+     [
+      "/p/o1.bin",
+      3736324
+     ],
+     [
+      "/p/o2.bin",
+      3736324
+     ],
+     [
+      "/p/o3.bin",
+      3736324
+     ],
+     [
+      "/p/o4.bin",
+      3736324
+     ],
+     [
+      "/p/sum.f64",
+      603680
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_3.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_4.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_3.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_4.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_0.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_1.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_1.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_2.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_2.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_3.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_3.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_4.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_4.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_3_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_3_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.pq",
+      18687432
+     ],
+     [
+      "/srv/share1.pq",
+      18687432
+     ],
+     [
+      "/srv/share2.pq",
+      18687432
+     ],
+     [
+      "/srv/share3.pq",
+      18687432
+     ],
+     [
+      "/srv/share4.pq",
+      18687432
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 67.2250000089407
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.10385609997319989,
+   "signkey": 0.13301559997489676,
+   "pin": 0.09011659992393106,
+   "pq keygen": 0.09322359994985163,
+   "pq pairgen": 0.13070100004551932,
+   "pq pairopen": 0.11542489999555983,
+   "encrypt": 2.18580289997044,
+   "pairmask": 0.407760199974291,
+   "pq mask": 0.3836449999944307,
+   "decshare": 0.5421406000095885,
+   "pq hseal": 0.2594950000056997
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 91.88500000536442
+  },
+  "setup_wall_s": 1.2735482999996748,
+  "browser_decrypt_rel_err": 2.8506782960649695e-11,
+  "feature_cos_min": 0.999978216901059,
+  "feature_maxabs": 0.0018735536394927713,
+  "sums_vs_python_rel": 0.00022726314073025594,
+  "lda_acc_browser": 0.8806666666666667,
+  "lda_acc_python": 0.881,
+  "lda_agree": 0.9996666666666667,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "mhe_pq.key": false,
+   "mhe_pqpair_1.key": false,
+   "mhe_pqpair_2.key": false,
+   "mhe_pqpair_3.key": false,
+   "mhe_pqpair_4.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 166074117,
+  "aggregator_served_code": false,
+  "round_browser_s": 29.15857000000775,
+  "round_browser_crypto_s": 8.113760000005364,
+  "features_s": 20.43822499999404,
+  "setup_browser_s": 0.5386850000321866,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 412,
+  "wall_s": 37.89532069998677
+ },
+ {
+  "flag": "tissuemnist",
+  "N": 3,
+  "pq": false,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 149.7800000011921,
+    "run_ms": 132.94999998807907,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 65.98499999940395,
+    "run_ms": 39.23999999463558,
+    "sync_in": {
+     "fetched": 5,
+     "bytes": 786664
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 53.87999999523163,
+    "run_ms": 35.11499999463558,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 192
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 21467.959999993443,
+    "model_load_ms": 669.0950000137091,
+    "features_ms": 20798.47999998927,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1870.094999998808,
+    "run_ms": 1864.4599999934435,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 275.14000000059605,
+    "run_ms": 270.29999999701977,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 31.730000004172325
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 2050.0049999952316,
+    "run_ms": 1979.8149999976158,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": [
+     [
+      "share0.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2611.140000000596,
+    "run_ms": 2534.5099999904633,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 22418376
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.3700000047683716,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      214
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      616000
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sum.f64",
+      616000
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.bin",
+      11209188
+     ],
+     [
+      "/srv/share1.bin",
+      11209188
+     ],
+     [
+      "/srv/share2.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 53.650000005960464
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.0566296000033617,
+   "signkey": 0.05591100000310689,
+   "pin": 0.050953300029505044,
+   "encrypt": 1.1270415000035428,
+   "pairmask": 0.1591926999972202,
+   "decshare": 0.31714020000072196
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 92.86499999463558
+  },
+  "setup_wall_s": 0.4924411999818403,
+  "browser_decrypt_rel_err": 5.2186243917498996e-11,
+  "native_decrypt_rel_err": 5.2186243917498996e-11,
+  "browser_vs_native_rel": 0.0,
+  "feature_cos_min": 0.9999535786139401,
+  "feature_maxabs": 0.003076602557156055,
+  "sums_vs_python_rel": 0.00045477756650715945,
+  "lda_acc_browser": 0.4623333333333333,
+  "lda_acc_python": 0.462,
+  "lda_agree": 0.993,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 83409772,
+  "aggregator_served_code": false,
+  "round_browser_s": 28.306069999992847,
+  "round_browser_crypto_s": 6.838109999999404,
+  "features_s": 20.798479999989272,
+  "setup_browser_s": 0.2696449999958277,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 413,
+  "wall_s": 33.78621799999382
+ },
+ {
+  "flag": "tissuemnist",
+  "N": 3,
+  "pq": true,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 141.90000000596046,
+    "run_ms": 125.14499999582767,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 66.66999998688698,
+    "run_ms": 40.519999995827675,
+    "sync_in": {
+     "fetched": 5,
+     "bytes": 786664
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 37.12000000476837,
+    "run_ms": 23.644999995827675,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 192
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "keygen",
+    "ms": 84.42000000178814,
+    "run_ms": 69.74500000476837,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "mhe_pq_0.pub.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairgen",
+    "ms": 111.2800000011921,
+    "run_ms": 71.39499999582767,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 2496
+    },
+    "uploaded": [
+     [
+      "mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairopen",
+    "ms": 17.054999992251396,
+    "run_ms": 6.71000000834465,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 1152
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 21536.92499999702,
+    "model_load_ms": 553.1449999958277,
+    "features_ms": 20983.530000001192,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1799.2400000095367,
+    "run_ms": 1789.7149999886751,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 259.434999987483,
+    "run_ms": 252.96500000357628,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "mask",
+    "ms": 190.0649999976158,
+    "run_ms": 183.92000000178814,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 62.25
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 1468.094999998808,
+    "run_ms": 1447.1700000017881,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hseal",
+    "ms": 548.9000000059605,
+    "run_ms": 496.9950000047684,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "share0.pq",
+      11212464
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 213.91499999165535,
+    "run_ms": 165.89499999582767,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 22424928
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 174.6850000023842,
+    "run_ms": 166.28500001132488,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 182.30500000715256,
+    "run_ms": 173.64500001072884,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2091.875,
+    "run_ms": 2084.1050000041723,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.32500000298023224,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      214
+     ],
+     [
+      "/state/mhe_pq.key",
+      64
+     ],
+     [
+      "/state/mhe_pqpair_1.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_2.key",
+      32
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      616000
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sh.bin",
+      3736324
+     ],
+     [
+      "/p/o0.bin",
+      3736324
+     ],
+     [
+      "/p/o1.bin",
+      3736324
+     ],
+     [
+      "/p/o2.bin",
+      3736324
+     ],
+     [
+      "/p/sum.f64",
+      616000
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_0.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_1.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_1.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_2.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_2.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.pq",
+      11212464
+     ],
+     [
+      "/srv/share1.pq",
+      11212464
+     ],
+     [
+      "/srv/share2.pq",
+      11212464
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 59.74499998986721
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.05022520001512021,
+   "signkey": 0.05737990001216531,
+   "pin": 0.047045899962540716,
+   "pq keygen": 0.05656450003152713,
+   "pq pairgen": 0.04635479996795766,
+   "pq pairopen": 0.05626799998572096,
+   "encrypt": 1.0763095000293106,
+   "pairmask": 0.14932380002574064,
+   "pq mask": 0.1489527000230737,
+   "decshare": 0.2709970999858342,
+   "pq hseal": 0.10691460000816733
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 100.29000000655651
+  },
+  "setup_wall_s": 0.8394499999994878,
+  "browser_decrypt_rel_err": 4.895283797805846e-11,
+  "feature_cos_min": 0.9999448580502875,
+  "feature_maxabs": 0.0030845622143711726,
+  "sums_vs_python_rel": 0.0005202275463971591,
+  "lda_acc_browser": 0.4673333333333333,
+  "lda_acc_python": 0.4673333333333333,
+  "lda_agree": 0.9953333333333333,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "mhe_pq.key": false,
+   "mhe_pqpair_1.key": false,
+   "mhe_pqpair_2.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 83435656,
+  "aggregator_served_code": false,
+  "round_browser_s": 28.527689999997616,
+  "round_browser_crypto_s": 6.990765000000596,
+  "features_s": 20.983530000001192,
+  "setup_browser_s": 0.45844499999284744,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 414,
+  "wall_s": 33.92934000000241
+ },
+ {
+  "flag": "tissuemnist",
+  "N": 5,
+  "pq": false,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 136.7199999988079,
+    "run_ms": 119.01999999582767,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 72.58499999344349,
+    "run_ms": 35.45499999821186,
+    "sync_in": {
+     "fetched": 9,
+     "bytes": 1180024
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 46.25999999046326,
+    "run_ms": 24.524999991059303,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 384
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 21277.234999999404,
+    "model_load_ms": 584.9649999886751,
+    "features_ms": 20692.02000001073,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1914.7900000065565,
+    "run_ms": 1901.0450000017881,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 376.6650000065565,
+    "run_ms": 369.65000000596046,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 42.08000001311302
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 2277.020000010729,
+    "run_ms": 2179.205000013113,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": [
+     [
+      "share0.bin",
+      18681972
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2924.2000000029802,
+    "run_ms": 2784.795000001788,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 74727888
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.4300000071525574,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      356
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      616000
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sum.f64",
+      616000
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_3.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_4.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_3.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_4.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_4.pub",
+      32
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.bin",
+      18681972
+     ],
+     [
+      "/srv/share1.bin",
+      18681972
+     ],
+     [
+      "/srv/share2.bin",
+      18681972
+     ],
+     [
+      "/srv/share3.bin",
+      18681972
+     ],
+     [
+      "/srv/share4.bin",
+      18681972
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 96.92000000178814
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.10389080000459217,
+   "signkey": 0.09868429999914952,
+   "pin": 0.08097409995389171,
+   "encrypt": 2.1367706999881193,
+   "pairmask": 0.4110911000170745,
+   "decshare": 0.6735982999671251
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 91.94499999284744
+  },
+  "setup_wall_s": 0.5958389999868814,
+  "browser_decrypt_rel_err": 3.839247896981776e-11,
+  "native_decrypt_rel_err": 3.839247896981776e-11,
+  "browser_vs_native_rel": 0.0,
+  "feature_cos_min": 0.999940819409041,
+  "feature_maxabs": 0.003473572521036139,
+  "sums_vs_python_rel": 0.000524284094753484,
+  "lda_acc_browser": 0.47933333333333333,
+  "lda_acc_python": 0.4786666666666667,
+  "lda_agree": 0.9953333333333333,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 166014526,
+  "aggregator_served_code": false,
+  "round_browser_s": 28.81199000003934,
+  "round_browser_crypto_s": 7.534755000039935,
+  "features_s": 20.69202000001073,
+  "setup_browser_s": 0.25556499998271465,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 415,
+  "wall_s": 36.45636820001528
+ },
+ {
+  "flag": "tissuemnist",
+  "N": 5,
+  "pq": true,
+  "threads": 0,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 139.62999999523163,
+    "run_ms": 123.89000000059605,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 85.0249999910593,
+    "run_ms": 37,
+    "sync_in": {
+     "fetched": 9,
+     "bytes": 1180024
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 46.57499998807907,
+    "run_ms": 24.29500000178814,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 384
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "keygen",
+    "ms": 71.64499999582767,
+    "run_ms": 58.59499999880791,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "mhe_pq_0.pub.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairgen",
+    "ms": 124.06999999284744,
+    "run_ms": 63.29999999701977,
+    "sync_in": {
+     "fetched": 8,
+     "bytes": 4992
+    },
+    "uploaded": [
+     [
+      "mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_3.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_3.bin.sig",
+      64
+     ],
+     [
+      "mhe_pqpair_0_to_4.bin",
+      1088
+     ],
+     [
+      "mhe_pqpair_0_to_4.bin.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "pairopen",
+    "ms": 48.63499999046326,
+    "run_ms": 7.274999991059303,
+    "sync_in": {
+     "fetched": 12,
+     "bytes": 6912
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 21298.810000002384,
+    "model_load_ms": 579.8449999988079,
+    "features_ms": 20718.719999998808,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1924.8499999940395,
+    "run_ms": 1910.7450000047684,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 379.315000012517,
+    "run_ms": 367.6149999946356,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "mask",
+    "ms": 333.32499998807907,
+    "run_ms": 322.11500000953674,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 33.01500000059605
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 1478.984999999404,
+    "run_ms": 1453.25,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hseal",
+    "ms": 900.5600000023842,
+    "run_ms": 811.1150000095367,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": [
+     [
+      "share0.pq",
+      18687432
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 323.57999999821186,
+    "run_ms": 171.87000000476837,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 74749728
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 184.2199999988079,
+    "run_ms": 170.4699999988079,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 182.86499999463558,
+    "run_ms": 170.2199999988079,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 191.6950000077486,
+    "run_ms": 179.16499999165535,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pq",
+    "cmd": "hopen",
+    "ms": 182.2199999988079,
+    "run_ms": 170.02500000596046,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2122.229999989271,
+    "run_ms": 2082.5900000035763,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.48499999940395355,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      356
+     ],
+     [
+      "/state/mhe_pq.key",
+      64
+     ],
+     [
+      "/state/mhe_pqpair_1.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_2.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_3.key",
+      32
+     ],
+     [
+      "/state/mhe_pqpair_4.key",
+      32
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      616000
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sh.bin",
+      3736324
+     ],
+     [
+      "/p/o0.bin",
+      3736324
+     ],
+     [
+      "/p/o1.bin",
+      3736324
+     ],
+     [
+      "/p/o2.bin",
+      3736324
+     ],
+     [
+      "/p/o3.bin",
+      3736324
+     ],
+     [
+      "/p/o4.bin",
+      3736324
+     ],
+     [
+      "/p/sum.f64",
+      616000
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_3.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_4.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_3.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_4.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_3.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_4.pub",
+      32
+     ],
+     [
+      "/srv/mhe_pq_0.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_0.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_1.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_1.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_2.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_2.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_3.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_3.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pq_4.pub",
+      1184
+     ],
+     [
+      "/srv/mhe_pq_4.pub.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_1.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_0_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_2.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_1_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_3.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_3.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_2_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/mhe_pqpair_3_to_4.bin",
+      1088
+     ],
+     [
+      "/srv/mhe_pqpair_3_to_4.bin.sig",
+      64
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.pq",
+      18687432
+     ],
+     [
+      "/srv/share1.pq",
+      18687432
+     ],
+     [
+      "/srv/share2.pq",
+      18687432
+     ],
+     [
+      "/srv/share3.pq",
+      18687432
+     ],
+     [
+      "/srv/share4.pq",
+      18687432
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 68.10999999940395
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.11144700003205799,
+   "signkey": 0.10598660001414828,
+   "pin": 0.07931670002290048,
+   "pq keygen": 0.09180409993859939,
+   "pq pairgen": 0.13512810002430342,
+   "pq pairopen": 0.11016289997496642,
+   "encrypt": 2.133053400029894,
+   "pairmask": 0.4305109000124503,
+   "pq mask": 0.380759300023783,
+   "decshare": 0.529221500037238,
+   "pq hseal": 0.2549367000174243
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 93.10999999940395
+  },
+  "setup_wall_s": 1.2191677000082564,
+  "browser_decrypt_rel_err": 4.197675923331519e-11,
+  "feature_cos_min": 0.9999442042682529,
+  "feature_maxabs": 0.003620183881172162,
+  "sums_vs_python_rel": 0.00043007303920614533,
+  "lda_acc_browser": 0.48333333333333334,
+  "lda_acc_python": 0.48333333333333334,
+  "lda_agree": 0.9966666666666667,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "mhe_pq.key": false,
+   "mhe_pqpair_1.key": false,
+   "mhe_pqpair_2.key": false,
+   "mhe_pqpair_3.key": false,
+   "mhe_pqpair_4.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 166074102,
+  "aggregator_served_code": false,
+  "round_browser_s": 29.535669999986887,
+  "round_browser_crypto_s": 8.236859999984503,
+  "features_s": 20.718719999998807,
+  "setup_browser_s": 0.5155799999535083,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 416,
+  "wall_s": 37.91894630002207
+ },
+ {
+  "flag": "pathmnist",
+  "N": 3,
+  "pq": false,
+  "threads": 1,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 173.81999999284744,
+    "run_ms": 158.42000000178814,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 82.24000000953674,
+    "run_ms": 51.80500000715256,
+    "sync_in": {
+     "fetched": 5,
+     "bytes": 786664
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 48.650000005960464,
+    "run_ms": 32.78500001132488,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 192
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 57586.5,
+    "model_load_ms": 1327.9249999970198,
+    "features_ms": 56258.27000001073,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1885.5450000017881,
+    "run_ms": 1880.2000000029802,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 257.8400000035763,
+    "run_ms": 250.2199999988079,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 33.1000000089407
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 1998.7600000053644,
+    "run_ms": 1917.125,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": [
+     [
+      "share0.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2567.155000001192,
+    "run_ms": 2521.5550000071526,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 22418376
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.3100000023841858,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      214
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      619080
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sum.f64",
+      619080
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.bin",
+      11209188
+     ],
+     [
+      "/srv/share1.bin",
+      11209188
+     ],
+     [
+      "/srv/share2.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 60.02999998629093
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.07635029999073595,
+   "signkey": 0.0697772000276018,
+   "pin": 0.05381780001334846,
+   "encrypt": 1.321320300019579,
+   "pairmask": 0.24281970001175068,
+   "decshare": 0.35260320000816137
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 330.9649999886751
+  },
+  "setup_wall_s": 0.7164310999796726,
+  "browser_decrypt_rel_err": 1.072569255633482e-10,
+  "native_decrypt_rel_err": 1.072569255633482e-10,
+  "browser_vs_native_rel": 0.0,
+  "feature_cos_min": 0.9999930430103245,
+  "feature_maxabs": 0.001243011283409895,
+  "sums_vs_python_rel": 0.00020725404150449359,
+  "lda_acc_browser": 0.9433333333333334,
+  "lda_acc_python": 0.9433333333333334,
+  "lda_agree": 1.0,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 83409751,
+  "aggregator_served_code": false,
+  "round_browser_s": 64.32890000002087,
+  "round_browser_crypto_s": 6.7424000000208615,
+  "features_s": 56.25827000001073,
+  "setup_browser_s": 0.30471000000834464,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 417,
+  "wall_s": 71.16557770001236
+ },
+ {
+  "flag": "pathmnist",
+  "N": 3,
+  "pq": false,
+  "threads": 4,
+  "browser_steps": [
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "keyshare",
+    "ms": 127.09999999403954,
+    "run_ms": 111.33000001311302,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 294
+    },
+    "uploaded": [
+     [
+      "mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "mhe_box_0.pub",
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "signkey",
+    "ms": 81.66000001132488,
+    "run_ms": 50.10999999940395,
+    "sync_in": {
+     "fetched": 5,
+     "bytes": 786664
+    },
+    "uploaded": [
+     [
+      "mhe_sig_0.pub",
+      32
+     ],
+     [
+      "mhe_box_0.sig",
+      64
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "pin",
+    "ms": 40.020000010728836,
+    "run_ms": 25.21500000357628,
+    "sync_in": {
+     "fetched": 4,
+     "bytes": 192
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "features",
+    "bin": null,
+    "cmd": "",
+    "ms": 23659.090000003576,
+    "model_load_ms": 1378.469999998808,
+    "features_ms": 22280.295000001788,
+    "images": 150
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "encrypt",
+    "ms": 1841.280000001192,
+    "run_ms": 1836.140000000596,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "run",
+    "bin": "pairmask",
+    "cmd": "-dir",
+    "ms": 255.38500000536442,
+    "run_ms": 250.04999999701977,
+    "sync_in": {
+     "fetched": 0,
+     "bytes": 0
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "cp",
+    "bin": null,
+    "cmd": "",
+    "ms": 33.73499999940395
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "decshare",
+    "ms": 2007.5,
+    "run_ms": 1940.3650000095367,
+    "sync_in": {
+     "fetched": 1,
+     "bytes": 7477918
+    },
+    "uploaded": [
+     [
+      "share0.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "run",
+    "bin": "mhe",
+    "cmd": "combinedec",
+    "ms": 2573.3850000053644,
+    "run_ms": 2496.795000001788,
+    "sync_in": {
+     "fetched": 2,
+     "bytes": 22418376
+    },
+    "uploaded": []
+   },
+   {
+    "kind": "memory",
+    "bin": null,
+    "cmd": "",
+    "ms": 0.3700000047683716,
+    "state_files": [
+     [
+      "/state/mhe_sk.bin",
+      196648
+     ],
+     [
+      "/state/mhe_party.txt",
+      1
+     ],
+     [
+      "/state/mhe_box.key",
+      32
+     ],
+     [
+      "/state/mhe_sig.key",
+      64
+     ],
+     [
+      "/state/mhe_pins.json",
+      214
+     ]
+    ],
+    "p_files": [
+     [
+      "/p/v.f64",
+      619080
+     ],
+     [
+      "/p/u.ct",
+      7477918
+     ],
+     [
+      "/p/sum.f64",
+      619080
+     ]
+    ],
+    "srv_files": [
+     [
+      "/srv/mhe_params.json",
+      294
+     ],
+     [
+      "/srv/mhe_ckg_0.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_box_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_2.pub",
+      32
+     ],
+     [
+      "/srv/mhe_ckg_1.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_ckg_2.bin",
+      196648
+     ],
+     [
+      "/srv/mhe_cpk.bin",
+      393304
+     ],
+     [
+      "/srv/mhe_sig_0.pub",
+      32
+     ],
+     [
+      "/srv/mhe_box_0.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_1.sig",
+      64
+     ],
+     [
+      "/srv/mhe_box_2.sig",
+      64
+     ],
+     [
+      "/srv/mhe_sig_1.pub",
+      32
+     ],
+     [
+      "/srv/mhe_sig_2.pub",
+      32
+     ],
+     [
+      "/srv/u0.ct",
+      7477918
+     ],
+     [
+      "/srv/sum.ct",
+      7477918
+     ],
+     [
+      "/srv/share0.bin",
+      11209188
+     ],
+     [
+      "/srv/share1.bin",
+      11209188
+     ],
+     [
+      "/srv/share2.bin",
+      11209188
+     ]
+    ]
+   },
+   {
+    "kind": "debug_upload",
+    "bin": null,
+    "cmd": "",
+    "ms": 89.70999999344349
+   }
+  ],
+  "native_s": {
+   "keyshare": 0.08566219999920577,
+   "signkey": 0.061797100031981245,
+   "pin": 0.048552699998253956,
+   "encrypt": 1.2574706000159495,
+   "pairmask": 0.24708910001209006,
+   "decshare": 0.33916380000300705
+  },
+  "browser": {
+   "party": 0,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 361.1799999922514
+  },
+  "setup_wall_s": 0.6496085000107996,
+  "browser_decrypt_rel_err": 1.0628583141808052e-10,
+  "native_decrypt_rel_err": 1.0628583141808052e-10,
+  "browser_vs_native_rel": 0.0,
+  "feature_cos_min": 0.9999855861194178,
+  "feature_maxabs": 0.0015169990088956496,
+  "sums_vs_python_rel": 0.00022482041048125012,
+  "lda_acc_browser": 0.9373333333333334,
+  "lda_acc_python": 0.9373333333333334,
+  "lda_agree": 1.0,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "leak_probe_bytes": 83409761,
+  "aggregator_served_code": false,
+  "round_browser_s": 30.370375000014903,
+  "round_browser_crypto_s": 6.711285000011324,
+  "features_s": 22.28029500000179,
+  "setup_browser_s": 0.24878000001609327,
+  "download_mb": 127.897622,
+  "update_bytes": 7477918,
+  "image_seed": 418,
+  "wall_s": 36.68195769999875
+ }
+]

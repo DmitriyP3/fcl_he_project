@@ -1,0 +1,292 @@
+{
+ "hypotheses": {
+  "H1": {
+   "desc": "browser decryption of the sum rel. error <= 1e-6 in every run; classical runs: equal to the native decryption of the same sum within 1e-6",
+   "max_rel_err": 1.1075179707757517e-10,
+   "max_browser_vs_native": 0.0,
+   "n": 16,
+   "ok": true
+  },
+  "H2": {
+   "desc": "browser features vs the stored PyTorch features of the same images: cosine >= 0.9999 for every image of every run",
+   "min_cos": 0.999940819409041,
+   "ok": true
+  },
+  "H3": {
+   "desc": "LDA from the browser-decrypted sum vs the same consortium computed in Python: same prediction on >= 99 % of held-out images and accuracy within 0.5 p.p., every run",
+   "min_agree": 0.993,
+   "max_acc_gap_pp": 0.10000000000000009,
+   "ok": true
+  },
+  "H4": {
+   "desc": "no secret of the browser clinic (key share, box key, signing seed, ML-KEM keys, pair secrets) and no 64-byte window of its plaintext sums appears in anything the aggregator received or holds; the aggregator never served code; positive control: windows of the browser's own masked update are found in every run",
+   "runs_with_leak": [],
+   "probes": [
+    "mhe_box.key",
+    "mhe_pq.key",
+    "mhe_pqpair_1.key",
+    "mhe_pqpair_2.key",
+    "mhe_pqpair_3.key",
+    "mhe_pqpair_4.key",
+    "mhe_sig.key",
+    "mhe_sk.bin",
+    "plaintext_sums"
+   ],
+   "aggregator_served_code": false,
+   "control_found_all_runs": true,
+   "ok": true
+  },
+  "H5": {
+   "desc": "cost: one round of the browser clinic (features of 150 images + encryption, masks, decryption share, decryption) <= 120 s, its cryptographic steps <= 15 s, first download <= 150 MB (all threads of this PC)",
+   "max_round_s": 29.925560000002385,
+   "max_crypto_s": 8.236859999984503,
+   "download_mb": 127.897622,
+   "ok": true
+  }
+ },
+ "descriptive": {
+  "per_run": [
+   {
+    "flag": "pathmnist",
+    "N": 3,
+    "pq": false,
+    "threads": 0,
+    "round_browser_s": 28.776574999988078,
+    "round_browser_crypto_s": 6.670984999999404,
+    "features_s": 20.837265000000595,
+    "setup_browser_s": 0.24466499999165536,
+    "lda_acc_browser": 0.9343333333333333,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "pathmnist",
+    "N": 3,
+    "pq": true,
+    "threads": 0,
+    "round_browser_s": 27.819509999975562,
+    "round_browser_crypto_s": 7.140824999973178,
+    "features_s": 19.360739999994635,
+    "setup_browser_s": 0.4680400000214577,
+    "lda_acc_browser": 0.937,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "pathmnist",
+    "N": 5,
+    "pq": false,
+    "threads": 0,
+    "round_browser_s": 29.680814999997615,
+    "round_browser_crypto_s": 7.669774999991059,
+    "features_s": 20.653989999994636,
+    "setup_browser_s": 0.2719450000077486,
+    "lda_acc_browser": 0.944,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "pathmnist",
+    "N": 5,
+    "pq": true,
+    "threads": 0,
+    "round_browser_s": 29.879405000030996,
+    "round_browser_crypto_s": 8.117180000036955,
+    "features_s": 20.404444999992847,
+    "setup_browser_s": 0.48827999997138977,
+    "lda_acc_browser": 0.9466666666666667,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "dermamnist",
+    "N": 3,
+    "pq": false,
+    "threads": 0,
+    "round_browser_s": 27.939165000006557,
+    "round_browser_crypto_s": 7.055490000009537,
+    "features_s": 20.253185000002386,
+    "setup_browser_s": 0.240065000012517,
+    "lda_acc_browser": 0.703,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "dermamnist",
+    "N": 3,
+    "pq": true,
+    "threads": 0,
+    "round_browser_s": 28.504794999971985,
+    "round_browser_crypto_s": 6.987384999975562,
+    "features_s": 20.95222500000894,
+    "setup_browser_s": 0.4954650000035763,
+    "lda_acc_browser": 0.713,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "dermamnist",
+    "N": 5,
+    "pq": false,
+    "threads": 0,
+    "round_browser_s": 29.925560000002385,
+    "round_browser_crypto_s": 7.913829999998212,
+    "features_s": 21.440640000000595,
+    "setup_browser_s": 0.26185500000417233,
+    "lda_acc_browser": 0.6986666666666667,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "dermamnist",
+    "N": 5,
+    "pq": true,
+    "threads": 0,
+    "round_browser_s": 29.130584999993445,
+    "round_browser_crypto_s": 8.127310000002383,
+    "features_s": 20.489364999994635,
+    "setup_browser_s": 0.5424000000059604,
+    "lda_acc_browser": 0.7343333333333333,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "octmnist",
+    "N": 3,
+    "pq": false,
+    "threads": 0,
+    "round_browser_s": 28.65584999999404,
+    "round_browser_crypto_s": 7.191959999993443,
+    "features_s": 20.794034999996423,
+    "setup_browser_s": 0.2463250000178814,
+    "lda_acc_browser": 0.8713333333333333,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "octmnist",
+    "N": 3,
+    "pq": true,
+    "threads": 0,
+    "round_browser_s": 28.838670000001787,
+    "round_browser_crypto_s": 7.437765000000596,
+    "features_s": 20.80354999999702,
+    "setup_browser_s": 0.41927000001072884,
+    "lda_acc_browser": 0.8686666666666667,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "octmnist",
+    "N": 5,
+    "pq": false,
+    "threads": 0,
+    "round_browser_s": 29.275295000001787,
+    "round_browser_crypto_s": 8.060110000014305,
+    "features_s": 20.60944999998808,
+    "setup_browser_s": 0.26876499998569486,
+    "lda_acc_browser": 0.8816666666666667,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "octmnist",
+    "N": 5,
+    "pq": true,
+    "threads": 0,
+    "round_browser_s": 29.15857000000775,
+    "round_browser_crypto_s": 8.113760000005364,
+    "features_s": 20.43822499999404,
+    "setup_browser_s": 0.5386850000321866,
+    "lda_acc_browser": 0.8806666666666667,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "tissuemnist",
+    "N": 3,
+    "pq": false,
+    "threads": 0,
+    "round_browser_s": 28.306069999992847,
+    "round_browser_crypto_s": 6.838109999999404,
+    "features_s": 20.798479999989272,
+    "setup_browser_s": 0.2696449999958277,
+    "lda_acc_browser": 0.4623333333333333,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "tissuemnist",
+    "N": 3,
+    "pq": true,
+    "threads": 0,
+    "round_browser_s": 28.527689999997616,
+    "round_browser_crypto_s": 6.990765000000596,
+    "features_s": 20.983530000001192,
+    "setup_browser_s": 0.45844499999284744,
+    "lda_acc_browser": 0.4673333333333333,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "tissuemnist",
+    "N": 5,
+    "pq": false,
+    "threads": 0,
+    "round_browser_s": 28.81199000003934,
+    "round_browser_crypto_s": 7.534755000039935,
+    "features_s": 20.69202000001073,
+    "setup_browser_s": 0.25556499998271465,
+    "lda_acc_browser": 0.47933333333333333,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "tissuemnist",
+    "N": 5,
+    "pq": true,
+    "threads": 0,
+    "round_browser_s": 29.535669999986887,
+    "round_browser_crypto_s": 8.236859999984503,
+    "features_s": 20.718719999998807,
+    "setup_browser_s": 0.5155799999535083,
+    "lda_acc_browser": 0.48333333333333334,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "pathmnist",
+    "N": 3,
+    "pq": false,
+    "threads": 1,
+    "round_browser_s": 64.32890000002087,
+    "round_browser_crypto_s": 6.7424000000208615,
+    "features_s": 56.25827000001073,
+    "setup_browser_s": 0.30471000000834464,
+    "lda_acc_browser": 0.9433333333333334,
+    "update_bytes": 7477918
+   },
+   {
+    "flag": "pathmnist",
+    "N": 3,
+    "pq": false,
+    "threads": 4,
+    "round_browser_s": 30.370375000014903,
+    "round_browser_crypto_s": 6.711285000011324,
+    "features_s": 22.28029500000179,
+    "setup_browser_s": 0.24878000001609327,
+    "lda_acc_browser": 0.9373333333333334,
+    "update_bytes": 7477918
+   }
+  ],
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "cores": 12,
+  "native_s_first_run": {
+   "keyshare": 0.07691999999224208,
+   "signkey": 0.0637544000055641,
+   "pin": 0.055409799999324605,
+   "encrypt": 1.2035845000064,
+   "pairmask": 0.2560947999882046,
+   "decshare": 0.35128740000072867
+  },
+  "browser_step_median_s": {
+   "mhe keyshare": 0.12076000000536441,
+   "mhe signkey": 0.03873749999701977,
+   "mhe pin": 0.02534749999642372,
+   "mhe encrypt": 1.9058950000032784,
+   "pairmask -dir": 0.314617499999702,
+   "mhe decshare": 1.6937124999985098,
+   "mhe combinedec": 2.321342500001192,
+   "pq keygen": 0.06606000000238418,
+   "pq pairgen": 0.06321500000357627,
+   "pq pairopen": 0.00691499999165535,
+   "pq mask": 0.24645499999821185,
+   "pq hseal": 0.6621950000077486,
+   "pq hopen": 0.17119500000029803
+  }
+ }
+}
