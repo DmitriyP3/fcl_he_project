@@ -80,6 +80,28 @@ claim has a pre-specified protocol file next to it.
   protocol); claimed is only the cancellation attack on threshold-HE
   aggregation as used in FL and its effect on the leakage law, which we did
   not find in the literature we checked.
+- **Harvest now, decrypt later** (`pq_hndl.py`, protocol
+  `pq_hndl_protocol.json`, pushed before the runs, all seven hypotheses
+  supported). CKKS is believed quantum-safe, but the threshold scheme moved
+  three secrets under classical X25519 only: the Shamir shares of the key
+  (t-of-N), the decryption shares sealed for the clinics, and the seeds of the
+  pairwise masks. Someone who records the server's folder today and can later
+  compute X25519 private keys (simulated by handing over those keys and
+  nothing else) decrypted the sum of every round with one clinic's key (12/12
+  runs) and, with t < N, rebuilt the key shares and decrypted every clinic's
+  single update (6/6; N 3, 5, 10). Clinics that collude later removed the
+  X25519 masks of a victim's update (6/6). With N-of-N only the sums fall. A
+  hybrid layer (`mhe/pq`: X25519 + ML-KEM-768, FIPS 203, for the sealed
+  shares and a second mask layer) stopped all of it (0/12, 0/6; the victim's
+  update decrypts to noise ~1e24). With ML-KEM broken too, the same steps
+  succeed (control). The layer costs <= 0.64 s per clinic and round and
+  <= 0.44 s at setup; share files grow by 0.03 %. PQ TLS to the server would
+  not help, since the server relays and records the end-to-end sealed files.
+  The CKKS parameters of aggregation (logQP 180) meet the post-quantum
+  128-bit bound of the HE standard (202 for n = 2^13); those of the masked
+  solve (218) meet only the classical one. Post-quantum secure aggregation and
+  hybrid KEMs are known; the HNDL analysis of threshold-HE aggregation in FL
+  was not found in the literature we checked.
 - **Masked solve.** It gives the same classifier, checked under threshold
   CKKS, but reduces membership leakage by **less than half**: ρ = 0.593, and
   the strongest attack's AUC falls from 0.97 to 0.78. Small non-IID clinics
@@ -107,7 +129,8 @@ core/                     library code (NumPy + TenSEAL only)
   pool.py, federation.py, attack.py, leakage.py, align.py   method 1 of profile v1 (baselines)
 mhe/                      threshold CKKS (Go, Lattigo v6): key shares, t-of-N, Ed25519-signed
                           updates and keys, sealed decryption shares, masked solve (solve.go);
-                          pairmask/ (pairwise masks, used by clinic_tool), cancel/ (the attack, tests only)
+                          pairmask/ (pairwise masks, used by clinic_tool), cancel/ (the attack, tests only),
+                          pq/ (hybrid X25519 + ML-KEM-768 sealing and mask layer; build: scripts/build_pq.py)
 apps/
   clinic_tool.py          method 2 as a tool: clinics and server as separate processes
   system.py               method 1 (profile v1) as a service
@@ -131,6 +154,7 @@ run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on 
 | Calibrated Gram attack, audit of analytic FL uploads | `gram_tracing.py` | `gram_tracing_*` |
 | Recheck of R0/ρ and whitened tracing (PMW) | `recheck_strong.py` | `recheck_strong_*` |
 | Ciphertext cancellation and pairwise masks | `cancel_attack.py`, `mhe/cancel`, `mhe/pairmask` | `cancel_*` |
+| Harvest now, decrypt later; hybrid ML-KEM | `pq_hndl.py`, `mhe/pq` | `pq_hndl_*` |
 | Prompt pool and its ablation (profile v1); L2P (profiles v1 and v2) | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders), `results/l2p_real/` |
 
 Each protocol file records when it was fixed, the hypotheses, the seeds and
@@ -256,6 +280,9 @@ The tests check the following:
   - a clinic that cancels other clinics' ciphertexts gets the victim's
     statistics without pairwise masks and noise (refused) with them;
   - sealed decryption shares cannot be combined by the server;
+  - with X25519 keys alone the recorded folder gives every sum and, for
+    t < N, every single update; with the hybrid ML-KEM layer it gives
+    nothing, and a hybrid-sealed file needs both keys of its recipient;
 - the masked solve returns the exact LDA;
 - the attacks and the leakage predictor behave as specified;
 - the privacy accountant matches reference values;
@@ -291,6 +318,11 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     repeated with other `--peers` leaves them out.
   - Signing keys and key fingerprints are assumed to be exchanged
     authentically.
+  - Post-quantum: `mhe/pq` is used only by `pq_hndl.py` so far;
+    `clinic_tool.py` (hashed in earlier protocols) still seals with X25519
+    alone. Ed25519 signatures are not post-quantum (this matters for an
+    attacker who is active during the stream, not for recorded traffic). The
+    masked solve's parameters are 128-bit only classically.
 - **Method 2 is not new.** It is a linear classifier on a frozen backbone, and
   the analytic classifier itself is known (AFL, AFCL, Fed3R). The work studies
   its use with HE in continual learning, the leakage to participants, and what
