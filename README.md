@@ -75,8 +75,11 @@ claim has a pre-specified protocol file next to it.
   participant (20 clinics of 300 images). Pairwise one-time masks in R_Q
   (`mhe/pairmask`, now the default) reduce the attack to noise, which `apply`
   refuses, at <= 0.19 s per clinic and no loss of precision. The mask
-  mechanism itself is known (Bonawitz et al. 2017; Hyb-Agg); the attack on
-  threshold-HE aggregation is what we found.
+  mechanism itself is published (Bonawitz et al. 2017 for secure aggregation;
+  over multiparty HE: Hyb-Agg, arXiv 2511.23252, and DMSA-FL 2026, see the
+  protocol); claimed is only the cancellation attack on threshold-HE
+  aggregation as used in FL and its effect on the leakage law, which we did
+  not find in the literature we checked.
 - **Masked solve.** It gives the same classifier, checked under threshold
   CKKS, but reduces membership leakage by **less than half**: ρ = 0.593, and
   the strongest attack's AUC falls from 0.97 to 0.78. Small non-IID clinics
@@ -279,6 +282,13 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     and if only one honest clinic has new data in a round, the sum is its
     data. A clinic listed for a round that sends nothing forces the round to
     be repeated (`--peers`).
+  - Known gaps of the masks in `clinic_tool.py` (code review after the
+    protocol; the tool is hashed in the protocol, so the fixes wait for an
+    amendment): a clinic refuses to mask a second update for the same set of
+    clinics only if that set was its last one (A, then B, then A again is
+    not refused); the record of the set is written before the update file is
+    saved; the images of a round are marked as sent at `encrypt`, so a round
+    repeated with other `--peers` leaves them out.
   - Signing keys and key fingerprints are assumed to be exchanged
     authentically.
 - **Method 2 is not new.** It is a linear classifier on a frozen backbone, and
