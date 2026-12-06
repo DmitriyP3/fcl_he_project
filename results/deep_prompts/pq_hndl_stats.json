@@ -1,0 +1,57 @@
+{
+ "runs": 24,
+ "H1": {
+  "runs": 12,
+  "sum_decrypted": 12,
+  "max_rel_err": 1.0591715441218444e-10,
+  "supported": true
+ },
+ "H2": {
+  "runs": 6,
+  "all_updates_decrypted": 6,
+  "max_rel_err": 5.040228499114938e-10,
+  "supported": true
+ },
+ "H3": {
+  "runs": 6,
+  "victim_decrypted": 6,
+  "max_rel_err": 5.214223748540276e-10,
+  "supported": true
+ },
+ "H4": {
+  "runs": 12,
+  "sum_decrypted": 0,
+  "key_rebuilt": 0,
+  "colluders_min_rel_err": 2.751858589017096e+24,
+  "supported": true
+ },
+ "H5": {
+  "runs": 12,
+  "sum_decrypted": 12,
+  "updates_decrypted": 6,
+  "supported": true
+ },
+ "H6": {
+  "max_rel_err_pq": 9.954120702307787e-11,
+  "max_rel_err_classical": 1.0591715441218444e-10,
+  "supported": true
+ },
+ "H7": {
+  "round_s_per_clinic_max": 0.6391892400031793,
+  "setup_s_per_clinic_max": 0.44265493000712014,
+  "x25519_mask_s_per_clinic_max": 0.18521009999676608,
+  "update_size_equal": true,
+  "share_file_overhead_max": 0.0002776477398711563,
+  "supported": true
+ },
+ "params": {
+  "logQP_aggregation": 180,
+  "logQP_masked_solve": 218,
+  "he_standard_n8192_ternary": {
+   "classical": 218,
+   "quantum": 202
+  },
+  "aggregation_quantum_128": true,
+  "masked_solve_quantum_128": false
+ }
+}
