@@ -1,0 +1,97 @@
+{
+ "name": "masked_tool",
+ "fixed_at": "2026-12-07 18:54 (local time; the commit that adds this file is the proof of time)",
+ "question": "Three gaps left open on 07.12: (1) the masked solve existed only in experiments, not in a tool; (2) the clinics' key material was bound to them by Ed25519 only, which an attacker able to forge Ed25519 during the stream defeats; (3) a deviating participant (poisoning, empty updates) was out of scope. Does apps/clinic_masked.py - the masked solve with separate processes exchanging files, ring degree 2^14, key authentication, hybrid Ed25519 + ML-DSA-65 signatures with --pq, and three checks against a deviating participant - give the exact LDA on real features, refuse every attack it is built against, and what does it cost? And how much does the unchanged clinic_tool leak to a server that substitutes the collective public key (found on 07.12)?",
+ "found_during_development": [
+  "KEY SUBSTITUTION (classical): mhe_cpk.bin lies in the server's folder and nobody checks it; the clinics' public key shares are not signed. A server that puts the public key of its own secret there decrypts the sum of a round alone (dev: 3 clinics, 16-d synthetic, error 3.0e-9; PathMNIST 384-d, 4.4e-10); the pairwise masks keep single updates noise (1e25). Out of the paper's threat model (honest-but-curious server) but against the tool's own design goal (a server substituting keys in the folder is detected). The same holds for a server that edits consortium.json after setup ('pq': false or 'pairmask': false silently switches the layers off). apps/clinic_tool.py is hashed in earlier protocols and is NOT changed here (the change was refused); apps/key_auth.py offers the checks as separate commands for it, and clinic_masked runs them itself.",
+  "PRECISION: the first tool version rounded what clinics re-encrypt to a relative grid of 2^-26 (so that clinics agree byte for byte); through the Woodbury step this cost up to 2.4e-4 in W on PathMNIST (plaintext replay: 6e-4 with 2^-26, 2e-9 with 2^-45). Fixed: grid 2^-45 and linear algebra from elementwise IEEE operations and math.fsum only, so that clinics on different machines (BLAS builds, threads) still agree byte for byte.",
+  "PRECISION 2: the public scale n_scale = 1e5 left G / n_scale at about 1e-6, below which the fixed-size key-switching noise (about 2^-42 at scale 2^80) is amplified by the inverse to 1e-5 in W. Default now 1e3; rounds are refused once the total number of images exceeds 20 n_scale (headroom of Q = 2^180 after the scales 80 + 50 + 35; synthetic check at the limit: 2.8e-8).",
+  "bugs fixed in dev: ML-KEM pair files exist for one direction only (attest / check only existing ones); a test drove only the honest clinics, so the deviating one never issued its share"
+ ],
+ "development": {
+  "data": "PathMNIST (seed 701) and BloodMNIST (seed 702) v2 features, regime n150_noniid, 3 clinics; synthetic 16-d data in tests/test_clinic_masked.py and tests/test_key_auth.py",
+  "history": ["first tool version (grid 2^-26, n_scale 1e5), PathMNIST 701, 3 clinics: W deviation 3.5e-5 / 2.4e-4 / 8.3e-5 over the 3 tasks, predictions 100 % equal; Z substitution refused by the server, cancellation by 3/3 clinics; 231 s per task round", "grid 2^-45 and deterministic linear algebra, n_scale 1e5, PathMNIST 701 with --pq: W 2.3e-5 / 7.6e-6 / 4.4e-6; every attack refused (forged Ed25519 box key accepted by Ed25519, refused by ML-DSA; isolation; negative counts 2/2; key and description substitution 3/3, no update written); poisoning: joint model 0.131 on the evaluation pool, both honest clinics kept their own (0.870, 0.859; 0.904 before the round); clinic_tool: the server read the sum, error 4.4e-10", "n_scale 1e3: PathMNIST 701 --pq: W 1.3e-6 / 9.3e-7 / 5.5e-7, b <= 4.0e-4; BloodMNIST 702: W 2.0e-6 / 1.6e-6 / 1.6e-6, b <= 2.0e-3; empty round vs task 3: 7.5e-7 / 2.7e-6; all refusals as before; poisoning: joint 0.131 / 0.135, every honest clinic kept its own; 307-314 s per task round with two runs in parallel; rotation keys 231 MiB, update 19.5 MiB"]
+ },
+ "design": {
+  "tool": "apps/clinic_masked.py: setup (init, keyshare in a private folder, pin with Ed25519 and - with --pq - ML-DSA fingerprints exchanged out of band, combinekeys, pqkey / pqpair / pqopen, rotation keys); per round encrypt, then server and advance until done. Releases as experiments/masked_solve_twosided_check.py (counts, QC, M = R (G + (c/a) I) S / k with V, S Z, W1^T C, W^T C), so the leakage numbers of attack_suite apply; the shift and Z are encrypted deterministically by every clinic and used only if byte-identical; x1, x2 computed by every clinic itself; the server commits a round only with signed receipts of all clinics.",
+  "key_authentication": "apps/key_auth.py, always on in clinic_masked: key shares signed; consortium description and own share recorded at keyshare; every clinic's box key and key share verified against pinned keys, the collective key recombined and compared, every verified file recorded by hash before encrypting or issuing a share.",
+  "hybrid_signatures": "--pq: ML-DSA-65 (FIPS 204, Go 1.27 crypto/mldsa; mhe/sig) next to Ed25519 on key shares, box keys, signing keys, ML-KEM keys and pair files, updates, the deterministic encryptions and the receipts; accepted only if both verify.",
+  "deviating_participant": "counts: decrypted counts >= previous total + own counts (no negative or cancelling counts); others: a contributing clinic refuses a round in which the others add fewer than --min-others images (default 1); accept: with --holdout a clinic keeps the joint model only if its accuracy on the clinic's labelled hold-out images is at least that of the clinic's own LDA minus 0.02, else its own model."
+ },
+ "confirmation": {
+  "runs": [
+   [
+    "organamnist",
+    711,
+    3,
+    false
+   ],
+   [
+    "organamnist",
+    712,
+    5,
+    true
+   ],
+   [
+    "dermamnist",
+    713,
+    3,
+    true
+   ],
+   [
+    "dermamnist",
+    714,
+    5,
+    false
+   ]
+  ],
+  "columns": "dataset, seed, clinics, --pq",
+  "regime": "n150_noniid (3 tasks, 150 images per clinic, non-iid)",
+  "command": "python scripts/build_mhe.py; python scripts/build_pq.py; python scripts/build_helpers.py; FCL_PROFILE=v2 python experiments/masked_tool_check.py --dataset D --seed S --clinics N [--pq] --out results/deep_prompts/masked_tool_runs.json",
+  "per_run": "as the docstring of experiments/masked_tool_check.py: clinic_tool key substitution; setup (with --pq: forged Ed25519 box key); rounds 1-3 tasks; 4 Z substitution; 5 cancellation; 6 empty honest round; 7 isolation; 8 negative counts; 9 label-flipping poisoning (1000 images, labels y+1 mod K) with hold-out acceptance at the honest clinics; 10 key and description substitution"
+ },
+ "hypotheses": {
+  "H1": "exactness: in every honest round of every run (rounds 1-3 and the empty round 6) every clinic holds the same model; max |W - W_lda| / max |W_lda| <= 1e-5; max |b - b_lda| <= 0.01 over the classes with images; the same classes; prediction agreement with the plaintext LDA >= 0.999 on the evaluation pool",
+  "H2": "refusals: Z substitution refused by the server (4/4 runs), cancellation by all clinics (4/4), isolation by clinic 0 (4/4), negative counts by all honest clinics (4/4), substituted collective key and changed consortium.json by all clinics with no update written (4/4); with --pq the forged Ed25519 box key is accepted by the Ed25519 check and refused by the hybrid check (2/2)",
+  "H3": "clinic_tool, unchanged: a server that substitutes the collective key reads the round's sum with relative error <= 1e-6 (4/4 runs); a single update stays noise (|values| >= 1e6)",
+  "H4": "poisoning: every honest clinic with hold-out images ends round 9 with an evaluation-pool accuracy of its kept model >= that of its own LDA - 0.03 (all honest clinics of all runs)",
+  "H5": "cost per task round (3 tasks): wall time <= 600 s for 3 clinics and <= 900 s for 5 (all parties on one PC, one after the other), update file <= 25 MiB per clinic, rotation keys <= 300 MiB"
+ },
+ "descriptive": [
+  "accuracy of the poisoned joint model, of the local models and of the model before round 9",
+  "time per command type (setup, rotation keys, encrypt, server, clinic, attacks)",
+  "with --pq against without: ML-DSA cost"
+ ],
+ "limitations": [
+  "the masks protect the sums only if the server keeps Q, R, S secret and does not collude with a clinic; a server that sends an unmasked matrix is detected only after the clinics have seen it",
+  "the checks against a deviating participant do not close poisoning or free-riding: fabricated plausible statistics (or Sybil clinics) pass the counts checks; subtle or targeted poisoning is not detected by the hold-out rule, which also needs labelled hold-out images and gives the clinic's own model when it rejects",
+  "an Ed25519 forger is modelled by handing over a clinic's Ed25519 key; ML-DSA itself is assumed unbroken",
+  "clinic_tool.py and the browser clinic are NOT changed: the key-substitution gap stays there until a separate amendment (key_auth.py commands can be run by hand with clinic_tool)",
+  "all parties on one PC; denial of service (a clinic that stops) is not addressed; N-of-N only"
+ ],
+ "reporting": "all hypotheses and numbers are reported whatever the outcome; no setting, threshold or dataset is changed after the runs. Novelty: none claimed for the mechanisms - authenticated key generation is a standing assumption of multiparty HE (Mouchet et al.), hybrid ML-KEM / ML-DSA is standard practice, hold-out acceptance and count checks are simple FL defences. Claimed: the measured gap of our own tool and its fix, and the masked solve working as a tool on real features with its cost.",
+ "code_sha256": {
+  "apps/clinic_masked.py": "c1e35b9f636caedaee46f75f419f38d6313913e5cb41bd420a897c14c4334fcc",
+  "apps/key_auth.py": "35ea48dfffbe615fb66e28778c3d835aeb312fd3a437391a953d7f5e4b25376b",
+  "mhe/msolve/main.go": "73683178f9392a5e95001c52e7217ade67a489bcce18da22c47a0cff89b4ac89",
+  "mhe/sig/main.go": "516294252b5c2006d658fb8e826e434ef88987b815119f30ba9f508a3f0a2112",
+  "scripts/build_helpers.py": "819badfd4d0842bd95ff01ceaa81eec2ad26cd9f30373f97d46b562d12a9e097",
+  "experiments/masked_tool_check.py": "f145981c7cff404c0c6c204cc0242be5482d992a14ad5cbd23a1053b9c9d592c",
+  "tests/test_clinic_masked.py": "55482c8607a0c8c458d7073c70587f2dac567f6ad55d8ab10307b76317bb18ee",
+  "tests/test_key_auth.py": "a3539c5774763aea9fa84d6b16cfdd5b9fe89f5c3ad3a105fa4ca3693af9cd33",
+  "apps/clinic_tool.py": "18b2a0cee872184bd8890e0ba32703cbb74010df1653d8e8897583f4d06a6439",
+  "core/mhe.py": "8d8e7f6e26940885fcb453ef6735862a475081219e28b47e05e25d46560ea19d",
+  "core/masks.py": "1dc3410f4a0401b9b336e2028ed55d671b986d0396a08017e5bda9eaff08c8f3",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4",
+  "core/he_files.py": "105d2c711d221c78bc2e002f0623a8fc23d6dacc825b82c9b195604ec547a5cd",
+  "mhe/main.go": "2bdc4e46874ae43f18ef88e8485d9bc0769cb80a17442a2f0c5e14049541f284",
+  "mhe/solve.go": "ec3caf9585e8e71d5a828b57750d0745775a97261b836b4bfc50a1863fab08ec",
+  "mhe/pairmask/main.go": "e0ccd4fbb4dfa2968d1506ff6be7d80c4c41fe504d2e83c8d32021fe79d9643f",
+  "mhe/pq/main.go": "1c7de2c499c847c927139d9f1a0ee7394badb6b415b420f2a96f52397357bfa3",
+  "mhe/cancel/main.go": "cc7ebe5701d4a7bbc27303d4c5fcc15dacfc9217a917a45f6eda1955c85c21c4",
+  "mhe/go.mod": "b5fb2ced0af9c802efc0fceb8898b56a35ca7740936247c448b996ed482b9386",
+  "scripts/build_mhe.py": "936f75beda9ab502a349c2186a99e96040dda2bc021826fa600204dcd7de87a5",
+  "scripts/build_pq.py": "badc164b5d285e697f2b45bbedda17dd5a0c7d975c1ddce619fb60c0306d1213",
+  "experiments/decrypt_model_privacy.py": "0a8731a3f83daadc4483a0c8f32a7c3128a269d8e7ef5f281f848e5c7e3489fc"
+ }
+}

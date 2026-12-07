@@ -158,9 +158,14 @@ core/                     library code (NumPy + TenSEAL only)
 mhe/                      threshold CKKS (Go, Lattigo v6): key shares, t-of-N, Ed25519-signed
                           updates and keys, sealed decryption shares, masked solve (solve.go);
                           pairmask/ (pairwise masks, used by clinic_tool), cancel/ (the attack, tests only),
-                          pq/ (hybrid X25519 + ML-KEM-768 sealing and mask layer; build: scripts/build_pq.py)
+                          pq/ (hybrid X25519 + ML-KEM-768 sealing and mask layer; build: scripts/build_pq.py),
+                          msolve/ (ring degree 2^14, deterministic encryption for the masked-solve tool) and
+                          sig/ (ML-DSA-65 next to Ed25519), both built by scripts/build_helpers.py
 apps/
   clinic_tool.py          method 2 as a tool: clinics and server as separate processes
+  clinic_masked.py        the masked solve as a tool (LDA, sums never decrypted), key authentication,
+                          hybrid ML-DSA signatures with --pq, checks against a deviating participant
+  key_auth.py             key authentication: signed key shares, collective key recombined and checked
   system.py               method 1 (profile v1) as a service
   featurizer.py           image -> frozen ViT feature
   web_clinic/             a clinic in a browser tab: ONNX features, sums, mhe/pairmask/pq in WASM
@@ -180,6 +185,7 @@ run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on 
 | Leakage of the hybrid, DP | `hybrid_privacy.py`, `hybrid_personal.py`, `hybrid_dp_tuned.py` | `hybrid_*protocol.json` |
 | Class sums and DP class means | `confirm_means_only.py`, `confirm_means_dp.py`, `means_privacy.py`, `means_dp_stats*.py`, `dp_means_attacks.py` | `confirm_means_*`, `attack_suite_B_*` |
 | What to decrypt: masked solve | `decrypt_model_privacy.py`, `masked_solve_check.py`, `decrypt_model_lira.py`, `decrypt_model_mask.py`, `masked_solve_twosided_check.py`, `attack_suite.py` | `decrypt_model_*`, `attack_suite_*` |
+| Masked solve as a tool; key authentication; ML-DSA; deviating participant | `masked_tool_check.py` (`apps/clinic_masked.py`, `apps/key_auth.py`) | `masked_tool_*` |
 | Leakage predictor | `leakage_law.py`, `leakage_law_posthoc.py` | `leakage_law_*` |
 | Calibrated Gram attack, audit of analytic FL uploads | `gram_tracing.py` | `gram_tracing_*` |
 | Recheck of R0/ρ and whitened tracing (PMW) | `recheck_strong.py` | `recheck_strong_*` |
@@ -195,7 +201,7 @@ committed before their runs, and those since 4 December were also pushed
 before their runs. Earlier protocols can only be dated by their file times.
 
 `python scripts/check_protocol_hashes.py` compares every recorded hash with
-the current files. No protocol file has changed (29 hashed). Of the 110 hashes
+the current files. No protocol file has changed (30 hashed). Of the 132 hashes
 of code and result files, 20 (12 files) no longer match: 8 because five
 files were changed through amendments of their own protocol
 (`dp_means_attacks.py`, `decrypt_model_lira.py`, `hybrid_means_only.py`,
@@ -306,8 +312,15 @@ share between sessions are not built.
 
 Threshold mode: `init --scheme threshold --parties N [--threshold-t t] [--pq]`;
 see `python apps/clinic_tool.py --help` (`--pq` adds the hybrid X25519 +
-ML-KEM-768 layer against harvest-now-decrypt-later). The masked solve is implemented in `mhe/`
-and the experiments, but is not yet built into `clinic_tool.py`.
+ML-KEM-768 layer against harvest-now-decrypt-later).
+
+The masked solve is a separate tool, `apps/clinic_masked.py` (protocol
+`masked_tool`; build `python scripts/build_helpers.py` as well): after each
+round every clinic holds the LDA of all data so far, while the sums stay
+encrypted; ring degree 2^14 (128-bit post-quantum bound of the HE standard);
+N-of-N only. See `python apps/clinic_masked.py --help` for setup and rounds.
+It always checks the key material (`apps/key_auth.py`); `--pq` adds ML-KEM
+sealing and hybrid Ed25519 + ML-DSA-65 signatures.
 
 ## Tests
 
@@ -336,7 +349,13 @@ The tests check the following:
 - the masked solve returns the exact LDA;
 - the attacks and the leakage predictor behave as specified;
 - the privacy accountant matches reference values;
-- `clinic_tool.py` runs end to end as separate processes.
+- `clinic_tool.py` runs end to end as separate processes;
+- `clinic_masked.py` gives the plaintext LDA after every round and refuses a
+  substituted Z or shift, a clinic's own product, cancelled and replayed
+  updates, an unmasked matrix, isolating empty rounds, negative counts, a
+  substituted collective key or consortium description and (with `--pq`) a
+  key with a forged Ed25519 signature; a clinic with hold-out images does not
+  adopt a poisoned model.
 
 CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
 
@@ -370,13 +389,32 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     lost to the model.
   - Signing keys and key fingerprints are assumed to be exchanged
     authentically.
+  - **Collective public key (found 07.12).** `clinic_tool.py` does not check
+    `mhe_cpk.bin` or the consortium description in the server's folder, and
+    the key shares are unsigned: a server that puts the public key of its own
+    secret there decrypts the sum of every round alone (measured: relative
+    error 4e-10; single updates stay noise thanks to the pairwise masks), and
+    one that edits `consortium.json` can switch `--pq` or the masks off.
+    `clinic_tool.py` is hashed in earlier protocols and is not changed yet;
+    with it, run `python apps/key_auth.py after-keyshare` after `keyshare`
+    and `python apps/key_auth.py check` before every `encrypt` and
+    `decshare`. `clinic_masked.py` does this itself. The browser clinic has
+    the same gap.
   - Post-quantum: `clinic_tool.py` uses `mhe/pq` with `init --pq`
     (`pq_hndl_protocol_amendment1.json`; then `pqkey`, `pqpair`, `pqopen`
     at every clinic after `pin`); without `--pq` it seals with X25519
     alone. Ed25519 signatures are not post-quantum (this matters for an
-    attacker who is active during the stream, not for recorded traffic). The
+    attacker who is active during the stream, not for recorded traffic);
+    `clinic_masked.py --pq` adds ML-DSA-65, `clinic_tool.py` does not. The
     masked solve's parameters are 128-bit only classically at n = 2^13
-    (`mhe setup` fixes it; n = 2^14 checked outside a protocol).
+    (`mhe setup` fixes it); `clinic_masked.py` uses n = 2^14.
+  - **Deviating participant.** Poisoning and free-riding are not closed.
+    `clinic_masked.py` only refuses negative or cancelling class counts and
+    rounds in which the other clinics add fewer than `--min-others` images,
+    and with `advance --holdout` a clinic keeps the joint model only if it is
+    not worse on its own labelled hold-out images than its own LDA (it then
+    falls back to that). Fabricated plausible statistics, Sybil clinics and
+    subtle or targeted poisoning pass these checks.
   - Browser clinic: whoever serves the page can serve code that takes the
     images or the key share. The aggregator is kept on another origin and
     never serves code, but the page's host (hospital IT or a release host with

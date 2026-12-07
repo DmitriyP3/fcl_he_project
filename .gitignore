@@ -51,6 +51,10 @@ temp*.txt
 Thumbs.db
 mhe/mhe_pq
 mhe/mhe_pq.exe
+mhe/mhe_msolve
+mhe/mhe_msolve.exe
+mhe/mhe_sig
+mhe/mhe_sig.exe
 
 # Browser clinic build (scripts/build_web.py)
 apps/web_clinic/build/
