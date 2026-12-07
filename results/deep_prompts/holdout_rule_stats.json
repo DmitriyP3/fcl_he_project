@@ -1,0 +1,475 @@
+{
+ "source": "results/deep_prompts/holdout_rule_sim.json",
+ "S1": {
+  "rows": [
+   {
+    "cell": "dermamnist|N3",
+    "model": "poison_0.25|lda",
+    "z0": 0.004688333333333333,
+    "z1.64": 0.049563333333333334,
+    "z3.09": 0.1076,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N3",
+    "model": "poison_0.25|ridge",
+    "z0": 0.010408333333333339,
+    "z1.64": 0.05141333333333335,
+    "z3.09": 0.08045833333333337,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N3",
+    "model": "poison_0.5|lda",
+    "z0": 0.00022833333333333334,
+    "z1.64": 0.015665000000000002,
+    "z3.09": 0.10360166666666668,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N3",
+    "model": "poison_0.5|ridge",
+    "z0": 0.0006666666666666668,
+    "z1.64": 0.026673333333333337,
+    "z3.09": 0.11268,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N5",
+    "model": "poison_0.25|lda",
+    "z0": 0.006882,
+    "z1.64": 0.054503,
+    "z3.09": 0.111719,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N5",
+    "model": "poison_0.25|ridge",
+    "z0": 0.009467000000000001,
+    "z1.64": 0.02222500000000001,
+    "z3.09": 0.024469000000000008,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N5",
+    "model": "poison_0.5|lda",
+    "z0": 0.000637,
+    "z1.64": 0.020848000000000002,
+    "z3.09": 0.11654300000000001,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N5",
+    "model": "poison_0.5|ridge",
+    "z0": 0.006629000000000001,
+    "z1.64": 0.05003400000000001,
+    "z3.09": 0.101151,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N3",
+    "model": "poison_0.25|lda",
+    "z0": -0.00698166666666667,
+    "z1.64": -0.006785000000000004,
+    "z3.09": -0.006598333333333337,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N3",
+    "model": "poison_0.25|ridge",
+    "z0": 0.013111666666666657,
+    "z1.64": 0.040854999999999975,
+    "z3.09": 0.053459999999999966,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N3",
+    "model": "poison_0.5|lda",
+    "z0": 0.010706666666666668,
+    "z1.64": 0.05377,
+    "z3.09": 0.08091666666666666,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N3",
+    "model": "poison_0.5|ridge",
+    "z0": 0.0058116666666666655,
+    "z1.64": 0.049411666666666666,
+    "z3.09": 0.10946666666666666,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N5",
+    "model": "poison_0.25|lda",
+    "z0": -0.04494299999999998,
+    "z1.64": -0.04923499999999998,
+    "z3.09": -0.04923499999999998,
+    "holds": false
+   },
+   {
+    "cell": "organsmnist|N5",
+    "model": "poison_0.25|ridge",
+    "z0": -0.03562100000000002,
+    "z1.64": -0.03954700000000003,
+    "z3.09": -0.03968700000000003,
+    "holds": false
+   },
+   {
+    "cell": "organsmnist|N5",
+    "model": "poison_0.5|lda",
+    "z0": 0.014880000000000011,
+    "z1.64": 0.03771700000000003,
+    "z3.09": 0.04431600000000003,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N5",
+    "model": "poison_0.5|ridge",
+    "z0": 0.014474999999999993,
+    "z1.64": 0.037009999999999973,
+    "z3.09": 0.041665999999999974,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N3",
+    "model": "poison_0.25|lda",
+    "z0": 0.009318333333333335,
+    "z1.64": 0.051036666666666675,
+    "z3.09": 0.07811833333333333,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N3",
+    "model": "poison_0.25|ridge",
+    "z0": 0.0021600000000000005,
+    "z1.64": 0.038560000000000004,
+    "z3.09": 0.10306333333333334,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N3",
+    "model": "poison_0.5|lda",
+    "z0": 0.0003083333333333334,
+    "z1.64": 0.009658333333333333,
+    "z3.09": 0.09353333333333334,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N3",
+    "model": "poison_0.5|ridge",
+    "z0": 0.0,
+    "z1.64": 0.0037450000000000005,
+    "z3.09": 0.05920999999999999,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N5",
+    "model": "poison_0.25|lda",
+    "z0": 0.01558099999999999,
+    "z1.64": 0.03939599999999999,
+    "z3.09": 0.046004999999999976,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N5",
+    "model": "poison_0.25|ridge",
+    "z0": 0.011794999999999998,
+    "z1.64": 0.045130999999999984,
+    "z3.09": 0.06031699999999999,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N5",
+    "model": "poison_0.5|lda",
+    "z0": 0.0005790000000000001,
+    "z1.64": 0.025101,
+    "z3.09": 0.11156099999999998,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N5",
+    "model": "poison_0.5|ridge",
+    "z0": 0.0,
+    "z1.64": 0.018919,
+    "z3.09": 0.10759199999999998,
+    "holds": true
+   }
+  ],
+  "holds": false
+ },
+ "S2": {
+  "rows": [
+   {
+    "cell": "dermamnist|N3",
+    "model": "poison_1|lda",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N3",
+    "model": "poison_1|ridge",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N3",
+    "model": "poison_2|lda",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N3",
+    "model": "poison_2|ridge",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N5",
+    "model": "poison_1|lda",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N5",
+    "model": "poison_1|ridge",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N5",
+    "model": "poison_2|lda",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N5",
+    "model": "poison_2|ridge",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N3",
+    "model": "poison_1|lda",
+    "reject_z0": 0.995,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N3",
+    "model": "poison_1|ridge",
+    "reject_z0": 0.9983333333333333,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N3",
+    "model": "poison_2|lda",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N3",
+    "model": "poison_2|ridge",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N5",
+    "model": "poison_1|lda",
+    "reject_z0": 0.997,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N5",
+    "model": "poison_1|ridge",
+    "reject_z0": 0.997,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N5",
+    "model": "poison_2|lda",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N5",
+    "model": "poison_2|ridge",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N3",
+    "model": "poison_1|lda",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N3",
+    "model": "poison_1|ridge",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N3",
+    "model": "poison_2|lda",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N3",
+    "model": "poison_2|ridge",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N5",
+    "model": "poison_1|lda",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N5",
+    "model": "poison_1|ridge",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N5",
+    "model": "poison_2|lda",
+    "reject_z0": 1.0,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N5",
+    "model": "poison_2|ridge",
+    "reject_z0": 1.0,
+    "holds": true
+   }
+  ],
+  "holds": true
+ },
+ "S3": {
+  "rows": [
+   {
+    "cell": "dermamnist|N3",
+    "model": "honest|lda",
+    "missed_gain_z0": 0.0026566666666666644,
+    "false_reject_z0": 0.105,
+    "false_reject_z1.64": 0.0,
+    "test_gap_mean": 0.033163333333333295,
+    "test_gap_min": -0.016999999999999904,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N3",
+    "model": "honest|ridge",
+    "missed_gain_z0": 0.002668333333333331,
+    "false_reject_z0": 0.18833333333333332,
+    "false_reject_z1.64": 0.01,
+    "test_gap_mean": 0.019193333333333312,
+    "test_gap_min": -0.04299999999999993,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N5",
+    "model": "honest|lda",
+    "missed_gain_z0": 0.002052999999999998,
+    "false_reject_z0": 0.047,
+    "false_reject_z1.64": 0.0,
+    "test_gap_mean": 0.05516999999999996,
+    "test_gap_min": -0.01200000000000001,
+    "holds": true
+   },
+   {
+    "cell": "dermamnist|N5",
+    "model": "honest|ridge",
+    "missed_gain_z0": 0.0019149999999999979,
+    "false_reject_z0": 0.043,
+    "false_reject_z1.64": 0.0,
+    "test_gap_mean": 0.05088499999999995,
+    "test_gap_min": -0.009000000000000008,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N3",
+    "model": "honest|lda",
+    "missed_gain_z0": 0.0008766666666666663,
+    "false_reject_z0": 0.01,
+    "false_reject_z1.64": 0.0,
+    "test_gap_mean": 0.0980033333333333,
+    "test_gap_min": 0.03399999999999992,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N3",
+    "model": "honest|ridge",
+    "missed_gain_z0": 0.003680000000000003,
+    "false_reject_z0": 0.07666666666666666,
+    "false_reject_z1.64": 0.0016666666666666668,
+    "test_gap_mean": 0.059620000000000034,
+    "test_gap_min": 0.0020000000000000018,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N5",
+    "model": "honest|lda",
+    "missed_gain_z0": 0.00011399999999999999,
+    "false_reject_z0": 0.001,
+    "false_reject_z1.64": 0.0,
+    "test_gap_mean": 0.13012,
+    "test_gap_min": 0.07099999999999995,
+    "holds": true
+   },
+   {
+    "cell": "organsmnist|N5",
+    "model": "honest|ridge",
+    "missed_gain_z0": 0.00033199999999999994,
+    "false_reject_z0": 0.003,
+    "false_reject_z1.64": 0.0,
+    "test_gap_mean": 0.127487,
+    "test_gap_min": 0.050999999999999934,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N3",
+    "model": "honest|lda",
+    "missed_gain_z0": 0.0008983333333333333,
+    "false_reject_z0": 0.025,
+    "false_reject_z1.64": 0.0,
+    "test_gap_mean": 0.047084999999999995,
+    "test_gap_min": -0.0020000000000000018,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N3",
+    "model": "honest|ridge",
+    "missed_gain_z0": 0.0014316666666666672,
+    "false_reject_z0": 0.06,
+    "false_reject_z1.64": 0.005,
+    "test_gap_mean": 0.03315833333333332,
+    "test_gap_min": -0.01100000000000001,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N5",
+    "model": "honest|lda",
+    "missed_gain_z0": 0.0007120000000000002,
+    "false_reject_z0": 0.012,
+    "false_reject_z1.64": 0.0,
+    "test_gap_mean": 0.06267700000000002,
+    "test_gap_min": 0.014000000000000012,
+    "holds": true
+   },
+   {
+    "cell": "octmnist|N5",
+    "model": "honest|ridge",
+    "missed_gain_z0": 0.0006890000000000005,
+    "false_reject_z0": 0.016,
+    "false_reject_z1.64": 0.001,
+    "test_gap_mean": 0.05452300000000001,
+    "test_gap_min": -0.0030000000000000027,
+    "holds": true
+   }
+  ],
+  "holds": true
+ },
+ "all_hold": false
+}
