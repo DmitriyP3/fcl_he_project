@@ -204,11 +204,14 @@ committed before their runs, and those since 4 December were also pushed
 before their runs. Earlier protocols can only be dated by their file times.
 
 `python scripts/check_protocol_hashes.py` compares every recorded hash with
-the current files. No protocol file has changed (30 hashed). Of the 132 hashes
-of code and result files, 20 (12 files) no longer match: 8 because five
-files were changed through amendments of their own protocol
+the current files. No protocol file has changed (32 hashed). Of the 159 hashes
+of code and result files, 27 (13 files) no longer match: 15 because six
+files were changed through protocol amendments (of their own protocol or,
+for `clinic_tool.py` in `pq_hndl` and `cancel_attack`, of a later one)
 (`dp_means_attacks.py`, `decrypt_model_lira.py`, `hybrid_means_only.py`,
-`clinic_tool.py` and its test); 11 because six code files were later extended
+`clinic_tool.py`, its test and `tests/test_key_auth.py`; the last three by
+`masked_tool_protocol_amendment1.json`, which records their hashes before the
+change, and `..._amendment2.json`, which records the new ones); 11 because six code files were later extended
 for other protocols or only reformatted (`hybrid_privacy.py`,
 `deep_prompts.py`, `hybrid_personal.py`, `hybrid_dp_tuned.py`, `mhe/main.go`,
 `mhe/solve.go`); 1 is a result file that the runs extended. The hashed
@@ -226,7 +229,8 @@ versions are in the git history (`git show <commit>:<path>`):
 | `review11_posthoc_protocol` | `experiments/decrypt_model_lira.py` | d930443 (then amended) |
 | `attack_suite_protocol` | `experiments/dp_means_attacks.py` | 6d853f3 (then amended) |
 | `decrypt_model_protocol` | `mhe/main.go`, `mhe/solve.go` (extended by `review12_posthoc_protocol`, which hashes the new versions) | 755bc06 |
-| `cancel_attack_protocol` | `apps/clinic_tool.py`, `tests/test_clinic_tool.py` | 7b49883 (then `cancel_attack_protocol_amendment1.json`, fa47aa0; `pq_hndl_protocol_amendment1.json`, e37833f) |
+| `cancel_attack_protocol` | `apps/clinic_tool.py`, `tests/test_clinic_tool.py` | 7b49883 (then `cancel_attack_protocol_amendment1.json`, fa47aa0; `pq_hndl_protocol_amendment1.json`, e37833f; `masked_tool_protocol_amendment2.json`, 9a45d38) |
+| `masked_tool_protocol` (+ amendment 1, hashes before the change) | `apps/clinic_tool.py`, `tests/test_key_auth.py`, `tests/test_clinic_tool.py` | 082a1ca (amendment 1: d95e5aa; new versions hashed in amendment 2: 9a45d38) |
 
 `hybrid_privacy_eps_protocol.sha256` also hashes the starting state of
 `hybrid_privacy_full_eps.json`, a result file that the runs then extended.
