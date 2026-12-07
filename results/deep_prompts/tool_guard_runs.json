@@ -1,0 +1,4492 @@
+{
+ "native": [
+  {
+   "dataset": "organsmnist",
+   "seed": 741,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "browser": false,
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 1.7624412724527248e-09,
+    "messages": [
+     [
+      true,
+      ", tolerance 0.00145\nhold-out check: joint 0.7700, own data 0.6700, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_rudxlw5r\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00145\nhold-out check: joint 0.5600, own data 0.4900, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_rudxlw5r\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00145\nhold-out check: joint 0.6500, own data 0.6300, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_rudxlw5r\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "cost": {
+    "announcements_and_rule_s": 0.05917409999983647,
+    "count_check_s": 0.0007918000001154724,
+    "holdout_check_s": 0.01912029999994047,
+    "total_s": 0.07908619999989241,
+    "announce_subprocess_s": [
+     0.6000593999997363,
+     0.547001000000364,
+     0.542977499999779
+    ]
+   },
+   "S0dp": {
+    "all_applied": true,
+    "count_check": [
+     [
+      387.073,
+      450,
+      1165.0
+     ],
+     [
+      387.073,
+      450,
+      1165.0
+     ],
+     [
+      387.073,
+      450,
+      1165.0
+     ]
+    ],
+    "messages": [
+     [
+      true,
+      "count check: 387.073 images in the sum, 450 declared, tolerance 1165\nmodel updated: 1 exchanges, ~387 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_rudxlw5r\\dp\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 387.073 images in the sum, 450 declared, tolerance 1165\nmodel updated: 1 exchanges, ~387 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_rudxlw5r\\dp\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 387.073 images in the sum, 450 declared, tolerance 1165\nmodel updated: 1 exchanges, ~387 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_rudxlw5r\\dp\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ]
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.22,
+      "holdout_acc_local": 0.6,
+      "test_acc_model": 0.68,
+      "test_acc_own_data": 0.67
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.22,
+      "holdout_acc_local": 0.57,
+      "test_acc_model": 0.6833333333333333,
+      "test_acc_own_data": 0.6133333333333333
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.22,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_rudxlw5r\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_rudxlw5r\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_rudxlw5r\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "wall_s": 57.66736435890198
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 742,
+   "clinics": 5,
+   "pq": true,
+   "K": 11,
+   "browser": false,
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 1.3860228365177663e-09,
+    "messages": [
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.8100, own data 0.6600, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.7200, own data 0.6200, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.7400, own data 0.6100, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.7400, own data 0.5600, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.6900, own data 0.5800, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "cost": {
+    "announcements_and_rule_s": 0.16423690000010538,
+    "count_check_s": 0.0005666999995810329,
+    "holdout_check_s": 0.01996339999959673,
+    "total_s": 0.18476699999928314,
+    "announce_subprocess_s": [
+     0.7068121999996038,
+     0.6459195000002182,
+     0.588606499999969,
+     0.6534773000003042,
+     0.6615332000001217
+    ]
+   },
+   "S0dp": {
+    "all_applied": true,
+    "count_check": [
+     [
+      768.61,
+      750,
+      1504.0
+     ],
+     [
+      768.61,
+      750,
+      1504.0
+     ],
+     [
+      768.61,
+      750,
+      1504.0
+     ],
+     [
+      768.61,
+      750,
+      1504.0
+     ],
+     [
+      768.61,
+      750,
+      1504.0
+     ]
+    ],
+    "messages": [
+     [
+      true,
+      "count check: 768.610 images in the sum, 750 declared, tolerance 1504\nmodel updated: 1 exchanges, ~769 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\dp\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 768.610 images in the sum, 750 declared, tolerance 1504\nmodel updated: 1 exchanges, ~769 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\dp\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 768.610 images in the sum, 750 declared, tolerance 1504\nmodel updated: 1 exchanges, ~769 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\dp\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 768.610 images in the sum, 750 declared, tolerance 1504\nmodel updated: 1 exchanges, ~769 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\dp\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 768.610 images in the sum, 750 declared, tolerance 1504\nmodel updated: 1 exchanges, ~769 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\dp\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ]
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.14,
+      "holdout_acc_local": 0.63,
+      "test_acc_model": 0.7366666666666667,
+      "test_acc_own_data": 0.61
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.16,
+      "holdout_acc_local": 0.64,
+      "test_acc_model": 0.7333333333333333,
+      "test_acc_own_data": 0.6
+     },
+     {
+      "clinic": 2,
+      "rejected": true,
+      "holdout_acc_joint": 0.16,
+      "holdout_acc_local": 0.63,
+      "test_acc_model": 0.73,
+      "test_acc_own_data": 0.6
+     },
+     {
+      "clinic": 3,
+      "rejected": true,
+      "holdout_acc_joint": 0.21,
+      "holdout_acc_local": 0.63,
+      "test_acc_model": 0.7166666666666667,
+      "test_acc_own_data": 0.6333333333333333
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.19333333333333333,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_ahcld836\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "wall_s": 131.3455774784088
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 743,
+   "clinics": 3,
+   "pq": true,
+   "K": 7,
+   "browser": false,
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": false,
+    "rel_err_vs_plaintext_clinic1": 1.14324684920511e-09,
+    "messages": [
+     [
+      true,
+      "e 0.02 -> joint model REJECTED (poisoning?): only this clinic's own statistics of the round are added\nmodel updated: 1 exchanges, ~150 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_s6svfsze\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00145\nhold-out check: joint 0.7400, own data 0.7200, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_s6svfsze\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00145\nhold-out check: joint 0.6400, own data 0.6500, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_s6svfsze\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "cost": {
+    "announcements_and_rule_s": 0.10262979999970412,
+    "count_check_s": 0.0008493000004818896,
+    "holdout_check_s": 0.019812000000456464,
+    "total_s": 0.12329110000064247,
+    "announce_subprocess_s": [
+     0.5959759999996095,
+     0.5270927999999913,
+     0.575018500000624
+    ]
+   },
+   "S0dp": {
+    "all_applied": true,
+    "count_check": [
+     [
+      820.689,
+      450,
+      1165.0
+     ],
+     [
+      820.689,
+      450,
+      1165.0
+     ],
+     [
+      820.689,
+      450,
+      1165.0
+     ]
+    ],
+    "messages": [
+     [
+      true,
+      "count check: 820.689 images in the sum, 450 declared, tolerance 1165\nmodel updated: 1 exchanges, ~821 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_s6svfsze\\dp\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 820.689 images in the sum, 450 declared, tolerance 1165\nmodel updated: 1 exchanges, ~821 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_s6svfsze\\dp\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 820.689 images in the sum, 450 declared, tolerance 1165\nmodel updated: 1 exchanges, ~821 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_s6svfsze\\dp\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ]
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.13,
+      "holdout_acc_local": 0.64,
+      "test_acc_model": 0.6933333333333334,
+      "test_acc_own_data": 0.6933333333333334
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.17,
+      "holdout_acc_local": 0.71,
+      "test_acc_model": 0.6933333333333334,
+      "test_acc_own_data": 0.6266666666666667
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.18666666666666668,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_s6svfsze\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_s6svfsze\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_s6svfsze\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "wall_s": 66.14727807044983
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 744,
+   "clinics": 5,
+   "pq": false,
+   "K": 7,
+   "browser": false,
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 8.799938064003766e-10,
+    "messages": [
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.6900, own data 0.6200, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.6800, own data 0.6100, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.7200, own data 0.6400, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.8100, own data 0.7800, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.7100, own data 0.7100, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "cost": {
+    "announcements_and_rule_s": 0.09257929999967018,
+    "count_check_s": 0.0006064999997761333,
+    "holdout_check_s": 0.019893300000148884,
+    "total_s": 0.1130790999995952,
+    "announce_subprocess_s": [
+     0.721008399999846,
+     0.5864529999998922,
+     0.5723548999994819,
+     0.5849350000007689,
+     0.629180500000075
+    ]
+   },
+   "S0dp": {
+    "all_applied": true,
+    "count_check": [
+     [
+      552.305,
+      750,
+      1504.0
+     ],
+     [
+      552.305,
+      750,
+      1504.0
+     ],
+     [
+      552.305,
+      750,
+      1504.0
+     ],
+     [
+      552.305,
+      750,
+      1504.0
+     ],
+     [
+      552.305,
+      750,
+      1504.0
+     ]
+    ],
+    "messages": [
+     [
+      true,
+      "count check: 552.305 images in the sum, 750 declared, tolerance 1504\nmodel updated: 1 exchanges, ~552 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\dp\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 552.305 images in the sum, 750 declared, tolerance 1504\nmodel updated: 1 exchanges, ~552 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\dp\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 552.305 images in the sum, 750 declared, tolerance 1504\nmodel updated: 1 exchanges, ~552 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\dp\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 552.305 images in the sum, 750 declared, tolerance 1504\nmodel updated: 1 exchanges, ~552 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\dp\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "count check: 552.305 images in the sum, 750 declared, tolerance 1504\nmodel updated: 1 exchanges, ~552 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\dp\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ]
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.13,
+      "holdout_acc_local": 0.58,
+      "test_acc_model": 0.72,
+      "test_acc_own_data": 0.69
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.1,
+      "holdout_acc_local": 0.63,
+      "test_acc_model": 0.6933333333333334,
+      "test_acc_own_data": 0.65
+     },
+     {
+      "clinic": 2,
+      "rejected": true,
+      "holdout_acc_joint": 0.18,
+      "holdout_acc_local": 0.65,
+      "test_acc_model": 0.7333333333333333,
+      "test_acc_own_data": 0.6933333333333334
+     },
+     {
+      "clinic": 3,
+      "rejected": true,
+      "holdout_acc_joint": 0.21,
+      "holdout_acc_local": 0.77,
+      "test_acc_model": 0.7133333333333334,
+      "test_acc_own_data": 0.65
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.16666666666666666,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_gq2s4863\\cons\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "wall_s": 106.47865653038025
+  }
+ ],
+ "browser": [
+  {
+   "dataset": "organsmnist",
+   "seed": 751,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 12,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 1.7900818917155805e-09,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ", tolerance 0.00145\nhold-out check: joint 0.7000, own data 0.5700, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_r5r1cg_a\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00145\nhold-out check: joint 0.6200, own data 0.5400, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_r5r1cg_a\\s2\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 450.00000003244435,
+     "declared": 450,
+     "holdout_acc_joint": 0.66,
+     "holdout_acc_local": 0.68,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 13686128,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.23,
+      "holdout_acc_local": 0.55,
+      "test_acc_model": 0.7266666666666667,
+      "test_acc_own_data": 0.6466666666666666
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.2,
+      "holdout_acc_local": 0.62,
+      "test_acc_model": 0.7566666666666667,
+      "test_acc_own_data": 0.66
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.23666666666666666,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_r5r1cg_a\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_r5r1cg_a\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "his clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "his clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "browser_steps": [
+    {
+     "kind": "keyshare",
+     "ms": 209.40500000026077,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_box_0.pub",
+      "mhe_box_0.sig",
+      "mhe_ckg_0.bin",
+      "mhe_ckg_0.sig",
+      "mhe_sig_0.pub"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 125.2600000007078,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1551.1299999998882,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 18.240000000223517,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 23749.19000000041,
+     "refused": null,
+     "error": null,
+     "check_ms": 34.5,
+     "features_ms": 20671.949999999255,
+     "key_check_ms": 2.4299999997019768,
+     "announcement_check_ms": 32.07000000029802,
+     "images_ms": 391.81000000052154,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3124.56500000041,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 17533.81500000041,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 2.010000000707805,
+     "holdout_check_ms": 88.9550000000745,
+     "holdout_features_ms": 13830.429999999702,
+     "accepted": true,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 122.875,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 118.04999999981374,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 111.11500000022352,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "backup",
+     "ms": 675.0449999999255,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "restore",
+     "ms": 337.0249999994412,
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 3.284999999217689,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "restore",
+     "ms": 1287.5599999995902,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 124.74000000022352,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 526.179999999702,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 66.67999999970198,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 0,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 489.23000000044703,
+     "refused": true,
+     "error": "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 103.82500000018626,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1638.2450000001118,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 16.565000000409782,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 22356.604999999516,
+     "refused": null,
+     "error": null,
+     "check_ms": 33.17999999970198,
+     "features_ms": 18918.385000000708,
+     "key_check_ms": 2.5750000001862645,
+     "announcement_check_ms": 30.604999999515712,
+     "images_ms": 825.3050000006333,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 2921.394999999553,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 4053.9799999995157,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 1.7749999994412065,
+     "holdout_check_ms": 53.21000000089407,
+     "holdout_features_ms": 249.464999999851,
+     "accepted": false,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 280.5650000004098,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 11103.365000000224,
+     "refused": null,
+     "error": null,
+     "check_ms": 2.2999999998137355,
+     "features_ms": 7459.779999999329,
+     "key_check_ms": 2.2999999998137355,
+     "announcement_check_ms": 0,
+     "images_ms": 1214.7800000002608,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 60,
+     "new_server_files": [
+      "upd_0_r3.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 834.7350000003353,
+     "refused": true,
+     "error": "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 207.3300000000745,
+     "refused": true,
+     "error": "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 2989.3700000001118,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r3.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 3760.3849999997765,
+     "refused": true,
+     "error": "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 277.339999999851,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 71.72499999962747,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 109.19500000029802,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 92.34499999973923,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": [
+      "../state/mhe_pins.json",
+      "/state/x",
+      ".."
+     ]
+    }
+   ],
+   "wall_s": 170.85173869132996
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 752,
+   "clinics": 5,
+   "pq": true,
+   "K": 11,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 19,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 1.3747837147254664e-09,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.7300, own data 0.5500, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dct07q46\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.7400, own data 0.6400, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dct07q46\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.7700, own data 0.6600, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dct07q46\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.8300, own data 0.5900, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dct07q46\\s4\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 749.9999999741289,
+     "declared": 750,
+     "holdout_acc_joint": 0.78,
+     "holdout_acc_local": 0.56,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 13722765,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.14,
+      "holdout_acc_local": 0.63,
+      "test_acc_model": 0.7333333333333333,
+      "test_acc_own_data": 0.5633333333333334
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.2,
+      "holdout_acc_local": 0.63,
+      "test_acc_model": 0.7266666666666667,
+      "test_acc_own_data": 0.62
+     },
+     {
+      "clinic": 2,
+      "rejected": true,
+      "holdout_acc_joint": 0.19,
+      "holdout_acc_local": 0.64,
+      "test_acc_model": 0.72,
+      "test_acc_own_data": 0.6433333333333333
+     },
+     {
+      "clinic": 3,
+      "rejected": true,
+      "holdout_acc_joint": 0.19,
+      "holdout_acc_local": 0.6,
+      "test_acc_model": 0.73,
+      "test_acc_own_data": 0.6333333333333333
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.18333333333333332,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dct07q46\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dct07q46\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dct07q46\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dct07q46\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "his clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "his clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "browser_steps": [
+    {
+     "kind": "keyshare",
+     "ms": 312.51500000059605,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_box_0.pub",
+      "mhe_box_0.pub.mldsa",
+      "mhe_box_0.sig",
+      "mhe_ckg_0.bin",
+      "mhe_ckg_0.bin.mldsa",
+      "mhe_ckg_0.sig",
+      "mhe_mldsa_0.pub",
+      "mhe_sig_0.pub",
+      "mhe_sig_0.pub.mldsa"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 336.1949999993667,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqkey",
+     "ms": 113.74500000011176,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_pq_0.pub",
+      "mhe_pq_0.pub.mldsa",
+      "mhe_pq_0.pub.sig"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqpair",
+     "ms": 316.3899999996647,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_pqpair_0_to_1.bin",
+      "mhe_pqpair_0_to_1.bin.mldsa",
+      "mhe_pqpair_0_to_1.bin.sig",
+      "mhe_pqpair_0_to_2.bin",
+      "mhe_pqpair_0_to_2.bin.mldsa",
+      "mhe_pqpair_0_to_2.bin.sig",
+      "mhe_pqpair_0_to_3.bin",
+      "mhe_pqpair_0_to_3.bin.mldsa",
+      "mhe_pqpair_0_to_3.bin.sig",
+      "mhe_pqpair_0_to_4.bin",
+      "mhe_pqpair_0_to_4.bin.mldsa",
+      "mhe_pqpair_0_to_4.bin.sig"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqopen",
+     "ms": 80.52500000037253,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1372.304999999702,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 25.044999999925494,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 22335.759999999776,
+     "refused": null,
+     "error": null,
+     "check_ms": 75.96500000078231,
+     "features_ms": 18846.069999999367,
+     "key_check_ms": 3.4450000002980232,
+     "announcement_check_ms": 72.52000000048429,
+     "images_ms": 365.1399999996647,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 4460.56500000041,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 18476.24499999918,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 1.574999999254942,
+     "holdout_check_ms": 82.30499999970198,
+     "holdout_features_ms": 13722.584999999963,
+     "accepted": true,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 167.05499999970198,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 126.3649999992922,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 121.24499999918044,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "backup",
+     "ms": 658.5800000000745,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "restore",
+     "ms": 297.9199999999255,
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 2.9249999998137355,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "restore",
+     "ms": 1507.0800000000745,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 119.70000000018626,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 573.7099999999627,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 114.81500000040978,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 0,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 592.0499999998137,
+     "refused": true,
+     "error": "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 189.410000000149,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1735.0800000000745,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 28.470000000670552,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 22617.050000000745,
+     "refused": null,
+     "error": null,
+     "check_ms": 73.49000000022352,
+     "features_ms": 18525.56000000052,
+     "key_check_ms": 3.5600000005215406,
+     "announcement_check_ms": 69.92999999970198,
+     "images_ms": 768.089999999851,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3855.4199999999255,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 4900.120000000112,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 1.7800000002607703,
+     "holdout_check_ms": 56.12999999988824,
+     "holdout_features_ms": 266.6800000006333,
+     "accepted": false,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 310.74500000011176,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 12577.294999999925,
+     "refused": null,
+     "error": null,
+     "check_ms": 3.400000000372529,
+     "features_ms": 8157.1699999999255,
+     "key_check_ms": 3.400000000372529,
+     "announcement_check_ms": 0,
+     "images_ms": 1538.7400000002235,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 60,
+     "new_server_files": [
+      "upd_0_r3.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 1455.6350000007078,
+     "refused": true,
+     "error": "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 242.57499999925494,
+     "refused": true,
+     "error": "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 4123.950000000186,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r3.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 4890.4900000002235,
+     "refused": true,
+     "error": "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 313.8199999993667,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 101.12000000011176,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 126.46499999985099,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 114.76499999966472,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": [
+      "../state/mhe_pins.json",
+      "/state/x",
+      ".."
+     ]
+    }
+   ],
+   "wall_s": 231.9012520313263
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 753,
+   "clinics": 3,
+   "pq": true,
+   "K": 7,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 17,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": false,
+    "rel_err_vs_plaintext_clinic1": 1.179102478358034e-09,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ", tolerance 0.00145\nhold-out check: joint 0.8100, own data 0.6800, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_uv27knhn\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "e 0.02 -> joint model REJECTED (poisoning?): only this clinic's own statistics of the round are added\nmodel updated: 1 exchanges, ~150 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_uv27knhn\\s2\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 449.9999999749829,
+     "declared": 450,
+     "holdout_acc_joint": 0.74,
+     "holdout_acc_local": 0.61,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 13137375,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.16,
+      "holdout_acc_local": 0.65,
+      "test_acc_model": 0.7133333333333334,
+      "test_acc_own_data": 0.7
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.2,
+      "holdout_acc_local": 0.69,
+      "test_acc_model": 0.6833333333333333,
+      "test_acc_own_data": 0.6666666666666666
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.15333333333333332,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_uv27knhn\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_uv27knhn\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "his clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "his clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "browser_steps": [
+    {
+     "kind": "keyshare",
+     "ms": 395.1849999995902,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_box_0.pub",
+      "mhe_box_0.pub.mldsa",
+      "mhe_box_0.sig",
+      "mhe_ckg_0.bin",
+      "mhe_ckg_0.bin.mldsa",
+      "mhe_ckg_0.sig",
+      "mhe_mldsa_0.pub",
+      "mhe_sig_0.pub",
+      "mhe_sig_0.pub.mldsa"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 222.34500000067055,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqkey",
+     "ms": 92.82500000018626,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_pq_0.pub",
+      "mhe_pq_0.pub.mldsa",
+      "mhe_pq_0.pub.sig"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqpair",
+     "ms": 186.44500000029802,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_pqpair_0_to_1.bin",
+      "mhe_pqpair_0_to_1.bin.mldsa",
+      "mhe_pqpair_0_to_1.bin.sig",
+      "mhe_pqpair_0_to_2.bin",
+      "mhe_pqpair_0_to_2.bin.mldsa",
+      "mhe_pqpair_0_to_2.bin.sig"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqopen",
+     "ms": 58.14999999944121,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1426.5649999994785,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 33.389999999664724,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 22639.584999999963,
+     "refused": null,
+     "error": null,
+     "check_ms": 47.88499999884516,
+     "features_ms": 19110.395000000484,
+     "key_check_ms": 2.4799999995157123,
+     "announcement_check_ms": 45.40499999932945,
+     "images_ms": 425.5550000006333,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3637.7700000004843,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 22741.980000000447,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 1.9800000004470348,
+     "holdout_check_ms": 85.67499999981374,
+     "holdout_features_ms": 18794.625,
+     "accepted": true,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 170.1499999994412,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 137.09499999973923,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 133.4650000007823,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "backup",
+     "ms": 727.0499999998137,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "restore",
+     "ms": 316.7949999999255,
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 3.334999999962747,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "restore",
+     "ms": 1520.4550000000745,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 168.839999999851,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 693.5999999996275,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 125.81500000040978,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 0,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 661.910000000149,
+     "refused": true,
+     "error": "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 161.3999999994412,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 2132.5550000006333,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 28.875,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 32019.794999999925,
+     "refused": null,
+     "error": null,
+     "check_ms": 54.269999999552965,
+     "features_ms": 27540.639999999665,
+     "key_check_ms": 2.474999999627471,
+     "announcement_check_ms": 51.794999999925494,
+     "images_ms": 959.980000000447,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3190.31500000041,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 4256.5800000000745,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 1.8250000001862645,
+     "holdout_check_ms": 58.19500000029802,
+     "holdout_features_ms": 332.7299999995157,
+     "accepted": false,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 244.56500000040978,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 15460.284999999218,
+     "refused": null,
+     "error": null,
+     "check_ms": 2.4249999998137355,
+     "features_ms": 10761.834999999963,
+     "key_check_ms": 2.419999999925494,
+     "announcement_check_ms": 0.004999999888241291,
+     "images_ms": 1538.359999999404,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 60,
+     "new_server_files": [
+      "upd_0_r3.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 996.8950000004843,
+     "refused": true,
+     "error": "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 203.79000000003725,
+     "refused": true,
+     "error": "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3122.7799999993294,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r3.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 3849.19000000041,
+     "refused": true,
+     "error": "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 290.7399999992922,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 87.76499999966472,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 111.9199999999255,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 102.45000000018626,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": [
+      "../state/mhe_pins.json",
+      "/state/x",
+      ".."
+     ]
+    }
+   ],
+   "wall_s": 211.36864614486694
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 754,
+   "clinics": 5,
+   "pq": false,
+   "K": 7,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 12,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 8.877264739447018e-10,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.7300, own data 0.6600, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_hn9gxtt0\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.5700, own data 0.5800, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_hn9gxtt0\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.7500, own data 0.6600, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_hn9gxtt0\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      ", tolerance 0.00175\nhold-out check: joint 0.7700, own data 0.7100, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_hn9gxtt0\\s4\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 749.9999999395372,
+     "declared": 750,
+     "holdout_acc_joint": 0.72,
+     "holdout_acc_local": 0.67,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 13112848,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.17,
+      "holdout_acc_local": 0.75,
+      "test_acc_model": 0.73,
+      "test_acc_own_data": 0.65
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.18,
+      "holdout_acc_local": 0.67,
+      "test_acc_model": 0.7266666666666667,
+      "test_acc_own_data": 0.6766666666666666
+     },
+     {
+      "clinic": 2,
+      "rejected": true,
+      "holdout_acc_joint": 0.18,
+      "holdout_acc_local": 0.62,
+      "test_acc_model": 0.7233333333333334,
+      "test_acc_own_data": 0.6733333333333333
+     },
+     {
+      "clinic": 3,
+      "rejected": true,
+      "holdout_acc_joint": 0.16,
+      "holdout_acc_local": 0.73,
+      "test_acc_model": 0.7233333333333334,
+      "test_acc_own_data": 0.62
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.13666666666666666,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_hn9gxtt0\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_hn9gxtt0\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_hn9gxtt0\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_hn9gxtt0\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "his clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "his clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "is clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "browser_steps": [
+    {
+     "kind": "keyshare",
+     "ms": 207.11500000022352,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_box_0.pub",
+      "mhe_box_0.sig",
+      "mhe_ckg_0.bin",
+      "mhe_ckg_0.sig",
+      "mhe_sig_0.pub"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 207.30499999970198,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1439.5649999994785,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 18.550000000745058,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 25852.93999999948,
+     "refused": null,
+     "error": null,
+     "check_ms": 57.66500000003725,
+     "features_ms": 22809.62999999989,
+     "key_check_ms": 3.8399999998509884,
+     "announcement_check_ms": 53.825000000186265,
+     "images_ms": 453.3099999995902,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3751.355000000447,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 18880.099999999627,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 1.550000000745058,
+     "holdout_check_ms": 90.3300000000745,
+     "holdout_features_ms": 14749.799999999814,
+     "accepted": true,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 131.41499999910593,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 112.32000000029802,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 155.73000000044703,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "backup",
+     "ms": 652.7050000000745,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "restore",
+     "ms": 331.1499999994412,
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 3.525000000372529,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "restore",
+     "ms": 1444.2099999999627,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 125.375,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 560.070000000298,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 65.47000000067055,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 0,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 582.4400000004098,
+     "refused": true,
+     "error": "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 147.5200000004843,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1816.0449999999255,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 17.559999999590218,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 23010.40499999933,
+     "refused": null,
+     "error": null,
+     "check_ms": 54.57000000029802,
+     "features_ms": 19480.419999999925,
+     "key_check_ms": 3.2850000001490116,
+     "announcement_check_ms": 51.28500000014901,
+     "images_ms": 844.5650000004098,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3584.225000000559,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 4487.120000000112,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 1.9249999998137355,
+     "holdout_check_ms": 54.044999999925494,
+     "holdout_features_ms": 288.59499999973923,
+     "accepted": false,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 261.02999999932945,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 12080.549999999814,
+     "refused": null,
+     "error": null,
+     "check_ms": 3.209999999962747,
+     "features_ms": 7585.680000000633,
+     "key_check_ms": 3.209999999962747,
+     "announcement_check_ms": 0,
+     "images_ms": 1527.660000000149,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 60,
+     "new_server_files": [
+      "upd_0_r3.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 1076.8450000006706,
+     "refused": true,
+     "error": "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 200.30999999959022,
+     "refused": true,
+     "error": "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3470.2549999998882,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r3.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 4172.054999999702,
+     "refused": true,
+     "error": "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 291.2700000004843,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 104.16500000003725,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 75.08999999985099,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 95.55999999959022,
+     "refused": true,
+     "error": "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": [
+      "../state/mhe_pins.json",
+      "/state/x",
+      ".."
+     ]
+    }
+   ],
+   "wall_s": 225.90984535217285
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "tool_guard_protocol_amendment2",
+ "amends": "tool_guard_protocol.json (after the confirmation runs of amendment 1, whose results are hashed below)",
+ "fixed_at": "2026-12-08 00:21 (local time; the commit that adds this file, pushed before the simulation runs, is the proof of time)",
+ "confirmation_of_amendment1": {
+  "T1": "NOT supported: decryption 0.9-1.8e-9, browser = clinic_tool (difference 0), every DP round applied; but in DermaMNIST 743 (native) and 753 (browser) one clinic of three rejected the honest joint model of round 1 at its 100 hold-out images (a false rejection of the hold-out check)",
+  "T2-T7": "supported in all 8 runs (T4: 24/24 honest clinic-runs rejected the poisoned round; T7: in-process checks <= 0.18 s natively, <= 0.27 s in the browser)",
+  "also": "under DP (eps 1) the count check allowed 1165-1504 images: it is nearly void under DP"
+ },
+ "question": "is the false rejection a defect of the rule acc_joint < acc_own - 0.02 (z = 0) that a paired test (z > 0, core/acceptance.py) removes, or the price of the check?",
+ "development": "experiments/holdout_rule_sim.py on PathMNIST and BloodMNIST, 60 repetitions, seed 9000: z = 0 rejected 0-1.1 % of honest joint models, with mean missed gain 0.000 (it rejects when the joint model barely helps); z = 3.09 rejected none, but kept moderate poisoning (0.5 x honest images) in 21-95 % of cases with test loss up to 0.27; z = 0 had the smallest mean loss for poisoning 0.25 and 0.5 in every cell. Decision: the tools keep z = 0; nothing in them changes",
+ "simulation": {
+  "command": "FCL_PROFILE=v2 python experiments/holdout_rule_sim.py --datasets dermamnist organsmnist octmnist --reps 200 --seed 9100 --out results/deep_prompts/holdout_rule_sim.json",
+  "design": "per repetition N clinics (3 and 5) of 150 training and 100 hold-out images, 1000 test images; honest joint model and joint models with a poisoner of m x (honest images), m in 0.25, 0.5, 1, 2, labels shifted; ridge (clinic_tool, browser) and LDA (clinic_masked); rules z in 0, 1, 1.64, 2.33, 3.09; loss = test accuracy of the own-data model minus that of the model kept"
+ },
+ "hypotheses": {
+  "S1": "for poisoning 0.25 and 0.5, the mean loss with z = 0 is not larger than with z = 1.64 and z = 3.09, in every dataset x N x classifier cell",
+  "S2": "poisoning 1 and 2 is rejected with z = 0 in >= 99 % of clinic-rounds in every cell",
+  "S3": "the mean missed gain of z = 0 on honest rounds (the test accuracy the clinic gives up by rejecting) is <= 0.005 in every cell; the false rejection rate itself is reported per cell, no threshold"
+ },
+ "rule": "a hypothesis holds only if it holds in every cell",
+ "sha256": {
+  "core/acceptance.py": "e3b54ad47a857c5297c7f4e2a5b4df883a798287317bfda7f668276718786d0c",
+  "experiments/holdout_rule_sim.py": "5e4637f3ed7cb0cc0a82df66f32768137c6293e82cc3c0b23b967dadc1bb6551",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4",
+  "tests/test_acceptance.py": "f77022280b3fdc2f590a090a61ce4f5b960d29351632f1a35a26f70e980cfddd",
+  "results/deep_prompts/tool_guard_runs.json": "2f915e519d3d3af1494d3178bb287e035324f624ec53a1f486f2780fb8cfbfc9",
+  "results/deep_prompts/tool_guard_stats.json": "0024d31d801e475de289b25e312766034b5f52a7189245bdfd5c41f57dcd69a6"
+ }
+}
