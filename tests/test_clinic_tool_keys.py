@@ -126,7 +126,7 @@ def test_substituted_key_share_and_description_are_refused(tmp_path):
 
 @needs_mhe
 def test_changed_description_and_missing_record_are_refused(tmp_path):
-    n = 2
+    n = 3
     cons, st = _consortium(tmp_path, n)
     files, _ = _features(tmp_path, n)
     c = json.loads((cons / "consortium.json").read_text(encoding="utf-8"))

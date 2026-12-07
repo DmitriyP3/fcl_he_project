@@ -4,6 +4,11 @@
 // (?agg=URL, another origin) only relays files: /api/* (jobs of the experiment's coordinator) and /srv/* (the
 // server's folder). The clinic's state (/state: key share, box, signing and ML-KEM keys) and plaintext (/p) stay
 // in the page's memory.
+//
+// A measurement harness, not a clinic: it runs whatever program the coordinator's job names. It therefore starts
+// only when the page and the aggregator are on the loopback interface (a coordinator on the same machine) and
+// otherwise refuses, reporting that to its own origin only; names listed by the aggregator must be single plain
+// components. The clinic for real use is app.html (clinic_app.js), which carries the protocol itself.
 "use strict";
 const Q = new URLSearchParams(location.search);
 const party = Number(Q.get("party") || 0);
@@ -12,6 +17,9 @@ const logEl = document.getElementById("log");
 const say = (s) => { logEl.textContent += s + "\n"; console.log(s); };
 const modules = {};
 const seen = new Map();          // server file -> "size:mtime" already copied into /srv
+const LOOP = /^(127\.\d+\.\d+\.\d+|localhost|\[::1\])$/;
+const loopback = (u) => { try { return LOOP.test(new URL(u, location.href).hostname); } catch (e) { return false; } };
+const plainName = (n) => /^[A-Za-z0-9_.-]+$/.test(String(n)) && !/^\.+$/.test(String(n));
 let session = null;
 
 async function loadModules() {
@@ -31,7 +39,7 @@ async function syncIn(exclude) {
   const re = exclude ? new RegExp(exclude) : null; let n = 0, bytes = 0;
   for (const f of list) {
     const tag = `${f.size}:${f.mtime}`;
-    if ((re && re.test(f.name)) || seen.get(f.name) === tag) continue;
+    if (!plainName(f.name) || (re && re.test(f.name)) || seen.get(f.name) === tag) continue;   // never outside /srv
     const b = new Uint8Array(await (await fetch(AGG + "/srv/" + encodeURIComponent(f.name))).arrayBuffer());
     fs.put("/srv/" + f.name, b); seen.set(f.name, tag); n++; bytes += b.length;
   }
@@ -124,6 +132,11 @@ async function syncOutOne(path) {
 }
 
 (async () => {
+  if (!loopback(location.href) || !loopback(AGG || location.href)) {
+    say("measurement harness: runs only with a page and an aggregator on this machine (loopback); use app.html");
+    await fetch("/debug/harness_refused.json", { method: "PUT", body: JSON.stringify({ page: location.origin, agg: AGG }) }).catch(() => {});
+    return;
+  }
   fs.mkdirp("/srv"); fs.mkdirp("/state"); fs.mkdirp("/p");
   say(`clinic ${party}; crossOriginIsolated=${crossOriginIsolated}; cores=${navigator.hardwareConcurrency}`);
   const t0 = performance.now(); await loadModules(); say(`wasm compiled in ${(performance.now() - t0).toFixed(0)} ms`);

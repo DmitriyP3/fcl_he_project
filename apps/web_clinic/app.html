@@ -4,6 +4,9 @@
 <p>Fingerprints of all clinics, received outside the server's channel (JSON:
 {"fingerprints": [...], "mldsa_fingerprints": [...]}):</p>
 <textarea id="fps" rows="3" cols="90"></textarea>
+<p>Backup of this clinic's state (key share, keys, records), sealed under a password of at least 12 characters:
+<input id="pw" type="password" size="30"> <button id="bk">Back up</button>
+&nbsp; Restore into an empty clinic: <input id="restore" type="file"> <button id="rs">Restore</button></p>
 <pre id="log"></pre>
 <script src="/memfs.js"></script>
 <script src="/build/wasm_exec.js"></script>

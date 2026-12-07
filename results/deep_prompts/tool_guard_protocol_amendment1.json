@@ -1,0 +1,54 @@
+{
+ "name": "tool_guard_protocol_amendment1",
+ "amends": "tool_guard_protocol.json",
+ "fixed_at": "2026-12-07 23:53 (local time; the commit that adds this file, pushed before the confirmation runs, is the proof of time)",
+ "what": "the code after development, fixed by hash before the confirmation runs; datasets, seeds and hypotheses of the protocol unchanged except where stated below",
+ "development_results": [
+  "native, PathMNIST 760 (3 clinics, --pq) and BloodMNIST 761 (5, no --pq): every hypothesis that concerns native runs held (T1-T4, T7). S0 relative error 1.4e-9; S0dp (eps 1) applied by all, trace 576.3 vs 450 declared (passes, but see the DP note); S1a postponed by all, nothing written; S1b, S3 refused by all, no share; S2 detected by every honest clinic (120 images in the sum, 180 declared), later steps refused; S4 rejected by every honest clinic (hold-out joint 0.14-0.20 vs own 0.89-0.91), their test accuracy 0.95 vs own-data 0.92; in-process checks 0.13 s",
+  "browser, OrganAMNIST 765 (3, --pq) and 766 (5, no --pq): T2-T6 held; restart on the same profile restored 12-17 state files and the round completed; backup 13.7 MB; wrong password refused, state empty; right one restored the state byte for byte; no state bytes in the backup; the harness with a LAN-address aggregator did not start (no request reached it); names ../state/mhe_pins.json, /state/x, .. ignored; browser model equal to clinic_tool's (difference 0); 766: relative error 1.2e-9, checks 0.21 s"
+ ],
+ "changes_during_development": [
+  "sequence: S1b and S3 run on the main line in round 3 (not on copies), so that browser runs include them: round 3 is first a thin sum (S1b, refused), then the same updates with clinic 0's declared count raised by the server (S3, refused), then clinic N-1 re-signs its empty update with 60 declared images (S2). The poisoning clinic applies round 2 itself (it declared honestly) so that it stays in step",
+  "T1 in browser runs: the plaintext reference for clinic 0 is the browser's own statistics of the round (its features come from ONNX Runtime Web, not from the stored PyTorch features; with the PyTorch ones the relative error was 3.5e-4 in run 765, a property of the reference, not of the decryption)",
+  "T7 definition: the new checks are signing announcements (browser), verifying the announcements and the isolation rule, the count check and the hold-out check. Reading and hashing the clinic's images (the image ledger, not new), the features of the hold-out images (computed once and cached in the state; 15-17 s in the browser) and the key check of masked_tool amendment 1 are reported apart. Native: measured in process (no interpreter start); the announce subprocess (0.56-0.60 s) is reported apart",
+  "apply prints the tolerance of the count check; the browser keeps the decrypted sum in the tab's memory (/p, never persisted or published) until the next apply, as before (keyauth_tool_check reads it)",
+  "tests: tests/test_clinic_tool.py - the cancellation test without masks: the deviating clinic decrypts the sum itself and the honest clinics now detect the false count and block (the count check catches this attack without masks); the peer-set test uses --min-others 0 (its round has two clinics with images); tests/test_clinic_tool_keys.py and tests/test_web_app.py use 3 clinics instead of 2 (init refuses 2 without --min-others 0); new tests/test_clinic_tool_guard.py"
+ ],
+ "findings_of_development_reported_as_limits": [
+  "DP: the count check allows 6*sqrt(d * sum sigma^2) images (with eps = 1 at 3 clinics hundreds of images): under DP a false count below that is not detected",
+  "navigator.storage.persist() returned false in headless Edge: the browser may evict the page's IndexedDB under storage pressure; the password backup covers that",
+  "the hold-out features of the browser clinic take 15-17 s the first time (cached afterwards)"
+ ],
+ "commands": {
+  "native": "FCL_PROFILE=v2 python experiments/tool_guard_check.py --runs organsmnist:741:3:0 organsmnist:742:5:1 dermamnist:743:3:1 dermamnist:744:5:0 --out results/deep_prompts/tool_guard_runs.json",
+  "browser": "FCL_PROFILE=v2 python experiments/tool_guard_check.py --browser --runs organsmnist:751:3:0 organsmnist:752:5:1 dermamnist:753:3:1 dermamnist:754:5:0 --out results/deep_prompts/tool_guard_runs.json",
+  "stats": "python experiments/tool_guard_stats.py results/deep_prompts/tool_guard_runs.json --out results/deep_prompts/tool_guard_stats.json",
+  "lab run of the harness (T6)": "FCL_PROFILE=v2 FCL_WEB_TEST=1 python -m pytest -q tests/test_web_clinic.py"
+ },
+ "code_sha256": {
+  "apps/clinic_tool.py": "a9bf6dfc58298ed0cb550ea73043a7e8b230114cc58491fb7322ed6ecd7aec90",
+  "apps/web_clinic/clinic_app.js": "56f9f645b8a9a0b25f7c6084c4f00c03e81f0a493cc695ae85ca34308ce993df",
+  "apps/web_clinic/app.html": "595efa5b5963d25f75359d99a978694575bd363351f0927d9e6980891b15cb4c",
+  "apps/web_clinic/clinic.js": "eba6b6c46be98ac6d3b372ab2e852f69a681ed75c89c447ece29639b1b74eb2b",
+  "apps/web_clinic/index.html": "2c38c8d811c02980b3171440e351ae57c1c9be2b50fbfdefa234b56a82efcaf9",
+  "apps/web_clinic/memfs.js": "fde75e68459a9fedaa69c702ca560dbf5556edeb642f055ea01fdf762430749a",
+  "apps/key_auth.py": "35ea48dfffbe615fb66e28778c3d835aeb312fd3a437391a953d7f5e4b25376b",
+  "apps/clinic_masked.py": "c1e35b9f636caedaee46f75f419f38d6313913e5cb41bd420a897c14c4334fcc",
+  "experiments/tool_guard_check.py": "440b41440095797da0d3230af8ab492f619eb28f967536bd44623277cab9dc8a",
+  "experiments/tool_guard_stats.py": "6f8b5300ad0a2b197be4f89609ed3db7fa1a9db7d962ffd323f2a5090e340e20",
+  "experiments/web_clinic.py": "482f15667c859d455b8e1a46e92751f2dadf0ae37912c21853f2481ff6cf4474",
+  "experiments/keyauth_tool_check.py": "2dbd8ded5bc4195543c938196cd812cc5f901d47ac9da6556750ee5172f1d829",
+  "tests/test_clinic_tool_guard.py": "d38c8ce2e2fc594e522983290f7ef0e9e9e9f185c26760e06b054b5ef7fa6a78",
+  "tests/test_clinic_tool.py": "9e6cd6cedf876ebd27a98691b04f8bea37cdf593b6668d6c7210e84e5e2f2b37",
+  "tests/test_clinic_tool_keys.py": "24a78ae30708fc5b9e0aeee3430ab37b71465e61ef0fbff8b6c36a72b860057f",
+  "tests/test_web_app.py": "38795a6d03e74a900266f0ddd52cec494f214727816b6a5978e564cbb2fe3645",
+  "tests/test_web_clinic.py": "a6a534c130e5c0709f4143a0e52edad825fa44e05bfedfeed05c3ea8a972cc30",
+  "tests/test_key_auth.py": "6b39ed75b32a2bc64b4aff6dc83baa196dd45caca5a816771c9d632925ee1d2d",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4",
+  "core/mhe.py": "8d8e7f6e26940885fcb453ef6735862a475081219e28b47e05e25d46560ea19d",
+  "mhe/main.go": "2bdc4e46874ae43f18ef88e8485d9bc0769cb80a17442a2f0c5e14049541f284",
+  "mhe/pairmask/main.go": "e0ccd4fbb4dfa2968d1506ff6be7d80c4c41fe504d2e83c8d32021fe79d9643f",
+  "mhe/pq/main.go": "1c7de2c499c847c927139d9f1a0ee7394badb6b415b420f2a96f52397357bfa3",
+  "mhe/sig/main.go": "516294252b5c2006d658fb8e826e434ef88987b815119f30ba9f508a3f0a2112"
+ }
+}

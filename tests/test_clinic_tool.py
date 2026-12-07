@@ -421,7 +421,8 @@ def _cancel_attack(tmp_path, cons, tag):
     forged = tmp_path / f"{tag}forged.ct"
     mhe.run_helper("cancel", "-dir", cons, "-own", tmp_path / f"{tag}own.ct", "-out", forged, tmp_path / f"{tag}c1.ct")
     mhe.run("sign", "-state", tmp_path / "s2", "-in", forged,
-            "-context", f"update|party={meta2['party']}|round={meta2['round']}", "-out", tmp_path / f"{tag}forged.sig")
+            "-context", f"update|party={meta2['party']}|round={meta2['round']}|n={meta2['n_images']}",
+            "-out", tmp_path / f"{tag}forged.sig")
     hf.save_update(str(ups[2]), [forged.read_bytes(), (tmp_path / f"{tag}forged.sig").read_bytes()], meta2)
     # the deviating clinic records the forged update as its own
     digest = hashlib.sha256(forged.read_bytes()).hexdigest()
@@ -452,10 +453,26 @@ def test_ciphertext_cancellation_is_defeated_by_pairwise_masks(tmp_path):
     _keyshares(cons, [plain / f"s{c}" for c in range(3)])
     assert tool("combinekeys", "--dir", cons)[0] == 0
     ups, shares = _cancel_attack(plain, cons, "a")
-    assert tool("apply", "--dir", cons, "--state", plain / "s2", "--updates", *ups, "--shares", *shares)[0] == 0
-    m = np.load(plain / "s2" / "model.npz")
-    np.testing.assert_allclose(m["G"] - G2, G0, atol=1e-6)       # the victim's statistics, exactly
-    np.testing.assert_allclose(m["C"] - C2, C0, atol=1e-6)
+    # the deviating clinic decrypts the sum itself (its own apply would refuse it: the count check below)
+    from core import he_files as hf
+    from core.analytic import unpack
+    cts, shs = [], []
+    for i, u in enumerate(ups):
+        cts.append(plain / f"x{i}.ct")
+        cts[-1].write_bytes(hf.load_update(str(u))[0][0])
+    for i, f in enumerate(shares):
+        shs.append(plain / f"xs{i}.bin")
+        shs[-1].write_bytes(hf.load_update(str(f))[0][0])
+    mhe.run("add", "-dir", cons, "-out", plain / "xsum.ct", *cts)
+    mhe.run("combinedec", "-dir", cons, "-state", plain / "s2", "-in", plain / "xsum.ct", "-out", plain / "xv.f64",
+            *shs)
+    G, C = unpack(mhe.read_vec(plain / "xv.f64"), 16, 3)
+    np.testing.assert_allclose(G - G2, G0, atol=1e-6)       # the victim's statistics, exactly
+    np.testing.assert_allclose(C - C2, C0, atol=1e-6)
+    # the honest clinics detect it afterwards: the sum holds 60 images, 90 were declared; they block themselves
+    for c in (0, 1):
+        rc, out = tool("apply", "--dir", cons, "--state", plain / f"s{c}", "--updates", *ups, "--shares", *shares)
+        assert rc != 0 and "the clinics declared 90" in out and (plain / f"s{c}" / "blocked.json").exists(), out
     # 2) the same attack with pairwise masks
     cons = _threshold_consortium(tmp_path)
     ups, shares = _cancel_attack(tmp_path, cons, "b")
@@ -510,10 +527,10 @@ def test_a_clinic_does_not_mask_two_updates_for_the_same_round(tmp_path):
     assert rc != 0 and "already sent a masked update" in out
 
 
-def _three_of_five(tmp_path):
+def _three_of_five(tmp_path, min_others=1):
     cons = tmp_path / "cons"
     assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
-                "--parties", 5, "--threshold-t", 3)[0] == 0
+                "--parties", 5, "--threshold-t", 3, "--min-others", min_others)[0] == 0
     st = [tmp_path / f"s{c}" for c in range(5)]
     _keyshares(cons, st)
     assert tool("combinekeys", "--dir", cons)[0] == 0
@@ -531,7 +548,9 @@ def test_review_fixes_peer_sets_and_spent_images(tmp_path):
     from core import mhe
     if not (mhe.available() and mhe.helper("pairmask")):
         pytest.skip("mhe is not built (python scripts/build_mhe.py)")
-    cons, st = _three_of_five(tmp_path)
+    # --min-others 0: the round below has two clinics with images (clinic 0's update is empty, its images spent),
+    # which the default isolation rule refuses (tests/test_clinic_tool_guard.py)
+    cons, st = _three_of_five(tmp_path, min_others=0)
     X, y = _data(1, 40)
     f = tmp_path / "f0.npz"
     np.savez(f, X=X, y=y)

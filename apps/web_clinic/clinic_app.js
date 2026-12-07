@@ -16,6 +16,17 @@
 // aggregator lists or names can reach the clinic's state. ?sim=1 allows pin without fingerprints (a simulation on one
 // machine); ?test=1 copies the tab's files to the page's own origin (/debug, the experiment's checks), never to the
 // aggregator.
+//
+// Checks against a participant (consortia made with participant checks, as apps/clinic_tool.py): every update
+// declares its number of images, bound into its signatures; announce signs the number of new images before a round,
+// and encrypt refuses (nothing spent) a round in which some clinic's statistics would reach another clinic (nearly)
+// alone; decshare refuses such a sum; after decryption trace(G) must equal the declared total, otherwise nothing is
+// applied and the clinic blocks itself; with hold-out images on the clinic's own disk (manifest 'holdout') the joint
+// model of a round is kept only if it is not worse on them than the model of the clinic's own data.
+//
+// The state is kept in the page origin's IndexedDB after every step and loaded when the page opens; backup seals it
+// under a password typed into the page (PBKDF2-SHA256, 600000 iterations -> AES-256-GCM) for download, restore
+// opens such a file into an empty state and refuses a backup older than this clinic's latest update on the server.
 "use strict";
 const Q = new URLSearchParams(location.search);
 const P = Number(Q.get("party") || 0);
@@ -166,7 +177,36 @@ function loadUpdate(b) {
 
 // ------------------------------------------------------------------------------------------- key authentication
 const fileContext = (q, name) => `file|party=${q}|name=${name}`;
-const updContext = (q, r) => `update|party=${q}|round=${r}`;
+// with participant checks the declared number of images is bound into the signature of an update
+const updContext = (c, q, r, n) => `update|party=${q}|round=${r}` + (c.participant_checks ? `|n=${n}` : "");
+const annContext = (q, r) => `announce|party=${q}|round=${r}`;
+const minOthers = (c) => (Number.isInteger(c.min_others) ? c.min_others : 1);
+
+function declared(meta, what) {
+  const n = meta.n_images;
+  if (!Number.isInteger(n) || n < 0) refuse(`${what || "update"} of clinic ${meta.party}: no valid declared number of images (n_images)`);
+  return n;
+}
+
+// (v, j, rest) if the clinics other than a clinic v with images and another clinic j hold fewer than m images: j would
+// learn v's statistics (nearly) alone from the decrypted sum
+function isolated(counts, nParties, m) {
+  const tot = Object.values(counts).reduce((a, b) => a + b, 0);
+  for (const [vs, nv] of Object.entries(counts).sort((a, b) => a[0] - b[0])) {
+    const v = Number(vs);
+    if (nv <= 0) continue;
+    for (let j = 0; j < nParties; j++) if (j !== v && tot - nv - (counts[j] || 0) < m) return [v, j, tot - nv - (counts[j] || 0)];
+  }
+  return null;
+}
+const isoMsg = ([v, j, rest], m) => `clinic ${j} would get the statistics of clinic ${v} (nearly) alone: the other clinics declared ${rest} images, fewer than min_others = ${m}`;
+
+function notBlocked() {
+  if (has("/state/blocked.json")) {
+    const b = rdJSON("/state/blocked.json");
+    refuse(`this clinic is blocked: ${b.reason} (round ${b.round}). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again`);
+  }
+}
 
 async function attest(dir, name) {
   await must("sig", ["sign", "-state", "/state", "-in", `${dir}/${name}`, "-context", fileContext(P, name), "-out", `${dir}/${name}.mldsa`]);
@@ -302,26 +342,35 @@ async function jobPq(job) {
 
 // ------------------------------------------------------------------------------------------- a round
 const model = () => (has("/state/model.json") ? rdJSON("/state/model.json") : { rounds: 0, applied: [] });
+const f64 = (p) => { const b = rd(p); return new Float64Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
+const nPacked = (c) => c.feature_dim * (c.feature_dim + 1) / 2 + c.feature_dim * c.classes.length;
 
-async function stats(c, job) {      // images -> frozen ViT-S -> pack(G, C) as core/analytic.py (no counts, as clinic_tool)
-  const d = c.feature_dim, K = c.classes.length;
-  if (!session) {
-    ort.env.wasm.wasmPaths = "/build/"; ort.env.wasm.numThreads = job.threads || navigator.hardwareConcurrency;
-    session = await ort.InferenceSession.create("/build/vit_small_patch16_224.onnx", { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
-  }
-  const man = await (await fetch("/data/manifest.json")).json();        // the clinic's own disk (a file picker in real use)
-  if (man.K !== K) refuse("the images' classes differ from the consortium's");
+async function manifest(c) {     // the clinic's own disk (a file picker in real use)
+  const man = await (await fetch("/data/manifest.json")).json();
+  if (man.K !== c.classes.length) refuse("the images' classes differ from the consortium's");
+  return man;
+}
+
+async function freshImages(c) {       // the clinic's own images not sent before (every image enters the statistics once)
+  const man = await manifest(c), own = `clinic${P}`;       // its own folder, whatever the job says
   const spent = new Set(has("/state/submitted.json") ? rdJSON("/state/submitted.json") : []);
-  const G = new Float64Array(d * d), Cm = new Float64Array(d * K), canvas = new OffscreenCanvas(224, 224);
-  const ctx = canvas.getContext("2d", { willReadFrequently: true }), fresh = [], B = 16;
-  const files = [];
-  const own = `clinic${P}`;                // the clinic's own images (a file picker in real use), whatever the job says
-  for (const f of man.clinics[own]) {
+  const files = [], fresh = [];
+  for (const f of man.clinics[own] || []) {
     const blob = await (await fetch(`/data/${own}/${plain(f.file)}`)).blob();
     const h = await sha(await blob.arrayBuffer());
-    if (spent.has(h) || fresh.includes(h)) continue;        // every image enters the statistics once
+    if (spent.has(h) || fresh.includes(h)) continue;
     fresh.push(h); files.push([blob, f.label]);
   }
+  return { files, fresh };
+}
+
+async function featuresOf(c, files, job, each) {   // images -> frozen ViT-S -> unit-norm CLS features, one call per image
+  const d = c.feature_dim, B = 16;
+  if (!session) {
+    ort.env.wasm.wasmPaths = "/build/"; ort.env.wasm.numThreads = (job && job.threads) || navigator.hardwareConcurrency;
+    session = await ort.InferenceSession.create("/build/vit_small_patch16_224.onnx", { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+  }
+  const canvas = new OffscreenCanvas(224, 224), ctx = canvas.getContext("2d", { willReadFrequently: true });
   for (let s = 0; s < files.length; s += B) {
     const chunk = files.slice(s, s + B), x = new Float32Array(chunk.length * 3 * 50176);
     for (let i = 0; i < chunk.length; i++) {
@@ -334,28 +383,148 @@ async function stats(c, job) {      // images -> frozen ViT-S -> pack(G, C) as c
       const v = new Float64Array(d); let nn = 0;
       for (let a = 0; a < d; a++) { v[a] = f[i * d + a]; nn += v[a] * v[a]; }
       nn = Math.sqrt(nn) + 1e-12; for (let a = 0; a < d; a++) v[a] /= nn;
-      const y = chunk[i][1];
-      for (let a = 0; a < d; a++) { const va = v[a]; Cm[a * K + y] += va; const row = a * d; for (let b = a; b < d; b++) G[row + b] += va * v[b]; }
+      each(v, chunk[i][1]);
     }
   }
-  const nG = d * (d + 1) / 2, vec = new Float64Array(nG + d * K); let p = 0;
+}
+
+async function stats(c, files, job) {      // pack(G, C) as core/analytic.py (no counts, as clinic_tool)
+  const d = c.feature_dim, K = c.classes.length;
+  const G = new Float64Array(d * d), Cm = new Float64Array(d * K);
+  await featuresOf(c, files, job, (v, y) => {
+    for (let a = 0; a < d; a++) { const va = v[a]; Cm[a * K + y] += va; const row = a * d; for (let b = a; b < d; b++) G[row + b] += va * v[b]; }
+  });
+  const vec = new Float64Array(nPacked(c)); let p = 0;
   for (let a = 0; a < d; a++) for (let b = a; b < d; b++) vec[p++] = a === b ? G[a * d + b] : G[a * d + b] * Math.SQRT2;
   vec.set(Cm, p);
-  return { vec, fresh };
+  return vec;
+}
+
+function unpackVec(c, vec) {       // core/analytic.unpack: full symmetric G (d x d) and C (d x K), row-major
+  const d = c.feature_dim, K = c.classes.length, G = new Float64Array(d * d); let p = 0;
+  for (let a = 0; a < d; a++) for (let b = a; b < d; b++) { const g = a === b ? vec[p] : vec[p] / Math.SQRT2; G[a * d + b] = g; G[b * d + a] = g; p++; }
+  return { G, C: vec.subarray(p, p + d * K) };
+}
+
+function traceOf(c, vec) {
+  const d = c.feature_dim; let t = 0, p = 0;
+  for (let a = 0; a < d; a++) { t += vec[p]; p += d - a; }
+  return t;
+}
+
+function ridgeAccuracy(c, vec, lam, H) {   // core/analytic.solve on the classes seen, accuracy on the hold-out features
+  const d = c.feature_dim, K = c.classes.length, { G, C } = unpackVec(c, vec);
+  const known = []; for (let k = 0; k < K; k++) { let s = 0; for (let a = 0; a < d; a++) s += Math.abs(C[a * K + k]); if (s > 1e-9) known.push(k); }
+  if (!known.length) return 0;
+  const L = Float64Array.from(G); for (let a = 0; a < d; a++) L[a * d + a] += lam;
+  for (let j = 0; j < d; j++) {          // Cholesky, lower triangle in place
+    let s = L[j * d + j]; for (let k = 0; k < j; k++) s -= L[j * d + k] * L[j * d + k];
+    if (!(s > 0)) refuse("hold-out check: the statistics are not positive definite");
+    L[j * d + j] = Math.sqrt(s);
+    for (let i = j + 1; i < d; i++) { let t = L[i * d + j]; for (let k = 0; k < j; k++) t -= L[i * d + k] * L[j * d + k]; L[i * d + j] = t / L[j * d + j]; }
+  }
+  const W = known.map((k) => {
+    const z = new Float64Array(d);
+    for (let i = 0; i < d; i++) { let t = C[i * K + k]; for (let q = 0; q < i; q++) t -= L[i * d + q] * z[q]; z[i] = t / L[i * d + i]; }
+    for (let i = d - 1; i >= 0; i--) { let t = z[i]; for (let q = i + 1; q < d; q++) t -= L[q * d + i] * z[q]; z[i] = t / L[i * d + i]; }
+    return z;
+  });
+  let right = 0;
+  for (const [f, y] of H) {
+    let best = -Infinity, arg = -1;
+    W.forEach((w, i) => { let s = 0; for (let a = 0; a < d; a++) s += f[a] * w[a]; if (s > best) { best = s; arg = known[i]; } });
+    right += arg === y;
+  }
+  return right / H.length;
+}
+
+async function holdout(c, man) {        // the clinic's own labelled hold-out images (cached in the state by their hashes)
+  const list = (man.holdout || {})[`clinic${P}`];
+  if (!Array.isArray(list) || !list.length) return null;
+  const files = [], hs = [];
+  for (const f of list) {
+    const blob = await (await fetch(`/data/clinic${P}_holdout/${plain(f.file)}`)).blob();
+    hs.push(await sha(await blob.arrayBuffer())); files.push([blob, f.label]);
+  }
+  const key = await sha(enc.encode(hs.join(",")));
+  if (has("/state/holdout.json") && rdJSON("/state/holdout.json").key === key) {
+    const F = f64("/state/holdout.f64"), y = rdJSON("/state/holdout.json").y, d = c.feature_dim;
+    return y.map((l, i) => [F.subarray(i * d, (i + 1) * d), l]);
+  }
+  const H = [];
+  await featuresOf(c, files, null, (v, y) => H.push([v, y]));
+  const all = new Float64Array(H.length * c.feature_dim); H.forEach(([v], i) => all.set(v, i * c.feature_dim));
+  put("/state/holdout.f64", new Uint8Array(all.buffer)); putJSON("/state/holdout.json", { key, y: H.map(([, y]) => y) });
+  return H;
+}
+
+async function verifyAnnouncements(c, r, nOwn, list) {
+  if (!Array.isArray(list) || !list.length) refuse("no announcements given");
+  const counts = {};
+  rmdir("/a"); fs.mkdirp("/a");
+  for (const f of list) {
+    let rec;
+    try { rec = JSON.parse(dec.decode(rd(srv(f)))); } catch (e) { if (e instanceof Refused) throw e; refuse(`${f}: not an announcement`); }
+    const q = rec.party;
+    if (!Number.isInteger(q) || q < 0 || q >= c.parties) refuse(`${f}: no clinic ${q} in the consortium`);
+    if (rec.round !== r) refuse(`${f}: announcement of round ${rec.round}, this clinic is at round ${r}`);
+    if (q in counts) refuse(`two announcements of clinic ${q}`);
+    const n = declared({ n_images: rec.n_images, party: q }, "announcement");
+    put(`/a/${q}.txt`, enc.encode(`n=${n}`)); put(`/a/${q}.sig`, unhex(String(rec.sig || "")));
+    if ((await go("mhe", ["verify", "-dir", "/srv", "-state", "/state", "-party", q, "-in", `/a/${q}.txt`, "-context", annContext(q, r), "-sig", `/a/${q}.sig`])).code !== 0)
+      refuse(`${f}: invalid signature of clinic ${q}`);
+    if (c.pqsig) {
+      put(`/a/${q}.mldsa`, unhex(String(rec.mldsa || "")));
+      if ((await go("sig", ["verify", "-dir", "/srv", "-state", "/state", "-party", q, "-in", `/a/${q}.txt`, "-context", "mldsa|" + annContext(q, r), "-sig", `/a/${q}.mldsa`])).code !== 0)
+        refuse(`${f}: invalid ML-DSA signature of clinic ${q}`);
+    }
+    counts[q] = n;
+  }
+  rmdir("/a");
+  if (Object.keys(counts).length !== c.parties) refuse(`announcements of clinics ${Object.keys(counts)}, the round has all ${c.parties} clinics`);
+  if (counts[P] !== nOwn) refuse(`this clinic announced ${counts[P]} images, its own disk now holds ${nOwn} new ones: announce again`);
+  return counts;
+}
+
+async function jobAnnounce() {
+  await syncIn(); notBlocked();
+  const c = await keycheck();
+  if (!c.participant_checks) refuse("announce is for consortia with participant checks");
+  const r = model().rounds + 1, n = (await freshImages(c)).files.length, name = `ann_${P}_r${r}.json`;
+  const ts = performance.now();
+  put("/p/a.txt", enc.encode(`n=${n}`));
+  await must("mhe", ["sign", "-state", "/state", "-in", "/p/a.txt", "-context", annContext(P, r), "-out", "/p/a.sig"]);
+  const rec = { party: P, round: r, n_images: n, sig: hex(rd("/p/a.sig")) };
+  if (c.pqsig) {
+    await must("sig", ["sign", "-state", "/state", "-in", "/p/a.txt", "-context", "mldsa|" + annContext(P, r), "-out", "/p/a.mldsa"]);
+    rec.mldsa = hex(rd("/p/a.mldsa"));
+  }
+  for (const x of ["/p/a.txt", "/p/a.sig", "/p/a.mldsa"]) fs.unlink(x, () => {});
+  put("/srv/" + name, enc.encode(JSON.stringify(rec)));
+  return { published: await publish([name], [new RegExp(`^ann_${P}_r\\d+\\.json$`)]), images: n, round: r, sign_ms: performance.now() - ts };
 }
 
 async function jobEncrypt(job) {
-  await syncIn();
+  await syncIn(); notBlocked();
   const tc = performance.now();
-  const c = await keycheck(), r = model().rounds + 1, n = c.parties, check_ms = performance.now() - tc;
+  const c = await keycheck(), r = model().rounds + 1, n = c.parties;
   const peers = Array.from({ length: n }, (_, i) => i);
   const name = `upd_${P}_r${r}.npz`;
   if (has(`/state/upd_r${r}.npz`)) {          // the update of this round exists: send the same file again
     put("/srv/" + name, rd(`/state/upd_r${r}.npz`));
     return { published: await publish([name], [new RegExp(`^upd_${P}_r\\d+\\.npz$`)]), resent: true };
   }
+  const key_check_ms = performance.now() - tc, ti = performance.now();
+  const { files, fresh } = await freshImages(c);
+  const images_ms = performance.now() - ti, ta = performance.now();
+  if (c.participant_checks && job.announcements) {
+    // before anything is encrypted or recorded: a thin round is postponed, nothing is spent
+    const iso = isolated(await verifyAnnouncements(c, r, files.length, job.announcements), n, minOthers(c));
+    if (iso) refuse(`round ${r} postponed: ${isoMsg(iso, minOthers(c))}; nothing encrypted or recorded, announce again when more clinics have new images`);
+  }
+  const announcement_check_ms = performance.now() - ta, check_ms = key_check_ms + announcement_check_ms;
   const t0 = performance.now();
-  const { vec, fresh } = await stats(c, job);
+  const vec = await stats(c, files, job);
   const tFeat = performance.now();
   put("/p/v.f64", new Uint8Array(vec.buffer));
   await must("mhe", ["encrypt", "-dir", "/srv", "-in", "/p/v.f64", "-out", "/p/u.ct"]);
@@ -364,26 +533,29 @@ async function jobEncrypt(job) {
     for (let q = 0; q < n; q++) if (q !== P && !has(`/state/mhe_pqpair_${q}.key`)) refuse("ML-KEM layer not set up (pqkey, pqpair, pqopen)");
     await must("pq", ["mask", "-dir", "/srv", "-state", "/state", "-round", r, "-peers", peers.join(","), "-in", "/p/u.ct", "-out", "/p/u.ct"]);
   }
-  await must("mhe", ["sign", "-state", "/state", "-in", "/p/u.ct", "-context", updContext(P, r), "-out", "/p/u.sig"]);
+  const ctx = updContext(c, P, r, files.length);
+  await must("mhe", ["sign", "-state", "/state", "-in", "/p/u.ct", "-context", ctx, "-out", "/p/u.sig"]);
   const meta = { n_floats: vec.length, feature_dim: c.feature_dim, n_classes: c.classes.length, dp: null,
                  created: new Date().toISOString().replace("T", " ").substring(0, 19), scheme: "threshold", party: P, round: r };
+  if (c.participant_checks) meta.n_images = files.length;
   if (c.pqsig) {
-    await must("sig", ["sign", "-state", "/state", "-in", "/p/u.ct", "-context", "mldsa|" + updContext(P, r), "-out", "/p/u.mldsa"]);
+    await must("sig", ["sign", "-state", "/state", "-in", "/p/u.ct", "-context", "mldsa|" + ctx, "-out", "/p/u.mldsa"]);
     meta.mldsa = hex(rd("/p/u.mldsa"));
   }
   const file = saveUpdate([rd("/p/u.ct"), rd("/p/u.sig")], meta);
   put(`/state/upd_r${r}.npz`, file); put("/srv/" + name, file);
+  put(`/state/own_round_${r}.f64`, new Uint8Array(vec.buffer));     // own statistics of the round (hold-out check)
   putJSON("/state/last_update.json", { round: r, sha256: await sha(rd("/p/u.ct")), peers });
   putJSON("/state/submitted.json", [...(has("/state/submitted.json") ? rdJSON("/state/submitted.json") : []), ...fresh]);
   await publish([name], [new RegExp(`^upd_${P}_r\\d+\\.npz$`)]);
-  return { published: [name], images: fresh.length, round: r, check_ms, features_ms: tFeat - t0, crypto_ms: performance.now() - tFeat, update_bytes: file.length };
+  return { published: [name], images: files.length, round: r, check_ms, key_check_ms, announcement_check_ms, images_ms, features_ms: tFeat - t0, crypto_ms: performance.now() - tFeat, update_bytes: file.length };
 }
 
 async function verifiedSum(c, files, r) {   // as clinic_tool._mhe_sum (+ ML-DSA): signatures, all clinics, one round
   const n = c.parties, K = c.classes.length, d = c.feature_dim;
   if (!Array.isArray(files) || files.length !== n) refuse(`updates of ALL ${n} clinics are required`);
   rmdir("/d"); fs.mkdirp("/d");
-  const parties = new Set(), hashes = [], cts = [];
+  const parties = new Set(), hashes = [], cts = [], metas = [];
   for (let i = 0; i < n; i++) {
     const { blobs, meta } = loadUpdate(rd(srv(files[i])));
     if (meta.scheme !== "threshold" || blobs.length !== 2) refuse(`${files[i]}: not a threshold-mode update`);
@@ -391,25 +563,32 @@ async function verifiedSum(c, files, r) {   // as clinic_tool._mhe_sum (+ ML-DSA
     if (!Number.isInteger(q) || q < 0 || q >= n || parties.has(q)) refuse(`${files[i]}: clinic ${q} missing or twice`);
     if (meta.round !== r) refuse(`${files[i]}: round ${meta.round}, this clinic is at round ${r}`);
     if (meta.n_floats !== d * (d + 1) / 2 + d * K || meta.feature_dim !== d || meta.n_classes !== K) refuse(`${files[i]}: incompatible update`);
+    if (c.participant_checks) declared(meta);
+    const ctx = updContext(c, q, r, meta.n_images);
     put(`/d/u${i}.ct`, blobs[0]); put(`/d/u${i}.sig`, blobs[1]);
-    if ((await go("mhe", ["verify", "-dir", "/srv", "-state", "/state", "-party", q, "-in", `/d/u${i}.ct`, "-context", updContext(q, r), "-sig", `/d/u${i}.sig`])).code !== 0)
+    if ((await go("mhe", ["verify", "-dir", "/srv", "-state", "/state", "-party", q, "-in", `/d/u${i}.ct`, "-context", ctx, "-sig", `/d/u${i}.sig`])).code !== 0)
       refuse(`${files[i]}: invalid Ed25519 signature of clinic ${q}`);
     if (c.pqsig) {
       if (!meta.mldsa) refuse(`${files[i]}: no ML-DSA signature (the consortium uses hybrid signatures)`);
       put(`/d/u${i}.mldsa`, unhex(meta.mldsa));
-      if ((await go("sig", ["verify", "-dir", "/srv", "-state", "/state", "-party", q, "-in", `/d/u${i}.ct`, "-context", "mldsa|" + updContext(q, r), "-sig", `/d/u${i}.mldsa`])).code !== 0)
+      if ((await go("sig", ["verify", "-dir", "/srv", "-state", "/state", "-party", q, "-in", `/d/u${i}.ct`, "-context", "mldsa|" + ctx, "-sig", `/d/u${i}.mldsa`])).code !== 0)
         refuse(`${files[i]}: invalid ML-DSA signature of clinic ${q}`);
     }
-    parties.add(q); hashes.push(await sha(blobs[0])); cts.push(`/d/u${i}.ct`);
+    parties.add(q); hashes.push(await sha(blobs[0])); cts.push(`/d/u${i}.ct`); metas.push(meta);
   }
   await must("mhe", ["add", "-dir", "/srv", "-out", "/d/sum.ct", ...cts]);
-  return { digest: await sha(rd("/d/sum.ct")), hashes, parties: [...parties].sort((a, b) => a - b) };
+  return { digest: await sha(rd("/d/sum.ct")), hashes, metas, parties: [...parties].sort((a, b) => a - b) };
 }
 
 async function jobDecshare(job) {
-  await syncIn();
+  await syncIn(); notBlocked();
   const c = await keycheck(), r = model().rounds + 1;
   const v = await verifiedSum(c, job.updates, r);
+  if (c.participant_checks) {
+    const counts = {}; for (const m of v.metas) counts[m.party] = declared(m);
+    const iso = isolated(counts, c.parties, minOthers(c));
+    if (iso) refuse(`${isoMsg(iso, minOthers(c))}; no share issued`);
+  }
   const own = has("/state/last_update.json") ? rdJSON("/state/last_update.json") : null;
   if (!own || own.round !== r) refuse("this clinic has not sent an update in the current round");
   if (!v.hashes.includes(own.sha256)) refuse("this clinic's own update is not in the sum; no share issued");
@@ -431,8 +610,8 @@ async function jobDecshare(job) {
 }
 
 async function jobApply(job) {
-  await syncIn();
-  const c = await keycheck(), m = model(), r = m.rounds + 1;
+  await syncIn(); notBlocked();
+  const c = await keycheck(), m = model(), r = m.rounds + 1, d = c.feature_dim, nf = nPacked(c);
   const v = await verifiedSum(c, job.updates, r);
   if (m.applied.includes(v.digest)) refuse("this sum was already applied");
   if (!Array.isArray(job.shares) || job.shares.length !== c.parties) refuse(`exactly ${c.parties} decryption shares are required`);
@@ -447,16 +626,125 @@ async function jobApply(job) {
   }
   await must("mhe", ["combinedec", "-dir", "/srv", ...(c.pq ? [] : ["-state", "/state"]), "-in", "/d/sum.ct", "-out", "/p/sum.f64", ...sh]);
   rmdir("/d");
-  const b = rd("/p/sum.f64"), nf = c.feature_dim * (c.feature_dim + 1) / 2 + c.feature_dim * c.classes.length;
-  const x = new Float64Array(b.buffer.slice(b.byteOffset, b.byteOffset + 8 * nf));
+  // the decrypted sum stays in the tab's memory (/p, never persisted or published) until the next apply
+  const b = rd("/p/sum.f64"), x = new Float64Array(b.buffer.slice(b.byteOffset, b.byteOffset + 8 * nf));
   let big = 0; for (const t of x) big = Number.isFinite(t) ? Math.max(big, Math.abs(t)) : Infinity;
   // every image adds at most 1 to each statistic; a sum that is not the honest sum of the round is noise of 2^80
-  if (big > 1e9) { fs.unlink("/p/sum.f64", () => {}); refuse(`the sum does not decrypt to statistics (values up to ${big.toExponential(1)}); nothing applied`); }
-  const acc = has("/state/model.f64") ? new Float64Array(rd("/state/model.f64").slice().buffer) : new Float64Array(nf);
-  for (let i = 0; i < nf; i++) acc[i] += x[i];
+  if (big > 1e9) fs.unlink("/p/sum.f64", () => {});
+  if (big > 1e9) refuse(`the sum does not decrypt to statistics (values up to ${big.toExponential(1)}); nothing applied`);
+  const dpVar = v.metas.reduce((s, mt) => s + (mt.dp && mt.dp.sigma ? mt.dp.sigma ** 2 : 0), 0);
+  const res = { round: r, max_abs: big }, tk = performance.now();
+  if (c.participant_checks) {      // trace(G) of a sum of unit-norm features is its number of images
+    const tr = traceOf(c, x), tot = v.metas.reduce((s, mt) => s + declared(mt), 0);
+    const tol = 1e-6 * tot + 1e-3 + 6 * Math.sqrt(d * dpVar);
+    res.trace = tr; res.declared = tot;
+    if (Math.abs(tr - tot) > tol) {
+      const reason = `the decrypted sum holds ${tr.toFixed(3)} images (trace of G), the clinics declared ${tot} (tolerance ${tol.toPrecision(3)})`;
+      putJSON("/state/blocked.json", { round: r, reason, trace: tr, declared: tot });
+      refuse(`${reason}: some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked`);
+    }
+  }
+  const acc = has("/state/model.f64") ? f64("/state/model.f64") : new Float64Array(nf);
+  const ownR = has(`/state/own_round_${r}.f64`) ? f64(`/state/own_round_${r}.f64`) : new Float64Array(nf);
+  const ownC = has("/state/own_cum.f64") ? f64("/state/own_cum.f64") : new Float64Array(nf);
+  for (let i = 0; i < nf; i++) ownC[i] += ownR[i];
+  let add = x, source = "joint", noise = (m.noise_var || 0) + dpVar;
+  res.count_check_ms = performance.now() - tk;
+  const th = performance.now(), man = await manifest(c), H = await holdout(c, man), tc = performance.now();
+  res.holdout_features_ms = tc - th;
+  if (H && traceOf(c, ownC) >= 0.5) {    // hold-out acceptance: the joint model only if not worse than the own-data model
+    const joint = Float64Array.from(acc); for (let i = 0; i < nf; i++) joint[i] += x[i];
+    const accJ = ridgeAccuracy(c, joint, c.lam + 2 * Math.sqrt(noise * d), H), accL = ridgeAccuracy(c, ownC, c.lam, H);
+    const tol = Number.isFinite(job.tolerance) ? job.tolerance : 0.02;
+    Object.assign(res, { holdout_acc_joint: accJ, holdout_acc_local: accL, tolerance: tol, accepted: accJ >= accL - tol });
+    res.holdout_check_ms = performance.now() - tc;
+    if (!res.accepted) { add = ownR; source = "local"; noise = m.noise_var || 0; say(`round ${r}: joint model REJECTED on the hold-out images (${accJ.toFixed(4)} < ${accL.toFixed(4)} - ${tol}); only this clinic's own statistics added`); }
+  }
+  for (let i = 0; i < nf; i++) acc[i] += add[i];
   put("/state/model.f64", new Uint8Array(acc.buffer));
-  putJSON("/state/model.json", { rounds: r, applied: [...m.applied, v.digest] });
-  return { round: r, max_abs: big };
+  put("/state/own_cum.f64", new Uint8Array(ownC.buffer));
+  putJSON("/state/model.json", { rounds: r, applied: [...m.applied, v.digest], noise_var: noise, sources: [...(m.sources || []), source] });
+  res.source = source;
+  return res;
+}
+
+// ------------------------------------------------------------------------------------------- persistence and backup
+const DB = `fclhe-clinic-${P}`;
+function idbOpen() {
+  return new Promise((ok, no) => { const r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+}
+async function persistState() {          // the whole /state, replaced in one transaction
+  const db = await idbOpen(), files = fs.list("/state");
+  await new Promise((ok, no) => { const tx = db.transaction("files", "readwrite"), st = tx.objectStore("files");
+    st.clear(); for (const [p] of files) st.put(fs.get(p).slice(), p);
+    tx.oncomplete = ok; tx.onerror = () => no(tx.error); tx.onabort = () => no(tx.error); });
+  db.close();
+  return files.length;
+}
+async function loadState() {
+  const db = await idbOpen();
+  const entries = await new Promise((ok, no) => { const out = [], tx = db.transaction("files", "readonly");
+    const cur = tx.objectStore("files").openCursor();
+    cur.onsuccess = () => { const c = cur.result; if (c) { out.push([c.key, c.value]); c.continue(); } };
+    tx.oncomplete = () => ok(out); tx.onerror = () => no(tx.error); });
+  db.close();
+  for (const [p, v] of entries) if (String(p).startsWith("/state/")) fs.put(p, new Uint8Array(v));
+  return entries.length;
+}
+
+const b64 = (u) => { let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = (s) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
+const AAD = enc.encode("fclhe-clinic-backup-v1");
+async function pwKey(password, salt) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function password() {     // typed into the page by the clinic's staff; ?test=1: a file of the page's own origin
+  const box = document.getElementById("pw");
+  if (box && box.value) return box.value;
+  if (TEST) { const r = await fetch("/data/password.txt"); if (r.ok) return (await r.text()).trim(); }
+  refuse("type the backup password into the page");
+}
+async function makeBackup() {
+  const pw = await password();
+  if (pw.length < 12) refuse("the backup password needs at least 12 characters");
+  const obj = { party: P, files: {} }; for (const [p] of fs.list("/state")) obj.files[p] = b64(fs.get(p));
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: AAD }, await pwKey(pw, salt), enc.encode(JSON.stringify(obj))));
+  const out = new Uint8Array(4 + 16 + 12 + ct.length); out.set(enc.encode("FCB1")); out.set(salt, 4); out.set(iv, 20); out.set(ct, 32);
+  return out;
+}
+async function jobBackup() {
+  if (!has("/state/consortium_pin.json")) refuse("nothing to back up");
+  const b = await makeBackup();
+  if (TEST) await fetch("/debug/backup.bin", { method: "PUT", body: b });     // the page's own origin
+  else { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([b])); a.download = `clinic${P}_backup.fcb`; a.click(); }
+  return { backup_bytes: b.length, files: fs.list("/state").length };
+}
+async function jobRestore(bytes) {
+  if (has("/state/consortium_pin.json")) refuse("restore only into an empty clinic (this page already holds a state)");
+  if (!bytes) {
+    const pick = document.getElementById("restore");
+    if (pick && pick.files && pick.files[0]) bytes = new Uint8Array(await pick.files[0].arrayBuffer());
+    else if (TEST) { const r = await fetch("/data/backup.bin"); if (r.ok) bytes = new Uint8Array(await r.arrayBuffer()); }
+  }
+  if (!bytes || bytes.length < 33 || dec.decode(bytes.subarray(0, 4)) !== "FCB1") refuse("choose a backup file of this page");
+  let obj;
+  try {
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.subarray(20, 32), additionalData: AAD }, await pwKey(await password(), bytes.subarray(4, 20)), bytes.subarray(32));
+    obj = JSON.parse(dec.decode(pt));
+  } catch (e) { if (e instanceof Refused) throw e; refuse("wrong password or damaged backup; nothing restored"); }
+  if (obj.party !== P) refuse(`the backup is of clinic ${obj.party}, this page is clinic ${P}`);
+  const files = Object.entries(obj.files).filter(([p]) => p.startsWith("/state/") && plain(p.substring(7)));
+  // a backup older than this clinic's latest update would resend spent images and forget issued shares
+  const get = (n) => { const e = files.find(([p]) => p === "/state/" + n); return e ? JSON.parse(dec.decode(unb64(e[1]))) : null; };
+  const last = Math.max((get("last_update.json") || { round: 0 }).round, (get("model.json") || { rounds: 0 }).rounds);
+  await syncIn();
+  const mine = names("/srv").map((x) => (x.match(new RegExp(`^upd_${P}_r(\\d+)\\.npz$`)) || [])[1]).filter(Boolean).map(Number);
+  if (mine.some((r) => r > last)) refuse(`the backup is older than this clinic's latest update on the server (round ${Math.max(...mine)}); nothing restored`);
+  for (const [p, v] of files) fs.put(p, unb64(v));
+  return { restored: files.length };
 }
 
 // ------------------------------------------------------------------------------------------- the job loop
@@ -466,9 +754,12 @@ async function doJob(job) {
     if (job.kind === "keyshare") Object.assign(res, await jobKeyshare());
     else if (job.kind === "pin") Object.assign(res, await jobPin(job));
     else if (["pqkey", "pqpair", "pqopen"].includes(job.kind)) Object.assign(res, await jobPq(job));
+    else if (job.kind === "announce") Object.assign(res, await jobAnnounce());
     else if (job.kind === "encrypt") Object.assign(res, await jobEncrypt(job));
     else if (job.kind === "decshare") Object.assign(res, await jobDecshare(job));
     else if (job.kind === "apply") Object.assign(res, await jobApply(job));
+    else if (job.kind === "backup") Object.assign(res, await jobBackup());
+    else if (job.kind === "restore") Object.assign(res, await jobRestore());
     else if (job.kind === "memory" && TEST) {             // experiment only: which files the tab holds
       const st = fs.list("/state"), pf = fs.list("/p");
       for (const [path, name] of [...st, ...pf].map(([p]) => [p, p.replace(/\//g, "__")]))   // to the page's own origin
@@ -478,18 +769,30 @@ async function doJob(job) {
   } catch (e) {
     res.refused = e instanceof Refused; res.error = e instanceof Refused ? e.message : String(e && e.stack || e);
   }
-  rmdir("/ks"); rmdir("/chk"); rmdir("/d");
+  rmdir("/ks"); rmdir("/chk"); rmdir("/d"); rmdir("/a");
+  try { res.persisted = await persistState(); } catch (e) { res.persist_error = String(e); say("IndexedDB: " + e); }
   if (ignored.length) res.ignored_names = ignored.splice(0);
   res.ms = performance.now() - t0; res.log = fs.log.splice(0).slice(-20);      // what the programs printed (no key or plaintext values)
   say(`job ${job.id} ${job.kind}: ${res.error ? "REFUSED " + res.error : "ok"} (${res.ms.toFixed(0)} ms)`);
   await fetch(AGG + "/api/done", { method: "POST", body: JSON.stringify(res) });
 }
 
+function buttons() {     // real use: the clinic's staff, not the job channel, start a backup or a restore
+  const bk = document.getElementById("bk"), rs = document.getElementById("rs");
+  const run = async (f) => { try { say(JSON.stringify(await f())); await persistState(); } catch (e) { say("REFUSED " + (e.message || e)); } };
+  if (bk) bk.onclick = () => run(jobBackup);
+  if (rs) rs.onclick = () => run(() => jobRestore());
+}
+
 (async () => {
   fs.mkdirp("/srv"); fs.mkdirp("/state"); fs.mkdirp("/p");
-  say(`clinic ${P}; crossOriginIsolated=${crossOriginIsolated}; test=${TEST}; sim=${SIM}`);
+  let restored = 0, persistent = null;
+  try { restored = await loadState(); } catch (e) { say("IndexedDB: " + e); }
+  try { persistent = navigator.storage && navigator.storage.persist ? await navigator.storage.persist() : null; } catch (e) { persistent = null; }
+  say(`clinic ${P}; crossOriginIsolated=${crossOriginIsolated}; test=${TEST}; sim=${SIM}; state files restored: ${restored}`);
+  buttons();
   const t0 = performance.now(); await loadModules();
-  await fetch(AGG + "/api/hello", { method: "POST", body: JSON.stringify({ party: P, app: true, coi: crossOriginIsolated, cores: navigator.hardwareConcurrency, ua: navigator.userAgent, compile_ms: performance.now() - t0 }) });
+  await fetch(AGG + "/api/hello", { method: "POST", body: JSON.stringify({ party: P, app: true, coi: crossOriginIsolated, cores: navigator.hardwareConcurrency, ua: navigator.userAgent, compile_ms: performance.now() - t0, restored_from_indexeddb: restored, storage_persist: persistent }) });
   for (;;) {
     const r = await fetch(`${AGG}/api/job?party=${P}`);
     if (r.status === 204) { await new Promise((ok) => setTimeout(ok, 100)); continue; }

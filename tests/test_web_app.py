@@ -18,7 +18,8 @@ def test_browser_clinic_app_round_and_refusals(pq):
     if not (os.path.isfile(W.EDGE) and os.path.isfile(os.path.join(W.BUILD, "sig.wasm"))):
         pytest.skip("needs Edge, scripts/build_web.py and scripts/build_web_app.py")
     import keyauth_tool_check as KC
-    r = KC.run_browser("organamnist", 12345, 2, pq, 8795 + 2 * int(pq))
+    # 3 clinics: with 2, each would learn the other's statistics, which init refuses without --min-others 0
+    r = KC.run_browser("organamnist", 12345, 3, pq, 8795 + 2 * int(pq))
     assert r["browser_decrypt_rel_err"] < 1e-6 and r["browser_vs_native_rel"] < 1e-6
     for k in ("substituted_cpk_first", "substituted_cpk", "description", "outside_protocol"):
         assert r["W2"][k]["refused"] and not r["W2"][k]["published"], (k, r["W2"][k])

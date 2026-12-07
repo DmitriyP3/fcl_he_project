@@ -77,6 +77,32 @@ clinics, a ciphertext of an earlier round - decrypts to noise, which apply detec
 refuses. With --threshold-t the clinics that submit in a round must be listed at encrypt
 (--peers); the sum must contain exactly them.
 
+Checks against a participant (threshold consortia made by init of this version; consortium.json carries
+participant_checks and min_others, and key authentication stops the server from removing them). Every update
+declares its number of images (n_images), bound into its Ed25519 and ML-DSA signatures. A decrypted sum minus a
+clinic's own update is the sum of the others: if, for a clinic v with images and another clinic j, the clinics other
+than v and j hold fewer than --min-others images (default 1), j would get v's statistics (nearly) alone. Then
+
+    announce  every clinic signs its number of new images for the round (ann_p_r{r}.json), and
+    encrypt --announcements <all of them>  refuses the round before anything is encrypted or recorded (postponed:
+              announce again when more clinics have new images);
+    decshare  refuses such a sum in any case (also without announcements; such a round cannot be repeated);
+    apply     compares trace(G) of the decrypted sum (= its number of images, unit-norm features) with the declared
+              total; a clinic that declared images it did not send is found here, after decryption: nothing is
+              applied and the clinic blocks itself (blocked.json) - the consortium has to be set up again;
+    apply --holdout F.npz [--tolerance 0.02]  keeps the joint model of the round only if it is not worse on the
+              clinic's own labelled hold-out images than the model of its own data; otherwise only the clinic's own
+              statistics of the round are added (a poisoned round is not taken over).
+
+With two clinics every round would be refused: init then needs --min-others 0 (and warns). Not covered: a clinic that
+sends made-up statistics consistent with its declared count (with N-1 such clinics a victim's statistics are
+isolated: the limit of any aggregation of sums), poisoning below the tolerance, Sybil clinics. The number of new
+images of each clinic per round is visible to the server and the clinics.
+
+    python apps/clinic_tool.py announce --dir cons --state stateA --features A.npz --out cons/ann_0_r1.json
+    python apps/clinic_tool.py encrypt  --dir cons --state stateA --features A.npz --out updA.npz \\
+                                        --announcements cons/ann_*_r1.json
+
 Post-quantum layer (--pq at init, needs `python scripts/build_pq.py`). The Shamir shares of the
 secret key (t < N), the decryption shares and the mask seeds above are protected by X25519 only:
 whoever records the server's folder now and breaks X25519 later ('harvest now, decrypt later')
@@ -180,6 +206,16 @@ def cmd_init(a):
             raise SystemExit("--pq: build the post-quantum layer first (python scripts/build_pq.py)")
         if a.pq and not mhe.helper("sig"):
             raise SystemExit("--pq: build the ML-DSA helper first (python scripts/build_helpers.py)")
+        if a.min_others < 0:
+            raise SystemExit("--min-others must be >= 0")
+        if a.parties == 2 and a.min_others > 0:
+            raise SystemExit("with 2 clinics the decrypted sum minus a clinic's own update is the other clinic's "
+                             "statistics, so every round would be refused; accept that explicitly with --min-others 0")
+        if a.min_others == 0:
+            print("WARNING: --min-others 0: a round in which only one other clinic has images gives each of the two "
+                  "the other's statistics exactly")
+        elif t == 2:
+            print("note: a round needs at least 3 clinics with images (with 2 each learns the other's statistics)")
         print("  " + mhe.run("setup", "-dir", a.dir, "-parties", a.parties, "-threshold", t))
     elif a.pq:
         raise SystemExit("--pq is for --scheme threshold")
@@ -189,6 +225,8 @@ def cmd_init(a):
             "pairmask": a.scheme == "threshold" and not a.no_pairmask,
             "pq": a.scheme == "threshold" and bool(a.pq),
             "pqsig": a.scheme == "threshold" and bool(a.pq),
+            "participant_checks": a.scheme == "threshold",
+            "min_others": a.min_others if a.scheme == "threshold" else None,
             "backbone": f"{BACKBONE} (timm, frozen)", "channels": a.channels,
             "downscale_to_28": bool(a.downscale28),
             "created": time.strftime("%Y-%m-%d %H:%M:%S")}
@@ -385,10 +423,6 @@ def cmd_tcombine_auth(a):
     cmd_tcombine(a)
 
 
-def _mldsa_context(party, rnd):
-    return "mldsa|" + _sig_context(party, rnd)
-
-
 def _sum_auth(a, tmp, update_files, cons):
     """_mhe_sum, and with hybrid signatures every update's ML-DSA signature as well (a clinic against its pinned
     keys, the server against the folder's)."""
@@ -400,7 +434,7 @@ def _sum_auth(a, tmp, update_files, cons):
                 raise SystemExit(f"{f}: no ML-DSA signature (the consortium uses hybrid signatures)")
             try:
                 KA.verify_blob(a.dir, state, m["party"], os.path.join(tmp, f"u{i}.ct"),
-                               _mldsa_context(m["party"], m["round"]), bytes.fromhex(m["mldsa"]))
+                               "mldsa|" + _upd_context(cons, m), bytes.fromhex(m["mldsa"]))
             except (RuntimeError, ValueError) as e:
                 raise SystemExit(f"{f}: invalid ML-DSA signature of clinic {m['party']} ({str(e).strip()})") from e
     return res
@@ -428,6 +462,136 @@ def _mask_peers(a, cons, own):
 
 def _sig_context(party, rnd):
     return f"update|party={party}|round={rnd}"
+
+
+# ------------------------------------------------------------------ checks against a participant (participant_checks)
+def _checks(cons):
+    return _threshold(cons) and bool(cons.get("participant_checks"))
+
+
+def _declared(meta, what="update"):
+    n = meta.get("n_images")
+    if not isinstance(n, int) or isinstance(n, bool) or n < 0:
+        raise SystemExit(f"{what} of clinic {meta.get('party')}: no valid declared number of images (n_images)")
+    return n
+
+
+def _upd_context(cons, meta):
+    """Signature context of an update; with participant checks the declared number of images is bound into it, so
+    the server cannot change it."""
+    c = _sig_context(meta["party"], meta["round"])
+    return c + f"|n={_declared(meta)}" if _checks(cons) else c
+
+
+def _ann_context(party, rnd):
+    return f"announce|party={party}|round={rnd}"
+
+
+def _isolated(counts, n_parties, m):
+    """counts: {clinic: declared images} of the clinics in a sum. Returns (v, j, rest) if, for a clinic v with images,
+    the clinics other than v and j hold fewer than m images (j, also one outside the sum, would learn v's statistics
+    nearly alone from the decrypted sum); None otherwise."""
+    tot = sum(counts.values())
+    for v, nv in sorted(counts.items()):
+        if nv <= 0:
+            continue
+        for j in range(n_parties):
+            if j != v and tot - nv - counts.get(j, 0) < m:
+                return v, j, tot - nv - counts.get(j, 0)
+    return None
+
+
+def _isolation_msg(iso, m):
+    v, j, rest = iso
+    return (f"clinic {j} would get the statistics of clinic {v} (nearly) alone: the other clinics declared {rest} "
+            f"images, fewer than min_others = {m}")
+
+
+def _blocked(a):
+    p = os.path.join(a.state, "blocked.json")
+    if os.path.exists(p):
+        b = json.load(open(p, encoding="utf-8"))
+        raise SystemExit(f"this clinic is blocked: {b['reason']} (round {b['round']}). Some clinic declared a number "
+                         "of images that its update does not hold; the consortium has to be set up again")
+
+
+def _verify_announcements(a, cons, own, rnd, n_own, parties):
+    """The signed announcements of round rnd of exactly `parties`; returns {clinic: declared images}."""
+    counts = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for f in a.announcements:
+            try:
+                rec = json.load(open(f, encoding="utf-8"))
+                q, r, n = int(rec["party"]), int(rec["round"]), rec["n_images"]
+            except (OSError, ValueError, KeyError, TypeError) as e:
+                raise SystemExit(f"{f}: not an announcement ({e})") from e
+            if r != rnd:
+                raise SystemExit(f"{f}: announcement of round {r}, this clinic is at round {rnd}")
+            if q in counts:
+                raise SystemExit(f"two announcements of clinic {q}")
+            _declared({"n_images": n, "party": q}, "announcement")
+            msg = os.path.join(tmp, f"a{q}.txt")
+            with open(msg, "w") as fh:
+                fh.write(f"n={n}")
+            sig = os.path.join(tmp, f"a{q}.sig")
+            with open(sig, "wb") as fh:
+                fh.write(bytes.fromhex(rec.get("sig", "")))
+            try:
+                mhe.run("verify", "-dir", a.dir, "-state", a.state, "-party", q, "-in", msg,
+                        "-context", _ann_context(q, r), "-sig", sig)
+                if KA.pqsig(cons):
+                    KA.verify_blob(a.dir, a.state, q, msg, "mldsa|" + _ann_context(q, r),
+                                   bytes.fromhex(rec.get("mldsa", "")))
+            except (RuntimeError, ValueError) as e:
+                raise SystemExit(f"{f}: invalid signature of clinic {q} ({str(e).strip()})") from e
+            counts[q] = n
+    if sorted(counts) != sorted(parties):
+        raise SystemExit(f"announcements of clinics {sorted(counts)}, the round has clinics {sorted(parties)}")
+    if counts[own] != n_own:
+        raise SystemExit(f"this clinic announced {counts[own]} images, its features now hold {n_own} new ones: "
+                         "announce again")
+    return counts
+
+
+def _select(a, cons):
+    """The clinic's new images: those not in an update before (ledger) and not repeated."""
+    d = cons["feature_dim"]
+    ledger = os.path.join(a.state, "submitted.txt")
+    seen = set(open(ledger).read().split()) if os.path.exists(ledger) else set()
+    if a.empty:
+        return np.zeros((0, d)), np.zeros(0, dtype=np.int64), [], 0
+    X, y = _load_features(a.features, cons)
+    h = _row_hashes(X)
+    keep = np.array([x not in seen for x in h], dtype=bool)
+    first = {}
+    for i, x in enumerate(h):
+        if keep[i] and x in first:
+            keep[i] = False
+        first.setdefault(x, i)
+    return feature_map(X[keep]), y[keep], [x for x, k in zip(h, keep) if k], int((~keep).sum())
+
+
+def cmd_announce(a):
+    cons = _cons(a)
+    if not _checks(cons):
+        raise SystemExit("announce is for threshold consortia with participant checks (made by init of this version)")
+    os.makedirs(a.state, exist_ok=True)
+    _blocked(a)
+    _auth(a, cons)
+    own, rnd = _party(a), _load_model(a, cons)["rounds"] + 1
+    n = len(_select(a, cons)[1])
+    rec = {"party": own, "round": rnd, "n_images": n}
+    with tempfile.TemporaryDirectory() as tmp:
+        msg, sig = os.path.join(tmp, "a.txt"), os.path.join(tmp, "a.sig")
+        with open(msg, "w") as fh:
+            fh.write(f"n={n}")
+        mhe.run("sign", "-state", a.state, "-in", msg, "-context", _ann_context(own, rnd), "-out", sig)
+        rec["sig"] = _read(sig).hex()
+        if KA.pqsig(cons):
+            rec["mldsa"] = KA.sign_blob(a.state, msg, "mldsa|" + _ann_context(own, rnd)).hex()
+    with open(a.out, "w", encoding="utf-8") as fh:
+        json.dump(rec, fh)
+    print(f"clinic {own}: {n} new images announced for round {rnd} -> {a.out}")
 
 
 def _mhe_sum(a, tmp, update_files, cons, verify=True):
@@ -459,7 +623,7 @@ def _mhe_sum(a, tmp, update_files, cons, verify=True):
             try:
                 mhe.run("verify", "-dir", a.dir, *(["-state", a.state] if getattr(a, "state", None) else []),
                         "-party", meta["party"], "-in", path,
-                        "-context", _sig_context(meta["party"], meta["round"]), "-sig", sig)
+                        "-context", _upd_context(cons, meta), "-sig", sig)
             except RuntimeError as e:
                 raise SystemExit(f"{f}: {e}") from e
         if meta["party"] in parties:
@@ -497,9 +661,16 @@ def cmd_decshare(a):
         if not a.active or len(set(a.active)) != t:
             raise SystemExit(f"{t}-of-{n} scheme: --active must list exactly {t} clinics")
         extra = ["-active", ",".join(str(x) for x in sorted(set(a.active)))]
+    _blocked(a)
     _auth(a, cons)
     with tempfile.TemporaryDirectory() as tmp:
-        sum_ct, _, digest, rnd, hashes = _sum_auth(a, tmp, a.updates, cons)
+        sum_ct, metas, digest, rnd, hashes = _sum_auth(a, tmp, a.updates, cons)
+        if _checks(cons):
+            iso = _isolated({m["party"]: _declared(m) for m in metas}, n, cons.get("min_others", 1))
+            if iso:
+                raise SystemExit(_isolation_msg(iso, cons.get("min_others", 1)) + "; no share issued")
+        elif _threshold(cons):
+            print("note: consortium made by an older version, no participant checks (thin rounds are not refused)")
         if rnd != model["rounds"] + 1:
             raise SystemExit(f"the updates are from round {rnd}, this clinic is at round "
                              f"{model['rounds'] + 1}; old ciphertexts are not decrypted")
@@ -599,28 +770,21 @@ def cmd_encrypt(a):
     # Every image enters the statistics once: resending it would bias the sums
     # and break the DP accounting.
     ledger = os.path.join(a.state, "submitted.txt")
-    seen = set(open(ledger).read().split()) if os.path.exists(ledger) else set()
+    if getattr(a, "announcements", None) and not _checks(cons):
+        raise SystemExit("--announcements is for threshold consortia with participant checks")
+    if _threshold(cons):
+        _blocked(a)
     if a.peers and not (_threshold(cons) and cons.get("pairmask")):
         raise SystemExit("--peers is only for threshold consortia with pairwise masks")
     # An image counts as sent once it is in a masked update, even if its round is later repeated with another set
     # of clinics and this update never enters an applied sum. Sending the same images again in the repeated round
     # would give two updates with the same content: a deviating clinic that decrypts both sums (possible for
     # t < N, where t other clinics suffice) would get the dropped clinic's update as their difference.
-    if a.empty:
-        F, y, new_h = np.zeros((0, d)), np.zeros(0, dtype=np.int64), []
-    else:
-        X, y = _load_features(a.features, cons)
-        h = _row_hashes(X)
-        keep = np.array([x not in seen for x in h], dtype=bool)
-        first = {}
-        for i, x in enumerate(h):
-            if keep[i] and x in first:
-                keep[i] = False
-            first.setdefault(x, i)
-        if (~keep).sum():
-            print(f"  {int((~keep).sum())} images were submitted before and are skipped")
-        F, y, new_h = feature_map(X[keep]), y[keep], [x for x, k in zip(h, keep) if k]
-    v = pack(*client_stats(F, y, K))
+    F, y, new_h, skipped = _select(a, cons)
+    if skipped:
+        print(f"  {skipped} images were submitted before and are skipped")
+    G_own, C_own = client_stats(F, y, K)
+    v = pack(G_own, C_own)
     meta = {"n_floats": int(len(v)), "feature_dim": d, "n_classes": K, "dp": None,
             "created": time.strftime("%Y-%m-%d %H:%M:%S")}
     if a.dp_eps:
@@ -634,6 +798,21 @@ def cmd_encrypt(a):
         meta["party"] = _party(a)
         meta["round"] = _load_model(a, cons)["rounds"] + 1
         _auth(a, cons)
+        if _checks(cons):
+            meta["n_images"] = int(len(y))
+            if a.announcements:
+                # before anything is encrypted or recorded: a thin round is postponed, nothing is spent
+                rnd_peers = sorted(set(a.peers)) if a.peers else list(range(cons["parties"]))
+                counts = _verify_announcements(a, cons, meta["party"], meta["round"], len(y), rnd_peers)
+                iso = _isolated(counts, cons["parties"], cons.get("min_others", 1))
+                if iso:
+                    m_o = cons.get("min_others", 1)
+                    raise SystemExit(f"round {meta['round']} postponed: " + _isolation_msg(iso, m_o)
+                                     + "; nothing encrypted or recorded, announce again when more clinics have new "
+                                     "images")
+            else:
+                print("note: no --announcements: a thin round is refused only at decshare and then cannot be repeated "
+                      "with other updates; announce first")
         with tempfile.TemporaryDirectory() as tmp:
             mhe.write_vec(os.path.join(tmp, "v.f64"), v)
             mhe.run("encrypt", "-dir", a.dir, "-in", os.path.join(tmp, "v.f64"),
@@ -655,12 +834,12 @@ def cmd_encrypt(a):
                         "-peers", ",".join(map(str, peers)), "-in", os.path.join(tmp, "v.ct"),
                         "-out", os.path.join(tmp, "v.ct"))
             mhe.run("sign", "-state", a.state, "-in", os.path.join(tmp, "v.ct"),
-                    "-context", _sig_context(meta["party"], meta["round"]),
+                    "-context", _upd_context(cons, meta),
                     "-out", os.path.join(tmp, "v.sig"))
             blobs = [_read(os.path.join(tmp, "v.ct")), _read(os.path.join(tmp, "v.sig"))]
             if KA.pqsig(cons):
                 meta["mldsa"] = KA.sign_blob(a.state, os.path.join(tmp, "v.ct"),
-                                             _mldsa_context(meta["party"], meta["round"])).hex()
+                                             "mldsa|" + _upd_context(cons, meta)).hex()
         n_ct = -(-len(v) // 4096)
     else:
         # the clinic's own context holds the public key: public.ctx lies with the server and could be substituted
@@ -676,6 +855,8 @@ def cmd_encrypt(a):
     if _threshold(cons):
         with open(os.path.join(a.state, "last_update.txt"), "w") as fh:
             fh.write(f"{meta['round']} {hashlib.sha256(blobs[0]).hexdigest()}")
+        # the clinic's own statistics of the round (no DP noise), for apply --holdout
+        np.savez(os.path.join(a.state, f"own_round_{meta['round']}.npz"), G=G_own, C=C_own)
     if rec:
         with open(rec, "a") as fh:
             fh.write(" ".join(map(str, peers)) + "\n")
@@ -719,11 +900,12 @@ def _load_model(a, cons):
     d, K = cons["feature_dim"], len(cons["classes"])
     if not os.path.exists(p):
         return {"G": np.zeros((d, d)), "C": np.zeros((d, K)), "rounds": 0, "noise_var": 0.0,
-                "applied": []}
+                "applied": [], "sources": []}
     with np.load(p, allow_pickle=False) as m:
         return {"G": m["G"], "C": m["C"], "rounds": int(m["rounds"]),
                 "noise_var": float(m["noise_var"]),
-                "applied": [str(x) for x in m["applied"]]}
+                "applied": [str(x) for x in m["applied"]],
+                "sources": [str(x) for x in m["sources"]] if "sources" in m.files else []}
 
 
 def _lam_eff(model, cons):
@@ -740,6 +922,7 @@ def cmd_apply(a):
     if _threshold(cons):
         if not a.updates or not a.shares:
             raise SystemExit("threshold mode: apply --updates <updates> --shares <decryption shares>")
+        _blocked(a)
         _auth(a, cons)
         with tempfile.TemporaryDirectory() as tmp:
             sum_ct, metas, digest, rnd, _ = _sum_auth(a, tmp, a.updates, cons)
@@ -776,6 +959,8 @@ def cmd_apply(a):
             raise SystemExit(f"the sum does not decrypt to statistics (values up to {big:.1e}): some update is not "
                              "a fresh masked encryption of the round, e.g. a cancelled or replayed ciphertext; "
                              "nothing applied")
+        if _checks(cons):
+            _count_check(a, cons, v, metas, rnd)
     else:
         if not a.sum:
             raise SystemExit("apply --sum <file from the server> is required")
@@ -786,16 +971,89 @@ def cmd_apply(a):
             raise SystemExit(dup)
         v = hf.decrypt_vector(ctx, blobs, meta["n_floats"])
     dG, dC = unpack(v, d, K)
+    dvar = sum(m["sigma"] ** 2 for m in (meta.get("dp") or []) if m)
+    source = "joint"
+    if getattr(a, "holdout", None):
+        if not _threshold(cons):
+            raise SystemExit("--holdout is for threshold consortia (the clinic's own statistics are kept there)")
+        dG, dC, dvar, source = _accept(a, cons, model, dG, dC, dvar, rnd)
     model["G"] += dG
     model["C"] += dC
     model["rounds"] += 1
-    model["noise_var"] += sum(m["sigma"] ** 2 for m in (meta.get("dp") or []) if m)
+    model["noise_var"] += dvar
     model["applied"].append(digest)
+    model["sources"] = model["sources"] + [""] * (model["rounds"] - 1 - len(model["sources"])) + [source]
     np.savez_compressed(_model_path(a), G=model["G"], C=model["C"], rounds=model["rounds"],
-                        noise_var=model["noise_var"], applied=np.asarray(model["applied"]))
+                        noise_var=model["noise_var"], applied=np.asarray(model["applied"]),
+                        sources=np.asarray(model["sources"]))
+    if _threshold(cons):                     # the clinic's own statistics of the applied rounds (for --holdout)
+        (Gr, Cr), (Gc, Cc) = _own(a, cons, rnd)
+        np.savez(os.path.join(a.state, "own_cum.npz"), G=Gc + Gr, C=Cc + Cr)
     n = float(np.trace(model["G"]))
     print(f"model updated: {model['rounds']} exchanges, ~{n:.0f} images in the statistics, "
           f"lambda = {_lam_eff(model, cons):.3g} -> {_model_path(a)}")
+
+
+def _count_check(a, cons, v, metas, rnd):
+    """trace(G) of a sum of unit-norm features is its number of images: compare with the declared counts."""
+    d = cons["feature_dim"]
+    iu = np.triu_indices(d)
+    tr = float(v[:len(iu[0])][iu[0] == iu[1]].sum())
+    tot = sum(_declared(m) for m in metas)
+    var = sum(m["dp"]["sigma"] ** 2 for m in metas if m.get("dp"))
+    tol = 1e-6 * tot + 1e-3 + 6.0 * np.sqrt(d * var)
+    if abs(tr - tot) > tol:
+        reason = (f"the decrypted sum holds {tr:.3f} images (trace of G), the clinics declared {tot} "
+                  f"(tolerance {tol:.3g})")
+        with open(os.path.join(a.state, "blocked.json"), "w", encoding="utf-8") as fh:
+            json.dump({"round": rnd, "reason": reason, "trace": tr, "declared": tot,
+                       "declared_by_clinic": {str(m["party"]): _declared(m) for m in metas}}, fh)
+        raise SystemExit(f"{reason}: some clinic sent other statistics than it declared; nothing applied, this "
+                         "clinic is now blocked")
+    print(f"count check: {tr:.3f} images in the sum, {tot} declared, tolerance {tol:.4g}")
+
+
+def _own(a, cons, rnd):
+    """This clinic's own statistics: of round rnd (zero if it sent no update) and of all applied rounds before."""
+    d, K = cons["feature_dim"], len(cons["classes"])
+    out = []
+    for p in (f"own_round_{rnd}.npz", "own_cum.npz"):
+        p = os.path.join(a.state, p)
+        if os.path.exists(p):
+            with np.load(p) as z:
+                out.append((z["G"], z["C"]))
+        else:
+            out.append((np.zeros((d, d)), np.zeros((d, K))))
+    return out
+
+
+def _accept(a, cons, model, dG, dC, dvar, rnd):
+    """Hold-out acceptance: the joint model of the round is kept only if, on the clinic's own labelled hold-out
+    images, it is not worse than the model of the clinic's own data by more than the tolerance; otherwise only the
+    clinic's own statistics of the round are added."""
+    (Gr, Cr), (Gc, Cc) = _own(a, cons, rnd)
+    Go, Co = Gc + Gr, Cc + Cr
+    if np.trace(Go) < 0.5:
+        print("hold-out check skipped: no own images yet")
+        return dG, dC, dvar, "joint"
+    X, y = _load_features(a.holdout, cons)
+    F = feature_map(X)
+
+    def acc(G, C, lam):
+        known = np.nonzero(np.abs(C).sum(0) > 1e-9)[0]
+        W = solve(G, C[:, known], lam)
+        return float((known[np.argmax(F @ W, axis=1)] == y).mean())
+    joint = dict(model, noise_var=model["noise_var"] + dvar)
+    acc_j = acc(model["G"] + dG, model["C"] + dC, _lam_eff(joint, cons))
+    acc_l = acc(Go, Co, cons["lam"])
+    ok = acc_j >= acc_l - a.tolerance
+    print(f"hold-out check: joint {acc_j:.4f}, own data {acc_l:.4f}, tolerance {a.tolerance} -> "
+          + ("joint model kept" if ok else "joint model REJECTED (poisoning?): only this clinic's own statistics "
+             "of the round are added"))
+    with open(os.path.join(a.state, f"acceptance_round_{rnd}.json"), "w", encoding="utf-8") as fh:
+        json.dump({"round": rnd, "holdout_acc_joint": acc_j, "holdout_acc_local": acc_l, "tolerance": a.tolerance,
+                   "accepted": ok}, fh)
+    return (dG, dC, dvar, "joint") if ok else (Gr, Cr, 0.0, "local")
 
 
 def _weights(a, cons):
@@ -870,6 +1128,9 @@ def main():
                    help="threshold mode without pairwise masks (vulnerable to ciphertext cancellation; tests only)")
     p.add_argument("--pq", action="store_true",
                    help="hybrid X25519 + ML-KEM-768 sealing of key and decryption shares and a second mask layer")
+    p.add_argument("--min-others", type=int, default=1,
+                   help="threshold mode: a sum is decrypted only if, for every clinic v with images and every other "
+                        "clinic j, the remaining clinics hold at least this many images (default 1)")
     add("keygen")
     p = add("keyshare", state=True)
     p.add_argument("--party", type=int, required=True, help="clinic index 0..N-1")
@@ -904,6 +1165,12 @@ def main():
                    help="no new images: send an encryption of zeros")
     p.add_argument("--peers", nargs="+", type=int, default=None,
                    help="clinics that submit updates in this round (pairwise masks; default all)")
+    p.add_argument("--announcements", nargs="+", default=None,
+                   help="the signed announcements of this round (announce) of all clinics that submit")
+    p = add("announce", state=True)
+    p.add_argument("--features")
+    p.add_argument("--empty", action="store_true", help="no new images")
+    p.add_argument("--out", required=True)
     p = add("aggregate")
     p.add_argument("--updates", nargs="+", required=True)
     p.add_argument("--out", required=True)
@@ -911,19 +1178,23 @@ def main():
     p.add_argument("--sum", help="aggregate from the server (single-key mode)")
     p.add_argument("--updates", nargs="+", help="updates of the round (threshold mode)")
     p.add_argument("--shares", nargs="+", help="decryption shares (threshold mode)")
+    p.add_argument("--holdout", default=None,
+                   help="labelled features of this clinic's own hold-out images: keep the joint model of the round "
+                        "only if it is not worse on them than the model of the clinic's own data (poisoning)")
+    p.add_argument("--tolerance", type=float, default=0.02)
     p = add("evaluate", state=True)
     p.add_argument("--features", required=True)
     p.add_argument("--json", default=None)
     p = add("predict", state=True)
     p.add_argument("--image", required=True)
     a = ap.parse_args()
-    if a.cmd == "encrypt" and not a.empty and not a.features:
-        ap.error("encrypt: --features or --empty is required")
+    if a.cmd in ("encrypt", "announce") and not a.empty and not a.features:
+        ap.error(f"{a.cmd}: --features or --empty is required")
     {"init": cmd_init, "keygen": cmd_keygen, "keyshare": cmd_keyshare_auth,
      "combinekeys": cmd_combinekeys, "pin": cmd_pin_auth, "tshare": cmd_tshare_auth, "tcombine": cmd_tcombine_auth,
      "pqkey": cmd_pqkey_auth, "pqpair": cmd_pqpair_auth, "pqopen": cmd_pqopen_auth,
      "decshare": cmd_decshare, "features": cmd_features, "encrypt": cmd_encrypt,
-     "aggregate": cmd_aggregate, "apply": cmd_apply, "evaluate": cmd_evaluate,
+     "aggregate": cmd_aggregate, "apply": cmd_apply, "announce": cmd_announce, "evaluate": cmd_evaluate,
      "predict": cmd_predict}[a.cmd](a)
 
 
