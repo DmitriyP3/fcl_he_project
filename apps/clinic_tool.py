@@ -41,6 +41,18 @@ holds a key share and nobody holds the full secret key.
 keyshare prints the fingerprint of the clinic's signing key; the clinics exchange the fingerprints outside the
 server's channel (at registration), and pin stores the verification keys in each clinic's state only if they match,
 so a server that substitutes keys in the shared folder is detected.
+
+Key authentication (apps/key_auth.py, always on in threshold mode). The collective public key (mhe_cpk.bin) and the
+consortium description lie in the folder the server controls. keyshare therefore runs in a private folder, signs the
+clinic's public key share and records the description and the own share in the clinic's state; before a clinic uses
+key material (tshare, tcombine, pqpair, pqopen, encrypt, decshare, apply) it checks that the description has not
+changed, that every clinic's box key and key share carry the signature of its pinned key, and that mhe_cpk.bin is the
+combination of the verified shares; every verified file is recorded by hash and may not change afterwards. A server
+that puts the public key of its own secret in the folder, or switches the masks off in consortium.json, is refused
+before anything is encrypted. A state made by an older version has no record and is refused; every clinic then runs
+python apps/key_auth.py after-keyshare --dir cons --state stateA  once (and the checks start from that moment).
+In single-key mode a clinic encrypts under its own context (secret.ctx), never under public.ctx, which only the
+server uses.
 Each clinic adds all updates itself and issues a decryption share only for that
 sum, after checking signatures, the set of clinics and the round number. With
 --threshold-t t any t clinics can decrypt: after combinekeys every clinic runs
@@ -68,7 +80,11 @@ refuses. With --threshold-t the clinics that submit in a round must be listed at
 Post-quantum layer (--pq at init, needs `python scripts/build_pq.py`). The Shamir shares of the
 secret key (t < N), the decryption shares and the mask seeds above are protected by X25519 only:
 whoever records the server's folder now and breaks X25519 later ('harvest now, decrypt later')
-opens them. With --pq every clinic also holds an ML-KEM-768 key (signed under its pinned key):
+opens them. With --pq every clinic also holds an ML-KEM-768 key (signed under its pinned key) and an ML-DSA-65 key
+(hybrid signatures, needs `python scripts/build_helpers.py`), whose fingerprint keyshare prints next to the Ed25519
+one and pin checks (--mldsa-fingerprints): key shares, box keys, ML-KEM keys and pair files and every update are
+accepted only if both the Ed25519 and the ML-DSA signature verify, so the binding of keys to clinics also holds
+against an attacker who can forge Ed25519 while the protocol runs:
 
     python apps/clinic_tool.py pqkey  --dir cons --state stateA      # every clinic, after pin
     python apps/clinic_tool.py pqpair --dir cons --state stateA      # every clinic, after all pqkey
@@ -100,6 +116,9 @@ from core import mhe  # noqa: E402
 from core.analytic import SENSITIVITY, client_stats, feature_map, pack, packed_size, solve, unpack  # noqa: E402
 from core.dp_accountant import epsilon, noise_for_epsilon  # noqa: E402
 from core.profile import BACKBONE, FEATURE_DIM  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import key_auth as KA  # noqa: E402
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -159,6 +178,8 @@ def cmd_init(a):
             raise SystemExit("--pq needs the pairwise masks")
         if a.pq and not mhe.helper("pq"):
             raise SystemExit("--pq: build the post-quantum layer first (python scripts/build_pq.py)")
+        if a.pq and not mhe.helper("sig"):
+            raise SystemExit("--pq: build the ML-DSA helper first (python scripts/build_helpers.py)")
         print("  " + mhe.run("setup", "-dir", a.dir, "-parties", a.parties, "-threshold", t))
     elif a.pq:
         raise SystemExit("--pq is for --scheme threshold")
@@ -167,6 +188,7 @@ def cmd_init(a):
             "threshold_t": (a.threshold_t or a.parties) if a.scheme == "threshold" else None,
             "pairmask": a.scheme == "threshold" and not a.no_pairmask,
             "pq": a.scheme == "threshold" and bool(a.pq),
+            "pqsig": a.scheme == "threshold" and bool(a.pq),
             "backbone": f"{BACKBONE} (timm, frozen)", "channels": a.channels,
             "downscale_to_28": bool(a.downscale28),
             "created": time.strftime("%Y-%m-%d %H:%M:%S")}
@@ -287,6 +309,103 @@ def cmd_pqopen(a):
     _pq_cmd(a, "pairopen")
 
 
+# ---------------------------------------------------------------- key authentication (wrappers; the functions above
+# are also used by apps/clinic_masked.py, which runs the same checks itself, and keep their behaviour)
+def _auth(a, cons, cpk=True, pq=None, pairs=False):
+    """Verify the consortium's key material before this clinic uses it (apps/key_auth.py check)."""
+    if not KA.check(a.dir, a.state, cons, pq=_pqon(cons) if pq is None else pq, cpk=cpk, pairs=pairs):
+        raise SystemExit(f"{a.state} holds no key-authentication record, so the collective key and the consortium "
+                         "description cannot be checked; this clinic stops. A consortium set up with an older version: "
+                         f"every clinic runs  python apps/key_auth.py after-keyshare --dir {a.dir} --state <its "
+                         "state>  once")
+
+
+def cmd_keyshare_auth(a):
+    """keyshare and signkey in a private folder (nothing read back from the server's folder), the key share signed,
+    the ML-DSA key (--pq), the consortium description recorded; then the new public files are published."""
+    cons = _cons(a)
+    if not _threshold(cons):
+        raise SystemExit("keyshare is for --scheme threshold; use keygen otherwise")
+    if os.path.exists(os.path.join(a.state, KA.PIN)):
+        raise SystemExit(f"{a.state} has run keyshare already")
+    os.makedirs(a.state, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        for f in ("mhe_params.json", "consortium.json"):
+            shutil.copy(os.path.join(a.dir, f), tmp)
+        before = set(os.listdir(tmp))
+        out = [mhe.run("keyshare", "-dir", tmp, "-state", a.state, "-party", a.party),
+               mhe.run("signkey", "-dir", tmp, "-state", a.state, "-party", a.party)]
+        with open(os.path.join(a.state, "party.txt"), "w") as f:
+            f.write(str(a.party))
+        out.append(KA.after_keyshare(tmp, a.state, cons))
+        for f in sorted(set(os.listdir(tmp)) - before):
+            shutil.copy(os.path.join(tmp, f), os.path.join(a.dir, f))
+    print("\n".join(x.strip() for x in out if x and x.strip()))
+
+
+def cmd_pin_auth(a):
+    cons = _cons(a)
+    cmd_pin(a)
+    if KA.pqsig(cons):
+        print(KA.pin(a.dir, a.state, a.mldsa_fingerprints, a.trust_dir))
+
+
+def cmd_pqkey_auth(a):
+    cons = _cons(a)
+    cmd_pqkey(a)
+    KA.attest(a.dir, a.state, cons, [f"mhe_pq_{_party(a)}.pub"])
+
+
+def cmd_pqpair_auth(a):
+    cons = _cons(a)
+    _auth(a, cons, cpk=False, pq=True)
+    cmd_pqpair(a)
+    own = _party(a)
+    KA.attest(a.dir, a.state, cons, [f for j in range(cons["parties"]) if j != own       # pairgen writes one end
+                                     if os.path.exists(os.path.join(a.dir, f := f"mhe_pqpair_{own}_to_{j}.bin"))])
+
+
+def cmd_pqopen_auth(a):
+    cons = _cons(a)
+    _auth(a, cons, cpk=False, pq=True, pairs=True)
+    cmd_pqopen(a)
+
+
+def cmd_tshare_auth(a):
+    cons = _cons(a)
+    if _threshold(cons):
+        _auth(a, cons)
+    cmd_tshare(a)
+
+
+def cmd_tcombine_auth(a):
+    cons = _cons(a)
+    if _threshold(cons):
+        _auth(a, cons)
+    cmd_tcombine(a)
+
+
+def _mldsa_context(party, rnd):
+    return "mldsa|" + _sig_context(party, rnd)
+
+
+def _sum_auth(a, tmp, update_files, cons):
+    """_mhe_sum, and with hybrid signatures every update's ML-DSA signature as well (a clinic against its pinned
+    keys, the server against the folder's)."""
+    res = _mhe_sum(a, tmp, update_files, cons)
+    if KA.pqsig(cons):
+        state = getattr(a, "state", None)
+        for i, (f, m) in enumerate(zip(update_files, res[1])):
+            if not m.get("mldsa"):
+                raise SystemExit(f"{f}: no ML-DSA signature (the consortium uses hybrid signatures)")
+            try:
+                KA.verify_blob(a.dir, state, m["party"], os.path.join(tmp, f"u{i}.ct"),
+                               _mldsa_context(m["party"], m["round"]), bytes.fromhex(m["mldsa"]))
+            except (RuntimeError, ValueError) as e:
+                raise SystemExit(f"{f}: invalid ML-DSA signature of clinic {m['party']} ({str(e).strip()})") from e
+    return res
+
+
 def _party(a):
     p = os.path.join(a.state, "party.txt")
     if not os.path.exists(p):
@@ -378,8 +497,9 @@ def cmd_decshare(a):
         if not a.active or len(set(a.active)) != t:
             raise SystemExit(f"{t}-of-{n} scheme: --active must list exactly {t} clinics")
         extra = ["-active", ",".join(str(x) for x in sorted(set(a.active)))]
+    _auth(a, cons)
     with tempfile.TemporaryDirectory() as tmp:
-        sum_ct, _, digest, rnd, hashes = _mhe_sum(a, tmp, a.updates, cons)
+        sum_ct, _, digest, rnd, hashes = _sum_auth(a, tmp, a.updates, cons)
         if rnd != model["rounds"] + 1:
             raise SystemExit(f"the updates are from round {rnd}, this clinic is at round "
                              f"{model['rounds'] + 1}; old ciphertexts are not decrypted")
@@ -513,6 +633,7 @@ def cmd_encrypt(a):
     if _threshold(cons):
         meta["party"] = _party(a)
         meta["round"] = _load_model(a, cons)["rounds"] + 1
+        _auth(a, cons)
         with tempfile.TemporaryDirectory() as tmp:
             mhe.write_vec(os.path.join(tmp, "v.f64"), v)
             mhe.run("encrypt", "-dir", a.dir, "-in", os.path.join(tmp, "v.f64"),
@@ -537,9 +658,17 @@ def cmd_encrypt(a):
                     "-context", _sig_context(meta["party"], meta["round"]),
                     "-out", os.path.join(tmp, "v.sig"))
             blobs = [_read(os.path.join(tmp, "v.ct")), _read(os.path.join(tmp, "v.sig"))]
+            if KA.pqsig(cons):
+                meta["mldsa"] = KA.sign_blob(a.state, os.path.join(tmp, "v.ct"),
+                                             _mldsa_context(meta["party"], meta["round"])).hex()
         n_ct = -(-len(v) // 4096)
     else:
-        ctx = hf.load_context(_read(os.path.join(a.dir, "public.ctx")))
+        # the clinic's own context holds the public key: public.ctx lies with the server and could be substituted
+        sec = os.path.join(a.dir, "secret.ctx")
+        if not os.path.exists(sec):
+            raise SystemExit(f"single-key mode: {sec} not found; a clinic encrypts under its own key (secret.ctx), not "
+                             "under public.ctx, which the server could replace")
+        ctx = hf.load_context(_read(sec))
         blobs = hf.encrypt_vector(ctx, v)
         n_ct = len(blobs)
     hf.save_update(a.out, blobs, meta)
@@ -561,7 +690,7 @@ def cmd_aggregate(a):
     cons = _cons(a)
     if _threshold(cons):
         with tempfile.TemporaryDirectory() as tmp:
-            sum_ct, metas, _, _, _ = _mhe_sum(a, tmp, a.updates, cons)
+            sum_ct, metas, _, _, _ = _sum_auth(a, tmp, a.updates, cons)
             hf.save_update(a.out, [_read(sum_ct)], dict(metas[0], n_clinics=len(metas),
                                                         dp=[m["dp"] for m in metas]))
         print(f"server: added {len(a.updates)} updates, no keys on the server -> {a.out}")
@@ -611,8 +740,9 @@ def cmd_apply(a):
     if _threshold(cons):
         if not a.updates or not a.shares:
             raise SystemExit("threshold mode: apply --updates <updates> --shares <decryption shares>")
+        _auth(a, cons)
         with tempfile.TemporaryDirectory() as tmp:
-            sum_ct, metas, digest, rnd, _ = _mhe_sum(a, tmp, a.updates, cons)
+            sum_ct, metas, digest, rnd, _ = _sum_auth(a, tmp, a.updates, cons)
             if digest in model["applied"] or rnd != model["rounds"] + 1:
                 raise SystemExit(dup if digest in model["applied"] else
                                  f"updates of round {rnd}, the model expects round {model['rounds'] + 1}")
@@ -747,6 +877,8 @@ def main():
     p.add_argument("--fingerprints", nargs="+", default=None,
                    help="fingerprints of the verification keys of clinics 0..N-1, obtained out of band")
     p.add_argument("--trust-dir", action="store_true", help="accept the shared folder as it is (simulation only)")
+    p.add_argument("--mldsa-fingerprints", nargs="+", default=None,
+                   help="--pq: ML-DSA fingerprints of clinics 0..N-1 (keyshare prints each clinic's own), out of band")
     add("combinekeys")
     add("tshare", state=True)
     add("tcombine", state=True)
@@ -787,9 +919,9 @@ def main():
     a = ap.parse_args()
     if a.cmd == "encrypt" and not a.empty and not a.features:
         ap.error("encrypt: --features or --empty is required")
-    {"init": cmd_init, "keygen": cmd_keygen, "keyshare": cmd_keyshare,
-     "combinekeys": cmd_combinekeys, "pin": cmd_pin, "tshare": cmd_tshare, "tcombine": cmd_tcombine,
-     "pqkey": cmd_pqkey, "pqpair": cmd_pqpair, "pqopen": cmd_pqopen,
+    {"init": cmd_init, "keygen": cmd_keygen, "keyshare": cmd_keyshare_auth,
+     "combinekeys": cmd_combinekeys, "pin": cmd_pin_auth, "tshare": cmd_tshare_auth, "tcombine": cmd_tcombine_auth,
+     "pqkey": cmd_pqkey_auth, "pqpair": cmd_pqpair_auth, "pqopen": cmd_pqopen_auth,
      "decshare": cmd_decshare, "features": cmd_features, "encrypt": cmd_encrypt,
      "aggregate": cmd_aggregate, "apply": cmd_apply, "evaluate": cmd_evaluate,
      "predict": cmd_predict}[a.cmd](a)

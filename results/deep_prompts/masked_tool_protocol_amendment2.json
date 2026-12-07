@@ -1,0 +1,41 @@
+{
+ "name": "masked_tool_protocol_amendment2",
+ "amends": "masked_tool_protocol_amendment1.json",
+ "fixed_at": "2026-12-07 21:49 (local time; the commit that adds this file, pushed before the confirmation runs, is the proof of time)",
+ "what": "the code of amendment 1 after development, fixed by hash before the confirmation runs; hypotheses, datasets, seeds and thresholds of amendment 1 unchanged",
+ "development_results": [
+  "native, PathMNIST 715 (3 clinics, --pq) and BloodMNIST 716 (3, no --pq): honest round relative error 4.9e-10 / 3.1e-10, clinics identical; (a)-(d) refused by 3/3 clinics, no update written; (e) Ed25519 accepted the forged box key, ML-DSA refused it at 2/2 clinics; (f) missing and wrong ML-DSA refused by the server and 3/3 clinics; key check 0.18-0.20 s first, 0.01 s later; ML-DSA 0.03 s; update +6.6 KB",
+  "browser, OrganAMNIST image seed 12345, 3 clinics, with and without --pq: decryption 1.5e-10, equal to clinic_tool's (4e-17); every refusal; no secret found, control found; round 30-31 s; check 0.08-0.10 s; download 125-133 MB"
+ ],
+ "changes_during_development": [
+  "tests/test_clinic_tool.py: _keyshares passes the ML-DSA fingerprints (--pq now means hybrid signatures); the box-key test accepts the earlier refusal of the key check ('INVALID mhe_box_1.pub') next to mhe's ('INVALID box key of clinic 1'); nothing else changed",
+  "attacks on the page found during development and closed before this amendment: (1) a name listed by the aggregator such as ../state/mhe_pins.json was written into the clinic's state (path traversal: the pinned keys could be replaced) - names are now single plain components, others ignored; the measurement harness clinic.js of web_clinic_protocol has the same flaw and is not a clinic; (2) pin took the fingerprints from the job, i.e. through the aggregator - now only from the page's input field or the clinic's own disk; (3) the job named the image folder, and 'memory' listed the state's files to the aggregator - now the clinic's own folder only and 'memory' only with ?test=1, to the page's origin",
+  "the experiment also substitutes the collective key before the browser's first check (W2 substituted_cpk_first, counted in W2) and lists traversal names (descriptive)",
+  "the browser clinic's statistics are clinic_tool's pack(G, C) without class counts, so its update file is the same as clinic_tool's"
+ ],
+ "commands": {
+  "build": "python scripts/build_mhe.py; python scripts/build_pq.py; python scripts/build_helpers.py; python scripts/build_web.py; python scripts/build_web_app.py",
+  "native": "FCL_PROFILE=v2 python experiments/keyauth_tool_check.py --part native --runs organcmnist:721:3:0 organcmnist:722:5:1 tissuemnist:723:3:1 tissuemnist:724:5:0 --out results/deep_prompts/keyauth_tool_runs.json",
+  "browser": "FCL_PROFILE=v2 python experiments/keyauth_tool_check.py --part browser --runs organcmnist:731:3:0 organcmnist:732:5:1 tissuemnist:733:3:1 tissuemnist:734:5:0 --out results/deep_prompts/keyauth_tool_runs.json",
+  "stats": "python experiments/keyauth_tool_stats.py results/deep_prompts/keyauth_tool_runs.json --out results/deep_prompts/keyauth_tool_stats.json"
+ },
+ "code_sha256": {
+  "apps/clinic_tool.py": "9390d2f74dfbce8cf5839e159196ed3b79d64d24b241363ea519a27d9c954b6c",
+  "apps/web_clinic/app.html": "7af648be13c9544771e3e0978c1b90a19c290e837a983dce71c27e791b12ff51",
+  "apps/web_clinic/clinic_app.js": "e90a583ea0564653293e3360ef4d1a7780b9756b3d1dadc42e0548ab194b0c0e",
+  "apps/web_clinic/memfs.js": "fde75e68459a9fedaa69c702ca560dbf5556edeb642f055ea01fdf762430749a",
+  "apps/key_auth.py": "35ea48dfffbe615fb66e28778c3d835aeb312fd3a437391a953d7f5e4b25376b",
+  "apps/clinic_masked.py": "c1e35b9f636caedaee46f75f419f38d6313913e5cb41bd420a897c14c4334fcc",
+  "scripts/build_web_app.py": "f9e0ec59bf88b2c4fd65aa39e7af9a64c5432727d58124eca25f2ff2a3a6e59c",
+  "scripts/build_web.py": "147429c18c33e9ff939e34be33ea4c6a69e07e9906a3cbd2a6aa81de72a703c2",
+  "scripts/build_helpers.py": "819badfd4d0842bd95ff01ceaa81eec2ad26cd9f30373f97d46b562d12a9e097",
+  "mhe/sig/main.go": "516294252b5c2006d658fb8e826e434ef88987b815119f30ba9f508a3f0a2112",
+  "experiments/keyauth_tool_check.py": "2dbd8ded5bc4195543c938196cd812cc5f901d47ac9da6556750ee5172f1d829",
+  "experiments/keyauth_tool_stats.py": "345203266b2ccebcbdfe9d0ec261431983a92866048518d5f4b3455eead86f3a",
+  "experiments/web_clinic.py": "482f15667c859d455b8e1a46e92751f2dadf0ae37912c21853f2481ff6cf4474",
+  "tests/test_clinic_tool_keys.py": "987dee3126bb8307b1ced7b21d5810f64bdecd83b686506016ab86ab106fa187",
+  "tests/test_web_app.py": "f058951f5e916c66438c1f06030e8a8c9b2f64e38f2662465fd6e9f12c77f9f6",
+  "tests/test_key_auth.py": "6b39ed75b32a2bc64b4aff6dc83baa196dd45caca5a816771c9d632925ee1d2d",
+  "tests/test_clinic_tool.py": "12a603fb742abc787547dc6a8d0322aa11ac4f95f355657effd8c70ee0f8044e"
+ }
+}

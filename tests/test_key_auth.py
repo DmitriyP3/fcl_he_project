@@ -79,7 +79,7 @@ def test_substituted_collective_key_and_description_are_refused(tmp_path):
         rc, out = run("clinic_tool.py", "keyshare", "--dir", cons, "--state", st, "--party", i)
         assert rc == 0, out
         fps.append(re.search(r"fingerprint ([0-9a-f]{16})", out).group(1))
-        assert run("key_auth.py", "after-keyshare", "--dir", cons, "--state", st)[0] == 0
+        assert (st / "consortium_pin.json").exists()      # keyshare signs the share and records the description
     for st in states:
         assert run("clinic_tool.py", "pin", "--dir", cons, "--state", st, "--fingerprints", *fps)[0] == 0
     assert run("clinic_tool.py", "combinekeys", "--dir", cons)[0] == 0

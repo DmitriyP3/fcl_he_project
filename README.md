@@ -168,8 +168,10 @@ apps/
   key_auth.py             key authentication: signed key shares, collective key recombined and checked
   system.py               method 1 (profile v1) as a service
   featurizer.py           image -> frozen ViT feature
-  web_clinic/             a clinic in a browser tab: ONNX features, sums, mhe/pairmask/pq in WASM
-                          (build: scripts/build_web.py -> apps/web_clinic/build/, not in git)
+  web_clinic/             a clinic in a browser tab: ONNX features, sums, mhe/pairmask/pq/sig in WASM;
+                          app.html + clinic_app.js = the clinic (carries clinic_tool's protocol itself),
+                          index.html + clinic.js = the measurement harness of web_clinic_protocol
+                          (build: scripts/build_web.py and build_web_app.py -> apps/web_clinic/build/, not in git)
 experiments/              one script per study; see the table below
 scripts/                  feature extraction, dataset preparation, mhe build, checks
 tests/                    pytest: unit, regression, integration, end-to-end
@@ -192,6 +194,7 @@ run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on 
 | Ciphertext cancellation and pairwise masks | `cancel_attack.py`, `mhe/cancel`, `mhe/pairmask` | `cancel_*` |
 | Harvest now, decrypt later; hybrid ML-KEM | `pq_hndl.py`, `mhe/pq` | `pq_hndl_*` |
 | Clinic in a browser tab (mixed consortium) | `web_clinic.py`, `apps/web_clinic`, `scripts/build_web.py` | `web_clinic_*` |
+| Key authentication in clinic_tool and the browser clinic app | `keyauth_tool_check.py`, `keyauth_tool_stats.py`, `apps/web_clinic/app.html` | `masked_tool_protocol_amendment1.json`, `keyauth_tool_*` |
 | Prompt pool and its ablation (profile v1); L2P (profiles v1 and v2) | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders), `results/l2p_real/` |
 
 Each protocol file records when it was fixed, the hypotheses, the seeds and
@@ -304,11 +307,17 @@ python apps/clinic_tool.py apply     --dir cons --state stateA --sum sum.npz
 python apps/clinic_tool.py predict   --dir cons --state stateA --image scan.png
 ```
 
-The same clinic can run in a browser tab (`apps/web_clinic`, built by
-`python scripts/build_web.py`, which needs Go and the packages onnx,
-onnxscript and onnxruntime). So far the page is driven by the experiment's
-coordinator (`experiments/web_clinic.py`); a file picker and keeping the key
-share between sessions are not built.
+The same clinic can run in a browser tab (`apps/web_clinic/app.html`, built by
+`python scripts/build_web.py` and `python scripts/build_web_app.py`, which need
+Go and the packages onnx, onnxscript and onnxruntime). The page carries
+clinic_tool's protocol itself (threshold N-of-N, pairwise masks, optional
+`--pq`) and writes the same files, so browser and clinic_tool clinics form one
+consortium. It accepts only the steps of that protocol (keyshare, pin, pqkey,
+pqpair, pqopen, encrypt, decshare, apply), checks the key material before
+using it, never runs a command it is sent and never publishes a state or
+plaintext file; the fingerprints it pins are typed into the page (or read from
+the clinic's own disk), never taken from the job channel. A file picker and
+keeping the key share between sessions are not built.
 
 Threshold mode: `init --scheme threshold --parties N [--threshold-t t] [--pq]`;
 see `python apps/clinic_tool.py --help` (`--pq` adds the hybrid X25519 +
@@ -340,12 +349,20 @@ The tests check the following:
   - a clinic that cancels other clinics' ciphertexts gets the victim's
     statistics without pairwise masks and noise (refused) with them;
   - sealed decryption shares cannot be combined by the server;
+  - a substituted collective key, key share or consortium description is
+    refused before anything is encrypted, and with `--pq` ML-DSA stops a
+    forged Ed25519 box key and an update without its ML-DSA signature
+    (`tests/test_clinic_tool_keys.py`);
   - with X25519 keys alone the recorded folder gives every sum and, for
     t < N, every single update; with the hybrid ML-KEM layer it gives
     nothing, and a hybrid-sealed file needs both keys of its recipient;
 - a clinic in headless Edge takes part in a round with a native clinic and
   leaks no secret to the aggregator (opt-in: `FCL_WEB_TEST=1`; needs Edge and
   `scripts/build_web.py`);
+- the browser clinic app takes part in a round with a clinic_tool clinic,
+  refuses a substituted key or description, jobs outside its protocol and
+  file names outside the server's folder (opt-in: `FCL_WEB_TEST=1`,
+  `tests/test_web_app.py`; needs `scripts/build_web_app.py` as well);
 - the masked solve returns the exact LDA;
 - the attacks and the leakage predictor behave as specified;
 - the privacy accountant matches reference values;
@@ -389,23 +406,30 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     lost to the model.
   - Signing keys and key fingerprints are assumed to be exchanged
     authentically.
-  - **Collective public key (found 07.12).** `clinic_tool.py` does not check
-    `mhe_cpk.bin` or the consortium description in the server's folder, and
-    the key shares are unsigned: a server that puts the public key of its own
-    secret there decrypts the sum of every round alone (measured: relative
-    error 4e-10; single updates stay noise thanks to the pairwise masks), and
-    one that edits `consortium.json` can switch `--pq` or the masks off.
-    `clinic_tool.py` is hashed in earlier protocols and is not changed yet;
-    with it, run `python apps/key_auth.py after-keyshare` after `keyshare`
-    and `python apps/key_auth.py check` before every `encrypt` and
-    `decshare`. `clinic_masked.py` does this itself. The browser clinic has
-    the same gap.
+  - **Collective public key (found 07.12, closed by
+    `masked_tool_protocol_amendment1.json`).** Until that amendment
+    `clinic_tool.py` did not check `mhe_cpk.bin` or the consortium
+    description in the server's folder, and the key shares were unsigned: a
+    server that put the public key of its own secret there decrypted the sum
+    of every round alone (measured: relative error 4.9e-10; single updates
+    stayed noise thanks to the pairwise masks), and one that edited
+    `consortium.json` could switch `--pq` or the masks off. Now `keyshare`
+    signs the share and records the description, and every clinic checks the
+    key material before `tshare`, `pqpair`, `pqopen`, `encrypt`, `decshare`
+    and `apply`; a state made by an older version is refused until
+    `python apps/key_auth.py after-keyshare` is run. In single-key mode a
+    clinic encrypts under its own `secret.ctx`, never under `public.ctx`.
+    The browser clinic app does the same checks; the measurement harness
+    `index.html` of `web_clinic_protocol` does not and is not a clinic.
   - Post-quantum: `clinic_tool.py` uses `mhe/pq` with `init --pq`
     (`pq_hndl_protocol_amendment1.json`; then `pqkey`, `pqpair`, `pqopen`
     at every clinic after `pin`); without `--pq` it seals with X25519
     alone. Ed25519 signatures are not post-quantum (this matters for an
     attacker who is active during the stream, not for recorded traffic);
-    `clinic_masked.py --pq` adds ML-DSA-65, `clinic_tool.py` does not. The
+    with `--pq`, `clinic_tool.py`, `clinic_masked.py` and the browser app
+    add ML-DSA-65 (hybrid signatures; a consortium created with `--pq`
+    before amendment 1 of `masked_tool` has no `pqsig` and keeps Ed25519
+    alone). The
     masked solve's parameters are 128-bit only classically at n = 2^13
     (`mhe setup` fixes it); `clinic_masked.py` uses n = 2^14.
   - **Deviating participant.** Poisoning and free-riding are not closed.
@@ -421,8 +445,8 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     published hashes) must be trusted; browser extensions with access to the
     page are out of scope. The key share lives in the tab's memory: with
     N-of-N, a closed tab stops decryption until persistence and a backup are
-    added. Measured in headless Edge on one desktop PC only; t < N was not run
-    in the browser.
+    added. Measured in headless Edge on one desktop PC only; the app takes
+    part in N-of-N consortia only (no t < N, no DP noise, no masked solve).
 - **Method 2 is not new.** It is a linear classifier on a frozen backbone, and
   the analytic classifier itself is known (AFL, AFCL, Fed3R). The work studies
   its use with HE in continual learning, the leakage to participants, and what

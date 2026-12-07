@@ -23,15 +23,24 @@ def tool(*args):
 def _keyshares(cons, states):
     """keyshare at every clinic, then pin with the fingerprints each one printed (exchanged out of band)."""
     import re
-    fps = []
+    fps, mfps = [], []
     for c, st in enumerate(states):
         rc, out = tool("keyshare", "--dir", cons, "--state", st, "--party", c)
         assert rc == 0, out
         fps.append(re.search(r"fingerprint ([0-9a-f]{16})", out).group(1))
+        m = re.search(r"ML-DSA fingerprint ([0-9a-f]+)", out)       # --pq: hybrid signatures
+        if m:
+            mfps.append(m.group(1))
     for st in states:
-        rc, out = tool("pin", "--dir", cons, "--state", st, "--fingerprints", *fps)
+        rc, out = tool("pin", "--dir", cons, "--state", st, "--fingerprints", *fps,
+                       *(["--mldsa-fingerprints", *mfps] if mfps else []))
         assert rc == 0, out
     return fps
+
+
+def _box_refused(out, c):
+    """Refused by the key check of apps/key_auth.py (since masked_tool amendment 1) or, as before, by mhe."""
+    return f"INVALID box key of clinic {c}" in out or f"INVALID mhe_box_{c}.pub" in out
 
 
 def _data(seed, n, d=16, K=3):
@@ -330,7 +339,7 @@ def test_server_cannot_substitute_a_box_key(tmp_path):
     fake = os.urandom(32)                                  # any 32 bytes are an X25519 public key
     (cons / "mhe_box_1.pub").write_bytes(fake)
     rc, out = tool("tshare", "--dir", cons, "--state", st[0])
-    assert rc != 0 and "INVALID box key of clinic 1" in out
+    assert rc != 0 and _box_refused(out, 1)
     assert not (cons / "mhe_tshare_0_to_1.bin").exists()
     (cons / "mhe_box_1.pub").write_bytes(genuine)
     for c in range(3):
@@ -349,17 +358,17 @@ def test_server_cannot_substitute_a_box_key(tmp_path):
     (cons / "mhe_box_2.pub").write_bytes(fake)            # substituted after the setup as well
     rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", *ups, "--active", 0, 2,
                    "--out", sh)
-    assert rc != 0 and "INVALID box key of clinic 2" in out and not sh.exists()
+    assert rc != 0 and _box_refused(out, 2) and not sh.exists()
     # a genuine key and signature of another clinic do not pass for clinic 2 either (the party is signed)
     (cons / "mhe_box_2.pub").write_bytes((cons / "mhe_box_0.pub").read_bytes())
     (cons / "mhe_box_2.sig").write_bytes((cons / "mhe_box_0.sig").read_bytes())
     rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", *ups, "--active", 0, 2,
                    "--out", sh)
-    assert rc != 0 and "INVALID box key of clinic 2" in out
+    assert rc != 0 and _box_refused(out, 2)
     (cons / "mhe_box_2.sig").unlink()                     # a missing signature is refused too
     rc, out = tool("decshare", "--dir", cons, "--state", st[0], "--updates", *ups, "--active", 0, 2,
                    "--out", sh)
-    assert rc != 0 and "INVALID box key of clinic 2" in out
+    assert rc != 0 and _box_refused(out, 2)
 
 
 def test_server_cannot_substitute_all_keys_of_a_clinic(tmp_path):
