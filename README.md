@@ -420,7 +420,12 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     `python apps/key_auth.py after-keyshare` is run. In single-key mode a
     clinic encrypts under its own `secret.ctx`, never under `public.ctx`.
     The browser clinic app does the same checks; the measurement harness
-    `index.html` of `web_clinic_protocol` does not and is not a clinic.
+    `index.html` of `web_clinic_protocol` does not and is not a clinic (it
+    also writes any file name the aggregator lists, `../state/...` included).
+    Confirmed (`keyauth_tool_stats.json`, all hypotheses): honest rounds
+    3.4e-10; every substitution refused by every clinic with no update written;
+    with `--pq` ML-DSA stopped a forged Ed25519 key; the browser app decrypted
+    the same sum as clinic_tool and refused every attack; key check <= 0.37 s.
   - Post-quantum: `clinic_tool.py` uses `mhe/pq` with `init --pq`
     (`pq_hndl_protocol_amendment1.json`; then `pqkey`, `pqpair`, `pqopen`
     at every clinic after `pin`); without `--pq` it seals with X25519
