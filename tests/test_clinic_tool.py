@@ -499,3 +499,128 @@ def test_a_clinic_does_not_mask_two_updates_for_the_same_round(tmp_path):
     np.savez(f, X=X, y=y)
     rc, out = tool("encrypt", "--dir", cons, "--state", tmp_path / "s0", "--features", f, "--out", tmp_path / "x.npz")
     assert rc != 0 and "already sent a masked update" in out
+
+
+def _three_of_five(tmp_path):
+    cons = tmp_path / "cons"
+    assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
+                "--parties", 5, "--threshold-t", 3)[0] == 0
+    st = [tmp_path / f"s{c}" for c in range(5)]
+    _keyshares(cons, st)
+    assert tool("combinekeys", "--dir", cons)[0] == 0
+    for c in range(5):
+        assert tool("tshare", "--dir", cons, "--state", st[c])[0] == 0
+    for c in range(5):
+        assert tool("tcombine", "--dir", cons, "--state", st[c])[0] == 0
+    return cons, st
+
+
+def test_review_fixes_peer_sets_and_spent_images(tmp_path):
+    """t < N: a note without --peers; a set of clinics is never reused (A -> B -> A); the images of a masked update
+    are spent even if the round is repeated with other clinics (sending them again would let a clinic that decrypts
+    both sums take their difference: the dropped clinic's update); --peers without masks is refused."""
+    from core import mhe
+    if not (mhe.available() and mhe.helper("pairmask")):
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    cons, st = _three_of_five(tmp_path)
+    X, y = _data(1, 40)
+    f = tmp_path / "f0.npz"
+    np.savez(f, X=X, y=y)
+    enc = ("encrypt", "--dir", cons, "--state", st[0], "--features", f, "--out")
+    rc, out = tool(*enc, tmp_path / "n.npz")
+    assert rc == 0 and "note:" in out and "encrypted: 40 images" in out     # default: masked for all 5 clinics
+    rc, out = tool(*enc, tmp_path / "a.npz", "--peers", 0, 1, 2)            # set A: the 40 images are spent
+    assert rc == 0 and "encrypted: 0 images" in out, out
+    assert tool(*enc, tmp_path / "b.npz", "--peers", 0, 2, 3)[0] == 0      # clinic 1 dropped out: set B
+    rc, out = tool(*enc, tmp_path / "a2.npz", "--peers", 0, 1, 2)          # back to A: two updates under A
+    assert rc != 0 and "already sent a masked update" in out
+    # the round completes with set B; clinic 0's update in it carries none of the images it sent before
+    ups = [tmp_path / "b.npz"]
+    for c in (2, 3):
+        Xc, yc = _data(c + 1, 40)
+        fc = tmp_path / f"f{c}.npz"
+        np.savez(fc, X=Xc, y=yc)
+        ups.append(tmp_path / f"u{c}.npz")
+        assert tool("encrypt", "--dir", cons, "--state", st[c], "--features", fc, "--out", ups[-1],
+                    "--peers", 0, 2, 3)[0] == 0
+    shares = []
+    for c in (0, 2, 3):
+        shares.append(tmp_path / f"sh{c}.npz")
+        rc, out = tool("decshare", "--dir", cons, "--state", st[c], "--updates", *ups, "--active", 0, 2, 3,
+                       "--out", shares[-1])
+        assert rc == 0, out
+    assert tool("apply", "--dir", cons, "--state", st[0], "--updates", *ups, "--shares", *shares)[0] == 0
+    assert abs(np.trace(np.load(st[0] / "model.npz")["G"]) - 80) < 1e-3    # clinics 2 and 3 only
+    # the spent images stay spent in the next round
+    rc, out = tool(*enc, tmp_path / "next.npz", "--peers", 0, 2, 3)
+    assert rc == 0 and "encrypted: 0 images" in out, out
+    # --peers without pairwise masks
+    c2 = tmp_path / "plain"
+    assert tool("init", "--dir", c2, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
+                "--parties", 3, "--no-pairmask")[0] == 0
+    _keyshares(c2, [tmp_path / f"p{c}" for c in range(3)])
+    assert tool("combinekeys", "--dir", c2)[0] == 0
+    rc, out = tool("encrypt", "--dir", c2, "--state", tmp_path / "p0", "--features", f, "--out",
+                   tmp_path / "p.npz", "--peers", 0, 1, 2)
+    assert rc != 0 and "only for threshold consortia with pairwise masks" in out
+
+
+def test_a_repeated_round_does_not_isolate_a_clinic(tmp_path):
+    """2-of-5: a deviating clinic decrypts round A, claims clinic 4 is offline and has the round repeated with the
+    others. Because the images of a masked update are spent, the repeated updates of the honest clinics are empty
+    and the difference of the two decrypted sums is the honest sum of A, not clinic 4's statistics (with the images
+    sent again it would be clinic 4's statistics exactly)."""
+    import re
+    import shutil
+
+    from core import mhe
+    if not (mhe.available() and mhe.helper("pairmask")):
+        pytest.skip("mhe is not built (python scripts/build_mhe.py)")
+    cons = tmp_path / "cons"
+    st = [tmp_path / f"s{c}" for c in range(5)]
+    assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
+                "--parties", 5, "--threshold-t", 2)[0] == 0
+    _keyshares(cons, st)
+    assert tool("combinekeys", "--dir", cons)[0] == 0
+    for c in range(5):
+        assert tool("tshare", "--dir", cons, "--state", st[c])[0] == 0
+    for c in range(5):
+        assert tool("tcombine", "--dir", cons, "--state", st[c])[0] == 0
+    files = []
+    for c in range(5):
+        X, y = _data(c + 1, 40)
+        files.append(tmp_path / f"f{c}.npz")
+        np.savez(files[-1], X=X, y=y)
+    up_a = [tmp_path / f"A{c}.npz" for c in range(5)]
+    for c in range(5):
+        assert tool("encrypt", "--dir", cons, "--state", st[c], "--features", files[c], "--out", up_a[c],
+                    "--peers", 0, 1, 2, 3, 4)[0] == 0
+    att = tmp_path / "s0_copy"                     # the attacker's state before its share for A
+    shutil.copytree(st[0], att)
+    sh_a = []
+    for c in (0, 3):
+        sh_a.append(tmp_path / f"shA{c}.npz")
+        assert tool("decshare", "--dir", cons, "--state", st[c], "--updates", *up_a, "--active", 0, 3,
+                    "--out", sh_a[-1])[0] == 0
+    assert tool("apply", "--dir", cons, "--state", st[0], "--updates", *up_a, "--shares", *sh_a)[0] == 0
+    g_a = np.load(st[0] / "model.npz")["G"]
+    up_b = [tmp_path / f"B{c}.npz" for c in range(4)]
+    for c in range(4):
+        rc, out = tool("encrypt", "--dir", cons, "--state", att if c == 0 else st[c], "--features", files[c],
+                       "--out", up_b[c], "--peers", 0, 1, 2, 3)
+        assert rc == 0 and int(re.search(r"encrypted: (\d+) images", out).group(1)) == 0, out
+    sh_b = []
+    for c, s in ((0, att), (2, st[2])):
+        sh_b.append(tmp_path / f"shB{c}.npz")
+        assert tool("decshare", "--dir", cons, "--state", s, "--updates", *up_b, "--active", 0, 2,
+                    "--out", sh_b[-1])[0] == 0
+    rc, out = tool("decshare", "--dir", cons, "--state", st[3], "--updates", *up_b, "--active", 0, 3,
+                   "--out", tmp_path / "shB3.npz")
+    assert rc != 0 and "already issued" in out
+    assert tool("apply", "--dir", cons, "--state", att, "--updates", *up_b, "--shares", *sh_b)[0] == 0
+    g_b = np.load(att / "model.npz")["G"]
+    g = [client_stats(feature_map(_data(c + 1, 40)[0]), _data(c + 1, 40)[1], 3)[0] for c in range(5)]
+    diff = g_a - g_b - g[0]
+    assert np.abs(g_b).max() < 1e-3                                     # every repeated update is empty
+    assert np.abs(diff - (g[1] + g[2] + g[3] + g[4])).max() < 1e-4      # the honest sum of round A
+    assert np.abs(diff - g[4]).max() > 1.0                              # not clinic 4 alone

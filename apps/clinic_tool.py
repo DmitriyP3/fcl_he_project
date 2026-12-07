@@ -206,6 +206,9 @@ def _party(a):
 
 def _mask_peers(a, cons, own):
     n, t = cons["parties"], _t(cons)
+    if t < n and not a.peers:
+        print(f"note: {t}-of-{n} scheme, no --peers: the update is masked for all {n} clinics and the round needs "
+              "all of them; if some are offline, encrypt again with --peers <the clinics that submit>")
     peers = sorted(set(a.peers)) if a.peers else list(range(n))
     if own not in peers or not set(peers) <= set(range(n)):
         raise SystemExit(f"--peers must list clinics 0..{n - 1} including this clinic ({own})")
@@ -295,8 +298,12 @@ def cmd_decshare(a):
         if int(own_round) != rnd and t == n:
             raise SystemExit("this clinic has not sent an update in the current round (encrypt)")
         pf = os.path.join(a.state, f"mask_peers_round_{rnd}.txt")
-        if cons.get("pairmask") and int(own_round) == rnd and os.path.exists(pf):
-            peers = sorted(int(x) for x in open(pf).read().split())
+        if cons.get("pairmask") and int(own_round) == rnd:
+            if not os.path.exists(pf):
+                raise SystemExit(f"no record of the clinics this clinic masked its round-{rnd} update for; "
+                                 "no share issued")
+            sets = [sorted(int(x) for x in ln.split()) for ln in open(pf).read().splitlines() if ln.strip()]
+            peers = sets[-1]
             got = sorted(int(m["party"]) for m in _metas(a.updates))
             if got != peers:
                 raise SystemExit(f"the sum holds updates of clinics {got}, but this clinic masked its update "
@@ -377,6 +384,12 @@ def cmd_encrypt(a):
     # and break the DP accounting.
     ledger = os.path.join(a.state, "submitted.txt")
     seen = set(open(ledger).read().split()) if os.path.exists(ledger) else set()
+    if a.peers and not (_threshold(cons) and cons.get("pairmask")):
+        raise SystemExit("--peers is only for threshold consortia with pairwise masks")
+    # An image counts as sent once it is in a masked update, even if its round is later repeated with another set
+    # of clinics and this update never enters an applied sum. Sending the same images again in the repeated round
+    # would give two updates with the same content: a deviating clinic that decrypts both sums (possible for
+    # t < N, where t other clinics suffice) would get the dropped clinic's update as their difference.
     if a.empty:
         F, y, new_h = np.zeros((0, d)), np.zeros(0, dtype=np.int64), []
     else:
@@ -400,6 +413,7 @@ def cmd_encrypt(a):
         v = v + np.random.default_rng().normal(0.0, sigma, v.shape)
         meta["dp"] = {"eps": epsilon(1.0, z, 1, a.dp_delta)[0], "delta": a.dp_delta, "sigma": sigma}
     meta["scheme"] = cons.get("scheme", "single")
+    peers, rec = None, None
     if _threshold(cons):
         meta["party"] = _party(a)
         meta["round"] = _load_model(a, cons)["rounds"] + 1
@@ -410,27 +424,31 @@ def cmd_encrypt(a):
             if cons.get("pairmask"):
                 peers = _mask_peers(a, cons, meta["party"])
                 rec = os.path.join(a.state, f"mask_peers_round_{meta['round']}.txt")
-                if os.path.exists(rec) and open(rec).read().split() == [str(x) for x in peers]:
+                used = open(rec).read().splitlines() if os.path.exists(rec) else []
+                if " ".join(map(str, peers)) in used:
                     raise SystemExit(f"this clinic already sent a masked update for round {meta['round']} and clinics "
                                      f"{peers}: send the same update file again (a second update under the same "
                                      "masks would reveal the difference of the two)")
                 mhe.run_helper("pairmask", "-dir", a.dir, "-state", a.state, "-round", meta["round"],
                                "-peers", ",".join(map(str, peers)), "-in", os.path.join(tmp, "v.ct"),
                                "-out", os.path.join(tmp, "v.ct"))
-                with open(os.path.join(a.state, f"mask_peers_round_{meta['round']}.txt"), "w") as fh:
-                    fh.write(" ".join(map(str, peers)))
             mhe.run("sign", "-state", a.state, "-in", os.path.join(tmp, "v.ct"),
                     "-context", _sig_context(meta["party"], meta["round"]),
                     "-out", os.path.join(tmp, "v.sig"))
             blobs = [_read(os.path.join(tmp, "v.ct")), _read(os.path.join(tmp, "v.sig"))]
-        with open(os.path.join(a.state, "last_update.txt"), "w") as fh:
-            fh.write(f"{meta['round']} {hashlib.sha256(blobs[0]).hexdigest()}")
         n_ct = -(-len(v) // 4096)
     else:
         ctx = hf.load_context(_read(os.path.join(a.dir, "public.ctx")))
         blobs = hf.encrypt_vector(ctx, v)
         n_ct = len(blobs)
     hf.save_update(a.out, blobs, meta)
+    # the records are written only after the update is saved, so a failed encrypt can be repeated
+    if _threshold(cons):
+        with open(os.path.join(a.state, "last_update.txt"), "w") as fh:
+            fh.write(f"{meta['round']} {hashlib.sha256(blobs[0]).hexdigest()}")
+    if rec:
+        with open(rec, "a") as fh:
+            fh.write(" ".join(map(str, peers)) + "\n")
     with open(ledger, "a") as f:
         f.write("".join(x + "\n" for x in new_h))
     print(f"encrypted: {len(y)} images, {len(v)} values, {n_ct} ciphertexts, "
@@ -514,9 +532,10 @@ def cmd_apply(a):
         # Every image adds at most 1 to each statistic (||f|| = 1). A sum that is not the honest sum of the round
         # (a cancelled or replayed ciphertext under pairwise masks) decrypts to values of order 2^80 or more.
         if not np.all(np.isfinite(v)) or np.abs(v).max() > 1e9:
-            raise SystemExit("the sum does not decrypt to statistics (values up to "
-                             f"{np.abs(v[np.isfinite(v)]).max():.1e}): some update is not a fresh masked encryption "
-                             "of the round, e.g. a cancelled or replayed ciphertext; nothing applied")
+            big = np.abs(v[np.isfinite(v)]).max() if np.isfinite(v).any() else np.inf
+            raise SystemExit(f"the sum does not decrypt to statistics (values up to {big:.1e}): some update is not "
+                             "a fresh masked encryption of the round, e.g. a cancelled or replayed ciphertext; "
+                             "nothing applied")
     else:
         if not a.sum:
             raise SystemExit("apply --sum <file from the server> is required")
