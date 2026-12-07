@@ -1,0 +1,322 @@
+{
+ "organamnist|n150_noniid|712|5|pq": {
+  "dataset": "organamnist",
+  "regime": "n150_noniid",
+  "seed": 712,
+  "clinics": 5,
+  "pq": true,
+  "d": 384,
+  "K": 11,
+  "tasks": [
+   {
+    "round": 1,
+    "images": 250,
+    "max_rel_dev_W": 6.071602316833578e-07,
+    "max_abs_dev_b": 0.00046945324356784113,
+    "classes_match": true,
+    "clinics_identical": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 8300,
+    "acc_masked": 0.8428915662650602,
+    "acc_plain": 0.8428915662650602,
+    "wall_s": 411.649746199997,
+    "times_s": {
+     "setup": 0.0,
+     "attacks": 0.0,
+     "rotation_keys": 0.0,
+     "encrypt": 13.8439553000062,
+     "server": 174.34700400002475,
+     "clinic": 223.38313629999175
+    },
+    "update_MiB": 19.516140937805176
+   },
+   {
+    "round": 2,
+    "images": 500,
+    "max_rel_dev_W": 3.950162504181709e-07,
+    "max_abs_dev_b": 6.887447057124518e-05,
+    "classes_match": true,
+    "clinics_identical": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 8300,
+    "acc_masked": 0.8848192771084338,
+    "acc_plain": 0.8848192771084338,
+    "wall_s": 367.8836714999925,
+    "times_s": {
+     "setup": 0.0,
+     "attacks": 0.0,
+     "rotation_keys": 0.0,
+     "encrypt": 11.97669679998944,
+     "server": 145.92088399999193,
+     "clinic": 209.87749209997128
+    },
+    "update_MiB": 19.516140937805176
+   },
+   {
+    "round": 3,
+    "images": 750,
+    "max_rel_dev_W": 5.069786871947073e-07,
+    "max_abs_dev_b": 5.070929239536781e-05,
+    "classes_match": true,
+    "clinics_identical": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 8300,
+    "acc_masked": 0.8963855421686747,
+    "acc_plain": 0.8963855421686747,
+    "wall_s": 452.57769580000604,
+    "times_s": {
+     "setup": 0.0,
+     "attacks": 0.0,
+     "rotation_keys": 0.0,
+     "encrypt": 11.790657799996552,
+     "server": 225.2776038000302,
+     "clinic": 215.43841289993725
+    },
+    "update_MiB": 19.516140937805176
+   }
+  ],
+  "clinic_tool_key_substitution": {
+   "server_reads_sum_rel_err": 1.4193353848439077e-10,
+   "single_update_max_abs": 9.228472206013407e+25,
+   "values": 78144
+  },
+  "forged_ed25519_box_key": {
+   "ed25519_check_accepts": true,
+   "refused": true,
+   "message": "INVALID mhe_box_1.pub: not signed by clinic 1 (mhe_sig: sig: INVALID ML-DSA signature of clinic 1 (context \"file|party=1|name=mhe_box_1.pub\")); this clinic stops\n"
+  },
+  "rotation_keys_MiB": 231.0276222229004,
+  "z_substitution": {
+   "server_refused": true,
+   "sz_published": false,
+   "message": "the clinics' encryptions of z differ: some clinic encrypted another value (or their decryptions differ); the server stops and the round is abandoned\n"
+  },
+  "cancellation": {
+   "clinics_refused": 5,
+   "clinics": 5
+  },
+  "after_attacks": {
+   "completed": true,
+   "max_rel_dev_W_vs_task3": 7.418012101404352e-07,
+   "max_abs_dev_b_vs_task3": 7.371605056505359e-05
+  },
+  "isolation": {
+   "clinic0_refused": true,
+   "message": "the other clinics add 0 images in round 7, fewer than 1: this clinic's update would be (nearly) isolated; no further share, the round is abandoned\n"
+  },
+  "negative_counts": {
+   "honest_clinics_refused": 4,
+   "honest_clinics": 4
+  },
+  "poisoning": {
+   "completed": true,
+   "clinics": [
+    {
+     "kept": "local",
+     "holdout_acc_joint": 0.31333333333333335,
+     "holdout_acc_local": 0.7866666666666666,
+     "eval_acc_joint": 0.33096385542168677,
+     "eval_acc_local": 0.7778313253012048,
+     "eval_acc_kept": 0.7778313253012048,
+     "eval_acc_before_round": 0.8963855421686747
+    },
+    {
+     "kept": "local",
+     "holdout_acc_joint": 0.32666666666666666,
+     "holdout_acc_local": 0.7733333333333333,
+     "eval_acc_joint": 0.33096385542168677,
+     "eval_acc_local": 0.7998795180722892,
+     "eval_acc_kept": 0.7998795180722892,
+     "eval_acc_before_round": 0.8963855421686747
+    },
+    {
+     "kept": "local",
+     "holdout_acc_joint": 0.35,
+     "holdout_acc_local": 0.8166666666666667,
+     "eval_acc_joint": 0.33096385542168677,
+     "eval_acc_local": 0.7990361445783133,
+     "eval_acc_kept": 0.7990361445783133,
+     "eval_acc_before_round": 0.8963855421686747
+    },
+    {
+     "kept": "local",
+     "holdout_acc_joint": 0.3466666666666667,
+     "holdout_acc_local": 0.7766666666666666,
+     "eval_acc_joint": 0.33096385542168677,
+     "eval_acc_local": 0.8118072289156627,
+     "eval_acc_kept": 0.8118072289156627,
+     "eval_acc_before_round": 0.8963855421686747
+    }
+   ]
+  },
+  "key_substitution": {
+   "clinics_refused": 5,
+   "description_change_refused": 5,
+   "updates_written": 0
+  },
+  "times_s": {
+   "setup": 12.054315900008078,
+   "attacks": 6.291292299967608,
+   "rotation_keys": 9.534444299992174,
+   "encrypt": 98.87636450001446,
+   "server": 1092.837357800061,
+   "clinic": 1152.271967999899
+  }
+ },
+ "dermamnist|n150_noniid|714|5|x25519": {
+  "dataset": "dermamnist",
+  "regime": "n150_noniid",
+  "seed": 714,
+  "clinics": 5,
+  "pq": false,
+  "d": 384,
+  "K": 7,
+  "tasks": [
+   {
+    "round": 1,
+    "images": 250,
+    "max_rel_dev_W": 6.270106737629112e-07,
+    "max_abs_dev_b": 0.00013477379263804323,
+    "classes_match": true,
+    "clinics_identical": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 3307,
+    "acc_masked": 0.5074085273661929,
+    "acc_plain": 0.5074085273661929,
+    "wall_s": 359.1031522999983,
+    "times_s": {
+     "setup": 0.0,
+     "rotation_keys": 0.0,
+     "encrypt": 11.807181999989552,
+     "server": 143.80836479998834,
+     "clinic": 203.43167639998137
+    },
+    "update_MiB": 19.50981616973877
+   },
+   {
+    "round": 2,
+    "images": 500,
+    "max_rel_dev_W": 4.474217191876661e-07,
+    "max_abs_dev_b": 1.0954734193546756e-05,
+    "classes_match": true,
+    "clinics_identical": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 3307,
+    "acc_masked": 0.5745388569700635,
+    "acc_plain": 0.5745388569700635,
+    "wall_s": 359.6157069000037,
+    "times_s": {
+     "setup": 0.0,
+     "rotation_keys": 0.0,
+     "encrypt": 10.431738900006167,
+     "server": 157.35224600000947,
+     "clinic": 191.77697190000617
+    },
+    "update_MiB": 19.50981616973877
+   },
+   {
+    "round": 3,
+    "images": 750,
+    "max_rel_dev_W": 3.8825414893768454e-07,
+    "max_abs_dev_b": 8.302487594846752e-05,
+    "classes_match": true,
+    "clinics_identical": true,
+    "prediction_agreement": 1.0,
+    "images_compared": 3307,
+    "acc_masked": 0.6156637435742365,
+    "acc_plain": 0.6156637435742365,
+    "wall_s": 355.5745500000048,
+    "times_s": {
+     "setup": 0.0,
+     "rotation_keys": 0.0,
+     "encrypt": 24.007488299990655,
+     "server": 159.6071959999972,
+     "clinic": 171.90751679998357
+    },
+    "update_MiB": 19.50981616973877
+   }
+  ],
+  "clinic_tool_key_substitution": {
+   "server_reads_sum_rel_err": 3.6746580647095574e-10,
+   "single_update_max_abs": 9.079803702339753e+25,
+   "values": 76608
+  },
+  "rotation_keys_MiB": 231.0276222229004,
+  "z_substitution": {
+   "server_refused": true,
+   "sz_published": false,
+   "message": "the clinics' encryptions of z differ: some clinic encrypted another value (or their decryptions differ); the server stops and the round is abandoned\n"
+  },
+  "cancellation": {
+   "clinics_refused": 5,
+   "clinics": 5
+  },
+  "after_attacks": {
+   "completed": true,
+   "max_rel_dev_W_vs_task3": 4.777578987394655e-07,
+   "max_abs_dev_b_vs_task3": 0.0001189082042856171
+  },
+  "isolation": {
+   "clinic0_refused": true,
+   "message": "the other clinics add 0 images in round 7, fewer than 1: this clinic's update would be (nearly) isolated; no further share, the round is abandoned\n"
+  },
+  "negative_counts": {
+   "honest_clinics_refused": 4,
+   "honest_clinics": 4
+  },
+  "poisoning": {
+   "completed": true,
+   "clinics": [
+    {
+     "kept": "local",
+     "holdout_acc_joint": 0.33,
+     "holdout_acc_local": 0.5733333333333334,
+     "eval_acc_joint": 0.3265799818566677,
+     "eval_acc_local": 0.5751436347142426,
+     "eval_acc_kept": 0.5751436347142426,
+     "eval_acc_before_round": 0.6156637435742365
+    },
+    {
+     "kept": "local",
+     "holdout_acc_joint": 0.29333333333333333,
+     "holdout_acc_local": 0.6333333333333333,
+     "eval_acc_joint": 0.3265799818566677,
+     "eval_acc_local": 0.6235258542485637,
+     "eval_acc_kept": 0.6235258542485637,
+     "eval_acc_before_round": 0.6156637435742365
+    },
+    {
+     "kept": "local",
+     "holdout_acc_joint": 0.3566666666666667,
+     "holdout_acc_local": 0.6466666666666666,
+     "eval_acc_joint": 0.3265799818566677,
+     "eval_acc_local": 0.6338070758996069,
+     "eval_acc_kept": 0.6338070758996069,
+     "eval_acc_before_round": 0.6156637435742365
+    },
+    {
+     "kept": "local",
+     "holdout_acc_joint": 0.33666666666666667,
+     "holdout_acc_local": 0.5466666666666666,
+     "eval_acc_joint": 0.3265799818566677,
+     "eval_acc_local": 0.5878439673420018,
+     "eval_acc_kept": 0.5878439673420018,
+     "eval_acc_before_round": 0.6156637435742365
+    }
+   ]
+  },
+  "key_substitution": {
+   "clinics_refused": 5,
+   "description_change_refused": 5,
+   "updates_written": 0
+  },
+  "times_s": {
+   "setup": 9.434496700007003,
+   "rotation_keys": 11.285928199999034,
+   "encrypt": 88.81556770000316,
+   "server": 885.3827763999434,
+   "clinic": 951.7067953999358,
+   "attacks": 2.998367899970617
+  }
+ }
+}
