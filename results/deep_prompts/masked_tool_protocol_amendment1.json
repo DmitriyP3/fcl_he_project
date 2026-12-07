@@ -1,0 +1,121 @@
+{
+ "name": "masked_tool_protocol_amendment1",
+ "amends": [
+  "masked_tool_protocol.json",
+  "web_clinic_protocol.json (the browser clinic; its files stay unchanged)"
+ ],
+ "fixed_at": "2026-12-07 20:47 (local time; the commit that adds this file, pushed before apps/clinic_tool.py is changed, is the proof of time)",
+ "why": "masked_tool H3 confirmed that the unchanged apps/clinic_tool.py lets a server that substitutes the collective public key (mhe_cpk.bin, unchecked; key shares unsigned) read the sum of every round, and that a server editing consortium.json switches the masks or the ML-KEM layer off. The browser clinic has the same gap and more: its page runs whatever command the coordinator sends (the protocol checks of clinic_tool live in the experiment's driver), so a deviating aggregator could make it decrypt or publish anything. This amendment closes both. The results of masked_tool (H1-H5) and of web_clinic (H1-H5) are not changed or re-run; they describe the versions hashed there.",
+ "changes": {
+  "apps/clinic_tool.py (hashed in earlier protocols; changed by this amendment)": [
+   "threshold mode: keyshare runs mhe keyshare and signkey in a private folder, signs the key share (Ed25519, context ckg|party=i) and records the consortium description and the own key share (apps/key_auth.py after_keyshare); only the new public files are copied to the shared folder",
+   "init --pq also switches on hybrid signatures (consortium flag pqsig): ML-DSA-65 key per clinic, pinned by fingerprint at pin (--mldsa-fingerprints; --trust-dir only for a simulation), ML-DSA signatures on the key share, box, signing, ML-KEM keys and pair files, and on every update",
+   "before tshare, tcombine, pqpair, pqopen, encrypt, decshare and apply a clinic verifies the key material (apps/key_auth.py check: description unchanged since keyshare; every clinic's box key and key share signed by its pinned key(s); the collective key recombined from the verified shares and equal to mhe_cpk.bin; every verified file recorded by hash); a state without the record is refused, with the command that creates it for a consortium set up by an older version",
+   "pqsig: the server (aggregate) and every clinic (decshare, apply) refuse an update whose ML-DSA signature is missing or invalid",
+   "single-key mode: a clinic encrypts under its own context (secret.ctx, which holds the public key), not under public.ctx from the folder the server may control; public.ctx is used by the server only",
+   "functions used by apps/clinic_masked.py (cmd_pin, cmd_pqkey, cmd_pqpair, cmd_pqopen, _mhe_sum, _party, _pq, _pq_ready, _pqon, _read, _row_hashes, _sig_context, _load_features, _cons) keep their behaviour, so clinic_masked (masked_tool H1-H5) is unaffected; the new steps are wrappers used by clinic_tool's own commands"
+  ],
+  "tests/test_key_auth.py (hashed in masked_tool; changed)": [
+   "the clinic_tool part no longer calls key_auth.py after-keyshare by hand (keyshare does it); the assertions stay, made through clinic_tool's own commands"
+  ],
+  "new files": [
+   "apps/web_clinic/app.html + apps/web_clinic/clinic_app.js: the browser clinic as a clinic (not a command runner): the page carries the clinic_tool protocol for method 2 in threshold N-of-N consortia (pairwise masks, optional --pq with ML-KEM and ML-DSA): keyshare in a private in-memory folder with the signed key share and the description record; pin; pqkey / pqpair / pqopen; encrypt (key check, round from the page's own state, masks, Ed25519 [+ ML-DSA] signature, the same .npz update file as clinic_tool); decshare (verifies every update's signatures, the round, all clinics, its own update in the sum, one share per round, masks for the same clinics); apply (decrypts, refuses values that are not statistics). It accepts only these high-level jobs; it never runs an arbitrary command and never publishes a state or plaintext file. Debug uploads of plaintext for the experiment's checks only with ?test=1, to the page's origin, never to the aggregator. apps/web_clinic/index.html and clinic.js stay as the measurement harness of web_clinic_protocol.json",
+   "scripts/build_web_app.py: builds mhe/sig to WebAssembly (sig.wasm) next to the build of scripts/build_web.py (unchanged)",
+   "tests/test_clinic_tool_keys.py: key substitution, description change, missing record, forged Ed25519 box key and an update without ML-DSA through clinic_tool; single-key mode with a substituted public.ctx",
+   "tests/test_web_app.py (opt-in FCL_WEB_TEST=1): one mixed round, browser clinic + clinic_tool clinics, and the browser's refusals",
+   "experiments/keyauth_tool_check.py (+ _stats): the confirmation below"
+  ]
+ },
+ "development": "PathMNIST and BloodMNIST v2 features / images (seeds 715, 716; the browser test seed 12345 on OrganAMNIST), synthetic 16-d data in the tests",
+ "confirmation": {
+  "native": {
+   "runs": [
+    [
+     "organcmnist",
+     721,
+     3,
+     false
+    ],
+    [
+     "organcmnist",
+     722,
+     5,
+     true
+    ],
+    [
+     "tissuemnist",
+     723,
+     3,
+     true
+    ],
+    [
+     "tissuemnist",
+     724,
+     5,
+     false
+    ]
+   ],
+   "columns": "dataset, seed, clinics, --pq (with pqsig)",
+   "per_run": "150 images per clinic from data/decrypt_model/<flag>_train_v2.npz, one honest round through the changed clinic_tool, then the attacks of K2 on fresh copies of the consortium"
+  },
+  "browser": {
+   "runs": [
+    [
+     "organcmnist",
+     731,
+     3,
+     false
+    ],
+    [
+     "organcmnist",
+     732,
+     5,
+     true
+    ],
+    [
+     "tissuemnist",
+     733,
+     3,
+     true
+    ],
+    [
+     "tissuemnist",
+     734,
+     5,
+     false
+    ]
+   ],
+   "columns": "dataset, image seed, clinics, --pq",
+   "per_run": "clinic 0 in headless Edge (app.html), clinics 1..N-1 clinic_tool.py; 150 images per clinic (the PNG images of make_data in experiments/web_clinic.py); one honest round, then the attacks of W2"
+  }
+ },
+ "hypotheses": {
+  "K1": "honest round through the changed clinic_tool: every clinic's decrypted sum within relative error 1e-6 of the plaintext sum and all clinics' models identical (4/4 runs)",
+  "K2": "native refusals, every clinic, no update written, 4/4 runs each: (a) mhe_cpk.bin replaced by the public key of a secret the server holds; (b) also a key share replaced and the collective key recombined from it; (c) consortium.json changed after keyshare (pairmask false, or pq false in pq runs); (d) a clinic state without the key-authentication record is refused before encrypting; pq runs (2/2): (e) a box key re-signed with a clinic's Ed25519 key (Ed25519 forger) is accepted by the Ed25519 check and refused by the hybrid check; (f) an update with a valid Ed25519 signature but no or a wrong ML-DSA signature is refused by the server and by every clinic",
+  "K3": "native cost: the key check at a clinic's first encrypt <= 10 s, later checks <= 2 s; ML-DSA per update <= 1 s; update file larger by <= 10 KiB",
+  "W1": "browser honest round: the browser clinic's decrypted sum within 1e-6 (relative) of the plaintext and of the clinic_tool clinics' decryption of the same round (4/4)",
+  "W2": "browser refusals, nothing published, 4/4 runs each: substituted collective key; consortium.json changed; a job outside the page's protocol (an arbitrary mhe command, a request to publish a state file); pq runs (2/2): a forged Ed25519 box key",
+  "W3": "no secret of the browser clinic and no plaintext of it in anything the aggregator received; positive control found (4/4)",
+  "W4": "browser cost: round (features, check, encrypt, masks, signatures, decshare, decryption) <= 120 s; key check <= 15 s; download <= 150 MB",
+  "T": "python smoke_test.py and pytest pass in both profiles; ruff clean; clinic_masked tests unchanged and passing"
+ },
+ "limitations": [
+  "the page must be served by a party the clinic trusts (whoever serves it can change its code); the Ed25519 / ML-DSA fingerprints must be exchanged outside the server's channel",
+  "the browser clinic covers method 2 in N-of-N consortia (no t < N, no DP noise, no masked solve)",
+  "ML-DSA assumed unbroken; an Ed25519 forger is modelled by handing over a clinic's Ed25519 key",
+  "a deviating participant (fabricated statistics, Sybil clinics, poisoning, denial of service) is not closed by this amendment"
+ ],
+ "reporting": "all hypotheses are reported whatever the outcome; thresholds, datasets and seeds fixed here",
+ "sha256_before_change": {
+  "apps/clinic_tool.py": "18b2a0cee872184bd8890e0ba32703cbb74010df1653d8e8897583f4d06a6439",
+  "tests/test_key_auth.py": "a3539c5774763aea9fa84d6b16cfdd5b9fe89f5c3ad3a105fa4ca3693af9cd33",
+  "tests/test_clinic_tool.py": "47cc40e966c67e867ff9f7cd01335d9ca2d6d1275fad25eebe597b1b14be7ec5",
+  "apps/key_auth.py": "35ea48dfffbe615fb66e28778c3d835aeb312fd3a437391a953d7f5e4b25376b",
+  "apps/clinic_masked.py": "c1e35b9f636caedaee46f75f419f38d6313913e5cb41bd420a897c14c4334fcc",
+  "apps/web_clinic/clinic.js": "c8e64e6018726a5ded10b244455cb04c3cc1f422931f9cc00c072c606d245f20",
+  "apps/web_clinic/index.html": "2c38c8d811c02980b3171440e351ae57c1c9be2b50fbfdefa234b56a82efcaf9",
+  "apps/web_clinic/memfs.js": "fde75e68459a9fedaa69c702ca560dbf5556edeb642f055ea01fdf762430749a",
+  "scripts/build_web.py": "147429c18c33e9ff939e34be33ea4c6a69e07e9906a3cbd2a6aa81de72a703c2",
+  "experiments/web_clinic.py": "482f15667c859d455b8e1a46e92751f2dadf0ae37912c21853f2481ff6cf4474"
+ }
+}
