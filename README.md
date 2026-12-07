@@ -130,6 +130,45 @@ claim has a pre-specified protocol file next to it.
   entirely in a browser and interoperating with native clinics was not found
   in the literature we checked. Only method 2 runs in the browser, not the
   gradient part of the hybrid.
+- **Checks against a deviating participant in the tools** (`tool_guard_check.py`,
+  protocol `tool_guard_protocol.json` with amendments 1 and 2, each pushed
+  before the step it covers; T2–T7 and S2–S3 supported, **T1 and S1 not**).
+  `clinic_tool.py` and the browser clinic app now:
+  - sign the number of new images in each update;
+  - refuse to encrypt, or to issue a decryption share, when another clinic
+    would be isolated (the rest add fewer than `--min-others` images; a
+    two-clinic consortium needs explicit consent);
+  - after decryption compare the trace of the Gram sum with the declared
+    counts, and block when they disagree;
+  - with `apply --holdout`, keep the joint model only if it is not worse than
+    the clinic's own model by more than 0.02 on its labelled hold-out images.
+
+  In 8 runs (OrganSMNIST, DermaMNIST; native and browser):
+  - thin rounds were postponed or refused with nothing written;
+  - a clinic that lied about its count was detected by every honest clinic;
+  - a count changed by the server was refused at the signature;
+  - 24/24 honest clinic-runs rejected a poisoned round. A kept poisoned model
+    would have had 14–24 % test accuracy; the clinics kept 68–76 %.
+
+  The browser app keeps its state in IndexedDB across restarts and offers a
+  password-encrypted backup (PBKDF2, 600 000 iterations + AES-256-GCM). The
+  checks cost <= 0.18 s natively and <= 0.27 s in the browser.
+
+  **T1 failed:** in two DermaMNIST runs, one honest clinic of three rejected an
+  honest joint model (a false rejection). A simulation of 200 rounds per cell
+  (DermaMNIST, OrganSMNIST, OCTMNIST; 3 and 5 clinics) measured:
+  - the false rejection rate is up to 18.8 % (DermaMNIST, 3 clinics, ridge);
+  - the test accuracy given up by false rejections is <= 0.004 on average
+    (S3);
+  - poisoning with 1–2× the honest images was rejected in >= 99.5 % of
+    clinic-rounds (S2);
+  - a paired test (z > 0) rejected fewer honest models but kept moderate
+    poisoning. It did better than the simple rule only where weak poisoning
+    still helped the joint model (S1 failed in 2 of 24 cells, by 0.004).
+
+  Under DP (ε 1) the count check tolerates 1165–1504 images, so it is nearly
+  void. Still open: fabricated statistics that match the declared count, Sybil
+  clinics, and poisoning below the tolerance.
 - **Masked solve.** It gives the same classifier, checked under threshold
   CKKS, but reduces membership leakage by **less than half**: ρ = 0.593, and
   the strongest attack's AUC falls from 0.97 to 0.78. Small non-IID clinics
@@ -195,6 +234,7 @@ run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on 
 | Harvest now, decrypt later; hybrid ML-KEM | `pq_hndl.py`, `mhe/pq` | `pq_hndl_*` |
 | Clinic in a browser tab (mixed consortium) | `web_clinic.py`, `apps/web_clinic`, `scripts/build_web.py` | `web_clinic_*` |
 | Key authentication in clinic_tool and the browser clinic app | `keyauth_tool_check.py`, `keyauth_tool_stats.py`, `apps/web_clinic/app.html` | `masked_tool_protocol_amendment1.json`, `keyauth_tool_*` |
+| Checks against a deviating participant; browser persistence and backup; hold-out rule | `tool_guard_check.py`, `tool_guard_stats.py`, `holdout_rule_sim.py`, `holdout_rule_stats.py`, `core/acceptance.py` | `tool_guard_*`, `holdout_rule_*` |
 | Prompt pool and its ablation (profile v1); L2P (profiles v1 and v2) | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders), `results/l2p_real/` |
 
 Each protocol file records when it was fixed, the hypotheses, the seeds and
@@ -204,17 +244,25 @@ committed before their runs, and those since 4 December were also pushed
 before their runs. Earlier protocols can only be dated by their file times.
 
 `python scripts/check_protocol_hashes.py` compares every recorded hash with
-the current files. No protocol file has changed (32 hashed). Of the 159 hashes
-of code and result files, 27 (13 files) no longer match: 15 because six
-files were changed through protocol amendments (of their own protocol or,
-for `clinic_tool.py` in `pq_hndl` and `cancel_attack`, of a later one)
-(`dp_means_attacks.py`, `decrypt_model_lira.py`, `hybrid_means_only.py`,
-`clinic_tool.py`, its test and `tests/test_key_auth.py`; the last three by
-`masked_tool_protocol_amendment1.json`, which records their hashes before the
-change, and `..._amendment2.json`, which records the new ones); 11 because six code files were later extended
-for other protocols or only reformatted (`hybrid_privacy.py`,
-`deep_prompts.py`, `hybrid_personal.py`, `hybrid_dp_tuned.py`, `mhe/main.go`,
-`mhe/solve.go`); 1 is a result file that the runs extended. The hashed
+the current files. No protocol file has changed (35 hashed). Of the 201 hashes
+of code and result files, 42 (18 files) no longer match.
+
+30 of them are files changed through protocol amendments, either of their own
+protocol or, for `clinic_tool.py` in `pq_hndl` and `cancel_attack`, of a later
+one. There are eleven such files:
+- `dp_means_attacks.py`, `decrypt_model_lira.py` and `hybrid_means_only.py`;
+- `clinic_tool.py`, its test and `tests/test_key_auth.py`, changed by
+  `masked_tool_protocol_amendment1.json` (hashes before the change) and
+  `..._amendment2.json` (the new hashes);
+- the same `clinic_tool.py` and test, plus `tests/test_clinic_tool_keys.py`
+  and the browser files `app.html`, `clinic_app.js`, `clinic.js` and
+  `tests/test_web_app.py`, changed by `tool_guard_protocol.json` (hashes
+  before the change) and its amendment 1 (the new hashes).
+
+11 are hashes of six code files that were later extended for other
+protocols or only reformatted (`hybrid_privacy.py`, `deep_prompts.py`,
+`hybrid_personal.py`, `hybrid_dp_tuned.py`, `mhe/main.go`, `mhe/solve.go`).
+1 is a result file that the runs extended. The hashed
 versions are in the git history (`git show <commit>:<path>`):
 
 | Protocol (`*.sha256`) | Script | Commit with the hashed version |
@@ -231,9 +279,14 @@ versions are in the git history (`git show <commit>:<path>`):
 | `decrypt_model_protocol` | `mhe/main.go`, `mhe/solve.go` (extended by `review12_posthoc_protocol`, which hashes the new versions) | 755bc06 |
 | `cancel_attack_protocol` | `apps/clinic_tool.py`, `tests/test_clinic_tool.py` | 7b49883 (then `cancel_attack_protocol_amendment1.json`, fa47aa0; `pq_hndl_protocol_amendment1.json`, e37833f; `masked_tool_protocol_amendment2.json`, 9a45d38) |
 | `masked_tool_protocol` (+ amendment 1, hashes before the change) | `apps/clinic_tool.py`, `tests/test_key_auth.py`, `tests/test_clinic_tool.py` | 082a1ca (amendment 1: d95e5aa; new versions hashed in amendment 2: 9a45d38) |
+| `masked_tool_protocol_amendment1` / `_amendment2`; `web_clinic_protocol` | `apps/web_clinic/clinic.js`; `app.html`, `clinic_app.js`, `tests/test_clinic_tool_keys.py`, `tests/test_web_app.py` | 9d9efeb (`clinic.js`); 9a45d38 (the others) |
+| `tool_guard_protocol` (hashes before the change) | `apps/clinic_tool.py`, `apps/web_clinic/{app.html,clinic_app.js,clinic.js}`, `tests/test_clinic_tool.py`, `tests/test_clinic_tool_keys.py`, `tests/test_web_app.py` | c984a4e (new versions hashed in amendment 1: 75d1409) |
 
 `hybrid_privacy_eps_protocol.sha256` also hashes the starting state of
 `hybrid_privacy_full_eps.json`, a result file that the runs then extended.
+Some hashes were taken of a Windows checkout (`core.autocrlf true`), whose
+text files have CRLF line endings. If `git show <commit>:<path> | sha256sum`
+does not match, check `git show <commit>:<path> | sed 's/$/\r/' | sha256sum`.
 
 ## Installation
 
@@ -311,6 +364,20 @@ python apps/clinic_tool.py apply     --dir cons --state stateA --sum sum.npz
 python apps/clinic_tool.py predict   --dir cons --state stateA --image scan.png
 ```
 
+In threshold consortia every update declares, and signs, its number of new
+images. Before a round, each clinic announces that number. `encrypt` then
+postpones the round if another clinic would be isolated, and `apply --holdout`
+keeps the joint model only if it passes the clinic's hold-out check:
+
+```bash
+python apps/clinic_tool.py announce --dir cons --state stateA --features A.npz --out cons/ann_0_r1.json
+python apps/clinic_tool.py encrypt  --dir cons --state stateA --features A.npz --out updA.npz --announcements cons/ann_*_r1.json
+python apps/clinic_tool.py apply    --dir cons --state stateA --updates upd*.npz --shares share*.npz --holdout holdoutA.npz
+```
+
+`init` refuses two clinics unless `--min-others 0` is given. The protocol
+is described at the top of `apps/clinic_tool.py`.
+
 The same clinic can run in a browser tab (`apps/web_clinic/app.html`, built by
 `python scripts/build_web.py` and `python scripts/build_web_app.py`, which need
 Go and the packages onnx, onnxscript and onnxruntime). The page carries
@@ -320,8 +387,16 @@ consortium. It accepts only the steps of that protocol (keyshare, pin, pqkey,
 pqpair, pqopen, encrypt, decshare, apply), checks the key material before
 using it, never runs a command it is sent and never publishes a state or
 plaintext file; the fingerprints it pins are typed into the page (or read from
-the clinic's own disk), never taken from the job channel. A file picker and
-keeping the key share between sessions are not built.
+the clinic's own disk), never taken from the job channel. It also runs the
+participant checks of clinic_tool (`announce`, the isolation rule, the count
+check and the hold-out check). It keeps its state in the browser's IndexedDB
+across restarts. The **Backup** button writes the state to a file encrypted
+under a password typed into the page (PBKDF2-SHA256, 600 000 iterations, then
+AES-256-GCM). The file is restored only into an empty state, and only if no
+update of the clinic newer than the backup is on the server. The browser may
+still evict IndexedDB (`navigator.storage.persist()` was refused in headless
+Edge), so keep the backup file. A file picker for the images is not built:
+the images are read from `/data/clinic<P>/` on the page's own origin.
 
 Threshold mode: `init --scheme threshold --parties N [--threshold-t t] [--pq]`;
 see `python apps/clinic_tool.py --help` (`--pq` adds the hybrid X25519 +
@@ -367,6 +442,15 @@ The tests check the following:
   refuses a substituted key or description, jobs outside its protocol and
   file names outside the server's folder (opt-in: `FCL_WEB_TEST=1`,
   `tests/test_web_app.py`; needs `scripts/build_web_app.py` as well);
+- the participant checks of `clinic_tool.py` (`tests/test_clinic_tool_guard.py`)
+  work as follows:
+  - two clinics need explicit consent;
+  - a thin round is postponed, and a thin sum is refused;
+  - the declared image count is signed, and a false count blocks the
+    clinics;
+  - the hold-out check rejects a poisoned round and keeps an honest one;
+  - DP noise passes the count check;
+- the hold-out acceptance rule (`core/acceptance.py`) matches its definition;
 - the masked solve returns the exact LDA;
 - the attacks and the leakage predictor behave as specified;
 - the privacy accountant matches reference values;
@@ -397,8 +481,12 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
   - Pairwise masks stop ciphertext cancellation and the decryption of single
     updates by `t` colluders; they do not stop a clinic from sending garbage,
     and if only one honest clinic has new data in a round, the sum is its
-    data. A clinic listed for a round that sends nothing forces the round to
-    be repeated (`--peers`).
+    data. Since `tool_guard`, `clinic_tool.py` and the browser app refuse such
+    a round. Every update signs its number of images, `encrypt --announcements`
+    postpones a thin round before anything is written, and `decshare` refuses
+    a thin sum. If a clinic declared images it did not send, honest clinics
+    find out at `apply` and block. A clinic listed for a round that sends
+    nothing forces the round to be repeated (`--peers`).
   - The gaps of the masks found by a code review after the protocol (a set
     of clinics refused only if it was the clinic's last one; records written
     before the update was saved) are fixed by
@@ -441,21 +529,37 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     alone). The
     masked solve's parameters are 128-bit only classically at n = 2^13
     (`mhe setup` fixes it); `clinic_masked.py` uses n = 2^14.
-  - **Deviating participant.** Poisoning and free-riding are not closed.
-    `clinic_masked.py` only refuses negative or cancelling class counts and
-    rounds in which the other clinics add fewer than `--min-others` images,
-    and with `advance --holdout` a clinic keeps the joint model only if it is
-    not worse on its own labelled hold-out images than its own LDA (it then
-    falls back to that). Fabricated plausible statistics, Sybil clinics and
-    subtle or targeted poisoning pass these checks.
+  - **Deviating participant.** Poisoning and free-riding are closed only
+    partly.
+    - `clinic_masked.py` refuses negative or cancelling class counts, and
+      rounds in which the other clinics add fewer than `--min-others` images.
+    - `clinic_tool.py` and the browser app do the same through signed image
+      counts and announcements. They also check the trace of the decrypted Gram
+      sum against the declared counts. Under DP (ε 1) this check tolerates
+      over a thousand images, so it is nearly void.
+    - With `--holdout`, all three keep the joint model only if it is not worse
+      than the clinic's own model by more than 0.02 on the clinic's labelled
+      hold-out images. Otherwise they fall back to the clinic's own data. This
+      rule rejects honest joint models too: up to 18.8 % of rounds in
+      simulation (DermaMNIST, 3 clinics), at an average cost of <= 0.004
+      accuracy.
+    - These checks do not catch fabricated statistics that match the
+      declared count, Sybil clinics, or subtle or targeted poisoning. With
+      N−1 colluding clinics, the victim's statistics are always isolated; this
+      is a limit of any aggregation of sums.
+    - Each clinic's number of new images per round is visible to the server
+      and to the other clinics.
   - Browser clinic: whoever serves the page can serve code that takes the
     images or the key share. The aggregator is kept on another origin and
     never serves code, but the page's host (hospital IT or a release host with
     published hashes) must be trusted; browser extensions with access to the
-    page are out of scope. The key share lives in the tab's memory: with
-    N-of-N, a closed tab stops decryption until persistence and a backup are
-    added. Measured in headless Edge on one desktop PC only; the app takes
-    part in N-of-N consortia only (no t < N, no DP noise, no masked solve).
+    page are out of scope. The state, key share included, persists in the
+    page origin's IndexedDB. Anyone with access to that browser profile can
+    read it. The password backup protects only the exported file, and only as
+    strongly as the password. The page harness (`index.html`, `clinic.js`)
+    starts only when the page and the aggregator are both on loopback.
+    Measured in headless Edge on one desktop PC only. The app takes part in
+    N-of-N consortia only (no t < N, no DP noise, no masked solve).
 - **Method 2 is not new.** It is a linear classifier on a frozen backbone, and
   the analytic classifier itself is known (AFL, AFCL, Fed3R). The work studies
   its use with HE in continual learning, the leakage to participants, and what
