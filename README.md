@@ -99,7 +99,10 @@ claim has a pre-specified protocol file next to it.
   not help, since the server relays and records the end-to-end sealed files.
   The CKKS parameters of aggregation (logQP 180) meet the post-quantum
   128-bit bound of the HE standard (202 for n = 2^13); those of the masked
-  solve (218) meet only the classical one. Post-quantum secure aggregation and
+  solve (218) meet only the classical one at n = 2^13; a rerun at n = 2^14
+  (`masked_solve_logn14_check.py`, outside a protocol, 2 runs) kept the
+  solve exact (deviation of W <= 1.3e-6, predictions 100 % equal) at
+  ~510 s instead of 350 s per three tasks. Post-quantum secure aggregation and
   hybrid KEMs are known; the HNDL analysis of threshold-HE aggregation in FL
   was not found in the literature we checked.
 - **A clinic in a browser tab** (`web_clinic.py`, `apps/web_clinic`, protocol
@@ -191,9 +194,16 @@ run with. Protocols from commit 70a48ea (1 December 2026) onward were
 committed before their runs, and those since 4 December were also pushed
 before their runs. Earlier protocols can only be dated by their file times.
 
-Seven hashed scripts were later extended for other protocols, so 12 of the 63
-hashes in the protocols no longer match the current code; the hashed versions are in the
-git history (`git show <commit>:<path>`):
+`python scripts/check_protocol_hashes.py` compares every recorded hash with
+the current files. No protocol file has changed (29 hashed). Of the 110 hashes
+of code and result files, 20 (12 files) no longer match: 8 because five
+files were changed through amendments of their own protocol
+(`dp_means_attacks.py`, `decrypt_model_lira.py`, `hybrid_means_only.py`,
+`clinic_tool.py` and its test); 11 because six code files were later extended
+for other protocols or only reformatted (`hybrid_privacy.py`,
+`deep_prompts.py`, `hybrid_personal.py`, `hybrid_dp_tuned.py`, `mhe/main.go`,
+`mhe/solve.go`); 1 is a result file that the runs extended. The hashed
+versions are in the git history (`git show <commit>:<path>`):
 
 | Protocol (`*.sha256`) | Script | Commit with the hashed version |
 |---|---|---|
@@ -206,6 +216,8 @@ git history (`git show <commit>:<path>`):
 | `lorabig_protocol` | `experiments/deep_prompts.py` | c1afd6d |
 | `review11_posthoc_protocol` | `experiments/decrypt_model_lira.py` | d930443 (then amended) |
 | `attack_suite_protocol` | `experiments/dp_means_attacks.py` | 6d853f3 (then amended) |
+| `decrypt_model_protocol` | `mhe/main.go`, `mhe/solve.go` (extended by `review12_posthoc_protocol`, which hashes the new versions) | 755bc06 |
+| `cancel_attack_protocol` | `apps/clinic_tool.py`, `tests/test_clinic_tool.py` | 7b49883 (then `cancel_attack_protocol_amendment1.json`, fa47aa0; `pq_hndl_protocol_amendment1.json`, e37833f) |
 
 `hybrid_privacy_eps_protocol.sha256` also hashes the starting state of
 `hybrid_privacy_full_eps.json`, a result file that the runs then extended.
@@ -363,7 +375,8 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     at every clinic after `pin`); without `--pq` it seals with X25519
     alone. Ed25519 signatures are not post-quantum (this matters for an
     attacker who is active during the stream, not for recorded traffic). The
-    masked solve's parameters are 128-bit only classically.
+    masked solve's parameters are 128-bit only classically at n = 2^13
+    (`mhe setup` fixes it; n = 2^14 checked outside a protocol).
   - Browser clinic: whoever serves the page can serve code that takes the
     images or the key share. The aggregator is kept on another origin and
     never serves code, but the page's host (hospital IT or a release host with
