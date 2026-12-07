@@ -1,0 +1,1256 @@
+{
+ "native|organcmnist:721:3:0": {
+  "dataset": "organcmnist",
+  "seed": 721,
+  "clinics": 3,
+  "pq": false,
+  "K": 11,
+  "key_check_first_s": 0.19535249999898952,
+  "key_check_later_s": 0.008944899993366562,
+  "honest": {
+   "max_rel_err": 3.2929345821144357e-10,
+   "clinics_identical": true
+  },
+  "update_bytes": 7872443,
+  "mldsa_meta_bytes": 0,
+  "update_mldsa_signed": true,
+  "a_substituted_cpk": {
+   "refused": 3,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "b_substituted_share": {
+   "refused_verified_before": 3,
+   "refused_fresh": 3,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "c_description": {
+   "refused": 3,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "d_no_record": {
+   "refused": 3,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "times_s": {
+   "setup": 0.6456806999922264,
+   "keyshare": 1.2433647999860113,
+   "pin": 0.9652649999916321,
+   "encrypt": 3.7052419999963604,
+   "server": 0.6915243000112241,
+   "decshare": 2.677166199995554,
+   "apply": 4.262492999987444,
+   "attacks": 5.189682799929869
+  },
+  "wall_s": 20.373035199998412
+ },
+ "native|organcmnist:722:5:1": {
+  "dataset": "organcmnist",
+  "seed": 722,
+  "clinics": 5,
+  "pq": true,
+  "K": 11,
+  "key_check_first_s": 0.2644463999895379,
+  "key_check_later_s": 0.01116010000987444,
+  "honest": {
+   "max_rel_err": 3.358494867078635e-10,
+   "clinics_identical": true
+  },
+  "update_bytes": 7879074,
+  "mldsa_meta_bytes": 6629,
+  "mldsa_sign_s": 0.03271756667042306,
+  "update_mldsa_signed": true,
+  "a_substituted_cpk": {
+   "refused": 5,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "b_substituted_share": {
+   "refused_verified_before": 5,
+   "refused_fresh": 5,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "c_description": {
+   "refused": 5,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "d_no_record": {
+   "refused": 5,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "e_forged_ed25519": {
+   "ed25519_accepts": true,
+   "refused": 4,
+   "clinics": 4,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "f_update_mldsa": {
+   "missing": {
+    "server_refused": true,
+    "clinics_refused": 5,
+    "msgs": []
+   },
+   "wrong": {
+    "server_refused": true,
+    "clinics_refused": 5,
+    "msgs": []
+   },
+   "shares_written": 0
+  },
+  "times_s": {
+   "setup": 0.6411402999947313,
+   "keyshare": 2.2981195999891497,
+   "pin": 1.6538810999918496,
+   "pqkey": 1.7252344000007724,
+   "pqpair": 2.8475982999952976,
+   "pqopen": 1.6786114999995334,
+   "encrypt": 7.108814399995026,
+   "server": 1.0499926000047708,
+   "decshare": 6.343426599982195,
+   "apply": 9.885975800018059,
+   "attacks": 26.445074100091006
+  },
+  "wall_s": 63.90078489998996
+ },
+ "native|tissuemnist:723:3:1": {
+  "dataset": "tissuemnist",
+  "seed": 723,
+  "clinics": 3,
+  "pq": true,
+  "K": 8,
+  "key_check_first_s": 0.17218800001137424,
+  "key_check_later_s": 0.009106400000746362,
+  "honest": {
+   "max_rel_err": 1.1008192082519756e-10,
+   "clinics_identical": true
+  },
+  "update_bytes": 7485499,
+  "mldsa_meta_bytes": 6629,
+  "mldsa_sign_s": 0.031432733332621865,
+  "update_mldsa_signed": true,
+  "a_substituted_cpk": {
+   "refused": 3,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "b_substituted_share": {
+   "refused_verified_before": 3,
+   "refused_fresh": 3,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "c_description": {
+   "refused": 3,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "d_no_record": {
+   "refused": 3,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "e_forged_ed25519": {
+   "ed25519_accepts": true,
+   "refused": 2,
+   "clinics": 2,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "f_update_mldsa": {
+   "missing": {
+    "server_refused": true,
+    "clinics_refused": 3,
+    "msgs": []
+   },
+   "wrong": {
+    "server_refused": true,
+    "clinics_refused": 3,
+    "msgs": []
+   },
+   "shares_written": 0
+  },
+  "times_s": {
+   "setup": 0.6259727999859024,
+   "keyshare": 1.4522373000072548,
+   "pin": 0.9935856000083731,
+   "pqkey": 1.0905804999929387,
+   "pqpair": 1.4388962000084575,
+   "pqopen": 0.9597182000143221,
+   "encrypt": 3.785317700006999,
+   "server": 0.8588751999923261,
+   "decshare": 2.9781069999880856,
+   "apply": 4.53042729999288,
+   "attacks": 14.529433399962727
+  },
+  "wall_s": 34.823096000007354
+ },
+ "native|tissuemnist:724:5:0": {
+  "dataset": "tissuemnist",
+  "seed": 724,
+  "clinics": 5,
+  "pq": false,
+  "K": 8,
+  "key_check_first_s": 0.3678033000032883,
+  "key_check_later_s": 0.009987700002966449,
+  "honest": {
+   "max_rel_err": 8.865924164613134e-11,
+   "clinics_identical": true
+  },
+  "update_bytes": 7478868,
+  "mldsa_meta_bytes": 0,
+  "update_mldsa_signed": true,
+  "a_substituted_cpk": {
+   "refused": 5,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "b_substituted_share": {
+   "refused_verified_before": 5,
+   "refused_fresh": 5,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "c_description": {
+   "refused": 5,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "d_no_record": {
+   "refused": 5,
+   "updates_written": 0,
+   "msgs": []
+  },
+  "times_s": {
+   "setup": 0.6392148000013549,
+   "keyshare": 2.0516737999860197,
+   "pin": 1.5489858999790158,
+   "encrypt": 6.406395700018038,
+   "server": 0.8518939000059618,
+   "decshare": 5.517944500010344,
+   "apply": 8.42966009999509,
+   "attacks": 8.957843000025605
+  },
+  "wall_s": 35.72370430000592
+ },
+ "browser|organcmnist:731:3:0": {
+  "dataset": "organcmnist",
+  "seed": 731,
+  "clinics": 3,
+  "pq": false,
+  "steps": [
+   {
+    "kind": "keyshare",
+    "ms": 211.71500000357628,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "mhe_box_0.pub",
+     "mhe_box_0.sig",
+     "mhe_ckg_0.bin",
+     "mhe_ckg_0.sig",
+     "mhe_sig_0.pub"
+    ]
+   },
+   {
+    "kind": "pin",
+    "ms": 108.66999998688698,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 111.30000001192093,
+    "refused": true,
+    "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 22432.734999999404,
+    "refused": null,
+    "error": null,
+    "check_ms": 104.73999999463558,
+    "features_ms": 19839.489999994636,
+    "crypto_ms": 2473.0400000065565,
+    "images": 150,
+    "new_server_files": [
+     "upd_0_r1.npz"
+    ]
+   },
+   {
+    "kind": "decshare",
+    "ms": 2729.1949999928474,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "share_0_r1.npz"
+    ]
+   },
+   {
+    "kind": "apply",
+    "ms": 3365.719999998808,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "memory",
+    "ms": 103.21500000357628,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 34.144999995827675,
+    "refused": true,
+    "error": "INVALID collective public key: it changed after this clinic verified it",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 23.57999999821186,
+    "refused": true,
+    "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "run",
+    "ms": 0.04500000178813934,
+    "refused": true,
+    "error": "job 'run' is not a step of the clinic protocol",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "cp",
+    "ms": 0.03999999165534973,
+    "refused": true,
+    "error": "job 'cp' is not a step of the clinic protocol",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "decshare",
+    "ms": 11.234999999403954,
+    "refused": true,
+    "error": "updates of ALL 3 clinics are required",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   }
+  ],
+  "native_s": {
+   "setup": 0.7094567000021925,
+   "keyshare": 0.8195517999847652,
+   "pin": 0.6570547000010265,
+   "encrypt": 2.3796105999936117,
+   "server": 0.712581699990551,
+   "decshare": 1.824906199995894,
+   "apply": 2.7767812999954913
+  },
+  "browser": {
+   "party": 0,
+   "app": true,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 140.8100000023842
+  },
+  "round_browser_s": 28.52764999999106,
+  "encrypt": {
+   "check_ms": 104.73999999463558,
+   "features_ms": 19839.489999994636,
+   "crypto_ms": 2473.0400000065565,
+   "images": 150,
+   "update_bytes": 7872368
+  },
+  "W2": {
+   "substituted_cpk_first": {
+    "refused": true,
+    "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+    "published": []
+   },
+   "substituted_cpk": {
+    "refused": true,
+    "error": "INVALID collective public key: it changed after this clinic verified it",
+    "published": []
+   },
+   "description": {
+    "refused": true,
+    "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+    "published": []
+   },
+   "outside_protocol": {
+    "refused": true,
+    "published": []
+   },
+   "traversal_names_ignored": [
+    "..",
+    "../state/mhe_pins.json",
+    "/state/x"
+   ]
+  },
+  "browser_stats_vs_python_rel": 0.0006124131981457565,
+  "browser_decrypt_rel_err": 2.774442136916582e-10,
+  "native_decrypt_rel_err": 2.774442136916582e-10,
+  "browser_vs_native_rel": 3.093550709188942e-17,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "model.f64": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "aggregator_served_code": false,
+  "download_mb": 124.949318,
+  "wall_s": 46.428344700005255
+ },
+ "browser|organcmnist:732:5:1": {
+  "dataset": "organcmnist",
+  "seed": 732,
+  "clinics": 5,
+  "pq": true,
+  "steps": [
+   {
+    "kind": "keyshare",
+    "ms": 306.5849999934435,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "mhe_box_0.pub",
+     "mhe_box_0.pub.mldsa",
+     "mhe_box_0.sig",
+     "mhe_ckg_0.bin",
+     "mhe_ckg_0.bin.mldsa",
+     "mhe_ckg_0.sig",
+     "mhe_mldsa_0.pub",
+     "mhe_sig_0.pub",
+     "mhe_sig_0.pub.mldsa"
+    ]
+   },
+   {
+    "kind": "pin",
+    "ms": 316.60499998927116,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "pqkey",
+    "ms": 86.12999999523163,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "mhe_pq_0.pub",
+     "mhe_pq_0.pub.mldsa",
+     "mhe_pq_0.pub.sig"
+    ]
+   },
+   {
+    "kind": "pqpair",
+    "ms": 82.31000000238419,
+    "refused": true,
+    "error": "INVALID mhe_box_1.pub: not signed by clinic 1 (ML-DSA)",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "pqpair",
+    "ms": 260.77000001072884,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "mhe_pqpair_0_to_1.bin",
+     "mhe_pqpair_0_to_1.bin.mldsa",
+     "mhe_pqpair_0_to_1.bin.sig",
+     "mhe_pqpair_0_to_2.bin",
+     "mhe_pqpair_0_to_2.bin.mldsa",
+     "mhe_pqpair_0_to_2.bin.sig",
+     "mhe_pqpair_0_to_3.bin",
+     "mhe_pqpair_0_to_3.bin.mldsa",
+     "mhe_pqpair_0_to_3.bin.sig",
+     "mhe_pqpair_0_to_4.bin",
+     "mhe_pqpair_0_to_4.bin.mldsa",
+     "mhe_pqpair_0_to_4.bin.sig"
+    ]
+   },
+   {
+    "kind": "pqopen",
+    "ms": 60.42000000178814,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 140.78999999165535,
+    "refused": true,
+    "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 21817.25,
+    "refused": null,
+    "error": null,
+    "check_ms": 113.50499999523163,
+    "features_ms": 18911.72500000894,
+    "crypto_ms": 2766.809999987483,
+    "images": 150,
+    "new_server_files": [
+     "upd_0_r1.npz"
+    ]
+   },
+   {
+    "kind": "decshare",
+    "ms": 3704.935000002384,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "share_0_r1.npz"
+    ]
+   },
+   {
+    "kind": "apply",
+    "ms": 4305.560000002384,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "memory",
+    "ms": 116.95499999821186,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 29.980000004172325,
+    "refused": true,
+    "error": "INVALID collective public key: it changed after this clinic verified it",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 33.724999994039536,
+    "refused": true,
+    "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "run",
+    "ms": 0.06000000238418579,
+    "refused": true,
+    "error": "job 'run' is not a step of the clinic protocol",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "cp",
+    "ms": 0.05500000715255737,
+    "refused": true,
+    "error": "job 'cp' is not a step of the clinic protocol",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "decshare",
+    "ms": 25.155000001192093,
+    "refused": true,
+    "error": "updates of ALL 5 clinics are required",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   }
+  ],
+  "native_s": {
+   "setup": 0.6927988000097685,
+   "keyshare": 1.9359518999990541,
+   "pin": 1.388340799996513,
+   "pqkey": 1.4280755000072531,
+   "pqpair": 2.3514008999918588,
+   "pqopen": 1.444423500011908,
+   "encrypt": 5.747287799982587,
+   "server": 1.0496553999983007,
+   "decshare": 5.211453299998539,
+   "apply": 8.269322899999679
+  },
+  "browser": {
+   "party": 0,
+   "app": true,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 145.2900000065565
+  },
+  "W2_forged_ed25519": {
+   "refused": true,
+   "error": "INVALID mhe_box_1.pub: not signed by clinic 1 (ML-DSA)",
+   "published": []
+  },
+  "round_browser_s": 29.827745000004768,
+  "encrypt": {
+   "check_ms": 113.50499999523163,
+   "features_ms": 18911.72500000894,
+   "crypto_ms": 2766.809999987483,
+   "images": 150,
+   "update_bytes": 7878997
+  },
+  "W2": {
+   "substituted_cpk_first": {
+    "refused": true,
+    "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+    "published": []
+   },
+   "substituted_cpk": {
+    "refused": true,
+    "error": "INVALID collective public key: it changed after this clinic verified it",
+    "published": []
+   },
+   "description": {
+    "refused": true,
+    "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+    "published": []
+   },
+   "outside_protocol": {
+    "refused": true,
+    "published": []
+   },
+   "traversal_names_ignored": [
+    "..",
+    "../state/mhe_pins.json",
+    "/state/x"
+   ]
+  },
+  "browser_stats_vs_python_rel": 0.0005508709031881594,
+  "browser_decrypt_rel_err": 1.9253097365523287e-10,
+  "native_decrypt_rel_err": 1.9253097365523287e-10,
+  "browser_vs_native_rel": 3.8342363562896846e-17,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "mhe_mldsa.key": false,
+   "mhe_pq.key": false,
+   "mhe_pqpair_1.key": false,
+   "mhe_pqpair_2.key": false,
+   "mhe_pqpair_3.key": false,
+   "mhe_pqpair_4.key": false,
+   "model.f64": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "aggregator_served_code": false,
+  "download_mb": 132.958857,
+  "wall_s": 70.20672089999425
+ },
+ "browser|tissuemnist:733:3:1": {
+  "dataset": "tissuemnist",
+  "seed": 733,
+  "clinics": 3,
+  "pq": true,
+  "steps": [
+   {
+    "kind": "keyshare",
+    "ms": 351.50999999046326,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "mhe_box_0.pub",
+     "mhe_box_0.pub.mldsa",
+     "mhe_box_0.sig",
+     "mhe_ckg_0.bin",
+     "mhe_ckg_0.bin.mldsa",
+     "mhe_ckg_0.sig",
+     "mhe_mldsa_0.pub",
+     "mhe_sig_0.pub",
+     "mhe_sig_0.pub.mldsa"
+    ]
+   },
+   {
+    "kind": "pin",
+    "ms": 172.17499999701977,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "pqkey",
+    "ms": 95,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "mhe_pq_0.pub",
+     "mhe_pq_0.pub.mldsa",
+     "mhe_pq_0.pub.sig"
+    ]
+   },
+   {
+    "kind": "pqpair",
+    "ms": 62.03999999165535,
+    "refused": true,
+    "error": "INVALID mhe_box_1.pub: not signed by clinic 1 (ML-DSA)",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "pqpair",
+    "ms": 167.20499999821186,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "mhe_pqpair_0_to_1.bin",
+     "mhe_pqpair_0_to_1.bin.mldsa",
+     "mhe_pqpair_0_to_1.bin.sig",
+     "mhe_pqpair_0_to_2.bin",
+     "mhe_pqpair_0_to_2.bin.mldsa",
+     "mhe_pqpair_0_to_2.bin.sig"
+    ]
+   },
+   {
+    "kind": "pqopen",
+    "ms": 22.34000000357628,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 166.89000000059605,
+    "refused": true,
+    "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 21926.17499999702,
+    "refused": null,
+    "error": null,
+    "check_ms": 96.37999999523163,
+    "features_ms": 19331.10000000894,
+    "crypto_ms": 2480.2099999934435,
+    "images": 150,
+    "new_server_files": [
+     "upd_0_r1.npz"
+    ]
+   },
+   {
+    "kind": "decshare",
+    "ms": 2809.9249999970198,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "share_0_r1.npz"
+    ]
+   },
+   {
+    "kind": "apply",
+    "ms": 3413.7999999970198,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "memory",
+    "ms": 123.0249999910593,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 19.634999990463257,
+    "refused": true,
+    "error": "INVALID collective public key: it changed after this clinic verified it",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 25.780000001192093,
+    "refused": true,
+    "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "run",
+    "ms": 0.0599999874830246,
+    "refused": true,
+    "error": "job 'run' is not a step of the clinic protocol",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "cp",
+    "ms": 0.04999999701976776,
+    "refused": true,
+    "error": "job 'cp' is not a step of the clinic protocol",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "decshare",
+    "ms": 15.219999998807907,
+    "refused": true,
+    "error": "updates of ALL 3 clinics are required",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   }
+  ],
+  "native_s": {
+   "setup": 0.712134800007334,
+   "keyshare": 0.9787421000073664,
+   "pin": 0.748213200000464,
+   "pqkey": 0.7235736000002362,
+   "pqpair": 0.9989820000046166,
+   "pqopen": 0.8142817999905674,
+   "encrypt": 2.5349630000127945,
+   "server": 0.7550619000103325,
+   "decshare": 1.9641330000013113,
+   "apply": 3.0747089999786112
+  },
+  "browser": {
+   "party": 0,
+   "app": true,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 134.24000000953674
+  },
+  "W2_forged_ed25519": {
+   "refused": true,
+   "error": "INVALID mhe_box_1.pub: not signed by clinic 1 (ML-DSA)",
+   "published": []
+  },
+  "round_browser_s": 28.14989999999106,
+  "encrypt": {
+   "check_ms": 96.37999999523163,
+   "features_ms": 19331.10000000894,
+   "crypto_ms": 2480.2099999934435,
+   "images": 150,
+   "update_bytes": 7485422
+  },
+  "W2": {
+   "substituted_cpk_first": {
+    "refused": true,
+    "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+    "published": []
+   },
+   "substituted_cpk": {
+    "refused": true,
+    "error": "INVALID collective public key: it changed after this clinic verified it",
+    "published": []
+   },
+   "description": {
+    "refused": true,
+    "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+    "published": []
+   },
+   "outside_protocol": {
+    "refused": true,
+    "published": []
+   },
+   "traversal_names_ignored": [
+    "..",
+    "../state/mhe_pins.json",
+    "/state/x"
+   ]
+  },
+  "browser_stats_vs_python_rel": 0.0008370231921110215,
+  "browser_decrypt_rel_err": 1.1078805308735633e-10,
+  "native_decrypt_rel_err": 1.1078805398891762e-10,
+  "browser_vs_native_rel": 5.769992187951663e-17,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "mhe_mldsa.key": false,
+   "mhe_pq.key": false,
+   "mhe_pqpair_1.key": false,
+   "mhe_pqpair_2.key": false,
+   "model.f64": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "aggregator_served_code": false,
+  "download_mb": 132.958857,
+  "wall_s": 88.35626749999938
+ },
+ "browser|tissuemnist:734:5:0": {
+  "dataset": "tissuemnist",
+  "seed": 734,
+  "clinics": 5,
+  "pq": false,
+  "steps": [
+   {
+    "kind": "keyshare",
+    "ms": 194.1199999898672,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "mhe_box_0.pub",
+     "mhe_box_0.sig",
+     "mhe_ckg_0.bin",
+     "mhe_ckg_0.sig",
+     "mhe_sig_0.pub"
+    ]
+   },
+   {
+    "kind": "pin",
+    "ms": 215.0249999910593,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 172.7800000011921,
+    "refused": true,
+    "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 22739.590000003576,
+    "refused": null,
+    "error": null,
+    "check_ms": 151.83500000834465,
+    "features_ms": 20245.234999999404,
+    "crypto_ms": 2325.104999989271,
+    "images": 150,
+    "new_server_files": [
+     "upd_0_r1.npz"
+    ]
+   },
+   {
+    "kind": "decshare",
+    "ms": 3240.765000000596,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": [
+     "share_0_r1.npz"
+    ]
+   },
+   {
+    "kind": "apply",
+    "ms": 3845.7849999964237,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "memory",
+    "ms": 96.93500000238419,
+    "refused": null,
+    "error": null,
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 27.30000001192093,
+    "refused": true,
+    "error": "INVALID collective public key: it changed after this clinic verified it",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "encrypt",
+    "ms": 23.375,
+    "refused": true,
+    "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "run",
+    "ms": 0.050000011920928955,
+    "refused": true,
+    "error": "job 'run' is not a step of the clinic protocol",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "cp",
+    "ms": 0.04999999701976776,
+    "refused": true,
+    "error": "job 'cp' is not a step of the clinic protocol",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   },
+   {
+    "kind": "decshare",
+    "ms": 13.644999995827675,
+    "refused": true,
+    "error": "updates of ALL 5 clinics are required",
+    "check_ms": null,
+    "features_ms": null,
+    "crypto_ms": null,
+    "images": null,
+    "new_server_files": []
+   }
+  ],
+  "native_s": {
+   "setup": 0.7137329999968642,
+   "keyshare": 2.074849100012216,
+   "pin": 1.3394148999796016,
+   "encrypt": 5.219921199983219,
+   "server": 0.8427334000007249,
+   "decshare": 4.3908422000095015,
+   "apply": 6.8442883000243455
+  },
+  "browser": {
+   "party": 0,
+   "app": true,
+   "coi": true,
+   "cores": 12,
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "compile_ms": 137.4150000065565
+  },
+  "round_browser_s": 29.826140000000596,
+  "encrypt": {
+   "check_ms": 151.83500000834465,
+   "features_ms": 20245.234999999404,
+   "crypto_ms": 2325.104999989271,
+   "images": 150,
+   "update_bytes": 7478793
+  },
+  "W2": {
+   "substituted_cpk_first": {
+    "refused": true,
+    "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+    "published": []
+   },
+   "substituted_cpk": {
+    "refused": true,
+    "error": "INVALID collective public key: it changed after this clinic verified it",
+    "published": []
+   },
+   "description": {
+    "refused": true,
+    "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+    "published": []
+   },
+   "outside_protocol": {
+    "refused": true,
+    "published": []
+   },
+   "traversal_names_ignored": [
+    "..",
+    "../state/mhe_pins.json",
+    "/state/x"
+   ]
+  },
+  "browser_stats_vs_python_rel": 0.000759337087287408,
+  "browser_decrypt_rel_err": 8.912741782561364e-11,
+  "native_decrypt_rel_err": 8.912741782561364e-11,
+  "browser_vs_native_rel": 3.4711103264917115e-17,
+  "leak_found": {
+   "mhe_sk.bin": false,
+   "mhe_box.key": false,
+   "mhe_sig.key": false,
+   "model.f64": false,
+   "plaintext_sums": false
+  },
+  "control_found": true,
+  "aggregator_served_code": false,
+  "download_mb": 124.949318,
+  "wall_s": 89.42337720000069
+ }
+}
