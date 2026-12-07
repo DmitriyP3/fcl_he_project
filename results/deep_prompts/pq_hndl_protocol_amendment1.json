@@ -1,0 +1,12 @@
+{
+ "name": "pq_hndl_amendment_1",
+ "amends": "results/deep_prompts/pq_hndl_protocol.json (and the hashes of apps/clinic_tool.py and tests/test_clinic_tool.py in cancel_attack_protocol_amendment1.json)",
+ "fixed_at": "2026-12-07 (the commit that adds this file, pushed before apps/clinic_tool.py and tests/test_clinic_tool.py are replaced)",
+ "what_happened": "The protocol measured the hybrid ML-KEM layer (mhe/pq) in the experiment only and stated that clinic_tool was not changed, so the tool itself stayed open to harvest-now-decrypt-later: its Shamir shares (t < N), its decryption shares (-seal) and its mask seeds were protected by X25519 only. The paper said so ('the ML-KEM layer is so far used by the experiment, not by the tool').",
+ "change": "apps/clinic_tool.py gets the layer as an option of the consortium (init --pq; needs pairwise masks): commands pqkey, pqpair, pqopen (mhe/pq keygen, pairgen, pairopen, after pin); tshare generates the Shamir shares in a private temporary folder and publishes only their hybrid sealing (*.bin.pq), so no share under X25519 alone is written to the shared folder; tcombine opens them into a private temporary folder; encrypt adds the ML-KEM mask layer after the X25519 one, for the same --peers; decshare seals the share for every clinic under X25519 + ML-KEM instead of -seal; apply opens the shares and refuses a share whose layer differs from the consortium's. Without --pq the tool is unchanged. mhe/pq and mhe are not changed. tests/test_clinic_tool.py: test_pq_layer_stops_harvest_now_decrypt_later (2-of-3 through the tool, one round: the decrypted statistics equal the plaintext ones; an attacker with the recorded files and a clinic's X25519 private key opens neither a decryption share nor a Shamir share with --pq, while without --pq the same attacker decrypts the sum; with the ML-KEM key as well it opens them). No change of the experiment, hypotheses, seeds or results of pq_hndl.",
+ "checks": "on a copy of the repository with the amended files: pytest 106 passed, 2 skipped (web clinic, opt-in) without a profile and with FCL_PROFILE=v2; ruff check: all checks passed",
+ "code_sha256_lf": {
+  "apps/clinic_tool.py": "18b2a0cee872184bd8890e0ba32703cbb74010df1653d8e8897583f4d06a6439",
+  "tests/test_clinic_tool.py": "47cc40e966c67e867ff9f7cd01335d9ca2d6d1275fad25eebe597b1b14be7ec5"
+ }
+}
