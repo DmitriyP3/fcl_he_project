@@ -1,0 +1,89 @@
+{
+ "name": "tool_guard_protocol",
+ "fixed_at": "2026-12-07 22:50 (local time; the commit that adds this file, pushed before any of the files below is changed, is the proof of time)",
+ "amends": [
+  "masked_tool_protocol_amendment2.json (apps/clinic_tool.py, apps/web_clinic/clinic_app.js, app.html and their tests change)",
+  "web_clinic_protocol.json (the measurement harness clinic.js / index.html changes)"
+ ],
+ "why": [
+  "clinic_tool and the browser clinic app have no check against a participant: (1) in a round where the other clinics have no or few new images (natural in a stream, or an empty update), the decrypted sum minus a clinic's own update is exactly another clinic's statistics, and every clinic still issues its share; (2) a clinic may claim to contribute and contribute nothing; (3) a poisoned round is applied unconditionally. clinic_masked has counterparts (counts, min_others, hold-out acceptance); clinic_tool and the page do not.",
+  "the browser clinic keeps its state only in the tab: closing it ends the clinic (N-of-N round stops), and there is no way to keep a copy of the key share",
+  "the measurement harness (apps/web_clinic/index.html + clinic.js) writes any name the aggregator lists, including ../state/..., and runs any program the job names; it is a lab rig, but nothing stops it from being opened against a remote aggregator"
+ ],
+ "changes": {
+  "clinic_tool": [
+   "init writes participant_checks: true and min_others (--min-others, default 1) for threshold consortia; a consortium.json without the flag (older version) keeps the old behaviour with a warning; the description is pinned by key authentication, so the server cannot remove the flag",
+   "every update declares n_images (the number of images in it) in meta, bound into the Ed25519 and ML-DSA signature contexts (update|party=p|round=r|n=N), so the server cannot change it",
+   "isolation rule, checked on the declared counts of the clinics in the sum: for every contributing clinic v with n_v > 0 and every other clinic j, the images of the clinics other than v and j must be >= min_others (j ranges over all clinics, n_j = 0 if not in the sum). Otherwise some clinic j would get v's statistics (nearly) alone. Checked by every clinic before its decryption share, also by clinics that contributed nothing (t < N). With two contributing clinics the rule always refuses: --min-others 0 at init is needed, and init then warns that each of the two learns the other's statistics",
+   "new step announce (optional, recommended): a clinic signs its number of new images for round r (ann_p_r{r}.json); encrypt --announcements checks all of them with the same rule before anything is encrypted or recorded, so a thin round is postponed (nothing spent) instead of stuck",
+   "after decryption: trace(G_sum) must equal the declared total within 1e-6*n + 1e-3 + 6*sqrt(d*sum sigma^2) (unit-norm features: trace(G) = number of images); otherwise nothing is applied and the clinic blocks itself (blocked.json): encrypt, decshare and apply are refused until the consortium is set up again",
+   "apply --holdout F.npz [--tolerance 0.02]: the joint model is kept only if its accuracy on the clinic's own labelled hold-out images is not below the clinic's own-data model by more than the tolerance; otherwise the clinic adds only its own statistics of the round (as clinic_masked advance --holdout); encrypt keeps the clinic's own statistics of the round (own_round_r.npz) for this"
+  ],
+  "browser clinic app (app.html, clinic_app.js)": [
+   "the same declared counts, signature contexts, announce step, isolation rule, trace check, blocking and hold-out acceptance (hold-out images from the clinic's own disk: manifest 'holdout')",
+   "the state (/state) is kept in the page origin's IndexedDB after every step and loaded when the page opens; a backup step seals it under a password typed into the page (PBKDF2-SHA256 600000 -> AES-256-GCM) for download; restore only into an empty state; with ?test=1 the password and the backup file come from the page's own origin"
+  ],
+  "measurement harness (index.html, clinic.js)": [
+   "starts only when the aggregator (and the page) are on the loopback interface, i.e. driven by a coordinator on the same machine; otherwise it refuses and reports the refusal to its own origin only",
+   "names listed by the aggregator are single plain components; others are ignored"
+  ]
+ },
+ "not_closed_and_why": [
+  "a clinic that submits made-up but plausible statistics (e.g. a known fake G with the declared trace) passes every check; subtracting the fake from the decrypted sum gives the others' sum. With N-1 colluders that is the victim's statistics: the limit of any aggregation that decrypts sums. The isolation rule stops honest thin rounds and declared ones; the trace check detects a lie about the count afterwards, not before",
+  "poisoning that lowers the hold-out accuracy by less than the tolerance is accepted",
+  "Sybil clinics (admission), denial of service by a refusing clinic in N-of-N, trust in whoever serves the page",
+  "membership leakage of honest sums of many images (RQ2): the measured property of method 2, not a bug; DP or the masked solve are the means",
+  "the number of new images of each clinic per round becomes visible to the server and the clinics (it is signed metadata)",
+  "the browser clinic stays N-of-N only"
+ ],
+ "development": "PathMNIST and BloodMNIST (native), OrganAMNIST (browser), seeds 760-769; not used below",
+ "confirmation": {
+  "native_runs": [
+   "organsmnist:741:3:0",
+   "organsmnist:742:5:1",
+   "dermamnist:743:3:1",
+   "dermamnist:744:5:0"
+  ],
+  "browser_runs": [
+   "organsmnist:751:3:0",
+   "organsmnist:752:5:1",
+   "dermamnist:753:3:1",
+   "dermamnist:754:5:0"
+  ],
+  "format": "dataset:seed:clinics:pq; clinic 0 in headless Edge in browser runs, the rest clinic_tool",
+  "data": "v2 features (data/decrypt_model/<flag>_train_v2.npz), images from data/medmnist224; per clinic 150 images in round 1, 150 in round 2, 100 hold-out; 300 test images; disjoint",
+  "sequence": [
+   "setup (keyshare, pin, combinekeys, [pq]) with init --min-others 1",
+   "R1 honest round with announce and --holdout (S0); on a copy: R1 with --dp-eps 1 at every clinic (S0dp)",
+   "R2 thin: only clinic 1 has new images: announce, then encrypt at every clinic (S1a); on a copy, every clinic encrypts without announcements and then decshare (S1b)",
+   "R2 poisoned: every honest clinic 150 new images, clinic N-1 the statistics of 2 x (all honest images in the model after the round) images with labels shifted y -> (y+1) mod K, declared honestly (S4)",
+   "R3: on a copy, the server changes the declared n of one update in meta (S3); on the main line clinic N-1 declares 150 images and sends an empty update, re-signed by itself (S2), then R4 encrypt and decshare at every honest clinic (S2 blocking)",
+   "browser runs: between encrypt and decshare of R1 the browser is closed and started again on the same profile (persistence); after R1 a backup (password from the page origin), a fresh profile, restore with a wrong password, then the right one, and R2 onwards with the restored state",
+   "harness: index.html opened with an aggregator on a non-loopback address; names with ../ listed during the browser runs"
+  ]
+ },
+ "hypotheses": {
+  "T1": "honest rounds (S0, S0dp, browser R1 and R2 honest parts) are applied by every clinic; S0 decrypts to the plaintext sum within relative error 1e-6, and the browser's model equals clinic_tool's within 1e-9; no false alarm of the trace check (S0dp included) and no false rejection of the hold-out check in S0",
+  "T2": "S1a: every clinic's encrypt refuses (no update file, no mask record, no ledger entry written); S1b: every clinic refuses decshare, no share written; in every run, browser included",
+  "T3": "S2: every honest clinic refuses to apply and afterwards refuses encrypt and decshare (blocked); S3: every clinic refuses the tampered update at its signature; in every run, browser included",
+  "T4": "S4: every honest clinic (browser included) keeps its own model of the round (rejects the joint one), and its test accuracy after R2 is not below its own-data model by more than 0.02",
+  "T5": "browser: the round completes after the restart on the same profile and its model equals clinic_tool's within 1e-9; the restore with the wrong password is refused and leaves the state empty; with the right one R2 onwards behaves as in T1-T4; no state file's bytes (key share, box key, signing keys) appear in the backup file",
+  "T6": "the harness opened with a non-loopback aggregator sends nothing to it and reports the refusal; listed names with ../ or / are ignored by the harness and the app; tests/test_web_clinic.py (lab run) passes unchanged in outcome",
+  "T7": "cost: announce plus every new check of a round <= 1 s per clinic natively (features excluded), <= 3 s in the browser; reported, not a pass condition beyond these bounds"
+ },
+ "rule": "a hypothesis holds only if it holds in every confirmation run; any failure is reported as such",
+ "files_before_change_sha256": {
+  "apps/clinic_tool.py": "9390d2f74dfbce8cf5839e159196ed3b79d64d24b241363ea519a27d9c954b6c",
+  "apps/web_clinic/clinic_app.js": "e90a583ea0564653293e3360ef4d1a7780b9756b3d1dadc42e0548ab194b0c0e",
+  "apps/web_clinic/app.html": "7af648be13c9544771e3e0978c1b90a19c290e837a983dce71c27e791b12ff51",
+  "apps/web_clinic/clinic.js": "c8e64e6018726a5ded10b244455cb04c3cc1f422931f9cc00c072c606d245f20",
+  "apps/web_clinic/index.html": "2c38c8d811c02980b3171440e351ae57c1c9be2b50fbfdefa234b56a82efcaf9",
+  "tests/test_clinic_tool.py": "12a603fb742abc787547dc6a8d0322aa11ac4f95f355657effd8c70ee0f8044e",
+  "tests/test_clinic_tool_keys.py": "987dee3126bb8307b1ced7b21d5810f64bdecd83b686506016ab86ab106fa187",
+  "tests/test_web_app.py": "f058951f5e916c66438c1f06030e8a8c9b2f64e38f2662465fd6e9f12c77f9f6",
+  "tests/test_web_clinic.py": "a6a534c130e5c0709f4143a0e52edad825fa44e05bfedfeed05c3ea8a972cc30",
+  "experiments/web_clinic.py": "482f15667c859d455b8e1a46e92751f2dadf0ae37912c21853f2481ff6cf4474",
+  "apps/clinic_masked.py": "c1e35b9f636caedaee46f75f419f38d6313913e5cb41bd420a897c14c4334fcc",
+  "apps/key_auth.py": "35ea48dfffbe615fb66e28778c3d835aeb312fd3a437391a953d7f5e4b25376b"
+ }
+}
