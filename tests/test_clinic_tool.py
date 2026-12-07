@@ -624,3 +624,98 @@ def test_a_repeated_round_does_not_isolate_a_clinic(tmp_path):
     assert np.abs(g_b).max() < 1e-3                                     # every repeated update is empty
     assert np.abs(diff - (g[1] + g[2] + g[3] + g[4])).max() < 1e-4      # the honest sum of round A
     assert np.abs(diff - g[4]).max() > 1.0                              # not clinic 4 alone
+
+
+def _hndl_consortium(tmp_path, pq):
+    """2-of-3 consortium through the tool, one round with all three clinics; returns paths."""
+    cons = tmp_path / ("cons_pq" if pq else "cons_x")
+    st = [tmp_path / f"{'q' if pq else 'x'}{c}" for c in range(3)]
+    assert tool("init", "--dir", cons, "--classes", "a", "b", "c", "--dim", 16, "--scheme", "threshold",
+                "--parties", 3, "--threshold-t", 2, *(["--pq"] if pq else []))[0] == 0
+    _keyshares(cons, st)
+    assert tool("combinekeys", "--dir", cons)[0] == 0
+    if pq:
+        for step in ("pqkey", "pqpair", "pqopen"):
+            for c in range(3):
+                rc, out = tool(step, "--dir", cons, "--state", st[c])
+                assert rc == 0, out
+    for step in ("tshare", "tcombine"):
+        for c in range(3):
+            rc, out = tool(step, "--dir", cons, "--state", st[c])
+            assert rc == 0, out
+    ups, data = [], []
+    for c in range(3):
+        X, y = _data(c + 1, 40)
+        data.append((X, y))
+        f = tmp_path / f"{'q' if pq else 'x'}f{c}.npz"
+        np.savez(f, X=X, y=y)
+        ups.append(tmp_path / f"{'q' if pq else 'x'}u{c}.npz")
+        assert tool("encrypt", "--dir", cons, "--state", st[c], "--features", f, "--out", ups[-1],
+                    "--peers", 0, 1, 2)[0] == 0
+    shares = []
+    for c in (0, 1):
+        shares.append(tmp_path / f"{'q' if pq else 'x'}sh{c}.npz")
+        rc, out = tool("decshare", "--dir", cons, "--state", st[c], "--updates", *ups, "--active", 0, 1,
+                       "--out", shares[-1])
+        assert rc == 0, out
+    rc, out = tool("apply", "--dir", cons, "--state", st[2], "--updates", *ups, "--shares", *shares)
+    assert rc == 0, out
+    G = sum(client_stats(feature_map(X), y, 3)[0] for X, y in data)
+    assert np.abs(np.load(st[2] / "model.npz")["G"] - G).max() < 1e-6
+    return cons, st, ups, shares
+
+
+def test_pq_layer_stops_harvest_now_decrypt_later(tmp_path):
+    """--pq: a round through the tool equals plaintext statistics; an attacker with the recorded files and a
+    clinic's X25519 private key (the simulated quantum break) opens neither a decryption share nor a Shamir share,
+    while without --pq the same attacker opens the decryption shares and decrypts the sum (control); with the ML-KEM
+    key as well it opens them (so the failure is due to ML-KEM)."""
+    import shutil
+
+    from core import he_files as hf
+    from core import mhe
+    if not (mhe.available() and mhe.helper("pairmask") and mhe.helper("pq")):
+        pytest.skip("mhe / pq are not built (python scripts/build_mhe.py; python scripts/build_pq.py)")
+
+    def fake(st, work, kem):
+        os.makedirs(work)
+        for f in ("mhe_party.txt", "mhe_box.key", "mhe_pins.json"):
+            shutil.copy(st / f, work)
+        if kem:
+            shutil.copy(st / "mhe_pq.key", work)
+        else:
+            (work / "mhe_pq.key").write_bytes(os.urandom(64))
+        return work
+
+    def blob(path, name):
+        p = path.parent / name
+        p.write_bytes(hf.load_update(path)[0][0])
+        return p
+
+    # without the layer: one clinic's X25519 key opens the shares sealed for every clinic and gives the sum
+    cons, st, ups, shares = _hndl_consortium(tmp_path, pq=False)
+    assert not list(cons.glob("*.pq"))
+    atk = fake(st[2], tmp_path / "atk_x", kem=False)
+    cts = [blob(u, u.stem + ".ct") for u in ups]
+    sm = tmp_path / "sum_x.ct"
+    mhe.run("add", "-dir", cons, "-out", sm, *cts)
+    out = tmp_path / "sum_x.f64"
+    mhe.run("combinedec", "-dir", cons, "-state", atk, "-in", sm, "-out", out,
+            *[blob(s, s.stem + ".bin") for s in shares])
+    assert np.abs(mhe.read_vec(out)).max() < 1e3                       # the statistics: the sum is decrypted
+
+    # with the layer
+    cons, st, ups, shares = _hndl_consortium(tmp_path, pq=True)
+    assert not list(cons.glob("mhe_tshare_*_to_*.bin"))               # no Shamir share under X25519 alone
+    assert len(list(cons.glob("mhe_tshare_*_to_*.bin.pq"))) == 9
+    atk = fake(st[2], tmp_path / "atk_q", kem=False)
+    for s in shares:
+        with pytest.raises(RuntimeError):
+            mhe.run_helper("pq", "hopen", "-state", atk, "-in", blob(s, s.stem + ".bin"), "-out", tmp_path / "o.bin")
+    with pytest.raises(RuntimeError):
+        mhe.run_helper("pq", "hopen", "-state", atk, "-in", cons / "mhe_tshare_0_to_2.bin.pq", "-out",
+                       tmp_path / "t.bin")
+    full = fake(st[2], tmp_path / "atk_full", kem=True)                 # control: ML-KEM broken too
+    mhe.run_helper("pq", "hopen", "-state", full, "-in", blob(shares[0], "c0.bin"), "-out", tmp_path / "c0.open")
+    mhe.run_helper("pq", "hopen", "-state", full, "-in", cons / "mhe_tshare_0_to_2.bin.pq", "-out",
+                   tmp_path / "ct.open")

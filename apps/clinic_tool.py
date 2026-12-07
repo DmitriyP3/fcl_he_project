@@ -64,6 +64,20 @@ of ciphertexts - a cancelled one, a single clinic's ciphertext decrypted by a co
 clinics, a ciphertext of an earlier round - decrypts to noise, which apply detects and
 refuses. With --threshold-t the clinics that submit in a round must be listed at encrypt
 (--peers); the sum must contain exactly them.
+
+Post-quantum layer (--pq at init, needs `python scripts/build_pq.py`). The Shamir shares of the
+secret key (t < N), the decryption shares and the mask seeds above are protected by X25519 only:
+whoever records the server's folder now and breaks X25519 later ('harvest now, decrypt later')
+opens them. With --pq every clinic also holds an ML-KEM-768 key (signed under its pinned key):
+
+    python apps/clinic_tool.py pqkey  --dir cons --state stateA      # every clinic, after pin
+    python apps/clinic_tool.py pqpair --dir cons --state stateA      # every clinic, after all pqkey
+    python apps/clinic_tool.py pqopen --dir cons --state stateA      # every clinic, after all pqpair
+
+and then Shamir shares and decryption shares are sealed under a key derived from both an X25519
+and an ML-KEM shared secret, and a second layer of pairwise masks comes from ML-KEM pair secrets
+(mhe/pq). Shamir shares are generated in a private temporary folder, so no share under X25519
+alone is ever written to the shared folder.
 """
 from __future__ import annotations
 
@@ -71,6 +85,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -116,6 +131,16 @@ def _threshold(cons):
     return cons.get("scheme") == "threshold"
 
 
+def _pqon(cons):
+    return bool(cons.get("pq"))
+
+
+def _pq(*args):
+    if not mhe.helper("pq"):
+        raise SystemExit("the consortium uses the post-quantum layer: build it with  python scripts/build_pq.py")
+    return mhe.run_helper("pq", *args)
+
+
 def _t(cons):
     return cons.get("threshold_t") or cons["parties"]
 
@@ -130,11 +155,18 @@ def cmd_init(a):
         t = a.threshold_t or a.parties
         if not 2 <= t <= a.parties:
             raise SystemExit("--threshold-t must be between 2 and the number of clinics")
+        if a.pq and a.no_pairmask:
+            raise SystemExit("--pq needs the pairwise masks")
+        if a.pq and not mhe.helper("pq"):
+            raise SystemExit("--pq: build the post-quantum layer first (python scripts/build_pq.py)")
         print("  " + mhe.run("setup", "-dir", a.dir, "-parties", a.parties, "-threshold", t))
+    elif a.pq:
+        raise SystemExit("--pq is for --scheme threshold")
     cons = {"classes": a.classes, "feature_dim": a.dim, "lam": a.lam, "scheme": a.scheme,
             "parties": a.parties if a.scheme == "threshold" else None,
             "threshold_t": (a.threshold_t or a.parties) if a.scheme == "threshold" else None,
             "pairmask": a.scheme == "threshold" and not a.no_pairmask,
+            "pq": a.scheme == "threshold" and bool(a.pq),
             "backbone": f"{BACKBONE} (timm, frozen)", "channels": a.channels,
             "downscale_to_28": bool(a.downscale28),
             "created": time.strftime("%Y-%m-%d %H:%M:%S")}
@@ -183,18 +215,76 @@ def cmd_combinekeys(a):
     print(mhe.run("combinekeys", "-dir", a.dir))
 
 
+def _pq_ready(a, cons):
+    n, own = cons["parties"], _party(a)
+    missing = [q for q in range(n) if q != own and not os.path.exists(os.path.join(a.state, f"mhe_pqpair_{q}.key"))]
+    if not os.path.exists(os.path.join(a.state, "mhe_pq.key")) or missing:
+        raise SystemExit("post-quantum layer not set up: run pqkey, pqpair and pqopen at every clinic first"
+                         + (f" (no pair secret with clinics {missing})" if missing else ""))
+
+
 def cmd_tshare(a):
     cons = _cons(a)
     if not _threshold(cons) or _t(cons) >= cons["parties"]:
         raise SystemExit("tshare is needed only when --threshold-t is below the number of clinics")
-    print(mhe.run("tsharegen", "-dir", a.dir, "-state", a.state))
+    if not _pqon(cons):
+        print(mhe.run("tsharegen", "-dir", a.dir, "-state", a.state))
+        return
+    _pq_ready(a, cons)
+    own = _party(a)
+    with tempfile.TemporaryDirectory() as tmp:
+        # the X25519-sealed shares are written to a private folder and only their hybrid sealing is published
+        for f in os.listdir(a.dir):
+            if f == "mhe_params.json" or f.startswith("mhe_box_"):
+                shutil.copy(os.path.join(a.dir, f), tmp)
+        print(mhe.run("tsharegen", "-dir", tmp, "-state", a.state))
+        for j in range(cons["parties"]):
+            name = f"mhe_tshare_{own}_to_{j}.bin"
+            _pq("hseal", "-dir", a.dir, "-state", a.state, "-to", j, "-in", os.path.join(tmp, name),
+                "-out", os.path.join(a.dir, name + ".pq"))
+    print(f"clinic {own}: Shamir shares sealed under X25519 + ML-KEM-768")
 
 
 def cmd_tcombine(a):
     cons = _cons(a)
     if not _threshold(cons) or _t(cons) >= cons["parties"]:
         raise SystemExit("tcombine is needed only when --threshold-t is below the number of clinics")
-    print(mhe.run("tsharecombine", "-dir", a.dir, "-state", a.state))
+    if not _pqon(cons):
+        print(mhe.run("tsharecombine", "-dir", a.dir, "-state", a.state))
+        return
+    _pq_ready(a, cons)
+    own = _party(a)
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(os.path.join(a.dir, "mhe_params.json"), tmp)
+        for i in range(cons["parties"]):
+            name = f"mhe_tshare_{i}_to_{own}.bin"
+            src = os.path.join(a.dir, name + ".pq")
+            if not os.path.exists(src):
+                raise SystemExit(f"missing Shamir share from clinic {i}: run tshare at every clinic first")
+            _pq("hopen", "-state", a.state, "-in", src, "-out", os.path.join(tmp, name))
+        print(mhe.run("tsharecombine", "-dir", tmp, "-state", a.state))
+
+
+def _pq_cmd(a, step):
+    cons = _cons(a)
+    if not _threshold(cons) or not _pqon(cons):
+        raise SystemExit("pqkey / pqpair / pqopen are for a consortium created with --pq")
+    if step == "keygen" and not os.path.exists(os.path.join(a.state, "mhe_pins.json")):
+        raise SystemExit("pin the clinics' verification keys first (pin)")
+    out = _pq(step, "-dir", a.dir, "-state", a.state)
+    print(out)
+
+
+def cmd_pqkey(a):
+    _pq_cmd(a, "keygen")
+
+
+def cmd_pqpair(a):
+    _pq_cmd(a, "pairgen")
+
+
+def cmd_pqopen(a):
+    _pq_cmd(a, "pairopen")
 
 
 def _party(a):
@@ -315,8 +405,14 @@ def cmd_decshare(a):
             fh.write(digest)
         sh = os.path.join(tmp, "share.bin")
         # sealed for every clinic: the server that relays the shares cannot combine them
-        mhe.run("decshare", "-dir", a.dir, "-state", a.state, "-in", sum_ct, "-out", sh, "-seal", *extra)
-        hf.save_update(a.out, [_read(sh)], {"scheme": "threshold", "sum_sha256": digest,
+        if _pqon(cons):
+            _pq_ready(a, cons)
+            plain = os.path.join(tmp, "share_plain.bin")
+            mhe.run("decshare", "-dir", a.dir, "-state", a.state, "-in", sum_ct, "-out", plain, *extra)
+            _pq("hseal", "-dir", a.dir, "-state", a.state, "-to", "all", "-in", plain, "-out", sh)
+        else:
+            mhe.run("decshare", "-dir", a.dir, "-state", a.state, "-in", sum_ct, "-out", sh, "-seal", *extra)
+        hf.save_update(a.out, [_read(sh)], {"scheme": "threshold", "sum_sha256": digest, "pq": _pqon(cons),
                                             "created": time.strftime("%Y-%m-%d %H:%M:%S")})
     print(f"decryption share for the sum of {len(a.updates)} clinics -> {a.out} "
           f"({os.path.getsize(a.out) / 1024 ** 2:.2f} MB)")
@@ -432,6 +528,11 @@ def cmd_encrypt(a):
                 mhe.run_helper("pairmask", "-dir", a.dir, "-state", a.state, "-round", meta["round"],
                                "-peers", ",".join(map(str, peers)), "-in", os.path.join(tmp, "v.ct"),
                                "-out", os.path.join(tmp, "v.ct"))
+                if _pqon(cons):          # second layer from the ML-KEM pair secrets
+                    _pq_ready(a, cons)
+                    _pq("mask", "-dir", a.dir, "-state", a.state, "-round", meta["round"],
+                        "-peers", ",".join(map(str, peers)), "-in", os.path.join(tmp, "v.ct"),
+                        "-out", os.path.join(tmp, "v.ct"))
             mhe.run("sign", "-state", a.state, "-in", os.path.join(tmp, "v.ct"),
                     "-context", _sig_context(meta["party"], meta["round"]),
                     "-out", os.path.join(tmp, "v.sig"))
@@ -522,11 +623,20 @@ def cmd_apply(a):
                 bl, sm = hf.load_update(f)
                 if sm.get("sum_sha256") != digest:
                     raise SystemExit(f"{f}: share issued for a different sum")
+                if bool(sm.get("pq")) != _pqon(cons):
+                    raise SystemExit(f"{f}: share {'with' if sm.get('pq') else 'without'} the post-quantum layer, "
+                                     "the consortium " + ("uses it" if _pqon(cons) else "does not"))
                 files.append(os.path.join(tmp, f"s{i}.bin"))
                 with open(files[-1], "wb") as fh:
                     fh.write(bl[0])
-            mhe.run("combinedec", "-dir", a.dir, "-state", a.state, "-in", sum_ct, "-out",
-                    os.path.join(tmp, "v.f64"), *files)
+                if _pqon(cons):
+                    _pq("hopen", "-state", a.state, "-in", files[-1], "-out", files[-1] + ".open")
+                    files[-1] += ".open"
+            if _pqon(cons):
+                mhe.run("combinedec", "-dir", a.dir, "-in", sum_ct, "-out", os.path.join(tmp, "v.f64"), *files)
+            else:
+                mhe.run("combinedec", "-dir", a.dir, "-state", a.state, "-in", sum_ct, "-out",
+                        os.path.join(tmp, "v.f64"), *files)
             v = mhe.read_vec(os.path.join(tmp, "v.f64"))
         meta = dict(metas[0], dp=[m["dp"] for m in metas])
         # Every image adds at most 1 to each statistic (||f|| = 1). A sum that is not the honest sum of the round
@@ -628,6 +738,8 @@ def main():
                    help="downscale images to 28x28 as in MedMNIST")
     p.add_argument("--no-pairmask", action="store_true",
                    help="threshold mode without pairwise masks (vulnerable to ciphertext cancellation; tests only)")
+    p.add_argument("--pq", action="store_true",
+                   help="hybrid X25519 + ML-KEM-768 sealing of key and decryption shares and a second mask layer")
     add("keygen")
     p = add("keyshare", state=True)
     p.add_argument("--party", type=int, required=True, help="clinic index 0..N-1")
@@ -638,6 +750,9 @@ def main():
     add("combinekeys")
     add("tshare", state=True)
     add("tcombine", state=True)
+    add("pqkey", state=True)
+    add("pqpair", state=True)
+    add("pqopen", state=True)
     p = add("decshare", state=True)
     p.add_argument("--updates", nargs="+", required=True, help="updates of this round")
     p.add_argument("--active", nargs="+", type=int, default=None,
@@ -674,6 +789,7 @@ def main():
         ap.error("encrypt: --features or --empty is required")
     {"init": cmd_init, "keygen": cmd_keygen, "keyshare": cmd_keyshare,
      "combinekeys": cmd_combinekeys, "pin": cmd_pin, "tshare": cmd_tshare, "tcombine": cmd_tcombine,
+     "pqkey": cmd_pqkey, "pqpair": cmd_pqpair, "pqopen": cmd_pqopen,
      "decshare": cmd_decshare, "features": cmd_features, "encrypt": cmd_encrypt,
      "aggregate": cmd_aggregate, "apply": cmd_apply, "evaluate": cmd_evaluate,
      "predict": cmd_predict}[a.cmd](a)

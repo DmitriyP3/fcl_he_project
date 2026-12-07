@@ -74,7 +74,7 @@ claim has a pre-specified protocol file next to it.
   stays at AUC 1.000 for any number of clinics, against 0.80 for an honest
   participant (20 clinics of 300 images). Pairwise one-time masks in R_Q
   (`mhe/pairmask`, now the default) reduce the attack to noise, which `apply`
-  refuses, at <= 0.19 s per clinic and no loss of precision. The mask
+  refuses, at <= 0.20 s per clinic (max 0.192 s) and no loss of precision. The mask
   mechanism itself is published (Bonawitz et al. 2017 for secure aggregation;
   over multiparty HE: Hyb-Agg, arXiv 2511.23252, and DMSA-FL 2026, see the
   protocol); claimed is only the cancellation attack on threshold-HE
@@ -95,7 +95,7 @@ claim has a pre-specified protocol file next to it.
   shares and a second mask layer) stopped all of it (0/12, 0/6; the victim's
   update decrypts to noise ~1e24). With ML-KEM broken too, the same steps
   succeed (control). The layer costs <= 0.64 s per clinic and round and
-  <= 0.44 s at setup; share files grow by 0.03 %. PQ TLS to the server would
+  <= 0.45 s at setup (max 0.443 s); share files grow by 0.03 %. PQ TLS to the server would
   not help, since the server relays and records the end-to-end sealed files.
   The CKKS parameters of aggregation (logQP 180) meet the post-quantum
   128-bit bound of the HE standard (202 for n = 2^13); those of the masked
@@ -292,8 +292,9 @@ onnxscript and onnxruntime). So far the page is driven by the experiment's
 coordinator (`experiments/web_clinic.py`); a file picker and keeping the key
 share between sessions are not built.
 
-Threshold mode: `init --scheme threshold --parties N [--threshold-t t]`; see
-`python apps/clinic_tool.py --help`. The masked solve is implemented in `mhe/`
+Threshold mode: `init --scheme threshold --parties N [--threshold-t t] [--pq]`;
+see `python apps/clinic_tool.py --help` (`--pq` adds the hybrid X25519 +
+ML-KEM-768 layer against harvest-now-decrypt-later). The masked solve is implemented in `mhe/`
 and the experiments, but is not yet built into `clinic_tool.py`.
 
 ## Tests
@@ -346,17 +347,20 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     and if only one honest clinic has new data in a round, the sum is its
     data. A clinic listed for a round that sends nothing forces the round to
     be repeated (`--peers`).
-  - Known gaps of the masks in `clinic_tool.py` (code review after the
-    protocol; the tool is hashed in the protocol, so the fixes wait for an
-    amendment): a clinic refuses to mask a second update for the same set of
-    clinics only if that set was its last one (A, then B, then A again is
-    not refused); the record of the set is written before the update file is
-    saved; the images of a round are marked as sent at `encrypt`, so a round
-    repeated with other `--peers` leaves them out.
+  - The gaps of the masks found by a code review after the protocol (a set
+    of clinics refused only if it was the clinic's last one; records written
+    before the update was saved) are fixed by
+    `cancel_attack_protocol_amendment1.json`. The images of a masked update
+    stay spent when its round is repeated with other `--peers`: sending them
+    again would let a deviating clinic, for t < N, take the difference of two
+    decrypted sums and get the dropped clinic's statistics (checked in a
+    2-of-5 run; regression test). Their cost: a failed round's images are
+    lost to the model.
   - Signing keys and key fingerprints are assumed to be exchanged
     authentically.
-  - Post-quantum: `mhe/pq` is used only by `pq_hndl.py` so far;
-    `clinic_tool.py` (hashed in earlier protocols) still seals with X25519
+  - Post-quantum: `clinic_tool.py` uses `mhe/pq` with `init --pq`
+    (`pq_hndl_protocol_amendment1.json`; then `pqkey`, `pqpair`, `pqopen`
+    at every clinic after `pin`); without `--pq` it seals with X25519
     alone. Ed25519 signatures are not post-quantum (this matters for an
     attacker who is active during the stream, not for recorded traffic). The
     masked solve's parameters are 128-bit only classically.
