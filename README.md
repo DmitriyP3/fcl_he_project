@@ -169,6 +169,11 @@ claim has a pre-specified protocol file next to it.
   Under DP (ε 1) the count check tolerates 1165–1504 images, so it is nearly
   void. Still open: fabricated statistics that match the declared count, Sybil
   clinics, and poisoning below the tolerance.
+
+  **The thin-round rule protects only against exact isolation, not membership.**
+  With the default threshold of 1, a single image from a third clinic satisfies
+  the rule, and a small clinic's membership in such a sum is as exposed as in
+  any honest sum of a few small clinics (see the leakage results above).
 - **Masked solve.** It gives the same classifier, checked under threshold
   CKKS, but reduces membership leakage by **less than half**: ρ = 0.593, and
   the strongest attack's AUC falls from 0.97 to 0.78. Small non-IID clinics
@@ -485,7 +490,11 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     a round. Every update signs its number of images, `encrypt --announcements`
     postpones a thin round before anything is written, and `decshare` refuses
     a thin sum. If a clinic declared images it did not send, honest clinics
-    find out at `apply` and block. A clinic listed for a round that sends
+    find out at `apply` and block. This stops only the exact recovery of one
+    clinic's statistics: one image from a third clinic meets the default
+    threshold, and membership leaks as in any small sum, whatever the
+    threshold. The count check compares only trace(G) with the declared
+    total, not the class counts or C. A clinic listed for a round that sends
     nothing forces the round to be repeated (`--peers`).
   - The gaps of the masks found by a code review after the protocol (a set
     of clinics refused only if it was the clinic's last one; records written
@@ -556,7 +565,9 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     page are out of scope. The state, key share included, persists in the
     page origin's IndexedDB. Anyone with access to that browser profile can
     read it. The password backup protects only the exported file, and only as
-    strongly as the password. The page harness (`index.html`, `clinic.js`)
+    strongly as the password. The refusal of a stale backup relies on the
+    updates that the aggregator lists, so a server that hides them can roll a
+    restored clinic back. The page harness (`index.html`, `clinic.js`)
     starts only when the page and the aggregator are both on loopback.
     Measured in headless Edge on one desktop PC only. The app takes part in
     N-of-N consortia only (no t < N, no DP noise, no masked solve).
