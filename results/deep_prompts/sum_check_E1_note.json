@@ -1,0 +1,87 @@
+{
+ "name": "sum_check_E1_note",
+ "kind": "note on a result file (not a protocol, no amendment): written 08.12 after the second review of paper_v2",
+ "finding": "Hypothesis E1 (sum_check_protocol.json) says 'honest rounds applied by every clinic'. experiments/sum_check_stats.py (hashed in amendment 1, fixed by amendment 2) decides E1 only from apply's exit code (steps_ok), clinic 1's relative error against the plaintext result and sum_check_passed_everywhere. apply exits normally when a clinic's hold-out rule rejects the joint model (only its own statistics are added), so a rejection at a clinic other than clinic 1 is not seen. In native:dermamnist:771:3:1 clinic 2 rejected the honest joint model, yet sum_check_stats.json gives E1.rows[0].holds = true; amendment 2 names only the browser run organsmnist:781.",
+ "effect": "None on the decision: E1 is not supported either way. Read strictly, E1 fails in 2 of 6 runs (both through the hold-out rule, at one clinic each). The sum check itself raised no false alarm: sum_check_passed_everywhere is true in all 6 runs.",
+ "not_changed": "experiments/sum_check_stats.py and sum_check_stats.json stay as hashed and written; this note is the correction",
+ "lesson": "E1 mixed two claims - the sum check raises no false alarm, and the hold-out rule accepts the honest model - the second already known to fail at times from tool_guard T1",
+ "runs": [
+  {
+   "run": "native:dermamnist:771:3:1",
+   "clinics_rejecting_honest_joint_model": [
+    2
+   ],
+   "rel_err_vs_plaintext_clinic1": 1.1714488811457143e-09,
+   "sum_check_passed_everywhere": true
+  },
+  {
+   "run": "native:organsmnist:772:5:0",
+   "clinics_rejecting_honest_joint_model": [],
+   "rel_err_vs_plaintext_clinic1": 1.3977824583737874e-09,
+   "sum_check_passed_everywhere": true
+  },
+  {
+   "run": "native:octmnist:773:3:0",
+   "clinics_rejecting_honest_joint_model": [],
+   "rel_err_vs_plaintext_clinic1": 1.131724769116077e-09,
+   "sum_check_passed_everywhere": true
+  },
+  {
+   "run": "native:dermamnist:774:5:1",
+   "clinics_rejecting_honest_joint_model": [],
+   "rel_err_vs_plaintext_clinic1": 9.080203049896735e-10,
+   "sum_check_passed_everywhere": true
+  },
+  {
+   "run": "browser:organsmnist:781:3:1",
+   "clinics_rejecting_honest_joint_model": [
+    1
+   ],
+   "rel_err_vs_plaintext_clinic1": 0.6744646152391371,
+   "sum_check_passed_everywhere": true
+  },
+  {
+   "run": "browser:dermamnist:782:5:0",
+   "clinics_rejecting_honest_joint_model": [],
+   "rel_err_vs_plaintext_clinic1": 9.04901011797231e-10,
+   "sum_check_passed_everywhere": true
+  }
+ ],
+ "second_finding_dp_rows": {
+  "finding": "In sum_check_sim.json (and sum_check_sim_v2.json) the DP rows solve the joint model from the noisy full G with the fixed ridge 0.01 of the simulation; the honest DP model is then far worse than a clinic alone (test_gap_mean about -0.4), so the hold-out rule rejects honest DP rounds in 98-100 % of rounds and 'harmful' is about 1 for honest DP rounds too. These rows say nothing about harm under DP; only check_reject (the sum check) is meaningful there (it is 0 for honest DP rounds, as U1 states). Nothing in the paper uses the DP harm or hold-out fields.",
+  "holdout_reject_honest_dp": {
+   "dermamnist|N3": {
+    "dp1_honest": 0.985,
+    "dp4_honest": 1.0
+   },
+   "dermamnist|N5": {
+    "dp1_honest": 1.0,
+    "dp4_honest": 1.0
+   },
+   "organsmnist|N3": {
+    "dp1_honest": 1.0,
+    "dp4_honest": 1.0
+   },
+   "organsmnist|N5": {
+    "dp1_honest": 1.0,
+    "dp4_honest": 1.0
+   },
+   "octmnist|N3": {
+    "dp1_honest": 1.0,
+    "dp4_honest": 1.0
+   },
+   "octmnist|N5": {
+    "dp1_honest": 1.0,
+    "dp4_honest": 1.0
+   },
+   "tissuemnist|N3": {
+    "dp1_honest": 0.995,
+    "dp4_honest": 0.995
+   },
+   "tissuemnist|N5": {
+    "dp1_honest": 1.0,
+    "dp4_honest": 1.0
+   }
+  }
+ }
+}

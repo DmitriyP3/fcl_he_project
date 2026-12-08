@@ -1,0 +1,39 @@
+{
+ "post_hoc": "review 08.12; informative cells 0.55 <= measured AUC < 0.95; reported, not tested",
+ "gram_p2": {
+  "cells_all": 246,
+  "cells_informative": 120,
+  "cells_auc_ge_0.99": 23,
+  "cells_auc_below_0.55": 99,
+  "mae": 0.013528111851851847,
+  "ci95": [
+   0.011699802083333337,
+   0.015412017388888886
+  ],
+  "max_abs": 0.041805800000000004
+ },
+ "gram_p0": {
+  "cells_all": 246,
+  "cells_informative": 120,
+  "cells_auc_ge_0.99": 23,
+  "cells_auc_below_0.55": 99,
+  "mae": 0.09868764184595206,
+  "ci95": [
+   0.0851610571380944,
+   0.1128484935510564
+  ],
+  "max_abs": 0.332686372005879
+ },
+ "means_pm": {
+  "cells_all": 354,
+  "cells_informative": 289,
+  "cells_auc_ge_0.99": 0,
+  "cells_auc_below_0.55": 65,
+  "mae": 0.013283307488150445,
+  "ci95": [
+   0.01235891698917665,
+   0.014227665477889432
+  ],
+  "max_abs": 0.03766334257354553
+ }
+}
