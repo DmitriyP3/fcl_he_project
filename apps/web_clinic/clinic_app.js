@@ -204,7 +204,7 @@ const isoMsg = ([v, j, rest], m) => `clinic ${j} would get the statistics of cli
 function notBlocked() {
   if (has("/state/blocked.json")) {
     const b = rdJSON("/state/blocked.json");
-    refuse(`this clinic is blocked: ${b.reason} (round ${b.round}). Some clinic declared a number of images that its update does not hold; the consortium has to be set up again`);
+    refuse(`this clinic is blocked: ${b.reason} (round ${b.round}). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again`);
   }
 }
 
@@ -410,6 +410,46 @@ function traceOf(c, vec) {
   const d = c.feature_dim; let t = 0, p = 0;
   for (let a = 0; a < d; a++) { t += vec[p]; p += d - a; }
   return t;
+}
+
+function cholSolver(G, d, ridge) {    // Cholesky of G + ridge I; returns a solver of (G + ridge I) z = b
+  const L = Float64Array.from(G); for (let a = 0; a < d; a++) L[a * d + a] += ridge;
+  for (let j = 0; j < d; j++) {
+    let s = L[j * d + j]; for (let k = 0; k < j; k++) s -= L[j * d + k] * L[j * d + k];
+    if (!(s > 0)) return null;
+    L[j * d + j] = Math.sqrt(s);
+    for (let i = j + 1; i < d; i++) { let t = L[i * d + j]; for (let k = 0; k < j; k++) t -= L[i * d + k] * L[j * d + k]; L[i * d + j] = t / L[j * d + j]; }
+  }
+  return (bvec) => {
+    const z = new Float64Array(d);
+    for (let i = 0; i < d; i++) { let t = bvec[i]; for (let q = 0; q < i; q++) t -= L[i * d + q] * z[q]; z[i] = t / L[i * d + i]; }
+    for (let i = d - 1; i >= 0; i--) { let t = z[i]; for (let q = i + 1; q < d; q++) t -= L[q * d + i] * z[q]; z[i] = t / L[i * d + i]; }
+    return z;
+  };
+}
+
+function sumCheck(c, vec, N, noiseVar) {  // core/sumcheck.check_sum: C consistent with G and the declared count
+  const d = c.feature_dim, K = c.classes.length, { G, C } = unpackVec(c, vec), Z = 6;
+  const sigma = Math.sqrt(Math.max(noiseVar, 0));
+  const col = (k) => { const v = new Float64Array(d); for (let a = 0; a < d; a++) v[a] = C[a * K + k]; return v; };
+  let colSum = 0;
+  for (let k = 0; k < K; k++) { let s = 0; for (let a = 0; a < d; a++) s += C[a * K + k] ** 2; colSum += Math.sqrt(s); }
+  const tolA = 1e-6 * N + 1e-3 + K * sigma * (Math.sqrt(d) + Z);
+  const eps = sigma > 0 ? Math.max(1e-9 * Math.max(N, 1), Z / 2 * sigma * 2 * Math.sqrt(d)) : 1e-9 * Math.max(N, 1);
+  // rounding can stop Cholesky on a singular G (fewer images than d) at the tiny ridge: a larger ridge only lowers the
+  // quadratic form, so retrying with it can not raise a false alarm
+  let solveA = null, ridge = eps;
+  for (let t = 0; t < 8 && !solveA; t++, ridge *= 10) solveA = cholSolver(G, d, ridge);
+  if (!solveA) return { ok: false, col_norm_sum: colSum, quad: Infinity, tol_col_norm: tolA, tol_quad: 0, declared: N, eps: ridge };
+  let quad = 0, ac2 = 0;
+  for (let k = 0; k < K; k++) { const ck = col(k), z = solveA(ck); for (let a = 0; a < d; a++) { quad += ck[a] * z[a]; ac2 += z[a] * z[a]; } }
+  let tolB = 1e-6 * N + 1e-3;
+  if (sigma > 0) {                       // E with sd sigma: tr(E^T A E) and the cross term, as in core/sumcheck.py
+    let trA = 0, fro2 = 0;
+    for (let i = 0; i < d; i++) { const e = new Float64Array(d); e[i] = 1; const z = solveA(e); trA += z[i]; for (let a = 0; a < d; a++) fro2 += z[a] * z[a]; }
+    tolB += sigma ** 2 * K * trA + Z * sigma ** 2 * Math.sqrt(2 * K) * Math.sqrt(fro2) + Z * 2 * sigma * Math.sqrt(ac2);
+  }
+  return { ok: colSum <= N + tolA && quad <= N + tolB, col_norm_sum: colSum, quad, tol_col_norm: tolA, tol_quad: tolB, declared: N, eps: ridge / 10 };
 }
 
 function ridgeAccuracy(c, vec, lam, H) {   // core/analytic.solve on the classes seen, accuracy on the hold-out features
@@ -642,6 +682,13 @@ async function jobApply(job) {
       const reason = `the decrypted sum holds ${tr.toFixed(3)} images (trace of G), the clinics declared ${tot} (tolerance ${tol.toPrecision(3)})`;
       putJSON("/state/blocked.json", { round: r, reason, trace: tr, declared: tot });
       refuse(`${reason}: some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked`);
+    }
+    const ts = performance.now(), sc = sumCheck(c, x, tot, dpVar);   // C consistent with G and the count
+    res.sum_check = sc; res.sum_check_ms = performance.now() - ts;
+    if (!sc.ok) {
+      const reason = `C of the decrypted sum is not consistent with G and the ${tot} declared images (sum of column norms ${sc.col_norm_sum.toFixed(3)}, trace(C^T G^-1 C) ${Number(sc.quad).toFixed(3)}; at most ${(tot + sc.tol_col_norm).toFixed(3)} and ${(tot + sc.tol_quad).toFixed(3)})`;
+      putJSON("/state/blocked.json", { round: r, reason, sum_check: sc });
+      refuse(`${reason}: some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked`);
     }
   }
   const acc = has("/state/model.f64") ? f64("/state/model.f64") : new Float64Array(nf);

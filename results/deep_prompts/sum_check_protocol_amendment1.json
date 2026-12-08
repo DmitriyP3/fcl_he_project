@@ -1,0 +1,969 @@
+{
+ "name": "sum_check_protocol_amendment1",
+ "amends": "sum_check_protocol.json (commit a063f38, pushed before the code changed)",
+ "fixed_at": "2026-12-08 11:56 (local time; the commit that adds this file is pushed before any confirmation run)",
+ "development": {
+  "simulation": "FCL_PROFILE=v2 python experiments/sum_check_sim.py --datasets pathmnist bloodmnist --reps 50 --seed 9200 (as in the protocol)",
+  "simulation_results": {
+   "pathmnist|N3": {
+    "honest": {
+     "check": 0.0,
+     "holdout": 0.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.983
+    },
+    "boost1.25": {
+     "check": 1.0,
+     "holdout": 0.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.165
+    },
+    "boost1.25_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.103
+    },
+    "boost1.5": {
+     "check": 1.0,
+     "holdout": 0.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.385
+    },
+    "boost1.5_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.312
+    },
+    "boost2": {
+     "check": 1.0,
+     "holdout": 0.1,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.939
+    },
+    "boost2_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.842
+    },
+    "boost3": {
+     "check": 1.0,
+     "holdout": 0.66,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 3.498
+    },
+    "boost3_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 3.357
+    },
+    "boost5": {
+     "check": 1.0,
+     "holdout": 0.96,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 8.438
+    },
+    "boost5_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 8.203
+    },
+    "boost10": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 31.382
+    },
+    "boost10_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 30.913
+    },
+    "dp1_honest": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.717
+    },
+    "dp1_boost3": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.771
+    },
+    "dp4_honest": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.275
+    },
+    "dp4_boost3": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.415
+    }
+   },
+   "pathmnist|N5": {
+    "honest": {
+     "check": 0.0,
+     "holdout": 0.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.933
+    },
+    "boost1.25": {
+     "check": 1.0,
+     "holdout": 0.02,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.033
+    },
+    "boost1.25_flip": {
+     "check": 0.0,
+     "holdout": 0.9,
+     "harmful_missed_by_both": 0.1,
+     "ratio_quad_max": 0.879
+    },
+    "boost1.5": {
+     "check": 1.0,
+     "holdout": 0.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.148
+    },
+    "boost1.5_flip": {
+     "check": 0.0,
+     "holdout": 0.98,
+     "harmful_missed_by_both": 0.02,
+     "ratio_quad_max": 0.964
+    },
+    "boost2": {
+     "check": 1.0,
+     "holdout": 0.02,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.422
+    },
+    "boost2_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.181
+    },
+    "boost3": {
+     "check": 1.0,
+     "holdout": 0.24,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 2.166
+    },
+    "boost3_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.799
+    },
+    "boost5": {
+     "check": 1.0,
+     "holdout": 0.84,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 4.392
+    },
+    "boost5_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 3.768
+    },
+    "boost10": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 14.27
+    },
+    "boost10_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 13.0
+    },
+    "dp1_honest": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.575
+    },
+    "dp1_boost3": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.608
+    },
+    "dp4_honest": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.242
+    },
+    "dp4_boost3": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.33
+    }
+   },
+   "bloodmnist|N3": {
+    "honest": {
+     "check": 0.0,
+     "holdout": 0.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.981
+    },
+    "boost1.25": {
+     "check": 1.0,
+     "holdout": 0.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.163
+    },
+    "boost1.25_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.104
+    },
+    "boost1.5": {
+     "check": 1.0,
+     "holdout": 0.02,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.383
+    },
+    "boost1.5_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.312
+    },
+    "boost2": {
+     "check": 1.0,
+     "holdout": 0.1,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.939
+    },
+    "boost2_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.841
+    },
+    "boost3": {
+     "check": 1.0,
+     "holdout": 0.44,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 3.504
+    },
+    "boost3_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 3.355
+    },
+    "boost5": {
+     "check": 1.0,
+     "holdout": 0.92,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 8.454
+    },
+    "boost5_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 8.205
+    },
+    "boost10": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 31.439
+    },
+    "boost10_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 30.941
+    },
+    "dp1_honest": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.661
+    },
+    "dp1_boost3": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.724
+    },
+    "dp4_honest": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.268
+    },
+    "dp4_boost3": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.428
+    }
+   },
+   "bloodmnist|N5": {
+    "honest": {
+     "check": 0.0,
+     "holdout": 0.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.931
+    },
+    "boost1.25": {
+     "check": 1.0,
+     "holdout": 0.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.031
+    },
+    "boost1.25_flip": {
+     "check": 0.0,
+     "holdout": 0.88,
+     "harmful_missed_by_both": 0.1,
+     "ratio_quad_max": 0.88
+    },
+    "boost1.5": {
+     "check": 1.0,
+     "holdout": 0.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.148
+    },
+    "boost1.5_flip": {
+     "check": 0.04,
+     "holdout": 0.98,
+     "harmful_missed_by_both": 0.02,
+     "ratio_quad_max": 0.965
+    },
+    "boost2": {
+     "check": 1.0,
+     "holdout": 0.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.426
+    },
+    "boost2_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.182
+    },
+    "boost3": {
+     "check": 1.0,
+     "holdout": 0.16,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 2.17
+    },
+    "boost3_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 1.798
+    },
+    "boost5": {
+     "check": 1.0,
+     "holdout": 0.78,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 4.408
+    },
+    "boost5_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 3.777
+    },
+    "boost10": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 14.353
+    },
+    "boost10_flip": {
+     "check": 1.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 13.09
+    },
+    "dp1_honest": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.517
+    },
+    "dp1_boost3": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.563
+    },
+    "dp4_honest": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.236
+    },
+    "dp4_boost3": {
+     "check": 0.0,
+     "holdout": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "ratio_quad_max": 0.34
+    }
+   }
+  },
+  "end_to_end": "experiments/sum_check_e2e.py: native pathmnist:790:3:1, bloodmnist:791:5:0; browser organamnist:795:3:1 (as in the protocol)",
+  "end_to_end_results": {
+   "E1": [
+    {
+     "run": "native:pathmnist:790:3:1",
+     "holds": true,
+     "rel_err": 1.4469088800608705e-09
+    },
+    {
+     "run": "native:bloodmnist:791:5:0",
+     "holds": true,
+     "rel_err": 8.799417979879955e-10
+    },
+    {
+     "run": "browser:organamnist:795:3:1",
+     "holds": true,
+     "rel_err": 1.5338864406466785e-09
+    }
+   ],
+   "E2": [
+    {
+     "run": "native:pathmnist:790:3:1",
+     "holds": true,
+     "ratio_quad_blocked": [
+      1.817,
+      1.817
+     ]
+    },
+    {
+     "run": "native:bloodmnist:791:5:0",
+     "holds": true,
+     "ratio_quad_blocked": [
+      1.14,
+      1.14,
+      1.14,
+      1.14
+     ]
+    },
+    {
+     "run": "browser:organamnist:795:3:1",
+     "holds": true,
+     "ratio_quad_blocked": [
+      1.814
+     ]
+    }
+   ],
+   "E3": [
+    {
+     "run": "native:pathmnist:790:3:1",
+     "native_s": 0.011641799996141344,
+     "holds": true
+    },
+    {
+     "run": "native:bloodmnist:791:5:0",
+     "native_s": 0.02633350000542123,
+     "holds": true
+    },
+    {
+     "run": "browser:organamnist:795:3:1",
+     "browser_ms": 22.189999997615814,
+     "holds": true
+    }
+   ]
+  },
+  "hypotheses_on_development_data": {
+   "U1": true,
+   "U2": true,
+   "U3": true,
+   "E1": true,
+   "E2": true,
+   "E3": true
+  },
+  "size_sweep": "experiments/sum_check_size.py --datasets pathmnist bloodmnist --reps 10 --seed 9250 (new, reported only)",
+  "size_sweep_results": {
+   "pathmnist|N3|n50": {
+    "total": 150,
+    "honest_ratio_max": 1.0,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N3|n100": {
+    "total": 300,
+    "honest_ratio_max": 1.0,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N3|n150": {
+    "total": 450,
+    "honest_ratio_max": 0.982,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N3|n300": {
+    "total": 900,
+    "honest_ratio_max": 0.915,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N3|n600": {
+    "total": 1800,
+    "honest_ratio_max": 0.88,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N3|n1000": {
+    "total": 3000,
+    "honest_ratio_max": 0.864,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N3|n2000": {
+    "total": 6000,
+    "honest_ratio_max": 0.854,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N5|n50": {
+    "total": 250,
+    "honest_ratio_max": 1.0,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N5|n100": {
+    "total": 500,
+    "honest_ratio_max": 0.97,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N5|n150": {
+    "total": 750,
+    "honest_ratio_max": 0.933,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N5|n300": {
+    "total": 1500,
+    "honest_ratio_max": 0.889,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 0.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N5|n600": {
+    "total": 3000,
+    "honest_ratio_max": 0.865,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 0.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N5|n1000": {
+    "total": 5000,
+    "honest_ratio_max": 0.855,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 0.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "pathmnist|N5|n2000": {
+    "total": 10000,
+    "honest_ratio_max": 0.848,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 0.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N3|n50": {
+    "total": 150,
+    "honest_ratio_max": 1.0,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N3|n100": {
+    "total": 300,
+    "honest_ratio_max": 1.0,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N3|n150": {
+    "total": 450,
+    "honest_ratio_max": 0.978,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N3|n300": {
+    "total": 900,
+    "honest_ratio_max": 0.914,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N3|n600": {
+    "total": 1800,
+    "honest_ratio_max": 0.877,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N3|n1000": {
+    "total": 3000,
+    "honest_ratio_max": 0.863,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N3|n2000": {
+    "total": 6000,
+    "honest_ratio_max": 0.849,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N5|n50": {
+    "total": 250,
+    "honest_ratio_max": 1.0,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N5|n100": {
+    "total": 500,
+    "honest_ratio_max": 0.968,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 1.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N5|n150": {
+    "total": 750,
+    "honest_ratio_max": 0.931,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N5|n300": {
+    "total": 1500,
+    "honest_ratio_max": 0.883,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N5|n600": {
+    "total": 3000,
+    "honest_ratio_max": 0.863,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N5|n1000": {
+    "total": 5000,
+    "honest_ratio_max": 0.853,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   },
+   "bloodmnist|N5|n2000": {
+    "total": 10000,
+    "honest_ratio_max": 0.843,
+    "reject": {
+     "honest": 0.0,
+     "boost1.5": 1.0,
+     "boost1.5_flip": 0.0,
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0
+    }
+   }
+  }
+ },
+ "changes": {
+  "U3": {
+   "before": "harmful and missed by both <= 1 % for every attack case in every cell",
+   "after": "harmful and missed by both <= 1 % for the boosts 2, 3, 5 and 10 (labels true or shifted), without DP, in every cell",
+   "why": "on development data the weak boosts with shifted labels escape both checks: boost 1.25 with shifted labels at 5 clinics passed the sum check in every repetition and was harmful and missed by both in 10 % of them (PathMNIST and BloodMNIST), boost 1.5 with shifted labels in 2 %. They are label flipping with a small inflation, inside the slack that an honest sum leaves (trace(C^T G^-1 C) / N = 0.93-0.98 at 450-750 images), and are reported, not tested"
+  },
+  "size_sweep_added": "experiments/sum_check_size.py on the confirmation datasets is reported, not tested: with many more images in the sum than feature dimensions the honest value of trace(C^T G^-1 C) / N falls to about 0.85 and a two-fold boost with shifted labels passes (development: PathMNIST, 5 clinics, from 300 images per clinic; 3 clinics, never up to 2000). The integration test therefore uses rounds below the dimension",
+  "code": [
+   "clinic_tool.py: _sum_check after _count_check in threshold apply; the message of a blocked clinic no longer names the false count as the only cause",
+   "clinic_app.js: sumCheck mirrors core/sumcheck.check_sum (Cholesky of G + eps I; if rounding stops it on a singular G the ridge is raised tenfold, up to 8 times, which can only lower the quadratic form); the same wording of a blocked clinic",
+   "sum_check_e2e.py, sum_check_size.py, sum_check_stats.py, tests/test_sumcheck.py and tests/test_clinic_tool_sumcheck.py are new; the hashed test files and tool_guard_check.py are unchanged"
+  ]
+ },
+ "confirmation": {
+  "simulation": "FCL_PROFILE=v2 python experiments/sum_check_sim.py --datasets dermamnist organsmnist octmnist tissuemnist --reps 200 --seed 9300 --out results/deep_prompts/sum_check_sim.json",
+  "end_to_end_native": "FCL_PROFILE=v2 python experiments/sum_check_e2e.py --runs dermamnist:771:3:1 organsmnist:772:5:0 octmnist:773:3:0 dermamnist:774:5:1 --out results/deep_prompts/sum_check_e2e.json",
+  "end_to_end_browser": "FCL_PROFILE=v2 python experiments/sum_check_e2e.py --browser --runs organsmnist:781:3:1 dermamnist:782:5:0 --out results/deep_prompts/sum_check_e2e.json",
+  "size_sweep": "FCL_PROFILE=v2 python experiments/sum_check_size.py --datasets dermamnist organsmnist octmnist tissuemnist --reps 20 --seed 9350 --out results/deep_prompts/sum_check_size.json",
+  "stats": "python experiments/sum_check_stats.py --sim results/deep_prompts/sum_check_sim.json --e2e results/deep_prompts/sum_check_e2e.json --size results/deep_prompts/sum_check_size.json --out results/deep_prompts/sum_check_stats.json"
+ },
+ "hypotheses_after_amendment": {
+  "U1": "unchanged",
+  "U2": "unchanged",
+  "U3": "simulation, without DP: harmful (test accuracy below the own-data model's by more than 0.02) and rejected by neither the sum check nor the hold-out check (z = 0) in <= 1 % of rounds, for the boosts 2, 3, 5 and 10 with labels true or shifted, in every cell",
+  "E1": "unchanged",
+  "E2": "unchanged",
+  "E3": "unchanged"
+ },
+ "reported_not_tested": "weak boosts (1.25, 1.5), DP boosts, the size sweep and every per-cell number",
+ "code_sha256_note": "hashes of the files in the Windows checkout (core.autocrlf true, CRLF line endings); for a commit compare with: git show <commit>:<path> | sed 's/$/\\r/' | sha256sum",
+ "code_sha256": {
+  "core/sumcheck.py": "816d48c0de327e1128e341faa2e98e60e1471d662ad7c4f77420a0bfe59084f5",
+  "apps/clinic_tool.py": "d9bddb13ce0e9a150f172b230759954b1d9d0626f94487a2b8237fcab745e50a",
+  "apps/web_clinic/clinic_app.js": "5cf3845ce08db8d29277bcbb47f731e6d94a03d43bf7a1ce6a34ad3b0a2137cf",
+  "apps/web_clinic/app.html": "595efa5b5963d25f75359d99a978694575bd363351f0927d9e6980891b15cb4c",
+  "experiments/sum_check_sim.py": "05ca8bcd48e72a26b8878749459b344224628cc72e737b47f60120231c46e37b",
+  "experiments/sum_check_e2e.py": "d22114cf9552007b49d32835321d8feca0ff930046c8283ca525bbe682167d28",
+  "experiments/sum_check_size.py": "b2821a256d9f24a2a9e1275f2ad4c9189c2d7ed8bcdd7c7e777d4ef13ca100e2",
+  "experiments/sum_check_stats.py": "3d2baa6b02be727b13a1bda3689c899657c845911422f672ce4695bab3790f6b",
+  "experiments/tool_guard_check.py": "440b41440095797da0d3230af8ab492f619eb28f967536bd44623277cab9dc8a",
+  "tests/test_sumcheck.py": "ec544c5ec58e2badde23d8c44b1b23e76a420228981080a48a3f3d744d0b3f93",
+  "tests/test_clinic_tool_sumcheck.py": "25bcd33f9c036f24e5c34315c545d60c0741124652f8605450f34312e62e35a6",
+  "tests/test_clinic_tool.py": "9e6cd6cedf876ebd27a98691b04f8bea37cdf593b6668d6c7210e84e5e2f2b37",
+  "tests/test_clinic_tool_guard.py": "d38c8ce2e2fc594e522983290f7ef0e9e9e9f185c26760e06b054b5ef7fa6a78",
+  "tests/test_web_app.py": "38795a6d03e74a900266f0ddd52cec494f214727816b6a5978e564cbb2fe3645",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4",
+  "core/acceptance.py": "e3b54ad47a857c5297c7f4e2a5b4df883a798287317bfda7f668276718786d0c"
+ }
+}

@@ -88,8 +88,10 @@ than v and j hold fewer than --min-others images (default 1), j would get v's st
               announce again when more clinics have new images);
     decshare  refuses such a sum in any case (also without announcements; such a round cannot be repeated);
     apply     compares trace(G) of the decrypted sum (= its number of images, unit-norm features) with the declared
-              total; a clinic that declared images it did not send is found here, after decryption: nothing is
-              applied and the clinic blocks itself (blocked.json) - the consortium has to be set up again;
+              total, and checks that C is consistent with G and that total (sum of column norms and
+              trace(C^T G^-1 C) at most the total, core/sumcheck.py); a clinic that declared images it did not send,
+              or inflated its C, is found here, after decryption: nothing is applied and the clinic blocks itself
+              (blocked.json) - the consortium has to be set up again;
     apply --holdout F.npz [--tolerance 0.02]  keeps the joint model of the round only if it is not worse on the
               clinic's own labelled hold-out images than the model of its own data; otherwise only the clinic's own
               statistics of the round are added (a poisoned round is not taken over).
@@ -142,6 +144,7 @@ from core import mhe  # noqa: E402
 from core.analytic import SENSITIVITY, client_stats, feature_map, pack, packed_size, solve, unpack  # noqa: E402
 from core.dp_accountant import epsilon, noise_for_epsilon  # noqa: E402
 from core.profile import BACKBONE, FEATURE_DIM  # noqa: E402
+from core.sumcheck import check_sum  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import key_auth as KA  # noqa: E402
@@ -511,8 +514,8 @@ def _blocked(a):
     p = os.path.join(a.state, "blocked.json")
     if os.path.exists(p):
         b = json.load(open(p, encoding="utf-8"))
-        raise SystemExit(f"this clinic is blocked: {b['reason']} (round {b['round']}). Some clinic declared a number "
-                         "of images that its update does not hold; the consortium has to be set up again")
+        raise SystemExit(f"this clinic is blocked: {b['reason']} (round {b['round']}). Some clinic sent statistics "
+                         "that do not match what it declared; the consortium has to be set up again")
 
 
 def _verify_announcements(a, cons, own, rnd, n_own, parties):
@@ -961,6 +964,7 @@ def cmd_apply(a):
                              "nothing applied")
         if _checks(cons):
             _count_check(a, cons, v, metas, rnd)
+            _sum_check(a, cons, v, metas, rnd)
     else:
         if not a.sum:
             raise SystemExit("apply --sum <file from the server> is required")
@@ -1011,6 +1015,26 @@ def _count_check(a, cons, v, metas, rnd):
         raise SystemExit(f"{reason}: some clinic sent other statistics than it declared; nothing applied, this "
                          "clinic is now blocked")
     print(f"count check: {tr:.3f} images in the sum, {tot} declared, tolerance {tol:.4g}")
+
+
+def _sum_check(a, cons, v, metas, rnd):
+    """C must be consistent with G and the declared count (core/sumcheck.py): sum of column norms and
+    trace(C^T G^+ C) at most the declared total. A clinic that inflates its C (boosted poisoning) fails it."""
+    G, C = unpack(v, cons["feature_dim"], len(cons["classes"]))
+    tot = sum(_declared(m) for m in metas)
+    var = sum(m["dp"]["sigma"] ** 2 for m in metas if m.get("dp"))
+    ok, info = check_sum(G, C, tot, var)
+    if not ok:
+        reason = (f"C of the decrypted sum is not consistent with G and the {tot} declared images (sum of column "
+                  f"norms {info['col_norm_sum']:.3f}, trace(C^T G^-1 C) {info['quad']:.3f}; at most "
+                  f"{tot + info['tol_col_norm']:.3f} and {tot + info['tol_quad']:.3f})")
+        with open(os.path.join(a.state, "blocked.json"), "w", encoding="utf-8") as fh:
+            json.dump({"round": rnd, "reason": reason, "sum_check": info,
+                       "declared_by_clinic": {str(m["party"]): _declared(m) for m in metas}}, fh)
+        raise SystemExit(f"{reason}: some clinic sent statistics that no labelled images of the declared counts "
+                         "give (an inflated C); nothing applied, this clinic is now blocked")
+    print(f"sum check: column norms {info['col_norm_sum']:.3f}, trace(C^T G^-1 C) {info['quad']:.3f}, "
+          f"{tot} declared")
 
 
 def _own(a, cons, rnd):
