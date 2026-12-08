@@ -174,6 +174,31 @@ claim has a pre-specified protocol file next to it.
   With the default threshold of 1, a single image from a third clinic satisfies
   the rule, and a small clinic's membership in such a sum is as exposed as in
   any honest sum of a few small clinics (see the leakage results above).
+- **Sum check against an inflated C** (`core/sumcheck.py`, protocol
+  `sum_check_protocol.json` with amendments 1 and 2; U1–U3, E2, E3 supported,
+  **E1 not**). For unit-norm features with one label each, the decrypted sum
+  must satisfy tr G = N, Σ‖C_k‖ ≤ N and tr(CᵀG⁺C) ≤ N (N declared; no class
+  counts needed). `clinic_tool.py` and the browser app check this at `apply`
+  after the trace check and block the consortium otherwise.
+  - Simulation (Derma-, OrganS-, OCT-, TissueMNIST; 3 and 5 clinics of 150
+    images; 200 rounds per cell): no false alarm on honest rounds with or
+    without DP; boosts of C by 2–10, with true or shifted labels, caught in
+    every round; no harmful boosted round passed both this check and the
+    hold-out rule.
+  - End to end (4 native, 2 browser runs): every honest clinic blocked a
+    two-fold boost with shifted labels; the check takes <= 0.012 s natively
+    and <= 33 ms in the browser.
+  - **E1 failed** in one browser run: the clinic whose model was compared
+    with the plaintext result rejected the honest joint model through its
+    hold-out rule (a false rejection, as in tool_guard T1).
+  - **Weak and large-round boosts pass.** A 1.25–1.5× boost with shifted
+    labels passes with five clinics and was harmful and missed by both checks
+    in up to 26 % of rounds. With many more images in a sum than feature
+    dimensions the honest tr(CᵀG⁺C)/N falls (to 0.46 in the size sweep), and
+    a two-fold boost passed with shifted labels from 1500 images and without
+    from 3000 (reported, not tested). Under DP the allowance hides a
+    three-fold boost. Fabricated statistics with a consistent G are not
+    detected.
 - **Masked solve.** It gives the same classifier, checked under threshold
   CKKS, but reduces membership leakage by **less than half**: ρ = 0.593, and
   the strongest attack's AUC falls from 0.97 to 0.78. Small non-IID clinics
@@ -240,6 +265,7 @@ run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on 
 | Clinic in a browser tab (mixed consortium) | `web_clinic.py`, `apps/web_clinic`, `scripts/build_web.py` | `web_clinic_*` |
 | Key authentication in clinic_tool and the browser clinic app | `keyauth_tool_check.py`, `keyauth_tool_stats.py`, `apps/web_clinic/app.html` | `masked_tool_protocol_amendment1.json`, `keyauth_tool_*` |
 | Checks against a deviating participant; browser persistence and backup; hold-out rule | `tool_guard_check.py`, `tool_guard_stats.py`, `holdout_rule_sim.py`, `holdout_rule_stats.py`, `core/acceptance.py` | `tool_guard_*`, `holdout_rule_*` |
+| Sum check against an inflated C | `sum_check_sim.py`, `sum_check_e2e.py`, `sum_check_size.py`, `sum_check_stats.py`, `core/sumcheck.py` | `sum_check_*` |
 | Prompt pool and its ablation (profile v1); L2P (profiles v1 and v2) | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders), `results/l2p_real/` |
 
 Each protocol file records when it was fixed, the hypotheses, the seeds and
@@ -249,12 +275,12 @@ committed before their runs, and those since 4 December were also pushed
 before their runs. Earlier protocols can only be dated by their file times.
 
 `python scripts/check_protocol_hashes.py` compares every recorded hash with
-the current files. No protocol file has changed (35 hashed). Of the 201 hashes
-of code and result files, 42 (18 files) no longer match.
+the current files. No protocol file has changed (35 hashed). Of the 232 hashes
+of code and result files, 47 (19 files) no longer match.
 
-30 of them are files changed through protocol amendments, either of their own
-protocol or, for `clinic_tool.py` in `pq_hndl` and `cancel_attack`, of a later
-one. There are eleven such files:
+35 of them are files changed through protocol amendments, either of their own
+protocol or, for `clinic_tool.py` and `clinic_app.js` in earlier protocols, of
+a later one. There are twelve such files:
 - `dp_means_attacks.py`, `decrypt_model_lira.py` and `hybrid_means_only.py`;
 - `clinic_tool.py`, its test and `tests/test_key_auth.py`, changed by
   `masked_tool_protocol_amendment1.json` (hashes before the change) and
@@ -262,7 +288,12 @@ one. There are eleven such files:
 - the same `clinic_tool.py` and test, plus `tests/test_clinic_tool_keys.py`
   and the browser files `app.html`, `clinic_app.js`, `clinic.js` and
   `tests/test_web_app.py`, changed by `tool_guard_protocol.json` (hashes
-  before the change) and its amendment 1 (the new hashes).
+  before the change) and its amendment 1 (the new hashes);
+- `clinic_tool.py` and `clinic_app.js` again, changed by
+  `sum_check_protocol.json` (hashes before the change) and its amendment 1
+  (the new hashes); `sum_check_stats.py`, hashed in amendment 1 and fixed by
+  amendment 2 (after the runs, before the statistics: a crash on a reported
+  field).
 
 11 are hashes of six code files that were later extended for other
 protocols or only reformatted (`hybrid_privacy.py`, `deep_prompts.py`,
@@ -286,6 +317,7 @@ versions are in the git history (`git show <commit>:<path>`):
 | `masked_tool_protocol` (+ amendment 1, hashes before the change) | `apps/clinic_tool.py`, `tests/test_key_auth.py`, `tests/test_clinic_tool.py` | 082a1ca (amendment 1: d95e5aa; new versions hashed in amendment 2: 9a45d38) |
 | `masked_tool_protocol_amendment1` / `_amendment2`; `web_clinic_protocol` | `apps/web_clinic/clinic.js`; `app.html`, `clinic_app.js`, `tests/test_clinic_tool_keys.py`, `tests/test_web_app.py` | 9d9efeb (`clinic.js`); 9a45d38 (the others) |
 | `tool_guard_protocol` (hashes before the change) | `apps/clinic_tool.py`, `apps/web_clinic/{app.html,clinic_app.js,clinic.js}`, `tests/test_clinic_tool.py`, `tests/test_clinic_tool_keys.py`, `tests/test_web_app.py` | c984a4e (new versions hashed in amendment 1: 75d1409) |
+| `sum_check_protocol` (hashes before the change); `sum_check_protocol_amendment1` | `apps/clinic_tool.py`, `apps/web_clinic/clinic_app.js`; `experiments/sum_check_stats.py` | a063f38 (new versions hashed in amendment 1: aa73331); aa73331 (fixed in amendment 2: cafdf82) |
 
 `hybrid_privacy_eps_protocol.sha256` also hashes the starting state of
 `hybrid_privacy_full_eps.json`, a result file that the runs then extended.
@@ -455,6 +487,9 @@ The tests check the following:
     clinics;
   - the hold-out check rejects a poisoned round and keeps an honest one;
   - DP noise passes the count check;
+  - a clinic that sends an inflated C is caught by the sum check and the
+    honest clinics block (`tests/test_clinic_tool_sumcheck.py`;
+    `tests/test_sumcheck.py` for `core/sumcheck.py`);
 - the hold-out acceptance rule (`core/acceptance.py`) matches its definition;
 - the masked solve returns the exact LDA;
 - the attacks and the leakage predictor behave as specified;
@@ -494,7 +529,9 @@ CI runs lint (ruff, gofmt, go vet) and the tests on Linux and Windows.
     clinic's statistics: one image from a third clinic meets the default
     threshold, and membership leaks as in any small sum, whatever the
     threshold. The count check compares only trace(G) with the declared
-    total, not the class counts or C. A clinic listed for a round that sends
+    total; the sum check bounds C by G and that total (it catches strong
+    inflation of C in rounds of a few hundred images, not weak or very large
+    ones, and not under DP). A clinic listed for a round that sends
     nothing forces the round to be repeated (`--peers`).
   - The gaps of the masks found by a code review after the protocol (a set
     of clinics refused only if it was the clinic's last one; records written
