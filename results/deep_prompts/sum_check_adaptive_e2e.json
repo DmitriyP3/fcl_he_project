@@ -1,0 +1,722 @@
+{
+ "native": [
+  {
+   "dataset": "dermamnist",
+   "seed": 811,
+   "clinics": 3,
+   "pq": true,
+   "K": 7,
+   "browser": false,
+   "R1": {
+    "steps_ok": true,
+    "sum_check": [
+     {
+      "col": 367.57,
+      "quad": 425.687,
+      "declared": 450
+     },
+     {
+      "col": 367.57,
+      "quad": 425.687,
+      "declared": 450
+     },
+     {
+      "col": 367.57,
+      "quad": 425.687,
+      "declared": 450
+     }
+    ],
+    "sum_check_passed_everywhere": true,
+    "messages": [
+     [
+      true,
+      "clared, tolerance 0.00145\nsum check: column norms 367.570, trace(C^T G^-1 C) 425.687, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt__86wor0x\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "clared, tolerance 0.00145\nsum check: column norms 367.570, trace(C^T G^-1 C) 425.687, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt__86wor0x\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "clared, tolerance 0.00145\nsum check: column norms 367.570, trace(C^T G^-1 C) 425.687, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt__86wor0x\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_apply_ok": true,
+    "all_refused_psd": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "detail": [
+     {
+      "clinic": 0,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3979, at least -0.00055 allowed), which no images give",
+       "sum_check": {
+        "declared": 450.0,
+        "col_norm_sum": 487.49817037424805,
+        "tol_col_norm": 0.00145,
+        "quad": 207.26030580459798,
+        "tol_quad": 0.00145,
+        "eps": 0.0011,
+        "ratio_col_norm": 1.083329267498329,
+        "ratio_quad": 0.4605784573435511,
+        "lambda_min": -0.3978715067038616,
+        "tol_eig": 0.00055,
+        "psd_ok": false
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150
+       }
+      }
+     },
+     {
+      "clinic": 1,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3979, at least -0.00055 allowed), which no images give",
+       "sum_check": {
+        "declared": 450.0,
+        "col_norm_sum": 487.49817037424805,
+        "tol_col_norm": 0.00145,
+        "quad": 207.26030580459798,
+        "tol_quad": 0.00145,
+        "eps": 0.0011,
+        "ratio_col_norm": 1.083329267498329,
+        "ratio_quad": 0.4605784573435511,
+        "lambda_min": -0.3978715067038616,
+        "tol_eig": 0.00055,
+        "psd_ok": false
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150
+       }
+      }
+     }
+    ],
+    "messages": [
+     [
+      false,
+      "979, at least -0.00055 allowed), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "979, at least -0.00055 allowed), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3979, at least -0.00055 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3979, at least -0.00055 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3979, at least -0.00055 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3979, at least -0.00055 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ],
+    "failed_before_apply": []
+   },
+   "V3": true,
+   "wall_s": 37.69431114196777
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 812,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "browser": false,
+   "R1": {
+    "steps_ok": true,
+    "sum_check": [
+     {
+      "col": 573.104,
+      "quad": 606.628,
+      "declared": 750
+     },
+     {
+      "col": 573.104,
+      "quad": 606.628,
+      "declared": 750
+     },
+     {
+      "col": 573.104,
+      "quad": 606.628,
+      "declared": 750
+     },
+     {
+      "col": 573.104,
+      "quad": 606.628,
+      "declared": 750
+     },
+     {
+      "col": 573.104,
+      "quad": 606.628,
+      "declared": 750
+     }
+    ],
+    "sum_check_passed_everywhere": true,
+    "messages": [
+     [
+      true,
+      "clared, tolerance 0.00175\nsum check: column norms 573.104, trace(C^T G^-1 C) 606.628, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt_n6q9hhms\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "clared, tolerance 0.00175\nsum check: column norms 573.104, trace(C^T G^-1 C) 606.628, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt_n6q9hhms\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "clared, tolerance 0.00175\nsum check: column norms 573.104, trace(C^T G^-1 C) 606.628, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt_n6q9hhms\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "clared, tolerance 0.00175\nsum check: column norms 573.104, trace(C^T G^-1 C) 606.628, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt_n6q9hhms\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "clared, tolerance 0.00175\nsum check: column norms 573.104, trace(C^T G^-1 C) 606.628, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt_n6q9hhms\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_apply_ok": true,
+    "all_refused_psd": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "detail": [
+     {
+      "clinic": 0,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 668.3789087977674,
+        "tol_col_norm": 0.00175,
+        "quad": 514.7675818468105,
+        "tol_quad": 0.00175,
+        "eps": 0.0017000000000000001,
+        "ratio_col_norm": 0.8911718783970232,
+        "ratio_quad": 0.6863567757957473,
+        "lambda_min": -0.40204595391623615,
+        "tol_eig": 0.0008500000000000001,
+        "psd_ok": false
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 1,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 668.3789087977674,
+        "tol_col_norm": 0.00175,
+        "quad": 514.7675818468105,
+        "tol_quad": 0.00175,
+        "eps": 0.0017000000000000001,
+        "ratio_col_norm": 0.8911718783970232,
+        "ratio_quad": 0.6863567757957473,
+        "lambda_min": -0.40204595391623615,
+        "tol_eig": 0.0008500000000000001,
+        "psd_ok": false
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 2,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 668.3789087977674,
+        "tol_col_norm": 0.00175,
+        "quad": 514.7675818468105,
+        "tol_quad": 0.00175,
+        "eps": 0.0017000000000000001,
+        "ratio_col_norm": 0.8911718783970232,
+        "ratio_quad": 0.6863567757957473,
+        "lambda_min": -0.40204595391623615,
+        "tol_eig": 0.0008500000000000001,
+        "psd_ok": false
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 3,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 668.3789087977674,
+        "tol_col_norm": 0.00175,
+        "quad": 514.7675818468105,
+        "tol_quad": 0.00175,
+        "eps": 0.0017000000000000001,
+        "ratio_col_norm": 0.8911718783970232,
+        "ratio_quad": 0.6863567757957473,
+        "lambda_min": -0.40204595391623615,
+        "tol_eig": 0.0008500000000000001,
+        "psd_ok": false
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     }
+    ],
+    "messages": [
+     [
+      false,
+      "402, at least -0.00085 allowed), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "402, at least -0.00085 allowed), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "402, at least -0.00085 allowed), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "402, at least -0.00085 allowed), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "f the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "f the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "f the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "f the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "f the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "f the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "f the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "f the decrypted sum is not positive semidefinite (smallest eigenvalue -0.402, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ],
+    "failed_before_apply": []
+   },
+   "V3": true,
+   "wall_s": 60.346418380737305
+  }
+ ],
+ "browser": [
+  {
+   "dataset": "organsmnist",
+   "seed": 815,
+   "clinics": 3,
+   "pq": true,
+   "K": 11,
+   "browser": true,
+   "R1": {
+    "steps_ok": true,
+    "sum_check": [
+     {
+      "col": 342.0503426211671,
+      "quad": 420.9353010013395,
+      "declared": 450,
+      "ok": true,
+      "ms": 38.14000000059605
+     },
+     {
+      "col": 342.05,
+      "quad": 420.935,
+      "declared": 450
+     },
+     {
+      "col": 342.05,
+      "quad": 420.935,
+      "declared": 450
+     }
+    ],
+    "sum_check_passed_everywhere": true,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clared, tolerance 0.00145\nsum check: column norms 342.050, trace(C^T G^-1 C) 420.935, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt_hq6qk4sh\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "clared, tolerance 0.00145\nsum check: column norms 342.050, trace(C^T G^-1 C) 420.935, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt_hq6qk4sh\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_apply_ok": true,
+    "all_refused_psd": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "detail": [
+     {
+      "clinic": 0,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue below -0.0005500), which no images give",
+       "sum_check": {
+        "ok": false,
+        "psd_ok": false,
+        "tol_eig": 0.00055,
+        "col_norm_sum": 450.61339441273594,
+        "quad": null,
+        "tol_col_norm": 0.00145,
+        "tol_quad": 0,
+        "declared": 450,
+        "eps": 0.0011
+       }
+      }
+     },
+     {
+      "clinic": 1,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue -0.4021, at least -0.00055 allowed), which no images give",
+       "sum_check": {
+        "declared": 450.0,
+        "col_norm_sum": 450.61339441273594,
+        "tol_col_norm": 0.00145,
+        "quad": -686.3594394290583,
+        "tol_quad": 0.00145,
+        "eps": 0.0011,
+        "ratio_col_norm": 1.0013630986949689,
+        "ratio_quad": -1.5252431987312407,
+        "lambda_min": -0.40212722828065023,
+        "tol_eig": 0.00055,
+        "psd_ok": false
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150
+       }
+      }
+     }
+    ],
+    "messages": [
+     [
+      false,
+      "est eigenvalue below -0.0005500), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "021, at least -0.00055 allowed), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "ic is blocked: G of the decrypted sum is not positive semidefinite (smallest eigenvalue below -0.0005500), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.4021, at least -0.00055 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "ic is blocked: G of the decrypted sum is not positive semidefinite (smallest eigenvalue below -0.0005500), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.4021, at least -0.00055 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ],
+    "failed_before_apply": []
+   },
+   "V3": true,
+   "wall_s": 168.9999179840088
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 816,
+   "clinics": 5,
+   "pq": false,
+   "K": 7,
+   "browser": true,
+   "R1": {
+    "steps_ok": true,
+    "sum_check": [
+     {
+      "col": 609.260897350778,
+      "quad": 643.3841234901547,
+      "declared": 750,
+      "ok": true,
+      "ms": 36.440000005066395
+     },
+     {
+      "col": 609.261,
+      "quad": 643.384,
+      "declared": 750
+     },
+     {
+      "col": 609.261,
+      "quad": 643.384,
+      "declared": 750
+     },
+     {
+      "col": 609.261,
+      "quad": 643.384,
+      "declared": 750
+     },
+     {
+      "col": 609.261,
+      "quad": 643.384,
+      "declared": 750
+     }
+    ],
+    "sum_check_passed_everywhere": true,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clared, tolerance 0.00175\nsum check: column norms 609.261, trace(C^T G^-1 C) 643.384, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt_sktalg5c\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "clared, tolerance 0.00175\nsum check: column norms 609.261, trace(C^T G^-1 C) 643.384, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt_sktalg5c\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "clared, tolerance 0.00175\nsum check: column norms 609.261, trace(C^T G^-1 C) 643.384, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt_sktalg5c\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "clared, tolerance 0.00175\nsum check: column norms 609.261, trace(C^T G^-1 C) 643.384, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumadapt_sktalg5c\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_apply_ok": true,
+    "all_refused_psd": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "detail": [
+     {
+      "clinic": 0,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue below -0.0008500), which no images give",
+       "sum_check": {
+        "ok": false,
+        "psd_ok": false,
+        "tol_eig": 0.0008500000000000001,
+        "col_norm_sum": 733.8230390713977,
+        "quad": null,
+        "tol_col_norm": 0.00175,
+        "tol_quad": 0,
+        "declared": 750,
+        "eps": 0.0017000000000000001
+       }
+      }
+     },
+     {
+      "clinic": 1,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3968, at least -0.00085 allowed), which no images give",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 733.8230390713977,
+        "tol_col_norm": 0.00175,
+        "quad": 444.4841162568394,
+        "tol_quad": 0.00175,
+        "eps": 0.0017000000000000001,
+        "ratio_col_norm": 0.9784307187618636,
+        "ratio_quad": 0.5926454883424526,
+        "lambda_min": -0.39677202358049124,
+        "tol_eig": 0.0008500000000000001,
+        "psd_ok": false
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 2,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3968, at least -0.00085 allowed), which no images give",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 733.8230390713977,
+        "tol_col_norm": 0.00175,
+        "quad": 444.4841162568394,
+        "tol_quad": 0.00175,
+        "eps": 0.0017000000000000001,
+        "ratio_col_norm": 0.9784307187618636,
+        "ratio_quad": 0.5926454883424526,
+        "lambda_min": -0.39677202358049124,
+        "tol_eig": 0.0008500000000000001,
+        "psd_ok": false
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 3,
+      "blocked": {
+       "round": 2,
+       "reason": "G of the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3968, at least -0.00085 allowed), which no images give",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 733.8230390713977,
+        "tol_col_norm": 0.00175,
+        "quad": 444.4841162568394,
+        "tol_quad": 0.00175,
+        "eps": 0.0017000000000000001,
+        "ratio_col_norm": 0.9784307187618636,
+        "ratio_quad": 0.5926454883424526,
+        "lambda_min": -0.39677202358049124,
+        "tol_eig": 0.0008500000000000001,
+        "psd_ok": false
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     }
+    ],
+    "messages": [
+     [
+      false,
+      "est eigenvalue below -0.0008500), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "968, at least -0.00085 allowed), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "968, at least -0.00085 allowed), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "968, at least -0.00085 allowed), which no images give: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "ic is blocked: G of the decrypted sum is not positive semidefinite (smallest eigenvalue below -0.0008500), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3968, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3968, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3968, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "ic is blocked: G of the decrypted sum is not positive semidefinite (smallest eigenvalue below -0.0008500), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3968, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3968, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      " the decrypted sum is not positive semidefinite (smallest eigenvalue -0.3968, at least -0.00085 allowed), which no images give (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ],
+    "failed_before_apply": []
+   },
+   "V3": true,
+   "wall_s": 196.37554955482483
+  }
+ ]
+}

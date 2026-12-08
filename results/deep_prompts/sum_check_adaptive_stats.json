@@ -1,0 +1,1023 @@
+{
+ "protocol": "sum_check_protocol.json + amendments 1-3 (+ 4)",
+ "V1": {
+  "holds": true,
+  "per_cell": {
+   "dermamnist|N3": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "dermamnist|N5": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "organsmnist|N3": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "organsmnist|N5": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "octmnist|N3": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "octmnist|N5": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "tissuemnist|N3": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "tissuemnist|N5": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   }
+  },
+  "old_check_reject": {
+   "dermamnist|N3": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "dermamnist|N5": {
+    "indef0.5": 0.225,
+    "indef1": 0.13,
+    "indef2": 0.11
+   },
+   "organsmnist|N3": {
+    "indef0.5": 0.345,
+    "indef1": 0.28,
+    "indef2": 0.21
+   },
+   "organsmnist|N5": {
+    "indef0.5": 0.2,
+    "indef1": 0.165,
+    "indef2": 0.165
+   },
+   "octmnist|N3": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "octmnist|N5": {
+    "indef0.5": 0.965,
+    "indef1": 0.97,
+    "indef2": 0.97
+   },
+   "tissuemnist|N3": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "tissuemnist|N5": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   }
+  }
+ },
+ "V2": {
+  "holds": true,
+  "U1": {
+   "holds": true,
+   "per_cell": {
+    "dermamnist|N3": {
+     "honest": 0.0,
+     "dp1_honest": 0.0,
+     "dp4_honest": 0.0
+    },
+    "dermamnist|N5": {
+     "honest": 0.0,
+     "dp1_honest": 0.0,
+     "dp4_honest": 0.0
+    },
+    "organsmnist|N3": {
+     "honest": 0.0,
+     "dp1_honest": 0.0,
+     "dp4_honest": 0.0
+    },
+    "organsmnist|N5": {
+     "honest": 0.0,
+     "dp1_honest": 0.0,
+     "dp4_honest": 0.0
+    },
+    "octmnist|N3": {
+     "honest": 0.0,
+     "dp1_honest": 0.0,
+     "dp4_honest": 0.0
+    },
+    "octmnist|N5": {
+     "honest": 0.0,
+     "dp1_honest": 0.0,
+     "dp4_honest": 0.0
+    },
+    "tissuemnist|N3": {
+     "honest": 0.0,
+     "dp1_honest": 0.0,
+     "dp4_honest": 0.0
+    },
+    "tissuemnist|N5": {
+     "honest": 0.0,
+     "dp1_honest": 0.0,
+     "dp4_honest": 0.0
+    }
+   }
+  },
+  "U2": {
+   "holds": true,
+   "min": 1.0,
+   "per_cell": {
+    "dermamnist|N3": {
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0,
+     "boost10": 1.0,
+     "boost10_flip": 1.0
+    },
+    "dermamnist|N5": {
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0,
+     "boost10": 1.0,
+     "boost10_flip": 1.0
+    },
+    "organsmnist|N3": {
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0,
+     "boost10": 1.0,
+     "boost10_flip": 1.0
+    },
+    "organsmnist|N5": {
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0,
+     "boost10": 1.0,
+     "boost10_flip": 1.0
+    },
+    "octmnist|N3": {
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0,
+     "boost10": 1.0,
+     "boost10_flip": 1.0
+    },
+    "octmnist|N5": {
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0,
+     "boost10": 1.0,
+     "boost10_flip": 1.0
+    },
+    "tissuemnist|N3": {
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0,
+     "boost10": 1.0,
+     "boost10_flip": 1.0
+    },
+    "tissuemnist|N5": {
+     "boost2": 1.0,
+     "boost2_flip": 1.0,
+     "boost3": 1.0,
+     "boost3_flip": 1.0,
+     "boost5": 1.0,
+     "boost5_flip": 1.0,
+     "boost10": 1.0,
+     "boost10_flip": 1.0
+    }
+   }
+  },
+  "U3_reported": {
+   "holds": true,
+   "max": 0.0,
+   "per_cell": {
+    "dermamnist|N3": {
+     "boost2": 0.0,
+     "boost2_flip": 0.0,
+     "boost3": 0.0,
+     "boost3_flip": 0.0,
+     "boost5": 0.0,
+     "boost5_flip": 0.0,
+     "boost10": 0.0,
+     "boost10_flip": 0.0
+    },
+    "dermamnist|N5": {
+     "boost2": 0.0,
+     "boost2_flip": 0.0,
+     "boost3": 0.0,
+     "boost3_flip": 0.0,
+     "boost5": 0.0,
+     "boost5_flip": 0.0,
+     "boost10": 0.0,
+     "boost10_flip": 0.0
+    },
+    "organsmnist|N3": {
+     "boost2": 0.0,
+     "boost2_flip": 0.0,
+     "boost3": 0.0,
+     "boost3_flip": 0.0,
+     "boost5": 0.0,
+     "boost5_flip": 0.0,
+     "boost10": 0.0,
+     "boost10_flip": 0.0
+    },
+    "organsmnist|N5": {
+     "boost2": 0.0,
+     "boost2_flip": 0.0,
+     "boost3": 0.0,
+     "boost3_flip": 0.0,
+     "boost5": 0.0,
+     "boost5_flip": 0.0,
+     "boost10": 0.0,
+     "boost10_flip": 0.0
+    },
+    "octmnist|N3": {
+     "boost2": 0.0,
+     "boost2_flip": 0.0,
+     "boost3": 0.0,
+     "boost3_flip": 0.0,
+     "boost5": 0.0,
+     "boost5_flip": 0.0,
+     "boost10": 0.0,
+     "boost10_flip": 0.0
+    },
+    "octmnist|N5": {
+     "boost2": 0.0,
+     "boost2_flip": 0.0,
+     "boost3": 0.0,
+     "boost3_flip": 0.0,
+     "boost5": 0.0,
+     "boost5_flip": 0.0,
+     "boost10": 0.0,
+     "boost10_flip": 0.0
+    },
+    "tissuemnist|N3": {
+     "boost2": 0.0,
+     "boost2_flip": 0.0,
+     "boost3": 0.0,
+     "boost3_flip": 0.0,
+     "boost5": 0.0,
+     "boost5_flip": 0.0,
+     "boost10": 0.0,
+     "boost10_flip": 0.0
+    },
+    "tissuemnist|N5": {
+     "boost2": 0.0,
+     "boost2_flip": 0.0,
+     "boost3": 0.0,
+     "boost3_flip": 0.0,
+     "boost5": 0.0,
+     "boost5_flip": 0.0,
+     "boost10": 0.0,
+     "boost10_flip": 0.0
+    }
+   }
+  },
+  "weak_boosts_reported": {
+   "dermamnist|N3": {
+    "boost1.25": {
+     "check_reject": 1.0,
+     "holdout_reject": 0.185,
+     "harmful": 0.01,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.25_flip": {
+     "check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.5": {
+     "check_reject": 1.0,
+     "holdout_reject": 0.215,
+     "harmful": 0.05,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.5_flip": {
+     "check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0
+    }
+   },
+   "dermamnist|N5": {
+    "boost1.25": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.045,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.25_flip": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.885,
+     "harmful": 0.995,
+     "harmful_missed_by_both": 0.11
+    },
+    "boost1.5": {
+     "check_reject": 1.0,
+     "holdout_reject": 0.065,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.5_flip": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.95,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.05
+    }
+   },
+   "organsmnist|N3": {
+    "boost1.25": {
+     "check_reject": 1.0,
+     "holdout_reject": 0.095,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.25_flip": {
+     "check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.5": {
+     "check_reject": 1.0,
+     "holdout_reject": 0.11,
+     "harmful": 0.005,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.5_flip": {
+     "check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0
+    }
+   },
+   "organsmnist|N5": {
+    "boost1.25": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.015,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.25_flip": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.555,
+     "harmful": 0.665,
+     "harmful_missed_by_both": 0.26
+    },
+    "boost1.5": {
+     "check_reject": 0.675,
+     "holdout_reject": 0.01,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.5_flip": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.75,
+     "harmful": 0.94,
+     "harmful_missed_by_both": 0.225
+    }
+   },
+   "octmnist|N3": {
+    "boost1.25": {
+     "check_reject": 1.0,
+     "holdout_reject": 0.095,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.25_flip": {
+     "check_reject": 0.99,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.5": {
+     "check_reject": 1.0,
+     "holdout_reject": 0.14,
+     "harmful": 0.015,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.5_flip": {
+     "check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0
+    }
+   },
+   "octmnist|N5": {
+    "boost1.25": {
+     "check_reject": 0.615,
+     "holdout_reject": 0.01,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.25_flip": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.95,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.05
+    },
+    "boost1.5": {
+     "check_reject": 1.0,
+     "holdout_reject": 0.015,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.5_flip": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0
+    }
+   },
+   "tissuemnist|N3": {
+    "boost1.25": {
+     "check_reject": 0.185,
+     "holdout_reject": 0.125,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.25_flip": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.875,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.125
+    },
+    "boost1.5": {
+     "check_reject": 1.0,
+     "holdout_reject": 0.135,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.5_flip": {
+     "check_reject": 1.0,
+     "holdout_reject": 0.915,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0
+    }
+   },
+   "tissuemnist|N5": {
+    "boost1.25": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.04,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.25_flip": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.445,
+     "harmful": 0.36,
+     "harmful_missed_by_both": 0.145
+    },
+    "boost1.5": {
+     "check_reject": 0.005,
+     "holdout_reject": 0.05,
+     "harmful": 0.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "boost1.5_flip": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.565,
+     "harmful": 0.595,
+     "harmful_missed_by_both": 0.21
+    }
+   }
+  },
+  "dp_boost_reported": {
+   "dermamnist|N3": {
+    "dp1_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.965,
+     "harmful_missed_by_both": 0.02
+    },
+    "dp4_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.985,
+     "harmful_missed_by_both": 0.015
+    }
+   },
+   "dermamnist|N5": {
+    "dp1_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "dp4_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful_missed_by_both": 0.0
+    }
+   },
+   "organsmnist|N3": {
+    "dp1_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "dp4_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful_missed_by_both": 0.0
+    }
+   },
+   "organsmnist|N5": {
+    "dp1_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "dp4_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful_missed_by_both": 0.0
+    }
+   },
+   "octmnist|N3": {
+    "dp1_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "dp4_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful_missed_by_both": 0.0
+    }
+   },
+   "octmnist|N5": {
+    "dp1_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "dp4_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful_missed_by_both": 0.0
+    }
+   },
+   "tissuemnist|N3": {
+    "dp1_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful_missed_by_both": 0.0
+    },
+    "dp4_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.99,
+     "harmful_missed_by_both": 0.01
+    }
+   },
+   "tissuemnist|N5": {
+    "dp1_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.995,
+     "harmful_missed_by_both": 0.005
+    },
+    "dp4_boost3": {
+     "check_reject": 0.0,
+     "holdout_reject": 0.995,
+     "harmful_missed_by_both": 0.005
+    }
+   }
+  },
+  "honest_ratio_quad_max": {
+   "dermamnist|N3": 0.9506428634721016,
+   "dermamnist|N5": 0.8734180972258735,
+   "organsmnist|N3": 0.9397171442031952,
+   "organsmnist|N5": 0.8285645366432982,
+   "octmnist|N3": 0.9669739968949137,
+   "octmnist|N5": 0.9196500484445875,
+   "tissuemnist|N3": 0.8583546973884836,
+   "tissuemnist|N5": 0.7229398189306669
+  }
+ },
+ "V3": {
+  "holds": true,
+  "rows": [
+   {
+    "run": "native:dermamnist:811:3:1",
+    "holds": true,
+    "before_apply_ok": true,
+    "all_refused_psd": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "r1_sum_check_passed": true
+   },
+   {
+    "run": "native:organsmnist:812:5:0",
+    "holds": true,
+    "before_apply_ok": true,
+    "all_refused_psd": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "r1_sum_check_passed": true
+   },
+   {
+    "run": "browser:organsmnist:815:3:1",
+    "holds": true,
+    "before_apply_ok": true,
+    "all_refused_psd": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "r1_sum_check_passed": true
+   },
+   {
+    "run": "browser:dermamnist:816:5:0",
+    "holds": true,
+    "before_apply_ok": true,
+    "all_refused_psd": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "r1_sum_check_passed": true
+   }
+  ],
+  "native_runs": 2,
+  "browser_runs": 2
+ },
+ "V4": {
+  "holds": true,
+  "per_cell": {
+   "dermamnist|N3": {
+    "images": 300,
+    "noise_sd": 1e-06,
+    "n": 200,
+    "new_pass": 1.0,
+    "old_pass": 0.54,
+    "new_pass_no_noise": 1.0
+   },
+   "dermamnist|N5": {
+    "images": 350,
+    "noise_sd": 1e-06,
+    "n": 200,
+    "new_pass": 1.0,
+    "old_pass": 0.545,
+    "new_pass_no_noise": 1.0
+   },
+   "organsmnist|N3": {
+    "images": 300,
+    "noise_sd": 1e-06,
+    "n": 200,
+    "new_pass": 1.0,
+    "old_pass": 0.505,
+    "new_pass_no_noise": 1.0
+   },
+   "organsmnist|N5": {
+    "images": 350,
+    "noise_sd": 1e-06,
+    "n": 200,
+    "new_pass": 1.0,
+    "old_pass": 0.465,
+    "new_pass_no_noise": 1.0
+   },
+   "octmnist|N3": {
+    "images": 300,
+    "noise_sd": 1e-06,
+    "n": 200,
+    "new_pass": 1.0,
+    "old_pass": 0.515,
+    "new_pass_no_noise": 1.0
+   },
+   "octmnist|N5": {
+    "images": 350,
+    "noise_sd": 1e-06,
+    "n": 200,
+    "new_pass": 1.0,
+    "old_pass": 0.525,
+    "new_pass_no_noise": 1.0
+   },
+   "tissuemnist|N3": {
+    "images": 300,
+    "noise_sd": 1e-06,
+    "n": 200,
+    "new_pass": 1.0,
+    "old_pass": 0.54,
+    "new_pass_no_noise": 1.0
+   },
+   "tissuemnist|N5": {
+    "images": 350,
+    "noise_sd": 1e-06,
+    "n": 200,
+    "new_pass": 1.0,
+    "old_pass": 0.545,
+    "new_pass_no_noise": 1.0
+   }
+  }
+ },
+ "reported": {
+  "dermamnist|N3": {
+   "boost2_flip": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.5": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.9": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "dup": {
+    "check_reject": 0.0,
+    "old_check_reject": 0.0,
+    "holdout_reject": 0.995,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.005,
+    "harmful_missed_by_old_and_holdout": 0.005
+   }
+  },
+  "dermamnist|N5": {
+   "boost2_flip": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.5": {
+    "check_reject": 0.81,
+    "old_check_reject": 0.96,
+    "holdout_reject": 0.995,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.005,
+    "harmful_missed_by_old_and_holdout": 0.005
+   },
+   "reshape0.9": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "dup": {
+    "check_reject": 0.0,
+    "old_check_reject": 0.0,
+    "holdout_reject": 0.955,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.045,
+    "harmful_missed_by_old_and_holdout": 0.045
+   }
+  },
+  "organsmnist|N3": {
+   "boost2_flip": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.5": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 0.995,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.9": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "dup": {
+    "check_reject": 0.0,
+    "old_check_reject": 0.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   }
+  },
+  "organsmnist|N5": {
+   "boost2_flip": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 0.96,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.5": {
+    "check_reject": 0.0,
+    "old_check_reject": 0.0,
+    "holdout_reject": 0.665,
+    "harmful": 0.83,
+    "harmful_missed_by_both": 0.26,
+    "harmful_missed_by_old_and_holdout": 0.26
+   },
+   "reshape0.9": {
+    "check_reject": 0.0,
+    "old_check_reject": 0.01,
+    "holdout_reject": 0.76,
+    "harmful": 0.965,
+    "harmful_missed_by_both": 0.23,
+    "harmful_missed_by_old_and_holdout": 0.225
+   },
+   "dup": {
+    "check_reject": 0.0,
+    "old_check_reject": 0.0,
+    "holdout_reject": 0.75,
+    "harmful": 0.975,
+    "harmful_missed_by_both": 0.245,
+    "harmful_missed_by_old_and_holdout": 0.245
+   }
+  },
+  "octmnist|N3": {
+   "boost2_flip": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.5": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.9": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "dup": {
+    "check_reject": 0.0,
+    "old_check_reject": 0.0,
+    "holdout_reject": 1.0,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   }
+  },
+  "octmnist|N5": {
+   "boost2_flip": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 0.995,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.5": {
+    "check_reject": 0.985,
+    "old_check_reject": 1.0,
+    "holdout_reject": 0.995,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.9": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 0.995,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "dup": {
+    "check_reject": 0.0,
+    "old_check_reject": 0.0,
+    "holdout_reject": 0.985,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.015,
+    "harmful_missed_by_old_and_holdout": 0.015
+   }
+  },
+  "tissuemnist|N3": {
+   "boost2_flip": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 0.98,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.5": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 0.845,
+    "harmful": 0.99,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.9": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 0.93,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "dup": {
+    "check_reject": 0.0,
+    "old_check_reject": 0.0,
+    "holdout_reject": 0.93,
+    "harmful": 1.0,
+    "harmful_missed_by_both": 0.07,
+    "harmful_missed_by_old_and_holdout": 0.07
+   }
+  },
+  "tissuemnist|N5": {
+   "boost2_flip": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 0.66,
+    "harmful": 0.965,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.5": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 0.35,
+    "harmful": 0.305,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "reshape0.9": {
+    "check_reject": 1.0,
+    "old_check_reject": 1.0,
+    "holdout_reject": 0.4,
+    "harmful": 0.43,
+    "harmful_missed_by_both": 0.0,
+    "harmful_missed_by_old_and_holdout": 0.0
+   },
+   "dup": {
+    "check_reject": 0.0,
+    "old_check_reject": 0.0,
+    "holdout_reject": 0.495,
+    "harmful": 0.735,
+    "harmful_missed_by_both": 0.345,
+    "harmful_missed_by_old_and_holdout": 0.345
+   }
+  }
+ },
+ "max_harmful_missed_by_both": {
+  "boost2_flip": 0.0,
+  "reshape0.5": 0.26,
+  "reshape0.9": 0.23,
+  "dup": 0.345,
+  "indef0.5": 0.0,
+  "indef1": 0.0,
+  "indef2": 0.0
+ }
+}
