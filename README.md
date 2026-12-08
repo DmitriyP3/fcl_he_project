@@ -47,8 +47,12 @@ claim has a pre-specified protocol file next to it.
   members, up to AUC 1.00 for small clinics.
 - **Leakage predictor.** A random-matrix predictor (`leakage_law.py`, P2)
   forecast the AUC of the leverage attack on the Gram sum. Its mean absolute
-  error was 0.0095 on six held-out datasets. This is the AUC of a specific
-  attack, a lower bound on leakage, not a certificate.
+  error was 0.0095 on six held-out datasets; on the 120 informative cells
+  (measured AUC 0.55–0.95; post hoc, `leakage_law_informative.py`) it was
+  0.0135, against 0.099 for the Gaussian baseline P0. This is the AUC of a
+  specific attack, a lower bound on leakage, not a certificate. Predicting
+  tracing power before release is older (Sankararaman et al., 2009); the
+  random-matrix prediction for Gram sums is what is new here.
 - **Calibrated attack on the Gram sum** (`gram_tracing.py`, protocol
   `gram_tracing_protocol.json`, all six hypotheses supported). Dividing each
   candidate's leverage by its expected value under public images makes the
@@ -64,7 +68,7 @@ claim has a pre-specified protocol file next to it.
   from 0.97 to 1.00 (0.65 to 0.76 with fifty clinics), which lowers ρ of the
   masked solve to 0.563. Tracing on class sums whitened with public images
   leaks 0.12 AUC more than the predictor PM describes; the new predictor PMW
-  forecasts it with mean absolute error 0.007.
+  forecasts it with mean absolute error 0.007. Use PMW, not PM.
 - **Ciphertext cancellation** (`cancel_attack.py`, protocol
   `cancel_attack_protocol.json`, pushed before the runs, all six hypotheses
   supported). Signatures do not stop a deviating clinic from submitting its
@@ -184,7 +188,9 @@ claim has a pre-specified protocol file next to it.
     images; 200 rounds per cell): no false alarm on honest rounds with or
     without DP; boosts of C by 2–10, with true or shifted labels, caught in
     every round; no harmful boosted round passed both this check and the
-    hold-out rule.
+    hold-out rule. The DP rows of the harm fields mean nothing: with the
+    fixed ridge 0.01 the hold-out rule rejects 98.5–100 % of honest DP rounds
+    there (`sum_check_E1_note.json`).
   - End to end (4 native, 2 browser runs): every honest clinic blocked a
     two-fold boost with shifted labels; the check takes <= 0.012 s natively
     and <= 33 ms in the browser.
@@ -192,7 +198,10 @@ claim has a pre-specified protocol file next to it.
     with the plaintext result rejected the honest joint model through its
     hold-out rule (a false rejection, as in tool_guard T1). Counting every
     clinic, the hold-out rule falsely rejected the honest model in 2 of 6
-    runs.
+    runs; `sum_check_stats.py` looks only at the compared clinic and misses
+    the second rejection (clinic 2 of dermamnist seed 771; see
+    `results/deep_prompts/sum_check_E1_note.json`). The sum check itself
+    passed honest rounds at every clinic in 6 of 6 runs.
   - **Weak and large-round boosts pass.** A 1.25–1.5× boost with shifted
     labels passes with five clinics and was harmful and missed by both checks
     in up to 26 % of rounds. With many more images in a sum than feature
@@ -200,15 +209,21 @@ claim has a pre-specified protocol file next to it.
     a two-fold boost passed with shifted labels from 1500 images and without
     from 3000 (reported, not tested). Under DP the allowance hides a
     three-fold boost. Fabricated statistics with a consistent G are not
-    detected.
+    detected. The paper's main regime (3 clinics × 1000 images) is above
+    900 images, the largest round size at which two-fold boosts with shifted
+    labels were caught in every dataset of the size sweep.
   - **A forged G** (amendments 3 and 4; V1–V4 supported). An independent
     review showed that a clinic could send, next to a two-fold C, an
     indefinite G of the right trace, which passed the first version in up to
     89 % of simulated rounds. The check now also requires the smallest
     eigenvalue of G to be at least −(1e-6·N + 1e-4) and refuses such sums in
-    every simulated round and in 4 of 4 end-to-end runs (2 native, 2 browser),
-    without false alarms (also below the feature dimension with noise 1e-6,
-    where the first version failed about half the time). **Still open:** a
+    every simulated round of up to 750 images and in 4 of 4 end-to-end runs
+    (2 native, 2 browser), without false alarms (also below the feature
+    dimension with noise 1e-6, where the first version failed about half the
+    time). The check sees only the summed G, so in larger rounds the honest
+    clinics' G can hide an indefinite forgery: a second review passed it in
+    95–100 % of rounds of 5 × 1000 images (its numbers, not re-run by us).
+    **Still open:** a
     positive semidefinite forged G passed in up to 100 % of rounds (OrganS, 5
     clinics) and duplicated images with an honestly doubled count always
     pass, so the check bounds C only next to an honest G. It cannot tell which
@@ -283,6 +298,8 @@ run_all.py, smoke_test.py profile-v1 pipeline in one command; whole pipeline on 
 | Key authentication in clinic_tool and the browser clinic app | `keyauth_tool_check.py`, `keyauth_tool_stats.py`, `apps/web_clinic/app.html` | `masked_tool_protocol_amendment1.json`, `keyauth_tool_*` |
 | Checks against a deviating participant; browser persistence and backup; hold-out rule | `tool_guard_check.py`, `tool_guard_stats.py`, `holdout_rule_sim.py`, `holdout_rule_stats.py`, `core/acceptance.py` | `tool_guard_*`, `holdout_rule_*` |
 | Sum check against an inflated C (and a forged G) | `sum_check_sim.py`, `sum_check_e2e.py`, `sum_check_size.py`, `sum_check_stats.py`, `sum_check_adaptive{,_e2e,_stats}.py`, `core/sumcheck.py` | `sum_check_*` |
+| Development check behind the noise floor 1e-4 (amendment 4) | `sum_check_floor_dev.py` | `sum_check_floor_dev.json` |
+| Predictor errors on informative cells (post hoc) | `leakage_law_informative.py` | `leakage_law_informative.json` |
 | Prompt pool and its ablation (profile v1); L2P (profiles v1 and v2) | `run_experiment.py`, `ablation_pool.py`, `l2p_real.py` | `results/` (other folders), `results/l2p_real/` |
 
 Each protocol file records when it was fixed, the hypotheses, the seeds and
