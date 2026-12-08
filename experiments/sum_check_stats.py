@@ -55,7 +55,9 @@ def e2e_stats(e2e):
                    "sum_check": a["sum_check"], "dp_sum_check": dp["sum_check"] if dp else None})
         b = r["E2"]
         ok = b["before_apply_ok"] and b["all_refused"] and b["all_blocked"] and b["later_refused"]
-        ratios = [d["blocked"]["sum_check"]["ratio_quad"] for d in b["detail"] if d.get("blocked")]
+        # (amendment 2) the browser's blocked.json records quad and declared but no ratios
+        scs = [d["blocked"]["sum_check"] for d in b["detail"] if d.get("blocked")]
+        ratios = [s.get("ratio_quad", s["quad"] / s["declared"]) for s in scs]
         e2.append({"run": name, "holds": bool(ok), "ratio_quad_blocked": ratios,
                    **{k: b[k] for k in ("before_apply_ok", "all_refused", "all_blocked", "later_refused")}})
         if r["browser"]:

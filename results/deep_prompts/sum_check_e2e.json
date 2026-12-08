@@ -1,0 +1,1946 @@
+{
+ "native": [
+  {
+   "dataset": "dermamnist",
+   "seed": 771,
+   "clinics": 3,
+   "pq": true,
+   "K": 7,
+   "browser": false,
+   "boost": 2.0,
+   "E1": {
+    "steps_ok": true,
+    "rel_err_vs_plaintext_clinic1": 1.1714488811457143e-09,
+    "sum_check": [
+     {
+      "col": 366.494,
+      "quad": 432.837,
+      "declared": 450
+     },
+     {
+      "col": 366.494,
+      "quad": 432.837,
+      "declared": 450
+     },
+     {
+      "col": 366.494,
+      "quad": 432.837,
+      "declared": 450
+     }
+    ],
+    "messages": [
+     [
+      true,
+      ".837, 450 declared\nhold-out check: joint 0.6300, own data 0.6500, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk__0cq6_hs\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      ".837, 450 declared\nhold-out check: joint 0.6800, own data 0.6900, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk__0cq6_hs\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " 0.02 -> joint model REJECTED (poisoning?): only this clinic's own statistics of the round are added\nmodel updated: 1 exchanges, ~150 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk__0cq6_hs\\s2\\model.npz\n"
+     ]
+    ],
+    "sum_check_passed_everywhere": true
+   },
+   "E3_native": {
+    "sum_check_s_max": 0.01198370000201976,
+    "sum_check_s": [
+     0.01071609999780776,
+     0.01198370000201976,
+     0.009886199994070921,
+     0.010196399998676497,
+     0.010597699998470489
+    ]
+   },
+   "E1_dp": {
+    "all_applied": true,
+    "sum_check": [
+     {
+      "col": 1464.991,
+      "quad": 267.335,
+      "declared": 450
+     },
+     {
+      "col": 1464.991,
+      "quad": 267.335,
+      "declared": 450
+     },
+     {
+      "col": 1464.991,
+      "quad": 267.335,
+      "declared": 450
+     }
+    ],
+    "count_check_passed": true,
+    "messages": [
+     [
+      true,
+      " declared, tolerance 1165\nsum check: column norms 1464.991, trace(C^T G^-1 C) 267.335, 450 declared\nmodel updated: 1 exchanges, ~80 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk__0cq6_hs\\dp\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 1165\nsum check: column norms 1464.991, trace(C^T G^-1 C) 267.335, 450 declared\nmodel updated: 1 exchanges, ~80 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk__0cq6_hs\\dp\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 1165\nsum check: column norms 1464.991, trace(C^T G^-1 C) 267.335, 450 declared\nmodel updated: 1 exchanges, ~80 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk__0cq6_hs\\dp\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "E2": {
+    "before_apply_ok": true,
+    "all_refused": true,
+    "count_check_passed": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "detail": [
+     {
+      "clinic": 0,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 450 declared images (sum of column norms 482.270, trace(C^T G^-1 C) 816.132; at most 450.001 and 450.001)",
+       "sum_check": {
+        "declared": 450.0,
+        "col_norm_sum": 482.27013208120377,
+        "tol_col_norm": 0.00145,
+        "quad": 816.1323953457263,
+        "tol_quad": 0.00145,
+        "eps": 4.5000000000000003e-07,
+        "ratio_col_norm": 1.0717114046248972,
+        "ratio_quad": 1.813627545212725
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150
+       }
+      }
+     },
+     {
+      "clinic": 1,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 450 declared images (sum of column norms 482.270, trace(C^T G^-1 C) 816.132; at most 450.001 and 450.001)",
+       "sum_check": {
+        "declared": 450.0,
+        "col_norm_sum": 482.27013208120377,
+        "tol_col_norm": 0.00145,
+        "quad": 816.1323953457263,
+        "tol_quad": 0.00145,
+        "eps": 4.5000000000000003e-07,
+        "ratio_col_norm": 1.0717114046248972,
+        "ratio_quad": 1.813627545212725
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150
+       }
+      }
+     }
+    ],
+    "messages": [
+     [
+      false,
+      "ared images (sum of column norms 482.270, trace(C^T G^-1 C) 816.132; at most 450.001 and 450.001): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 482.270, trace(C^T G^-1 C) 816.132; at most 450.001 and 450.001): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "stent with G and the 450 declared images (sum of column norms 482.270, trace(C^T G^-1 C) 816.132; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 450 declared images (sum of column norms 482.270, trace(C^T G^-1 C) 816.132; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 450 declared images (sum of column norms 482.270, trace(C^T G^-1 C) 816.132; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 450 declared images (sum of column norms 482.270, trace(C^T G^-1 C) 816.132; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ],
+    "failed_before_apply": []
+   },
+   "wall_s": 55.17063283920288
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 772,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "browser": false,
+   "boost": 2.0,
+   "E1": {
+    "steps_ok": true,
+    "rel_err_vs_plaintext_clinic1": 1.3977824583737874e-09,
+    "sum_check": [
+     {
+      "col": 576.221,
+      "quad": 611.322,
+      "declared": 750
+     },
+     {
+      "col": 576.221,
+      "quad": 611.322,
+      "declared": 750
+     },
+     {
+      "col": 576.221,
+      "quad": 611.322,
+      "declared": 750
+     },
+     {
+      "col": 576.221,
+      "quad": 611.322,
+      "declared": 750
+     },
+     {
+      "col": 576.221,
+      "quad": 611.322,
+      "declared": 750
+     }
+    ],
+    "messages": [
+     [
+      true,
+      ".322, 750 declared\nhold-out check: joint 0.7000, own data 0.5200, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_cwrjkw9d\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      ".322, 750 declared\nhold-out check: joint 0.7000, own data 0.7100, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_cwrjkw9d\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ".322, 750 declared\nhold-out check: joint 0.7400, own data 0.6200, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_cwrjkw9d\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      ".322, 750 declared\nhold-out check: joint 0.7000, own data 0.5500, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_cwrjkw9d\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      ".322, 750 declared\nhold-out check: joint 0.6700, own data 0.5400, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_cwrjkw9d\\s4\\model.npz\n"
+     ]
+    ],
+    "sum_check_passed_everywhere": true
+   },
+   "E3_native": {
+    "sum_check_s_max": 0.009878400000161491,
+    "sum_check_s": [
+     0.009819300001254305,
+     0.009620299999369308,
+     0.009878400000161491,
+     0.009546900000714231,
+     0.009631100001570303
+    ]
+   },
+   "E1_dp": {
+    "all_applied": true,
+    "sum_check": [
+     {
+      "col": 2864.592,
+      "quad": 498.793,
+      "declared": 750
+     },
+     {
+      "col": 2864.592,
+      "quad": 498.793,
+      "declared": 750
+     },
+     {
+      "col": 2864.592,
+      "quad": 498.793,
+      "declared": 750
+     },
+     {
+      "col": 2864.592,
+      "quad": 498.793,
+      "declared": 750
+     },
+     {
+      "col": 2864.592,
+      "quad": 498.793,
+      "declared": 750
+     }
+    ],
+    "count_check_passed": true,
+    "messages": [
+     [
+      true,
+      "eclared, tolerance 1504\nsum check: column norms 2864.592, trace(C^T G^-1 C) 498.793, 750 declared\nmodel updated: 1 exchanges, ~1203 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_cwrjkw9d\\dp\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "eclared, tolerance 1504\nsum check: column norms 2864.592, trace(C^T G^-1 C) 498.793, 750 declared\nmodel updated: 1 exchanges, ~1203 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_cwrjkw9d\\dp\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "eclared, tolerance 1504\nsum check: column norms 2864.592, trace(C^T G^-1 C) 498.793, 750 declared\nmodel updated: 1 exchanges, ~1203 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_cwrjkw9d\\dp\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "eclared, tolerance 1504\nsum check: column norms 2864.592, trace(C^T G^-1 C) 498.793, 750 declared\nmodel updated: 1 exchanges, ~1203 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_cwrjkw9d\\dp\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "eclared, tolerance 1504\nsum check: column norms 2864.592, trace(C^T G^-1 C) 498.793, 750 declared\nmodel updated: 1 exchanges, ~1203 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_cwrjkw9d\\dp\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "E2": {
+    "before_apply_ok": true,
+    "all_refused": true,
+    "count_check_passed": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "detail": [
+     {
+      "clinic": 0,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002)",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 671.414018500459,
+        "tol_col_norm": 0.00175,
+        "quad": 816.2810377327619,
+        "tol_quad": 0.00175,
+        "eps": 7.5e-07,
+        "ratio_col_norm": 0.8952186913339453,
+        "ratio_quad": 1.088374716977016
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 1,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002)",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 671.414018500459,
+        "tol_col_norm": 0.00175,
+        "quad": 816.2810377327619,
+        "tol_quad": 0.00175,
+        "eps": 7.5e-07,
+        "ratio_col_norm": 0.8952186913339453,
+        "ratio_quad": 1.088374716977016
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 2,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002)",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 671.414018500459,
+        "tol_col_norm": 0.00175,
+        "quad": 816.2810377327619,
+        "tol_quad": 0.00175,
+        "eps": 7.5e-07,
+        "ratio_col_norm": 0.8952186913339453,
+        "ratio_quad": 1.088374716977016
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 3,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002)",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 671.414018500459,
+        "tol_col_norm": 0.00175,
+        "quad": 816.2810377327619,
+        "tol_quad": 0.00175,
+        "eps": 7.5e-07,
+        "ratio_col_norm": 0.8952186913339453,
+        "ratio_quad": 1.088374716977016
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     }
+    ],
+    "messages": [
+     [
+      false,
+      "ared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 671.414, trace(C^T G^-1 C) 816.281; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ],
+    "failed_before_apply": []
+   },
+   "wall_s": 85.96050691604614
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 773,
+   "clinics": 3,
+   "pq": false,
+   "K": 4,
+   "browser": false,
+   "boost": 2.0,
+   "E1": {
+    "steps_ok": true,
+    "rel_err_vs_plaintext_clinic1": 1.131724769116077e-09,
+    "sum_check": [
+     {
+      "col": 383.376,
+      "quad": 437.445,
+      "declared": 450
+     },
+     {
+      "col": 383.376,
+      "quad": 437.445,
+      "declared": 450
+     },
+     {
+      "col": 383.376,
+      "quad": 437.445,
+      "declared": 450
+     }
+    ],
+    "messages": [
+     [
+      true,
+      ".445, 450 declared\nhold-out check: joint 0.8700, own data 0.8300, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_wzn1n1k1\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      ".445, 450 declared\nhold-out check: joint 0.8300, own data 0.7900, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_wzn1n1k1\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ".445, 450 declared\nhold-out check: joint 0.8800, own data 0.8600, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_wzn1n1k1\\s2\\model.npz\n"
+     ]
+    ],
+    "sum_check_passed_everywhere": true
+   },
+   "E3_native": {
+    "sum_check_s_max": 0.008537900001101661,
+    "sum_check_s": [
+     0.008537900001101661,
+     0.008388900001591537,
+     0.00841480000235606,
+     0.008466700004646555,
+     0.008295899999211542
+    ]
+   },
+   "E1_dp": {
+    "all_applied": true,
+    "sum_check": [
+     {
+      "col": 916.988,
+      "quad": 175.886,
+      "declared": 450
+     },
+     {
+      "col": 916.988,
+      "quad": 175.886,
+      "declared": 450
+     },
+     {
+      "col": 916.988,
+      "quad": 175.886,
+      "declared": 450
+     }
+    ],
+    "count_check_passed": true,
+    "messages": [
+     [
+      true,
+      " declared, tolerance 1165\nsum check: column norms 916.988, trace(C^T G^-1 C) 175.886, 450 declared\nmodel updated: 1 exchanges, ~639 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_wzn1n1k1\\dp\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 1165\nsum check: column norms 916.988, trace(C^T G^-1 C) 175.886, 450 declared\nmodel updated: 1 exchanges, ~639 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_wzn1n1k1\\dp\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 1165\nsum check: column norms 916.988, trace(C^T G^-1 C) 175.886, 450 declared\nmodel updated: 1 exchanges, ~639 images in the statistics, lambda = 388 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_wzn1n1k1\\dp\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "E2": {
+    "before_apply_ok": true,
+    "all_refused": true,
+    "count_check_passed": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "detail": [
+     {
+      "clinic": 0,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 450 declared images (sum of column norms 504.704, trace(C^T G^-1 C) 812.140; at most 450.001 and 450.001)",
+       "sum_check": {
+        "declared": 450.0,
+        "col_norm_sum": 504.7036816678642,
+        "tol_col_norm": 0.00145,
+        "quad": 812.1404730770271,
+        "tol_quad": 0.00145,
+        "eps": 4.5000000000000003e-07,
+        "ratio_col_norm": 1.1215637370396982,
+        "ratio_quad": 1.804756606837838
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150
+       }
+      }
+     },
+     {
+      "clinic": 1,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 450 declared images (sum of column norms 504.704, trace(C^T G^-1 C) 812.140; at most 450.001 and 450.001)",
+       "sum_check": {
+        "declared": 450.0,
+        "col_norm_sum": 504.7036816678642,
+        "tol_col_norm": 0.00145,
+        "quad": 812.1404730770271,
+        "tol_quad": 0.00145,
+        "eps": 4.5000000000000003e-07,
+        "ratio_col_norm": 1.1215637370396982,
+        "ratio_quad": 1.804756606837838
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150
+       }
+      }
+     }
+    ],
+    "messages": [
+     [
+      false,
+      "ared images (sum of column norms 504.704, trace(C^T G^-1 C) 812.140; at most 450.001 and 450.001): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 504.704, trace(C^T G^-1 C) 812.140; at most 450.001 and 450.001): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "stent with G and the 450 declared images (sum of column norms 504.704, trace(C^T G^-1 C) 812.140; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 450 declared images (sum of column norms 504.704, trace(C^T G^-1 C) 812.140; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 450 declared images (sum of column norms 504.704, trace(C^T G^-1 C) 812.140; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 450 declared images (sum of column norms 504.704, trace(C^T G^-1 C) 812.140; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ],
+    "failed_before_apply": []
+   },
+   "wall_s": 40.91682744026184
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 774,
+   "clinics": 5,
+   "pq": true,
+   "K": 7,
+   "browser": false,
+   "boost": 2.0,
+   "E1": {
+    "steps_ok": true,
+    "rel_err_vs_plaintext_clinic1": 9.080203049896735e-10,
+    "sum_check": [
+     {
+      "col": 607.53,
+      "quad": 639.62,
+      "declared": 750
+     },
+     {
+      "col": 607.53,
+      "quad": 639.62,
+      "declared": 750
+     },
+     {
+      "col": 607.53,
+      "quad": 639.62,
+      "declared": 750
+     },
+     {
+      "col": 607.53,
+      "quad": 639.62,
+      "declared": 750
+     },
+     {
+      "col": 607.53,
+      "quad": 639.62,
+      "declared": 750
+     }
+    ],
+    "messages": [
+     [
+      true,
+      ".620, 750 declared\nhold-out check: joint 0.6500, own data 0.5800, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_ot12ddgk\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      ".620, 750 declared\nhold-out check: joint 0.7200, own data 0.7000, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_ot12ddgk\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ".620, 750 declared\nhold-out check: joint 0.6700, own data 0.6400, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_ot12ddgk\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      ".620, 750 declared\nhold-out check: joint 0.7300, own data 0.7100, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_ot12ddgk\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      ".620, 750 declared\nhold-out check: joint 0.7900, own data 0.7700, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_ot12ddgk\\s4\\model.npz\n"
+     ]
+    ],
+    "sum_check_passed_everywhere": true
+   },
+   "E3_native": {
+    "sum_check_s_max": 0.008713299997907598,
+    "sum_check_s": [
+     0.008713299997907598,
+     0.007791999996697996,
+     0.008338600004208274,
+     0.008122899998852517,
+     0.008325199996761512
+    ]
+   },
+   "E1_dp": {
+    "all_applied": true,
+    "sum_check": [
+     {
+      "col": 1969.389,
+      "quad": 374.801,
+      "declared": 750
+     },
+     {
+      "col": 1969.389,
+      "quad": 374.801,
+      "declared": 750
+     },
+     {
+      "col": 1969.389,
+      "quad": 374.801,
+      "declared": 750
+     },
+     {
+      "col": 1969.389,
+      "quad": 374.801,
+      "declared": 750
+     },
+     {
+      "col": 1969.389,
+      "quad": 374.801,
+      "declared": 750
+     }
+    ],
+    "count_check_passed": true,
+    "messages": [
+     [
+      true,
+      "declared, tolerance 1504\nsum check: column norms 1969.389, trace(C^T G^-1 C) 374.801, 750 declared\nmodel updated: 1 exchanges, ~902 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_ot12ddgk\\dp\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "declared, tolerance 1504\nsum check: column norms 1969.389, trace(C^T G^-1 C) 374.801, 750 declared\nmodel updated: 1 exchanges, ~902 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_ot12ddgk\\dp\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "declared, tolerance 1504\nsum check: column norms 1969.389, trace(C^T G^-1 C) 374.801, 750 declared\nmodel updated: 1 exchanges, ~902 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_ot12ddgk\\dp\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "declared, tolerance 1504\nsum check: column norms 1969.389, trace(C^T G^-1 C) 374.801, 750 declared\nmodel updated: 1 exchanges, ~902 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_ot12ddgk\\dp\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "declared, tolerance 1504\nsum check: column norms 1969.389, trace(C^T G^-1 C) 374.801, 750 declared\nmodel updated: 1 exchanges, ~902 images in the statistics, lambda = 501 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_ot12ddgk\\dp\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "E2": {
+    "before_apply_ok": true,
+    "all_refused": true,
+    "count_check_passed": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "detail": [
+     {
+      "clinic": 0,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002)",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 728.6055902510232,
+        "tol_col_norm": 0.00175,
+        "quad": 822.7918016476773,
+        "tol_quad": 0.00175,
+        "eps": 7.5e-07,
+        "ratio_col_norm": 0.9714741203346976,
+        "ratio_quad": 1.0970557355302364
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 1,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002)",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 728.6055902510232,
+        "tol_col_norm": 0.00175,
+        "quad": 822.7918016476773,
+        "tol_quad": 0.00175,
+        "eps": 7.5e-07,
+        "ratio_col_norm": 0.9714741203346976,
+        "ratio_quad": 1.0970557355302364
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 2,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002)",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 728.6055902510232,
+        "tol_col_norm": 0.00175,
+        "quad": 822.7918016476773,
+        "tol_quad": 0.00175,
+        "eps": 7.5e-07,
+        "ratio_col_norm": 0.9714741203346976,
+        "ratio_quad": 1.0970557355302364
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 3,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002)",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 728.6055902510232,
+        "tol_col_norm": 0.00175,
+        "quad": 822.7918016476773,
+        "tol_quad": 0.00175,
+        "eps": 7.5e-07,
+        "ratio_col_norm": 0.9714741203346976,
+        "ratio_quad": 1.0970557355302364
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     }
+    ],
+    "messages": [
+     [
+      false,
+      "ared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 728.606, trace(C^T G^-1 C) 822.792; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ],
+    "failed_before_apply": []
+   },
+   "wall_s": 95.94365787506104
+  }
+ ],
+ "browser": [
+  {
+   "dataset": "organsmnist",
+   "seed": 781,
+   "clinics": 3,
+   "pq": true,
+   "K": 11,
+   "browser": true,
+   "boost": 2.0,
+   "E1": {
+    "steps_ok": true,
+    "rel_err_vs_plaintext_clinic1": 0.6744646152391371,
+    "sum_check": [
+     {
+      "col": 345.5137151628371,
+      "quad": 421.1353223467949,
+      "declared": 450,
+      "ok": true,
+      "ms": 32.08500000089407
+     },
+     {
+      "col": 345.514,
+      "quad": 421.135,
+      "declared": 450
+     },
+     {
+      "col": 345.514,
+      "quad": 421.135,
+      "declared": 450
+     }
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      " 0.02 -> joint model REJECTED (poisoning?): only this clinic's own statistics of the round are added\nmodel updated: 1 exchanges, ~150 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_0cco8th7\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ".135, 450 declared\nhold-out check: joint 0.6900, own data 0.6700, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_0cco8th7\\s2\\model.npz\n"
+     ]
+    ],
+    "sum_check_passed_everywhere": true
+   },
+   "E3_browser_ms": 32.08500000089407,
+   "E2": {
+    "before_apply_ok": true,
+    "all_refused": true,
+    "count_check_passed": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "detail": [
+     {
+      "clinic": 0,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 450 declared images (sum of column norms 448.480, trace(C^T G^-1 C) 808.170; at most 450.001 and 450.001)",
+       "sum_check": {
+        "ok": false,
+        "col_norm_sum": 448.48037596735855,
+        "quad": 808.1703233989793,
+        "tol_col_norm": 0.00145,
+        "tol_quad": 0.00145,
+        "declared": 450,
+        "eps": 4.5000000000000003e-07
+       }
+      }
+     },
+     {
+      "clinic": 1,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 450 declared images (sum of column norms 448.480, trace(C^T G^-1 C) 808.170; at most 450.001 and 450.001)",
+       "sum_check": {
+        "declared": 450.0,
+        "col_norm_sum": 448.4803759673585,
+        "tol_col_norm": 0.00145,
+        "quad": 808.1703233994681,
+        "tol_quad": 0.00145,
+        "eps": 4.5000000000000003e-07,
+        "ratio_col_norm": 0.9966230577052411,
+        "ratio_quad": 1.795934051998818
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150
+       }
+      }
+     }
+    ],
+    "messages": [
+     [
+      false,
+      "lared images (sum of column norms 448.480, trace(C^T G^-1 C) 808.170; at most 450.001 and 450.001): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 448.480, trace(C^T G^-1 C) 808.170; at most 450.001 and 450.001): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "istent with G and the 450 declared images (sum of column norms 448.480, trace(C^T G^-1 C) 808.170; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "stent with G and the 450 declared images (sum of column norms 448.480, trace(C^T G^-1 C) 808.170; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "istent with G and the 450 declared images (sum of column norms 448.480, trace(C^T G^-1 C) 808.170; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "stent with G and the 450 declared images (sum of column norms 448.480, trace(C^T G^-1 C) 808.170; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ],
+    "failed_before_apply": []
+   },
+   "browser_steps": [
+    {
+     "kind": "keyshare",
+     "ms": 342.77000000327826,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_box_0.pub",
+      "mhe_box_0.pub.mldsa",
+      "mhe_box_0.sig",
+      "mhe_ckg_0.bin",
+      "mhe_ckg_0.bin.mldsa",
+      "mhe_ckg_0.sig",
+      "mhe_mldsa_0.pub",
+      "mhe_sig_0.pub",
+      "mhe_sig_0.pub.mldsa"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 245.4349999949336,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqkey",
+     "ms": 123.72500000149012,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_pq_0.pub",
+      "mhe_pq_0.pub.mldsa",
+      "mhe_pq_0.pub.sig"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqpair",
+     "ms": 200.2900000065565,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_pqpair_0_to_1.bin",
+      "mhe_pqpair_0_to_1.bin.mldsa",
+      "mhe_pqpair_0_to_1.bin.sig",
+      "mhe_pqpair_0_to_2.bin",
+      "mhe_pqpair_0_to_2.bin.mldsa",
+      "mhe_pqpair_0_to_2.bin.sig"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqopen",
+     "ms": 27.75,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1431.0500000044703,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 24.929999999701977,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 30850.10499999672,
+     "refused": null,
+     "error": null,
+     "check_ms": 56.04000000655651,
+     "features_ms": 27525.97500000149,
+     "key_check_ms": 2.485000006854534,
+     "announcement_check_ms": 53.55499999970198,
+     "images_ms": 478.3149999976158,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3062.304999999702,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 22586.340000003576,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 34.98499999940395,
+     "holdout_check_ms": 91.76500000059605,
+     "holdout_features_ms": 18730.209999993443,
+     "accepted": true,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 186.2449999973178,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1772.4799999967217,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 25.729999996721745,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 29834.709999993443,
+     "refused": null,
+     "error": null,
+     "check_ms": 49.270000003278255,
+     "features_ms": 26334.255000002682,
+     "key_check_ms": 2.344999998807907,
+     "announcement_check_ms": 46.92500000447035,
+     "images_ms": 801.734999999404,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3169.484999999404,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 3849.109999999404,
+     "refused": true,
+     "error": "C of the decrypted sum is not consistent with G and the 450 declared images (sum of column norms 448.480, trace(C^T G^-1 C) 808.170; at most 450.001 and 450.001): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 244.77499999850988,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 74.24499999731779,
+     "refused": true,
+     "error": "this clinic is blocked: C of the decrypted sum is not consistent with G and the 450 declared images (sum of column norms 448.480, trace(C^T G^-1 C) 808.170; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 95.94500000029802,
+     "refused": true,
+     "error": "this clinic is blocked: C of the decrypted sum is not consistent with G and the 450 declared images (sum of column norms 448.480, trace(C^T G^-1 C) 808.170; at most 450.001 and 450.001) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 227.39999999850988,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    }
+   ],
+   "wall_s": 145.9484305381775
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 782,
+   "clinics": 5,
+   "pq": false,
+   "K": 7,
+   "browser": true,
+   "boost": 2.0,
+   "E1": {
+    "steps_ok": true,
+    "rel_err_vs_plaintext_clinic1": 9.04901011797231e-10,
+    "sum_check": [
+     {
+      "col": 608.2492859546477,
+      "quad": 642.1355943205708,
+      "declared": 750,
+      "ok": true,
+      "ms": 20.765000000596046
+     },
+     {
+      "col": 608.249,
+      "quad": 642.136,
+      "declared": 750
+     },
+     {
+      "col": 608.249,
+      "quad": 642.136,
+      "declared": 750
+     },
+     {
+      "col": 608.249,
+      "quad": 642.136,
+      "declared": 750
+     },
+     {
+      "col": 608.249,
+      "quad": 642.136,
+      "declared": 750
+     }
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ".136, 750 declared\nhold-out check: joint 0.7200, own data 0.6800, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_w_034u44\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      ".136, 750 declared\nhold-out check: joint 0.7700, own data 0.7500, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_w_034u44\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      ".136, 750 declared\nhold-out check: joint 0.7900, own data 0.6700, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_w_034u44\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      ".136, 750 declared\nhold-out check: joint 0.7900, own data 0.7500, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sumchk_w_034u44\\s4\\model.npz\n"
+     ]
+    ],
+    "sum_check_passed_everywhere": true
+   },
+   "E3_browser_ms": 20.765000000596046,
+   "E2": {
+    "before_apply_ok": true,
+    "all_refused": true,
+    "count_check_passed": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "detail": [
+     {
+      "clinic": 0,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002)",
+       "sum_check": {
+        "ok": false,
+        "col_norm_sum": 729.3542796936676,
+        "quad": 837.5286770675399,
+        "tol_col_norm": 0.00175,
+        "tol_quad": 0.00175,
+        "declared": 750,
+        "eps": 7.5e-07
+       }
+      }
+     },
+     {
+      "clinic": 1,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002)",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 729.3542796936676,
+        "tol_col_norm": 0.00175,
+        "quad": 837.5286770644733,
+        "tol_quad": 0.00175,
+        "eps": 7.5e-07,
+        "ratio_col_norm": 0.9724723729248902,
+        "ratio_quad": 1.116704902752631
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 2,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002)",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 729.3542796936676,
+        "tol_col_norm": 0.00175,
+        "quad": 837.5286770644733,
+        "tol_quad": 0.00175,
+        "eps": 7.5e-07,
+        "ratio_col_norm": 0.9724723729248902,
+        "ratio_quad": 1.116704902752631
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     },
+     {
+      "clinic": 3,
+      "blocked": {
+       "round": 2,
+       "reason": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002)",
+       "sum_check": {
+        "declared": 750.0,
+        "col_norm_sum": 729.3542796936676,
+        "tol_col_norm": 0.00175,
+        "quad": 837.5286770644733,
+        "tol_quad": 0.00175,
+        "eps": 7.5e-07,
+        "ratio_col_norm": 0.9724723729248902,
+        "ratio_quad": 1.116704902752631
+       },
+       "declared_by_clinic": {
+        "0": 150,
+        "1": 150,
+        "2": 150,
+        "3": 150,
+        "4": 150
+       }
+      }
+     }
+    ],
+    "messages": [
+     [
+      false,
+      "lared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "ared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "istent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "istent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "stent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ],
+    "failed_before_apply": []
+   },
+   "browser_steps": [
+    {
+     "kind": "keyshare",
+     "ms": 249.8699999973178,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_box_0.pub",
+      "mhe_box_0.sig",
+      "mhe_ckg_0.bin",
+      "mhe_ckg_0.sig",
+      "mhe_sig_0.pub"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 210.99500000476837,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1534.375,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 24.13000000268221,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 29935.429999999702,
+     "refused": null,
+     "error": null,
+     "check_ms": 58.97000000625849,
+     "features_ms": 26785.390000000596,
+     "key_check_ms": 3.355000004172325,
+     "announcement_check_ms": 55.61500000208616,
+     "images_ms": 480.2449999973178,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3424.719999998808,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 22751.039999999106,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 22.15999999642372,
+     "holdout_check_ms": 84.89499999582767,
+     "holdout_features_ms": 18605.660000003874,
+     "accepted": true,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 162.07000000029802,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1794.710000000894,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 19.140000000596046,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 29561.64999999851,
+     "refused": null,
+     "error": null,
+     "check_ms": 65.375,
+     "features_ms": 26181.67499999702,
+     "key_check_ms": 3.1099999994039536,
+     "announcement_check_ms": 62.26500000059605,
+     "images_ms": 895.5050000026822,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3400.0049999952316,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 4116.394999995828,
+     "refused": true,
+     "error": "C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002): some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 247.64000000059605,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 67.85000000149012,
+     "refused": true,
+     "error": "this clinic is blocked: C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 83.43500000238419,
+     "refused": true,
+     "error": "this clinic is blocked: C of the decrypted sum is not consistent with G and the 750 declared images (sum of column norms 729.354, trace(C^T G^-1 C) 837.529; at most 750.002 and 750.002) (round 2). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 238.4050000011921,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    }
+   ],
+   "wall_s": 176.08287024497986
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "sum_check_protocol_amendment2",
+ "amends": "sum_check_protocol.json and sum_check_protocol_amendment1.json (aa73331, pushed before the runs)",
+ "fixed_at": "2026-12-08 12:11 (local time) – AFTER the confirmation runs, BEFORE the statistics were computed",
+ "why": "experiments/sum_check_stats.py (hashed in amendment 1 as 3d2baa6b…) stopped with KeyError 'ratio_quad': in the confirmation browser runs the browser clinic (clinic 0) also wrote blocked.json (in development it had not, so the case was not exercised), and the browser's blocked.json records quad and declared but not the ratios. The fix computes ratio_quad = quad / declared when the field is missing. The ratios are only reported (field ratio_quad_blocked); no hypothesis decision uses them, and no threshold, hypothesis or result file is changed.",
+ "observed_before_this_amendment": "the result files were looked at to find the crash. Among others it was seen that in the browser run organsmnist:781 clinic 1's hold-out rule rejected the honest joint model of round 1 (a false rejection, as in tool_guard T1), so its model holds only its own statistics and rel_err_vs_plaintext_clinic1 = 0.67: E1 as written does not hold for that run. E1 is NOT changed; the cause is reported post hoc.",
+ "stats_script_sha256_before": "3d2baa6b02be727b13a1bda3689c899657c845911422f672ce4695bab3790f6b",
+ "stats_script_sha256_after": "15e9e3531349ced479ffc91ac5fd50fdb057ffa18f2dd7e9bb6493eed71b0691",
+ "result_files_sha256": {
+  "results/deep_prompts/sum_check_sim.json": "989c39c743ccae1b06a3f000c7108bc98040af7ef6ce051affcc578642b58c8f",
+  "results/deep_prompts/sum_check_e2e.json": "c0e50bd6aeb897944051d09cfba74ad3607ddb9037bea6eeba5488073f13b30c",
+  "results/deep_prompts/sum_check_size.json": "9cf2aecae90958926b8f72864b92075b346d3ecdcdeb3f07a049b5de14851c2b"
+ },
+ "command": "python experiments/sum_check_stats.py --sim results/deep_prompts/sum_check_sim.json --e2e results/deep_prompts/sum_check_e2e.json --size results/deep_prompts/sum_check_size.json --out results/deep_prompts/sum_check_stats.json"
+}
