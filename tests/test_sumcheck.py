@@ -32,8 +32,9 @@ def test_honest_and_label_flipped_sums_pass():
             ok, info = check_sum(G, C, n)
             assert ok, info
             assert info["ratio_quad"] <= 1 + 1e-6
-    G, C = client_stats(*_data(1, 10), K)       # N <= d: trace(C^T G^+ C) = N exactly
-    assert abs(check_sum(G, C, 10)[1]["quad"] - 10) < 1e-3
+    G, C = client_stats(*_data(1, 10), K)       # N <= d: trace(C^T G^+ C) = N; the ridge 2 tol_e lowers it a little
+    q = check_sum(G, C, 10)[1]["quad"]
+    assert 10 - 0.05 < q <= 10 + 1e-9 and abs(check_sum(G, C, 10, psd=False)[1]["quad"] - 10) < 1e-3
 
 
 def test_boosted_c_fails():

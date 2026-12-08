@@ -1025,14 +1025,19 @@ def _sum_check(a, cons, v, metas, rnd):
     var = sum(m["dp"]["sigma"] ** 2 for m in metas if m.get("dp"))
     ok, info = check_sum(G, C, tot, var)
     if not ok:
-        reason = (f"C of the decrypted sum is not consistent with G and the {tot} declared images (sum of column "
-                  f"norms {info['col_norm_sum']:.3f}, trace(C^T G^-1 C) {info['quad']:.3f}; at most "
-                  f"{tot + info['tol_col_norm']:.3f} and {tot + info['tol_quad']:.3f})")
+        if not info["psd_ok"]:
+            reason = (f"G of the decrypted sum is not positive semidefinite (smallest eigenvalue "
+                      f"{info['lambda_min']:.4g}, at least {-info['tol_eig']:.4g} allowed), which no images give")
+        else:
+            reason = (f"C of the decrypted sum is not consistent with G and the {tot} declared images (sum of column "
+                      f"norms {info['col_norm_sum']:.3f}, trace(C^T G^-1 C) {info['quad']:.3f}; at most "
+                      f"{tot + info['tol_col_norm']:.3f} and {tot + info['tol_quad']:.3f})")
         with open(os.path.join(a.state, "blocked.json"), "w", encoding="utf-8") as fh:
             json.dump({"round": rnd, "reason": reason, "sum_check": info,
                        "declared_by_clinic": {str(m["party"]): _declared(m) for m in metas}}, fh)
         raise SystemExit(f"{reason}: some clinic sent statistics that no labelled images of the declared counts "
-                         "give (an inflated C); nothing applied, this clinic is now blocked")
+                         "give (an inflated C or a forged G; which clinic can not be told); nothing applied, this "
+                         "clinic is now blocked")
     print(f"sum check: column norms {info['col_norm_sum']:.3f}, trace(C^T G^-1 C) {info['quad']:.3f}, "
           f"{tot} declared")
 

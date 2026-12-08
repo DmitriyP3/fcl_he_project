@@ -1,0 +1,250 @@
+{
+ "name": "sum_check_protocol_amendment4",
+ "amends": "sum_check_protocol.json with amendments 1 (aa73331), 2 (cafdf82) and 3 (584642d)",
+ "fixed_at": "2026-12-08 (local time; pushed with the changed code BEFORE any confirmation run of amendment 3)",
+ "deviations_from_amendment3": {
+  "tolerance_floor": "tol_e = 1e-6 N + 1e-4 + 6 sigma sqrt(d), not 1e-6 N + 1e-3 + ...: on development data (pathmnist, bloodmnist, seed 9500) the floor 1e-3, used as the ridge 2 tol_e in the quadratic form, lowered the detection of a 1.25-fold boost with shifted labels (pathmnist, 3 clinics: caught in 0.27 of rounds, against 0.97-1.0 with the floor 1e-4 or the old check; script in ../fcl_he_archive/local/sum_check/floor_test.py, outside the repository); with 1e-4 every honest draw of V4 still passed (also with noise 1e-6). Chosen on development data only; the confirmation datasets and seeds are untouched",
+  "tests/test_sumcheck.py": "hashed in amendment 3; one assertion relaxed: with N <= d the ridge 2 tol_e lowers trace(C^T G^+ C) slightly below N, so the test now asserts 10 - 0.05 < quad <= 10 (new check) and |quad - 10| < 1e-3 with psd=False (old check). No other test changed",
+  "experiments/sum_check_adaptive_e2e.py": "the inline script FORGED was reformatted for the linter after the development run; same statements",
+  "browser": "clinic_app.js sumCheck: psd_ok = Cholesky of G + tol_e I succeeds; the quadratic form uses G + 2 tol_e I; the tenfold ridge retry is removed (as planned)"
+ },
+ "development_results": {
+  "files": "not committed (development); summary here",
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": {
+   "pathmnist|N3": {
+    "images": 300,
+    "noise_sd": 1e-06,
+    "n": 50,
+    "new_pass": 1.0,
+    "old_pass": 0.52,
+    "new_pass_no_noise": 1.0
+   },
+   "pathmnist|N5": {
+    "images": 350,
+    "noise_sd": 1e-06,
+    "n": 50,
+    "new_pass": 1.0,
+    "old_pass": 0.52,
+    "new_pass_no_noise": 1.0
+   },
+   "bloodmnist|N3": {
+    "images": 300,
+    "noise_sd": 1e-06,
+    "n": 50,
+    "new_pass": 1.0,
+    "old_pass": 0.62,
+    "new_pass_no_noise": 1.0
+   },
+   "bloodmnist|N5": {
+    "images": 350,
+    "noise_sd": 1e-06,
+    "n": 50,
+    "new_pass": 1.0,
+    "old_pass": 0.56,
+    "new_pass_no_noise": 1.0
+   }
+  },
+  "old_check_reject_indef": {
+   "pathmnist|N3": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "pathmnist|N5": {
+    "indef0.5": 0.38,
+    "indef1": 0.26,
+    "indef2": 0.3
+   },
+   "bloodmnist|N3": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   },
+   "bloodmnist|N5": {
+    "indef0.5": 1.0,
+    "indef1": 1.0,
+    "indef2": 1.0
+   }
+  },
+  "reported": {
+   "pathmnist|N3": {
+    "boost2_flip": {
+     "check_reject": 1.0,
+     "old_check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "reshape0.5": {
+     "check_reject": 1.0,
+     "old_check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "reshape0.9": {
+     "check_reject": 1.0,
+     "old_check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "dup": {
+     "check_reject": 0.0,
+     "old_check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    }
+   },
+   "pathmnist|N5": {
+    "boost2_flip": {
+     "check_reject": 1.0,
+     "old_check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "reshape0.5": {
+     "check_reject": 0.08,
+     "old_check_reject": 0.08,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "reshape0.9": {
+     "check_reject": 0.1,
+     "old_check_reject": 0.38,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "dup": {
+     "check_reject": 0.0,
+     "old_check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    }
+   },
+   "bloodmnist|N3": {
+    "boost2_flip": {
+     "check_reject": 1.0,
+     "old_check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "reshape0.5": {
+     "check_reject": 1.0,
+     "old_check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "reshape0.9": {
+     "check_reject": 1.0,
+     "old_check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "dup": {
+     "check_reject": 0.0,
+     "old_check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    }
+   },
+   "bloodmnist|N5": {
+    "boost2_flip": {
+     "check_reject": 1.0,
+     "old_check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "reshape0.5": {
+     "check_reject": 1.0,
+     "old_check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "reshape0.9": {
+     "check_reject": 1.0,
+     "old_check_reject": 1.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    },
+    "dup": {
+     "check_reject": 0.0,
+     "old_check_reject": 0.0,
+     "holdout_reject": 1.0,
+     "harmful": 1.0,
+     "harmful_missed_by_both": 0.0,
+     "harmful_missed_by_old_and_holdout": 0.0
+    }
+   }
+  },
+  "V3_runs": [
+   {
+    "run": "native:pathmnist:801:3:1",
+    "holds": true,
+    "before_apply_ok": true,
+    "all_refused_psd": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "r1_sum_check_passed": true
+   },
+   {
+    "run": "browser:bloodmnist:805:3:0",
+    "holds": true,
+    "before_apply_ok": true,
+    "all_refused_psd": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "r1_sum_check_passed": true
+   }
+  ]
+ },
+ "confirmation": "unchanged: the commands of amendment 3 (datasets dermamnist organsmnist octmnist tissuemnist, seeds 9600 and 9300, e2e runs dermamnist:811:3:1 organsmnist:812:5:0, browser organsmnist:815:3:1 dermamnist:816:5:0)",
+ "hash_convention": "sha256 of each file as stored in git (LF line endings; .gitattributes eol=lf), for every file here; a Windows checkout with CRLF must convert CRLF to LF before hashing",
+ "code_sha256": {
+  "core/sumcheck.py": "a31c4a57a97d25dad8e57858d0b5fed9edb4bc2b7991b5c758edf777acf49440",
+  "apps/clinic_tool.py": "76ea4d48d11e3c7a3ddb4d750ca7d4dfa013090582d1e59ae0f1cf9052d458d9",
+  "apps/web_clinic/clinic_app.js": "c403d568fa04eac5f9b77623aaea45f58fb8f55fdc45c577fb68528da2e49bb2",
+  "tests/test_sumcheck.py": "d9dccd746f64a6aaf956409a5670d9d304efd4a9dd91fdc452f435b101960ed7",
+  "tests/test_sumcheck_psd.py": "bd7c63169bd9772d4380765576339fff33ea7bb89cdb95caf1cc5374a2a7b07e",
+  "experiments/sum_check_adaptive.py": "a3961ea5ff6daa16cb108b9b41c086acf34e3311eadf017e727bd42f3cd0ec49",
+  "experiments/sum_check_adaptive_e2e.py": "7cd2a58519962806ddbe40ea4065f7b64688d05fa3092997cc1c14f75a490df5",
+  "experiments/sum_check_adaptive_stats.py": "2d1eb1853ee0ba37e097550f04b79c26a7842c91214a1edc17f6c9afb55abbf8",
+  "experiments/sum_check_sim.py": "05ca8bcd48e72a26b8878749459b344224628cc72e737b47f60120231c46e37b",
+  "experiments/sum_check_e2e.py": "5612ee5b2447d60d90de9a8ef8721c691e4e754af77bfb9f567cb557ad9e39ea",
+  "experiments/sum_check_stats.py": "15e9e3531349ced479ffc91ac5fd50fdb057ffa18f2dd7e9bb6493eed71b0691",
+  "experiments/tool_guard_check.py": "440b41440095797da0d3230af8ab492f619eb28f967536bd44623277cab9dc8a",
+  "tests/test_clinic_tool_sumcheck.py": "25bcd33f9c036f24e5c34315c545d60c0741124652f8605450f34312e62e35a6",
+  "core/acceptance.py": "e3b54ad47a857c5297c7f4e2a5b4df883a798287317bfda7f668276718786d0c",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4"
+ }
+}

@@ -435,12 +435,12 @@ function sumCheck(c, vec, N, noiseVar) {  // core/sumcheck.check_sum: C consiste
   let colSum = 0;
   for (let k = 0; k < K; k++) { let s = 0; for (let a = 0; a < d; a++) s += C[a * K + k] ** 2; colSum += Math.sqrt(s); }
   const tolA = 1e-6 * N + 1e-3 + K * sigma * (Math.sqrt(d) + Z);
-  const eps = sigma > 0 ? Math.max(1e-9 * Math.max(N, 1), Z / 2 * sigma * 2 * Math.sqrt(d)) : 1e-9 * Math.max(N, 1);
-  // rounding can stop Cholesky on a singular G (fewer images than d) at the tiny ridge: a larger ridge only lowers the
-  // quadratic form, so retrying with it can not raise a false alarm
-  let solveA = null, ridge = eps;
-  for (let t = 0; t < 8 && !solveA; t++, ridge *= 10) solveA = cholSolver(G, d, ridge);
-  if (!solveA) return { ok: false, col_norm_sum: colSum, quad: Infinity, tol_col_norm: tolA, tol_quad: 0, declared: N, eps: ridge };
+  // (sum_check amendment 3) G must be positive semidefinite: Cholesky of G + tolE I succeeds iff lambda_min(G) > -tolE;
+  // the quadratic form uses G + 2 tolE I, positive definite whenever that passes (as core/sumcheck.check_sum)
+  const tolE = 1e-6 * N + 1e-4 + Z / 2 * sigma * 2 * Math.sqrt(d), eps = 2 * tolE;
+  const psdOk = cholSolver(G, d, tolE) !== null;
+  const solveA = psdOk ? cholSolver(G, d, eps) : null;
+  if (!solveA) return { ok: false, psd_ok: psdOk, tol_eig: tolE, col_norm_sum: colSum, quad: Infinity, tol_col_norm: tolA, tol_quad: 0, declared: N, eps };
   let quad = 0, ac2 = 0;
   for (let k = 0; k < K; k++) { const ck = col(k), z = solveA(ck); for (let a = 0; a < d; a++) { quad += ck[a] * z[a]; ac2 += z[a] * z[a]; } }
   let tolB = 1e-6 * N + 1e-3;
@@ -449,7 +449,7 @@ function sumCheck(c, vec, N, noiseVar) {  // core/sumcheck.check_sum: C consiste
     for (let i = 0; i < d; i++) { const e = new Float64Array(d); e[i] = 1; const z = solveA(e); trA += z[i]; for (let a = 0; a < d; a++) fro2 += z[a] * z[a]; }
     tolB += sigma ** 2 * K * trA + Z * sigma ** 2 * Math.sqrt(2 * K) * Math.sqrt(fro2) + Z * 2 * sigma * Math.sqrt(ac2);
   }
-  return { ok: colSum <= N + tolA && quad <= N + tolB, col_norm_sum: colSum, quad, tol_col_norm: tolA, tol_quad: tolB, declared: N, eps: ridge / 10 };
+  return { ok: colSum <= N + tolA && quad <= N + tolB, psd_ok: true, tol_eig: tolE, col_norm_sum: colSum, quad, tol_col_norm: tolA, tol_quad: tolB, declared: N, eps };
 }
 
 function ridgeAccuracy(c, vec, lam, H) {   // core/analytic.solve on the classes seen, accuracy on the hold-out features
@@ -686,9 +686,11 @@ async function jobApply(job) {
     const ts = performance.now(), sc = sumCheck(c, x, tot, dpVar);   // C consistent with G and the count
     res.sum_check = sc; res.sum_check_ms = performance.now() - ts;
     if (!sc.ok) {
-      const reason = `C of the decrypted sum is not consistent with G and the ${tot} declared images (sum of column norms ${sc.col_norm_sum.toFixed(3)}, trace(C^T G^-1 C) ${Number(sc.quad).toFixed(3)}; at most ${(tot + sc.tol_col_norm).toFixed(3)} and ${(tot + sc.tol_quad).toFixed(3)})`;
+      const reason = !sc.psd_ok
+        ? `G of the decrypted sum is not positive semidefinite (smallest eigenvalue below ${(-sc.tol_eig).toPrecision(4)}), which no images give`
+        : `C of the decrypted sum is not consistent with G and the ${tot} declared images (sum of column norms ${sc.col_norm_sum.toFixed(3)}, trace(C^T G^-1 C) ${Number(sc.quad).toFixed(3)}; at most ${(tot + sc.tol_col_norm).toFixed(3)} and ${(tot + sc.tol_quad).toFixed(3)})`;
       putJSON("/state/blocked.json", { round: r, reason, sum_check: sc });
-      refuse(`${reason}: some clinic sent statistics that no labelled images of the declared counts give (an inflated C); nothing applied, this clinic is now blocked`);
+      refuse(`${reason}: some clinic sent statistics that no labelled images of the declared counts give (an inflated C or a forged G; which clinic can not be told); nothing applied, this clinic is now blocked`);
     }
   }
   const acc = has("/state/model.f64") ? f64("/state/model.f64") : new Float64Array(nf);
