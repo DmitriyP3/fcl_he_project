@@ -1,0 +1,46 @@
+{
+ "name": "sum_check_protocol_amendment3",
+ "amends": "sum_check_protocol.json with amendments 1 (aa73331) and 2 (cafdf82)",
+ "fixed_at": "2026-12-08 13:32 (local time; pushed BEFORE core/sumcheck.py, apps/clinic_tool.py and apps/web_clinic/clinic_app.js change)",
+ "why": "An independent review (08.12) attacked the check with a clinic that sends, next to a two-fold C with shifted labels, a G of its own making with the true trace: (a) an indefinite G passed core/sumcheck.check_sum in 95-100 % of rounds (OrganS 3 and 5 clinics, Derma 5), because check_sum never tests that G is positive semidefinite (the browser's Cholesky refused it, so the two implementations differed); (b) a positive semidefinite G that moves trace into the directions of the clinic's C passed in 100 % at OrganS with 5 clinics and was harmful and missed by both checks in 30-40 %; (c) duplicated images with an honestly doubled count always pass. The review also noted that the tolerance at N <= d leaves little room for absolute noise (a false alarm at noise 1e-6).",
+ "code_change_planned": {
+  "core/sumcheck.py": "check_sum(G, C, declared, noise_var=0.0, psd=True): with psd, also lambda_min(G) >= -tol_e, tol_e = 1e-6 N + 1e-3 + 6 sigma sqrt(d) (sigma from the summed DP variance), and the quadratic form uses G + 2 tol_e I (above any allowed negative eigenvalue, so a slightly indefinite G cannot lower it); psd=False keeps the old computation exactly (used only to report the old check). info gains lambda_min, tol_eig, psd_ok",
+  "apps/clinic_tool.py": "_sum_check reports a G that is not positive semidefinite separately in its message and blocked.json; nothing else",
+  "apps/web_clinic/clinic_app.js": "sumCheck mirrors it: Cholesky of G + tol_e I must succeed (lambda_min > -tol_e), the quadratic form uses G + 2 tol_e I; the tenfold ridge retry is removed",
+  "new files": "tests/test_sumcheck_psd.py; experiments/sum_check_adaptive.py (simulation of the adaptive attacks), experiments/sum_check_adaptive_e2e.py (end to end), experiments/sum_check_adaptive_stats.py"
+ },
+ "attacks": {
+  "common": "clinic N-1 sends C' = 2 x C of its 150 images with labels y -> (y+1) mod K and declares 150 (as in E2)",
+  "indef_s": "G' = G_a + s n_a (P/r - Q/(d-r)), P the projector on the span of the columns of C' (rank r), Q = I - P; trace kept; s in {0.5, 1, 2}",
+  "reshape_b": "G' = (1-b) G_a + b n_a P/r (positive semidefinite, trace kept); b in {0.5, 0.9}",
+  "dup": "the clinic's 150 images twice with shifted labels: G' = 2 G_a, C' = 2 C_a(shifted), declared 300"
+ },
+ "hypotheses": {
+  "V1": "simulation: the indef attacks (s 0.5, 1, 2) are rejected by the new check in every round of every cell",
+  "V2": "simulation (experiments/sum_check_sim.py rerun with the new check, same seed and cells as the confirmation): honest rounds with and without DP raise no false alarm, and boosts 2, 3, 5, 10 (labels true or shifted) are rejected in >= 99 % of rounds, in every cell (U1 and U2 again)",
+  "V3": "end to end (native and browser): every honest clinic refuses a round with the indef_1 attack, is blocked and refuses later encrypt and decshare",
+  "V4": "honest statistics with fewer images than dimensions and absolute symmetric noise of standard deviation 1e-6 on G and C pass the new check in every one of 200 draws per cell (plaintext; reported next to the old check)"
+ },
+ "reported_not_tested": "pass rates of the old check (psd=False) for every attack; reshape and dup: pass rate, harm, harmful and missed by both checks; the new check's effect on weak boosts",
+ "cells": "datasets x clinics {3, 5}, 150 training and 100 hold-out images per clinic, 1000 test images (as sum_check_sim.py)",
+ "development": "pathmnist bloodmnist, seed 9500, 50 repetitions; end to end pathmnist:801:3:1 (native), bloodmnist:805:3:0 (browser)",
+ "confirmation": {
+  "adaptive_sim": "FCL_PROFILE=v2 python experiments/sum_check_adaptive.py --datasets dermamnist organsmnist octmnist tissuemnist --reps 200 --seed 9600 --out results/deep_prompts/sum_check_adaptive.json",
+  "sim_rerun": "FCL_PROFILE=v2 python experiments/sum_check_sim.py --datasets dermamnist organsmnist octmnist tissuemnist --reps 200 --seed 9300 --out results/deep_prompts/sum_check_sim_v2.json",
+  "end_to_end": "FCL_PROFILE=v2 python experiments/sum_check_adaptive_e2e.py --runs dermamnist:811:3:1 organsmnist:812:5:0 --out results/deep_prompts/sum_check_adaptive_e2e.json; then --browser --runs organsmnist:815:3:1 dermamnist:816:5:0 (appended)",
+  "stats": "python experiments/sum_check_adaptive_stats.py ... --out results/deep_prompts/sum_check_adaptive_stats.json"
+ },
+ "hash_note_amendment1": "the review found that amendment 1 hashes core/sumcheck.py and experiments/sum_check_stats.py as stored in git (LF) and the other files as checked out on Windows (CRLF), although its note says CRLF for all; both kinds were verified against commit aa73331",
+ "code_sha256_before_change": {
+  "core/sumcheck.py": "816d48c0de327e1128e341faa2e98e60e1471d662ad7c4f77420a0bfe59084f5",
+  "apps/clinic_tool.py": "d9bddb13ce0e9a150f172b230759954b1d9d0626f94487a2b8237fcab745e50a",
+  "apps/web_clinic/clinic_app.js": "5cf3845ce08db8d29277bcbb47f731e6d94a03d43bf7a1ce6a34ad3b0a2137cf",
+  "experiments/sum_check_sim.py": "05ca8bcd48e72a26b8878749459b344224628cc72e737b47f60120231c46e37b",
+  "experiments/sum_check_e2e.py": "d22114cf9552007b49d32835321d8feca0ff930046c8283ca525bbe682167d28",
+  "experiments/tool_guard_check.py": "440b41440095797da0d3230af8ab492f619eb28f967536bd44623277cab9dc8a",
+  "tests/test_sumcheck.py": "ec544c5ec58e2badde23d8c44b1b23e76a420228981080a48a3f3d744d0b3f93",
+  "tests/test_clinic_tool_sumcheck.py": "25bcd33f9c036f24e5c34315c545d60c0741124652f8605450f34312e62e35a6",
+  "core/acceptance.py": "e3b54ad47a857c5297c7f4e2a5b4df883a798287317bfda7f668276718786d0c",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4"
+ }
+}
