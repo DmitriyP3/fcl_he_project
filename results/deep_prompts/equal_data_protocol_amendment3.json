@@ -1,0 +1,19 @@
+{
+ "name": "equal_data_protocol_amendment3",
+ "amends": "results/deep_prompts/equal_data_protocol.json (b22045e) with amendments 1 (e451d1b) and 2 (fddeebe)",
+ "fixed_at": "2026-12-15 16:48 (local time; pushed before any group-S run)",
+ "why": "Amendment 2 stopped the test at group F and allowed groups V and S later only under a new amendment fixed before their runs. Review 17 asked to narrow the one-group limitation of ED-E3/E4 by running group S, already defined in the protocol.",
+ "seen_before_fixing": "All group-F results (equal_data_stats.json, 3f6ec77): E1 +0.56 and E2 -0.70 pp not supported, E3 +2.38 and E4 +1.06 pp supported, X1 -2.81 pp. The development check behind E3/E4 (seeds 118-119, OrganC 150, fresh4 test images) was seen before the original protocol. No run of group S with seeds 121-123 exists; the blood test images (sites_fresh) were used once for a code check before the hospital protocol, as reported in the paper.",
+ "test": "group S as defined in the protocol: bloodsites_n1000, bloodsitesrev_n1000, bloodsites_n150_noniid, bloodsitesrev_n150_noniid; --test-set sites_fresh; 2 tasks; pilot learning rates; --val-by-group; seeds 121-123 (as group F under amendment 1); hypotheses E1-E4 and secondaries unchanged",
+ "holm": "over the four primary comparisons E1-E4 of group S, separately from group F (a replication, not pooled)",
+ "criterion": "per hypothesis as in the protocol (Holm p < 0.05 and pooled difference > 0). The recommendation of a fixed mixture counts as replicated in a second group only if both E3 and E4 are supported in group S; otherwise the paper states that it held in group F only. Reported whatever the outcome.",
+ "group_V": "not run (one GPU process at a time; its test set needs the GPU alone for about the same time)",
+ "queue": "local/paper/queue_equal_data_S.sh",
+ "output": "results/deep_prompts/equal_data_S.json, scores_equal_S/, equal_data_S_stats.json (with the run start time)",
+ "code_sha256": {
+  "experiments/deep_prompts.py": "bfd924325676235d68102f63054be446598f7fdb53d1bdf6701d5ed6aed7eac4",
+  "experiments/equal_data_stats.py": "65ff295b40fffbd5a02cd917488b2bcef3642f0b03fcad71e439fb0aa648239d",
+  "experiments/confirm_stats.py": "61d031f1bb4fdf7aaef3959a1f042b755b2e4aa067956ae47d2a77c5470b1d68",
+  "local/paper/queue_equal_data_S.sh": "eecd6f18ce2b6f8ed73763deb236dafe8db7e4c483d17e2c0f57bc4f84fd1ce7"
+ }
+}
