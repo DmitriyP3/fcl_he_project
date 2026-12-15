@@ -1,0 +1,25 @@
+{
+ "name": "equal_data_protocol_amendment1",
+ "amends": "results/deep_prompts/equal_data_protocol.json (b22045e)",
+ "fixed_at": "2026-12-15 13:58 (local time; pushed before the amended queue starts)",
+ "why": "The author has a deadline at 19:00 the same day; the full queue (10 seeds, three groups, L2P budget) needed 8-10 hours. The queue local/paper/queue_equal_data.sh was stopped at 13:52 after one run per GPU lane (F: organc_n1000 prompts seed 121; V: organviews_n1000 prompts seed 121); no FAA of these runs, no statistic and no result of the CPU jobs was looked at.",
+ "change": {
+  "seeds": "121-123 instead of 121-130",
+  "groups": "F and V; group S (blood of two hospitals) is not run",
+  "holm": "over the eight primary comparisons E1-E4 x F, V",
+  "l2p_budget_protocol.json": "not run (postponed); the paper reports that the L2P budget test was not done",
+  "cpu_jobs": "leakage_mref and patient_membership unchanged; restarted from scratch (their first, stopped run is overwritten)",
+  "statistics": "experiments/equal_data_stats.py unchanged, called with F and V only and --seeds 121-123"
+ },
+ "unchanged": "hypotheses, criteria, code, learning rates, test images",
+ "note": "three seeds estimate the spread between seeds poorly; the bootstrap also resamples test images, and the sign test over (setting, seed) pairs has 12 pairs per group",
+ "queue": "local/paper/queue_equal_data_a1.sh",
+ "code_sha256": {
+  "experiments/deep_prompts.py": "bfd924325676235d68102f63054be446598f7fdb53d1bdf6701d5ed6aed7eac4",
+  "experiments/confirm_stats.py": "61d031f1bb4fdf7aaef3959a1f042b755b2e4aa067956ae47d2a77c5470b1d68",
+  "experiments/equal_data_stats.py": "65ff295b40fffbd5a02cd917488b2bcef3642f0b03fcad71e439fb0aa648239d",
+  "experiments/leakage_mref.py": "ab99852bd78794a43de8c85cf5c53617f5be3c7086edcc9c143c02cc04ddf7fb",
+  "experiments/patient_membership.py": "27a59138c56cf2e02f6a348aff7455dcd986df55e165271f6697569a09f86fdf",
+  "local/paper/queue_equal_data_a1.sh": "603ac2567ed1b5853b33db9d67ce745f1e76db8851169685c4cd6e74ab0ba779"
+ }
+}
