@@ -1,0 +1,27 @@
+{
+ "status": "FIXED before any run with seeds 131-135 (committed and pushed before the queue starts)",
+ "fixed_at": "2026-12-15 (local time; committed and pushed before the queue local/paper/queue_equal_data.sh starts)",
+ "profile": "v2",
+ "why": "Review 16 of paper_v2 asked for these checks; the author fixes the hypotheses, settings and analysis below before any run with the listed seeds; result files record the start time of the runs.",
+ "question": "With new classes, does an L2P prompt pool stay far below LDA from the one-shot sums when it gets the exchange budget of SLCA (30 exchanges per task) and its learning rate is chosen on validation images?",
+ "settings": [
+  "path_n1000",
+  "path_n150_noniid",
+  "blood_n150_noniid"
+ ],
+ "seeds": "131-135",
+ "frozen": "3 tasks, 10 batches of 64 per round, pool exchanged every round in plaintext (CKKS changes no accuracy here), learning rate from {0.03, 0.01, 0.003, 0.001} by the final validation FAA on 20 % of every clinic's training images of every task, then the chosen rate retrained on all training images and tested once",
+ "hypotheses": {
+  "B1": "LDA from the one-shot sums is above L2P in every seed of every setting"
+ },
+ "reported_not_tested": "mean FAA of L2P, ridge and LDA per setting; chosen learning rates",
+ "seen_before_fixing": "a small check: path_n150_noniid, seed 139, 2 rounds, two rates (L2P 0.34, LDA 0.84)",
+ "analysis": "experiments/l2p_budget.py (summary and verdict in the result file)",
+ "queue": "local/paper/queue_equal_data.sh",
+ "reporting": "whatever the outcome",
+ "code_sha256": {
+  "experiments/l2p_budget.py": "8bf22225a059b9712448fba2eac5fedfe1b7e363eda2154ff2cdffabaebd16e1",
+  "experiments/l2p_real.py": "6cdbf5c3a23f70c636975b80aa284c27ddce6b037fccb04a9cc96351bc1323b9",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4"
+ }
+}

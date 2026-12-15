@@ -1,0 +1,24 @@
+{
+ "status": "FIXED before any run with seeds 1301-1305 (committed and pushed before the queue starts)",
+ "fixed_at": "2026-12-15 (local time; committed and pushed before the queue local/paper/queue_equal_data.sh starts)",
+ "profile": "v2",
+ "why": "Review 16 of paper_v2 asked for these checks; the author fixes the hypotheses, settings and analysis below before any run with the listed seeds; result files record the start time of the runs.",
+ "question": "P3 (Monte Carlo on Gaussian surrogates, secondary in leakage_law) was more accurate than P2 with 3000 reference images. Does the deterministic equivalent P2 keep or lose accuracy against P3 when the spectrum comes from fewer reference images (300, 1000) and the cohort n is far above m_ref?",
+ "design": "experiments/leakage_mref.py: the six datasets of leakage_law, embedding 384, n in {50,...,4800}, lambda in {0.01, 1, 10}; the measured AUC of the leverage attack is the same for every m_ref (same pool and draws); P2 and P3 get the spectrum and plug-in points from the first m_ref public images",
+ "seeds": "1301-1305",
+ "hypotheses": {
+  "M1": "at m_ref = 3000 P3 is more accurate than P2 (95 % interval of |err P2| - |err P3| above 0), a replication of leakage_law S2 on new seeds",
+  "M2": "at m_ref = 300 the MAE of P2 stays <= 0.02 (upper end of its 95 % interval)",
+  "M3": "at m_ref = 300 and 1000 P2 is not worse than P3 by more than 0.002 (upper end of the interval)"
+ },
+ "reported_not_tested": "MAE on informative cells (measured AUC 0.55-0.95)",
+ "seen_before_fixing": "a small check, dermamnist, seed 1201: MAE P2/P3 0.050/0.048 (300), 0.018/0.018 (1000), 0.011/0.013 (3000)",
+ "analysis": "experiments/leakage_mref.py --stats (bootstrap over cells, stratified by dataset)",
+ "queue": "local/paper/queue_equal_data.sh",
+ "reporting": "whatever the outcome",
+ "code_sha256": {
+  "experiments/leakage_mref.py": "ab99852bd78794a43de8c85cf5c53617f5be3c7086edcc9c143c02cc04ddf7fb",
+  "experiments/leakage_law.py": "042aefdf856f528f1fe28ab9c8e684ccff5ab419847d8707b3f9edf56c92cfa0",
+  "experiments/decrypt_model_privacy.py": "0a8731a3f83daadc4483a0c8f32a7c3128a269d8e7ef5f281f848e5c7e3489fc"
+ }
+}

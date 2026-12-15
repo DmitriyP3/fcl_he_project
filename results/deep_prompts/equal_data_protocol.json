@@ -1,0 +1,40 @@
+{
+ "status": "FIXED before any run with seeds 121-130 (committed and pushed to git before the queue starts)",
+ "fixed_at": "2026-12-15 (local time; committed and pushed before the queue local/paper/queue_equal_data.sh starts)",
+ "profile": "v2",
+ "why": "Review 16 of paper_v2 asked for these checks; the author fixes the hypotheses, settings and analysis below before any run with the listed seeds; result files record the start time of the runs.",
+ "question": "Does the hybrid (the one-shot sums added to prompts or LoRA, rule mix-r2) still beat the iterative unit when that unit also trains on the validation images whose sums the hybrid uses (equal labelled data)?",
+ "groups": {
+  "F": "OrganCMNIST / OrganSMNIST: organc_n1000 organc_n150_noniid organs_n1000 organs_n150_noniid; --test-set fresh4; 3 tasks; learning rates by choose_config from results/deep_prompts/pilot.json; --val-by-group",
+  "V": "CT planes as domains: organviews_n1000 organviewsrev_n1000 organviews_n150_noniid organviewsrev_n150_noniid; --test-set views_fresh; 3 tasks; prompts lr 0.01, LoRA lr 0.003 (1000) / 0.001 (150) as in the CT-planes protocol",
+  "S": "blood cells of two hospitals as two tasks: bloodsites_n1000 bloodsitesrev_n1000 bloodsites_n150_noniid bloodsitesrev_n150_noniid; --test-set sites_fresh; 2 tasks; pilot learning rates; --val-by-group"
+ },
+ "seeds": "121-130 (never used before in any run)",
+ "runs": {
+  "deep": "prompts, 5 rounds, threshold CKKS; the hybrid over prompts is computed on its dump",
+  "lora": "LoRA rank 4, 5 rounds, threshold CKKS; the hybrid over LoRA is computed on its dump",
+  "deep+tv": "prompts trained on training + validation images (--train-on-val), same rate and rounds",
+  "lora+tv": "LoRA trained on training + validation images (--train-on-val), same rate and rounds"
+ },
+ "test_images": "the confirmation test sets of these groups (fresh4, views_fresh, sites_fresh) are reused: no unused test images of OrganCMNIST are left (about 1400). They were evaluated in the fourth, CT-planes and hospital confirmations (prompts, LoRA, hybrid; seeds 51-75), never in development, and the equal-data comparison was never computed on them. New seeds give new clinic splits and training draws.",
+ "hypotheses_primary_holm": {
+  "E1": "hybrid over prompts vs prompts trained on training + validation images: more accurate (per group F, V, S)",
+  "E2": "hybrid over LoRA vs LoRA trained on training + validation images: more accurate (per group F, V, S)",
+  "E3": "the add-on with equal data: a fixed mixture (validation-free, as fixed-mix of the third confirmation: log_softmax(LDA from the training + validation sums) + 0.5 (log_softmax(head) + log_softmax(LDA on the unit's features))) over prompts trained on training + validation images vs those prompts alone: more accurate (per group)",
+  "E4": "the same fixed mixture over LoRA trained on training + validation images vs that LoRA alone: more accurate (per group)"
+ },
+ "criterion": "twelve primary comparisons (E1-E4 x F, V, S), Holm over the twelve; supported if Holm p < 0.05 and the pooled difference > 0. If E2 fails in a group, the paper states that the gain over LoRA in that group is not shown once LoRA sees the same labelled images; if E3/E4 hold, the paper recommends training the unit on all labelled images and adding the sums with the fixed mixture.",
+ "secondary": "R1/R2 replication of F1/F4, V1/V2, S1/S2 on the new seeds (hybrid vs the plain unit); D1/D2 effect of the validation images on the unit alone; X1 hybrid over prompts vs LoRA+tv; all groups pooled; an exact sign test over the (setting, seed) pairs next to every bootstrap - reported without claims",
+ "analysis": "experiments/equal_data_stats.py (imports experiments/confirm_stats.py unchanged: bootstrap over seeds and test images, 5000 replicates, Holm)",
+ "seen_before_fixing": "a small check ran on development seeds 118-119, organc_n150_noniid (fresh4 test images): prompts, LoRA, prompts+tv and LoRA+tv, and the statistics script on them; the author saw those numbers (E1 -0.72 pp, E2 -2.70 pp, E3 +1.46 pp, E4 +1.03 pp on that one setting and two seeds; E3/E4 were added to the protocol after this check). An earlier post hoc on the second confirmation (confirm2_stats.json) gave hybrid over LoRA - LoRA+tv +0.55 pp [0.18, 0.93] and hybrid over prompts - LoRA+tv +0.07 pp.",
+ "queue": "local/paper/queue_equal_data.sh",
+ "reporting": "whatever the outcome",
+ "code_sha256": {
+  "experiments/deep_prompts.py": "bfd924325676235d68102f63054be446598f7fdb53d1bdf6701d5ed6aed7eac4",
+  "experiments/confirm_stats.py": "61d031f1bb4fdf7aaef3959a1f042b755b2e4aa067956ae47d2a77c5470b1d68",
+  "experiments/hybrid_rules.py": "880b03606b3d92b19e99de6baee70a3b42b5df9a907aa838c4501f8db5ff798b",
+  "experiments/equal_data_stats.py": "65ff295b40fffbd5a02cd917488b2bcef3642f0b03fcad71e439fb0aa648239d",
+  "experiments/l2p_real.py": "6cdbf5c3a23f70c636975b80aa284c27ddce6b037fccb04a9cc96351bc1323b9",
+  "local/paper/queue_equal_data.sh": "28d3b90d3e5e4367c3de9d20182f369c825988dce2a3bd07de2f932c5f54e716"
+ }
+}

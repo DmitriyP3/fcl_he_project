@@ -1,0 +1,27 @@
+{
+ "status": "FIXED before any run with seeds 1401-1410 (committed and pushed before the queue starts)",
+ "fixed_at": "2026-12-15 (local time; committed and pushed before the queue local/paper/queue_equal_data.sh starts)",
+ "profile": "v2",
+ "why": "Review 16 of paper_v2 asked for these checks; the author fixes the hypotheses, settings and analysis below before any run with the listed seeds; result files record the start time of the runs.",
+ "question": "Every membership AUC of the paper is per image. Does a released Gram sum also reveal whether a PATIENT took part, from other images of that patient than the ones in the sum, and does the image-level AUC depend on whether non-members come from other patients or from member patients?",
+ "data": "NLM malaria thin smears (data/features_independent_v2.npz, 12 000 cells of 200 patients); patient ids are rebuilt by scripts/prepare_independent.py collect/split_by_group with its seed and checked against the stored split (sizes, labels, patient sets)",
+ "design": "per draw P member patients (half of each one's images in G, the other half held by the attacker), P non-member patients, the rest as reference (public) patients; P in {5, 10, 20, 40, 80}; lambda in {0.01, 1, 10}; attacks: leverage and calibrated leverage (gram_tracing); AUCs image_std, image_same, out_image, patient (see the script); per seed the worst case over lambda, then the mean over seeds; also lambda = 1 alone",
+ "seeds": "1401-1410",
+ "hypotheses": {
+  "Q1": "patient-level membership leaks: for some P and attack the 95 % interval of the patient AUC lies above 0.55",
+  "Q2": "images of member patients that are not in the sum are flagged: out_image interval above 0.55 for some P and attack",
+  "Q3": "the image-level AUC differs between non-members from other patients and from member patients (interval of the difference excludes 0 for some P and attack) - two-sided, no direction claimed"
+ },
+ "seen_before_fixing": "a small check on seeds 1391-1392: patient AUC up to 0.90 (calibrated, P = 10), out_image up to 0.89; the author saw these numbers",
+ "limits": "one dataset with patient ids and one cell per image; CT slices of OrganA/C/S have no public patient ids",
+ "analysis": "experiments/patient_membership.py --stats",
+ "queue": "local/paper/queue_equal_data.sh",
+ "reporting": "whatever the outcome",
+ "code_sha256": {
+  "experiments/patient_membership.py": "27a59138c56cf2e02f6a348aff7455dcd986df55e165271f6697569a09f86fdf",
+  "experiments/gram_tracing.py": "4e06e42d3f16f94241b6eb52eb13d528a8ed55bf975b1d0d7603a08a0a55c55a",
+  "experiments/leakage_law.py": "042aefdf856f528f1fe28ab9c8e684ccff5ab419847d8707b3f9edf56c92cfa0",
+  "scripts/prepare_independent.py": "015a57a51f377511d39fcd3b109bd42d24c16e90173f9ca7a7a8d461c4eab693",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4"
+ }
+}
