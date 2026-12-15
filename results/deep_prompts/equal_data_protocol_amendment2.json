@@ -1,0 +1,21 @@
+{
+ "name": "equal_data_protocol_amendment2",
+ "amends": "results/deep_prompts/equal_data_protocol.json (b22045e) with amendment 1 (e451d1b)",
+ "fixed_at": "2026-12-15 14:36 (local time; pushed before any equal-data statistic is computed)",
+ "why": "From 14:03 both GPU lanes saved no run for 30 minutes (a run took 2-5 minutes before): the two processes held 7.4 of 8 GB and spilled into shared memory. Suspending lane V for three minutes did not help, because a suspended process keeps its memory. Lane V was stopped at 14:33, after its prompt runs of organviews_n1000 (seeds 121-123); no FAA of any equal-data run, no hybrid result and no statistic was looked at.",
+ "change": {
+  "groups": "F only (OrganCMNIST, OrganSMNIST); group V (CT planes) is not part of this test; its three partial dumps stay in scores_equal_V and are not reported",
+  "holm": "over the four primary comparisons E1-E4 of group F",
+  "statistics": "the queue's final step (experiments/equal_data_stats.py, unchanged, --scores F=... V=...) runs as written; group V has no complete primary pair, so its primaries are not computed; the paper reports group F only and neither V's partial secondary R1 nor the block pooled over groups",
+  "if_F_stalls": "if lane F also saves no run within 30 minutes alone, the test is postponed and reported as not run"
+ },
+ "unchanged": "hypotheses, criteria, code, learning rates, test images, seeds 121-123",
+ "later": "group V and S may be run later only under a new amendment fixed before those runs",
+ "queue": "local/paper/queue_equal_data_a1.sh (lane B stopped by hand)",
+ "code_sha256": {
+  "experiments/deep_prompts.py": "bfd924325676235d68102f63054be446598f7fdb53d1bdf6701d5ed6aed7eac4",
+  "experiments/confirm_stats.py": "61d031f1bb4fdf7aaef3959a1f042b755b2e4aa067956ae47d2a77c5470b1d68",
+  "experiments/equal_data_stats.py": "65ff295b40fffbd5a02cd917488b2bcef3642f0b03fcad71e439fb0aa648239d",
+  "local/paper/queue_equal_data_a1.sh": "603ac2567ed1b5853b33db9d67ce745f1e76db8851169685c4cd6e74ab0ba779"
+ }
+}
