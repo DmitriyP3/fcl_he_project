@@ -1,0 +1,1201 @@
+{
+ "protocol": "results/deep_prompts/equal_data_protocol.json",
+ "seeds": "121-123",
+ "n_boot": 5000,
+ "runs_started": "2026-12-15T16:48:56",
+ "stats_written": "2026-12-15T17:58:44",
+ "groups": {
+  "S": {
+   "settings": [
+    "bloodsites_n1000",
+    "bloodsites_n150_noniid",
+    "bloodsitesrev_n1000",
+    "bloodsitesrev_n150_noniid"
+   ],
+   "seeds_per_setting": {
+    "bloodsites_n1000": {
+     "deep+tv": [
+      121,
+      122,
+      123
+     ],
+     "deep": [
+      121,
+      122,
+      123
+     ],
+     "lora+tv": [
+      121,
+      122,
+      123
+     ],
+     "lora": [
+      121,
+      122,
+      123
+     ]
+    },
+    "bloodsites_n150_noniid": {
+     "deep+tv": [
+      121,
+      122,
+      123
+     ],
+     "deep": [
+      121,
+      122,
+      123
+     ],
+     "lora+tv": [
+      121,
+      122,
+      123
+     ],
+     "lora": [
+      121,
+      122,
+      123
+     ]
+    },
+    "bloodsitesrev_n1000": {
+     "deep+tv": [
+      121,
+      122,
+      123
+     ],
+     "deep": [
+      121,
+      122,
+      123
+     ],
+     "lora+tv": [
+      121,
+      122,
+      123
+     ],
+     "lora": [
+      121,
+      122,
+      123
+     ]
+    },
+    "bloodsitesrev_n150_noniid": {
+     "deep+tv": [
+      121,
+      122,
+      123
+     ],
+     "deep": [
+      121,
+      122,
+      123
+     ],
+     "lora+tv": [
+      121,
+      122,
+      123
+     ],
+     "lora": [
+      121,
+      122,
+      123
+     ]
+    }
+   },
+   "primary": {
+    "E1 hybrid over prompts vs prompts trained on training + validation images": {
+     "pooled": {
+      "diff_pp": 3.0729166666666634,
+      "ci95_pp": [
+       1.4277345636008103,
+       4.784348517022019
+      ],
+      "p": 0.0,
+      "settings_won": 3,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": -0.4166666666666652,
+       "seeds_won": 2,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -4.195639987059833,
+        2.607809178758701
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 4.1666666666666625,
+       "seeds_won": 2,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -0.3030488120059954,
+        9.21723304714906
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 3.374999999999991,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        2.015299747924411,
+        4.839945028566637
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 5.166666666666664,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        2.632340894394545,
+        7.771924211356115
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 12,
+      "positive": 10,
+      "negative": 2,
+      "p": 0.03857421875
+     }
+    },
+    "E2 hybrid over LoRA vs LoRA trained on training + validation images": {
+     "pooled": {
+      "diff_pp": 0.604166666666665,
+      "ci95_pp": [
+       -0.8725331718243353,
+       2.2168674690974646
+      ],
+      "p": 0.4736,
+      "settings_won": 2,
+      "settings": 4,
+      "p_holm": 0.4736,
+      "supported": false
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": -3.4166666666666754,
+       "seeds_won": 0,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -5.363414102779221,
+        -1.610473963592673
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": -0.3750000000000068,
+       "seeds_won": 0,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -1.8500346116003263,
+        1.1111508929299188
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 1.8750000000000082,
+       "seeds_won": 2,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -2.6252526194602224,
+        7.23888207848469
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 4.333333333333334,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        1.2498114564193616,
+        6.941590262578639
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 12,
+      "positive": 5,
+      "negative": 7,
+      "p": 0.7744140625
+     }
+    },
+    "E3 fixed mixture over prompts+tv vs prompts+tv": {
+     "pooled": {
+      "diff_pp": 4.041666666666662,
+      "ci95_pp": [
+       2.6602560302286204,
+       5.445289227970424
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 0.833333333333334,
+       "seeds_won": 2,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -1.0324591477636533,
+        2.861650817909463
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 5.249999999999985,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        1.2752182792281292,
+        9.91444809549703
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 2.5833333333333264,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        1.3277594283372456,
+        3.9651200795578054
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 7.5,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        5.214589375136959,
+        9.681912287851747
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 12,
+      "positive": 11,
+      "negative": 1,
+      "p": 0.00634765625
+     }
+    },
+    "E4 fixed mixture over LoRA+tv vs LoRA+tv": {
+     "pooled": {
+      "diff_pp": 0.6979166666666713,
+      "ci95_pp": [
+       0.12790029157170724,
+       1.2500297416355812
+      ],
+      "p": 0.0176,
+      "settings_won": 2,
+      "settings": 4,
+      "p_holm": 0.0352,
+      "supported": true
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": -0.24999999999999836,
+       "seeds_won": 1,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -1.1746418435530268,
+        0.6142508574218756
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 0.6250000000000016,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -0.1339715493964469,
+        1.452454017342597
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": -0.08333333333332416,
+       "seeds_won": 2,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -1.808874586945609,
+        1.2154577321108992
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 2.500000000000006,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        1.402055393469376,
+        3.6598497028953596
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 12,
+      "positive": 9,
+      "negative": 3,
+      "p": 0.14599609375
+     }
+    }
+   },
+   "secondary": {
+    "R1 hybrid over prompts vs prompts (replication of F1/V1/S1 on new seeds)": {
+     "pooled": {
+      "diff_pp": 7.364583333333336,
+      "ci95_pp": [
+       5.759497403031282,
+       9.081401877016315
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 3.916666666666672,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        1.5218745093085047,
+        6.47510212825689
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 7.208333333333339,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        3.8667126232928144,
+        11.267706351866751
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 3.7500000000000013,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        2.315582158557206,
+        5.279164275425131
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 14.583333333333329,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        10.44247475756105,
+        19.375414866762934
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 12,
+      "positive": 12,
+      "negative": 0,
+      "p": 0.00048828125
+     }
+    },
+    "R2 hybrid over LoRA vs LoRA (replication of F4/V2/S2 on new seeds)": {
+     "pooled": {
+      "diff_pp": 4.666666666666667,
+      "ci95_pp": [
+       3.0613485722294307,
+       6.334365590398695
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 6.541666666666657,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        0.9872668307627699,
+        11.975726831953075
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 5.791666666666665,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        3.726300221303633,
+        7.925736492063443
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 0.08333333333333526,
+       "seeds_won": 2,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -1.1611477799398708,
+        1.286021892267602
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 6.250000000000011,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        3.7632015778242303,
+        8.49679220790481
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 12,
+      "positive": 11,
+      "negative": 1,
+      "p": 0.00634765625
+     }
+    },
+    "D1 prompts on training + validation vs prompts": {
+     "pooled": {
+      "diff_pp": 4.291666666666672,
+      "ci95_pp": [
+       2.6758088050538014,
+       6.122808326591008
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 4.333333333333337,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        0.802246267669567,
+        8.621625914672038
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 3.041666666666676,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        0.448678927065335,
+        5.2555638718502244
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 0.37500000000001055,
+       "seeds_won": 1,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -1.061368711063071,
+        1.683970664246002
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 9.416666666666666,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        5.237047448545281,
+        14.890229637658017
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 12,
+      "positive": 10,
+      "negative": 2,
+      "p": 0.03857421875
+     }
+    },
+    "D2 LoRA on training + validation vs LoRA": {
+     "pooled": {
+      "diff_pp": 4.062500000000002,
+      "ci95_pp": [
+       1.983543161472497,
+       6.062829072266324
+      ],
+      "p": 0.0,
+      "settings_won": 3,
+      "settings": 4
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 9.958333333333332,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        4.166611397039325,
+        15.599601366593443
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 6.166666666666672,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        4.312727633525264,
+        8.070623827941876
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": -1.791666666666673,
+       "seeds_won": 1,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -7.037125430920185,
+        2.4330965101103885
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 1.9166666666666776,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        0.32425523982976856,
+        3.7380154387069933
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 12,
+      "positive": 10,
+      "negative": 2,
+      "p": 0.03857421875
+     }
+    },
+    "X1 hybrid over prompts vs LoRA trained on training + validation images": {
+     "pooled": {
+      "diff_pp": -0.437499999999999,
+      "ci95_pp": [
+       -2.1679076141798115,
+       1.1757999676621136
+      ],
+      "p": 0.5836,
+      "settings_won": 1,
+      "settings": 4
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": -3.1666666666666656,
+       "seeds_won": 1,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -7.512731876635933,
+        1.434097790237448
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": -1.708333333333334,
+       "seeds_won": 1,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -4.72506727530165,
+        1.06670919743881
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": -0.29166666666665675,
+       "seeds_won": 1,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        -3.396741682622046,
+        2.5341824600993585
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 3.4166666666666603,
+       "seeds_won": 3,
+       "seeds": 3,
+       "reference": "head",
+       "ci95_pp": [
+        0.7018852813710047,
+        5.976690542416439
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 12,
+      "positive": 6,
+      "negative": 5,
+      "p": 1.0
+     }
+    }
+   }
+  }
+ },
+ "all_groups": {
+  "E1 hybrid over prompts vs prompts trained on training + validation images": {
+   "pooled": {
+    "diff_pp": 3.0729166666666634,
+    "ci95_pp": [
+     1.4067511070134304,
+     4.72306071638127
+    ],
+    "p": 0.0008,
+    "settings_won": 3,
+    "settings": 4
+   },
+   "per_setting": {
+    "bloodsites_n1000": {
+     "diff_pp": -0.4166666666666652,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -3.9963333305741435,
+      2.6252156923750065
+     ]
+    },
+    "bloodsites_n150_noniid": {
+     "diff_pp": 4.1666666666666625,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.29768214379542657,
+      9.116962132693155
+     ]
+    },
+    "bloodsitesrev_n1000": {
+     "diff_pp": 3.374999999999991,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.9795716029214379,
+      4.773232016783236
+     ]
+    },
+    "bloodsitesrev_n150_noniid": {
+     "diff_pp": 5.166666666666664,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.542372942128602,
+      7.794850265634742
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 12,
+    "positive": 10,
+    "negative": 2,
+    "p": 0.03857421875
+   }
+  },
+  "E2 hybrid over LoRA vs LoRA trained on training + validation images": {
+   "pooled": {
+    "diff_pp": 0.604166666666665,
+    "ci95_pp": [
+     -0.8781476948865623,
+     2.2103820542717445
+    ],
+    "p": 0.4508,
+    "settings_won": 2,
+    "settings": 4
+   },
+   "per_setting": {
+    "bloodsites_n1000": {
+     "diff_pp": -3.4166666666666754,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -5.2165911254274135,
+      -1.6131313723603637
+     ]
+    },
+    "bloodsites_n150_noniid": {
+     "diff_pp": -0.3750000000000068,
+     "seeds_won": 0,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.8417654122308744,
+      1.1098561514471426
+     ]
+    },
+    "bloodsitesrev_n1000": {
+     "diff_pp": 1.8750000000000082,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -2.6506140617830387,
+      7.146106177350324
+     ]
+    },
+    "bloodsitesrev_n150_noniid": {
+     "diff_pp": 4.333333333333334,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.36620987907947,
+      7.065726608808169
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 12,
+    "positive": 5,
+    "negative": 7,
+    "p": 0.7744140625
+   }
+  },
+  "E3 fixed mixture over prompts+tv vs prompts+tv": {
+   "pooled": {
+    "diff_pp": 4.041666666666662,
+    "ci95_pp": [
+     2.695844216046499,
+     5.436487496443967
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "bloodsites_n1000": {
+     "diff_pp": 0.833333333333334,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.0473445573483293,
+      2.8934749328849945
+     ]
+    },
+    "bloodsites_n150_noniid": {
+     "diff_pp": 5.249999999999985,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.2365034179816092,
+      9.711100925796341
+     ]
+    },
+    "bloodsitesrev_n1000": {
+     "diff_pp": 2.5833333333333264,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.2616483378476944,
+      4.052668613554925
+     ]
+    },
+    "bloodsitesrev_n150_noniid": {
+     "diff_pp": 7.5,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      5.263485605067009,
+      9.643130065306373
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 12,
+    "positive": 11,
+    "negative": 1,
+    "p": 0.00634765625
+   }
+  },
+  "E4 fixed mixture over LoRA+tv vs LoRA+tv": {
+   "pooled": {
+    "diff_pp": 0.6979166666666713,
+    "ci95_pp": [
+     0.13133167877656782,
+     1.2316428431632493
+    ],
+    "p": 0.0168,
+    "settings_won": 2,
+    "settings": 4
+   },
+   "per_setting": {
+    "bloodsites_n1000": {
+     "diff_pp": -0.24999999999999836,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.1566072324876673,
+      0.5868781020222669
+     ]
+    },
+    "bloodsites_n150_noniid": {
+     "diff_pp": 0.6250000000000016,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -0.1694094103758547,
+      1.4536528066579677
+     ]
+    },
+    "bloodsitesrev_n1000": {
+     "diff_pp": -0.08333333333332416,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.8249436948539206,
+      1.2308506596850233
+     ]
+    },
+    "bloodsitesrev_n150_noniid": {
+     "diff_pp": 2.500000000000006,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.4286291536187328,
+      3.637893908447533
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 12,
+    "positive": 9,
+    "negative": 3,
+    "p": 0.14599609375
+   }
+  },
+  "R1 hybrid over prompts vs prompts (replication of F1/V1/S1 on new seeds)": {
+   "pooled": {
+    "diff_pp": 7.364583333333336,
+    "ci95_pp": [
+     5.720156285858743,
+     9.053175752056367
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "bloodsites_n1000": {
+     "diff_pp": 3.916666666666672,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      1.5742710608260375,
+      6.385813923024489
+     ]
+    },
+    "bloodsites_n150_noniid": {
+     "diff_pp": 7.208333333333339,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      3.708504866047549,
+      11.094452628471057
+     ]
+    },
+    "bloodsitesrev_n1000": {
+     "diff_pp": 3.7500000000000013,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      2.367133502268668,
+      5.336555177797079
+     ]
+    },
+    "bloodsitesrev_n150_noniid": {
+     "diff_pp": 14.583333333333329,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      10.545062764240646,
+      19.270538911545568
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 12,
+    "positive": 12,
+    "negative": 0,
+    "p": 0.00048828125
+   }
+  },
+  "R2 hybrid over LoRA vs LoRA (replication of F4/V2/S2 on new seeds)": {
+   "pooled": {
+    "diff_pp": 4.666666666666667,
+    "ci95_pp": [
+     3.035469107425575,
+     6.327270476573588
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "bloodsites_n1000": {
+     "diff_pp": 6.541666666666657,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.5281419228440668,
+      11.988478279635489
+     ]
+    },
+    "bloodsites_n150_noniid": {
+     "diff_pp": 5.791666666666665,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      3.8327403747952156,
+      7.956095614246012
+     ]
+    },
+    "bloodsitesrev_n1000": {
+     "diff_pp": 0.08333333333333526,
+     "seeds_won": 2,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.15363415469413,
+      1.3513875628647654
+     ]
+    },
+    "bloodsitesrev_n150_noniid": {
+     "diff_pp": 6.250000000000011,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      3.7921544984673914,
+      8.503721390504339
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 12,
+    "positive": 11,
+    "negative": 1,
+    "p": 0.00634765625
+   }
+  },
+  "D1 prompts on training + validation vs prompts": {
+   "pooled": {
+    "diff_pp": 4.291666666666672,
+    "ci95_pp": [
+     2.6037402448294706,
+     6.1463815385396945
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "bloodsites_n1000": {
+     "diff_pp": 4.333333333333337,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.7195545389559183,
+      8.539187314907013
+     ]
+    },
+    "bloodsites_n150_noniid": {
+     "diff_pp": 3.041666666666676,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.4108619464218025,
+      5.338760655335707
+     ]
+    },
+    "bloodsitesrev_n1000": {
+     "diff_pp": 0.37500000000001055,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -1.104142448763044,
+      1.7090050777574393
+     ]
+    },
+    "bloodsitesrev_n150_noniid": {
+     "diff_pp": 9.416666666666666,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      5.234217250252147,
+      14.85758937102822
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 12,
+    "positive": 10,
+    "negative": 2,
+    "p": 0.03857421875
+   }
+  },
+  "D2 LoRA on training + validation vs LoRA": {
+   "pooled": {
+    "diff_pp": 4.062500000000002,
+    "ci95_pp": [
+     2.0040389130778817,
+     6.021704963208301
+    ],
+    "p": 0.0,
+    "settings_won": 3,
+    "settings": 4
+   },
+   "per_setting": {
+    "bloodsites_n1000": {
+     "diff_pp": 9.958333333333332,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      4.160259152042625,
+      15.484086868093137
+     ]
+    },
+    "bloodsites_n150_noniid": {
+     "diff_pp": 6.166666666666672,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      4.336469665630498,
+      8.147803531101362
+     ]
+    },
+    "bloodsitesrev_n1000": {
+     "diff_pp": -1.791666666666673,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -7.096605162588945,
+      2.4840110956780888
+     ]
+    },
+    "bloodsitesrev_n150_noniid": {
+     "diff_pp": 1.9166666666666776,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.29094761011448156,
+      3.6877854258801848
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 12,
+    "positive": 10,
+    "negative": 2,
+    "p": 0.03857421875
+   }
+  },
+  "X1 hybrid over prompts vs LoRA trained on training + validation images": {
+   "pooled": {
+    "diff_pp": -0.437499999999999,
+    "ci95_pp": [
+     -2.116387818798386,
+     1.2142365419982364
+    ],
+    "p": 0.6312,
+    "settings_won": 1,
+    "settings": 4
+   },
+   "per_setting": {
+    "bloodsites_n1000": {
+     "diff_pp": -3.1666666666666656,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -7.6299158702977765,
+      1.5146135252508968
+     ]
+    },
+    "bloodsites_n150_noniid": {
+     "diff_pp": -1.708333333333334,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -4.660735697987976,
+      1.080904308317346
+     ]
+    },
+    "bloodsitesrev_n1000": {
+     "diff_pp": -0.29166666666665675,
+     "seeds_won": 1,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      -3.269541483664683,
+      2.5077876410817823
+     ]
+    },
+    "bloodsitesrev_n150_noniid": {
+     "diff_pp": 3.4166666666666603,
+     "seeds_won": 3,
+     "seeds": 3,
+     "reference": "head",
+     "ci95_pp": [
+      0.7927316555749319,
+      6.107049667350957
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 12,
+    "positive": 6,
+    "negative": 5,
+    "p": 1.0
+   }
+  }
+ }
+}
