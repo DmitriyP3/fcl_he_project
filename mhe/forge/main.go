@@ -177,6 +177,7 @@ func main() {
 	out := flag.String("out", "", "the forged plain share")
 	sumOut := flag.String("sum-out", "", "optional: the honest sum the attacker learned (float64)")
 	sealOut := flag.String("seal-out", "", "optional: the forged share sealed for every clinic (mhe's sealed format)")
+	own2 := flag.String("own2", "", "optional: the attacker's own plain share in a second decrypting set; Encode(T - S) is added to it instead of to -own")
 	flag.Parse()
 	c, p := params(*dir)
 	n, cts := readCts(*in)
@@ -188,6 +189,14 @@ func main() {
 		check(fmt.Errorf("own share does not match the ciphertext"))
 	}
 	all := [][][]byte{ownBl}
+	baseBl := ownBl
+	if *own2 != "" {
+		m2, bl2 := parseBlobs(func() []byte { b, err := os.ReadFile(*own2); check(err); return b }())
+		if m2 != n || len(bl2) != len(cts) {
+			check(fmt.Errorf("second own share does not match the ciphertext"))
+		}
+		baseBl = bl2
+	}
 	for _, f := range flag.Args() {
 		m, bl := readShare(f, *state)
 		if m != n || len(bl) != len(cts) {
@@ -235,7 +244,7 @@ func main() {
 		dp.Scale = ct.Scale
 		check(ecd.Encode(delta, dp))
 		mine := cks.AllocateShare(ct.Level())
-		check(mine.UnmarshalBinary(ownBl[j]))
+		check(mine.UnmarshalBinary(baseBl[j]))
 		p.RingQ().AtLevel(ct.Level()).Add(mine.Value, dp.Value, mine.Value)
 		forged[j], err = mine.MarshalBinary()
 		check(err)

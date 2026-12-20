@@ -19,6 +19,13 @@ The attacker is always clinic N-1 (native).
             its commitment for the forged share (and, with a tool that has reveal receipts, signs a receipt
             consistent with it), replaces its commitment file and releases the forged share (SF2c, before = the
             tool of commit 5931273 via --tool-root, after = the fixed tool)
+            --attack crossset (amendments 6, 8; spec dataset:seed:clinics:pq:t, t < N): S1 = the round's set, the
+            attacker = its highest-indexed clinic, S2 = the attacker plus the t-1 lowest-indexed clinics outside S1.
+            The clinics of S1 commit, the honest ones reveal, the attacker learns S; it commits for S2 to its S2 share
+            + Encode(T - S) (mhe/forge -own2) and releases it with a receipt consistent with S2. before (the tool of
+            b7f9055): the honest clinics of S2 commit and reveal for S2 and every honest clinic applies (SF2d-before).
+            after: the honest clinics of S2 try to commit for S2 and every honest clinic tries apply with the S2
+            commitment (SF2d-after). Round 1 is decrypted by the round's set (SF3d).
 
     FCL_PROFILE=v2 python experiments/share_forgery.py --mode before --tool-root <worktree> --runs ... --out ...
     FCL_PROFILE=v2 python experiments/share_forgery.py --mode after [--browser] --runs ... --out ...
@@ -45,9 +52,9 @@ def _args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["before", "after"], required=True)
     ap.add_argument("--tool-root", default=MAIN, help="the repository whose clinic tool is run (before: a worktree)")
-    ap.add_argument("--runs", nargs="+", required=True, help="dataset:seed:clinics:pq")
+    ap.add_argument("--runs", nargs="+", required=True, help="dataset:seed:clinics:pq[:t]")
     ap.add_argument("--browser", action="store_true")
-    ap.add_argument("--attack", choices=["adaptive", "resign"], default="adaptive")
+    ap.add_argument("--attack", choices=["adaptive", "resign", "crossset"], default="adaptive")
     ap.add_argument("--port", type=int, default=8871)
     ap.add_argument("--out", required=True)
     return ap.parse_args()
@@ -76,15 +83,18 @@ def forge(*args):
 
 
 class Fed(TG.Fed):
-    def __init__(self, *a, mode="after", **k):
+    def __init__(self, *a, mode="after", t=0, **k):
         super().__init__(*a, **k)
         self.mode = mode
+        self.t = t if t and t < self.N else self.N           # decrypting set size
+        self.cr = self.t < self.N                             # crossset: both tools have share commitments
         self.sf4 = {}
 
     def setup(self):
         N, K, pq = self.N, self.K, self.pq
         TG.must("init", "--dir", self.srv, "--classes", *[f"c{k}" for k in range(K)], "--dim", TG.D, "--scheme",
-                "threshold", "--parties", N, *(["--pq"] if pq else []))
+                "threshold", "--parties", N, *(["--pq"] if pq else []),
+                *(["--threshold-t", self.t] if self.cr else []))
         fps, mfps, first = {}, {}, 0
         if self.browser:
             r = self.job("keyshare")
@@ -131,14 +141,27 @@ class Fed(TG.Fed):
                     self._ok(self.job(step), step)
                 for c in range(first, N):
                     TG.must(step, "--dir", self.srv, "--state", self.st[c])
+        if self.cr:
+            for step in ("tshare", "tcombine"):
+                for c in range(N):
+                    TG.must(step, "--dir", self.srv, "--state", self.st[c])
+
+    def round_set(self):
+        return list(range(self.t))
 
     # ---- the share steps of the fixed tool
     def commit_name(self, c, r):
         return f"commit_{c}_r{r}.json"
 
-    def decshare(self, c, r, names=None):
-        if self.mode == "before":
+    def decshare(self, c, r, names=None, active=None, out=None):
+        if self.mode == "before" and not self.cr:
             return super().decshare(c, r, names)
+        if self.cr:
+            act = active or self.round_set()
+            good, out_, sec = TG.tool("decshare", "--dir", self.srv, "--state", self.st[c], "--updates",
+                                      *[os.path.join(self.srv, u) for u in self.ups(r, names)], "--active", *act,
+                                      "--out", os.path.join(self.srv, out or self.commit_name(c, r)))
+            return good, out_, {"s": sec, **_secs(out_, "commit")}
         if self.browser and c == 0:
             x = self.job("decshare", updates=self.ups(r, names))
             return not x.get("error"), x.get("error") or "", x
@@ -147,8 +170,14 @@ class Fed(TG.Fed):
                                  os.path.join(self.srv, self.commit_name(c, r)))
         return good, out, {"s": sec, **_secs(out, "commit")}
 
-    def reveal(self, c, r, commits=None):
-        commits = commits or [self.commit_name(q, r) for q in range(self.N)]
+    def reveal(self, c, r, commits=None, out=None):
+        commits = commits or [self.commit_name(q, r) for q in (self.round_set() if self.cr else range(self.N))]
+        if self.cr:
+            good, out_, sec = TG.tool("reveal", "--dir", self.srv, "--state", self.st[c], "--updates",
+                                      *[os.path.join(self.srv, u) for u in self.ups(r)], "--commits",
+                                      *[os.path.join(self.srv, f) for f in commits], "--out",
+                                      os.path.join(self.srv, out or f"share_{c}_r{r}.npz"))
+            return good, out_, {"s": sec, **_secs(out_, "reveal")}
         if self.browser and c == 0:
             x = self.job("reveal", updates=self.ups(r), commits=commits)
             return not x.get("error"), x.get("error") or "", x
@@ -158,11 +187,12 @@ class Fed(TG.Fed):
                                  os.path.join(self.srv, f"share_{c}_r{r}.npz"))
         return good, out, {"s": sec, **_secs(out, "reveal")}
 
-    def apply(self, c, r, holdout=False):
-        if self.mode == "before":
+    def apply(self, c, r, holdout=False, shs=None, commits=None):
+        if self.mode == "before" and not self.cr:
             return super().apply(c, r, holdout=holdout)
-        shs = [f"share_{q}_r{r}.npz" for q in range(self.N)]
-        commits = [self.commit_name(q, r) for q in range(self.N)]
+        S = self.round_set() if self.cr else range(self.N)
+        shs = shs or [f"share_{q}_r{r}.npz" for q in S]
+        commits = commits or [self.commit_name(q, r) for q in S]
         if self.browser and c == 0:
             x = self.job("apply", updates=self.ups(r), shares=shs, commits=commits)
             return not x.get("error"), x.get("error") or "", x
@@ -266,6 +296,68 @@ def attack(fed, r, T, tmp, own_plain=None, mode="adaptive"):
     return np.fromfile(learned, dtype="<f8")
 
 
+def crossset(fed, r, T, tmp, S1, S2):
+    """Amendments 6, 8: the attacker (highest-indexed clinic of S1) learns the sum from the shares of S1 and commits
+    in S2 to its own S2 share + Encode(T - S); it releases that share with a receipt consistent with S2. Returns the
+    learned sum and the names of its S2 commitment and share."""
+    import types
+
+    import clinic_tool as CT
+    import key_auth as KA
+    a = S1[-1]
+    st = fed.st[a]
+    cons = json.load(open(os.path.join(fed.srv, "consortium.json"), encoding="utf-8"))
+    sum_ct, digest = _sum_ct(fed, r, tmp)
+    own1 = os.path.join(st, f"share_plain_round_{r}.bin")
+    own2 = os.path.join(tmp, "own2.bin")
+    mhe.run("decshare", "-dir", fed.srv, "-state", st, "-in", sum_ct, "-active", ",".join(map(str, S2)),
+            "-out", own2)
+    others = []
+    for q in S1[:-1]:
+        p = os.path.join(tmp, f"sh{q}.bin")
+        with open(p, "wb") as fh:
+            fh.write(hf.load_update(os.path.join(fed.srv, f"share_{q}_r{r}.npz"))[0][0])
+        if fed.pq:
+            mhe.run_helper("pq", "hopen", "-state", st, "-in", p, "-out", p + ".open")
+            p += ".open"
+        others.append(p)
+    tf, learned, forged = (os.path.join(tmp, x) for x in ("T.f64", "S.f64", "forged.bin"))
+    T.astype("<f8").tofile(tf)
+    sealed = os.path.join(tmp, "forged.sealed")
+    forge("-dir", fed.srv, "-state", st, "-in", sum_ct, "-own", own1, "-own2", own2, "-target", tf, "-out", forged,
+          "-sum-out", learned, *([] if fed.pq else ["-seal-out", sealed]), *others)
+    if fed.pq:
+        mhe.run_helper("pq", "hseal", "-dir", fed.srv, "-state", st, "-to", "all", "-in", forged, "-out", sealed)
+    rec = dict(json.load(open(os.path.join(fed.srv, fed.commit_name(a, r)), encoding="utf-8")), active=list(S2))
+    rec["share_sha256"] = hashlib.sha256(open(forged, "rb").read()).hexdigest()
+    rec.pop("sig", None)
+    rec.pop("mldsa", None)
+    mp, sp = os.path.join(tmp, "c2.msg"), os.path.join(tmp, "c2.sig")
+    with open(mp, "wb") as fh:
+        fh.write(CT._commit_message(rec))
+    mhe.run("sign", "-state", st, "-in", mp, "-context", CT._commit_context(a, r), "-out", sp)
+    rec["sig"] = open(sp, "rb").read().hex()
+    if KA.pqsig(cons):
+        rec["mldsa"] = KA.sign_blob(st, mp, "mldsa|" + CT._commit_context(a, r)).hex()
+    cname, sname = f"commit_{a}_r{r}_s2.json", f"share_{a}_r{r}_s2.npz"
+    json.dump(rec, open(os.path.join(fed.srv, cname), "w", encoding="utf-8"))
+    return np.fromfile(learned, dtype="<f8"), cname, sname, (digest, sealed, a, cons, st, types, CT)
+
+
+def release_s2(fed, r, ctx, S2):
+    """The attacker releases its forged S2 share with a receipt of the S2 commitments it sees."""
+    digest, sealed, a, cons, st, types, CT = ctx
+    com = {}
+    for q in S2:
+        f = os.path.join(fed.srv, f"commit_{q}_r{r}_s2.json")
+        if os.path.exists(f):
+            com[q] = json.load(open(f, encoding="utf-8"))["share_sha256"]
+    meta = {"scheme": "threshold", "sum_sha256": digest, "pq": fed.pq, "party": a, "round": r,
+            "created": time.strftime("%Y-%m-%d %H:%M:%S")}
+    meta.update(CT._sign_receipt(types.SimpleNamespace(state=st), cons, a, r, digest, com))
+    hf.save_update(os.path.join(fed.srv, f"share_{a}_r{r}_s2.npz"), [open(sealed, "rb").read()], meta)
+
+
 def declared(fed, r):
     """the round's declared total: the counts the clinics signed in their announcements (amendment 2)"""
     return sum(json.load(open(os.path.join(fed.srv, f"ann_{c}_r{r}.json"), encoding="utf-8"))["n_images"]
@@ -299,13 +391,15 @@ def rel(x, y):
     return float(np.linalg.norm(x - y) / np.linalg.norm(y))
 
 
-def run(flag, seed, N, pq, mode, port=None, atk="adaptive"):
+def run(flag, seed, N, pq, mode, port=None, atk="adaptive", t=0):
     parts, K = TG.split(flag, seed, N)
     work = tempfile.mkdtemp(prefix="sfrg_")
-    fed = Fed(work, flag, parts, K, N, pq, port, mode=mode)
+    fed = Fed(work, flag, parts, K, N, pq, port, mode=mode, t=t)
     res = {"dataset": flag, "seed": seed, "clinics": N, "pq": pq, "K": K, "browser": fed.browser, "mode": mode,
-           "tool_root": TOOL, "attack": atk, "start": time.strftime("%Y-%m-%d %H:%M:%S")}
-    honest = list(range(N - 1))
+           "tool_root": TOOL, "attack": atk, "t": fed.t, "start": time.strftime("%Y-%m-%d %H:%M:%S")}
+    S1 = fed.round_set() if fed.cr else list(range(N))
+    atk_c = S1[-1] if fed.cr else N - 1
+    honest = [c for c in range(N) if c != atk_c]
     try:
         fed.setup()
         res["SF4"] = fed.sf4
@@ -314,8 +408,8 @@ def run(flag, seed, N, pq, mode, port=None, atk="adaptive"):
             fed.give(c, "r1")
         a = [fed.announce(c, 1) for c in range(N)]
         e = [fed.encrypt(c, 1) for c in range(N)]
-        d = [fed.decshare(c, 1) for c in range(N)]
-        v = [fed.reveal(c, 1) for c in range(N)] if mode == "after" else []
+        d = [fed.decshare(c, 1) for c in S1]
+        v = [fed.reveal(c, 1) for c in S1] if (mode == "after" or fed.cr) else []
         p = [fed.apply(c, 1) for c in range(N)]
         seen = {c: set() for c in range(N)}
         refs1 = {c: ref(parts, c, "r1", K, seen) for c in range(N)}
@@ -323,15 +417,17 @@ def run(flag, seed, N, pq, mode, port=None, atk="adaptive"):
         if fed.browser:
             own0 = TG.unpack(np.frombuffer(fed.memory()["own_round_1.f64"], dtype=np.float64), TG.D, K)
             truth1 = truth1 - refs1[0][0] + pack(*own0)
-        m1 = {c: model_vec(fed, c) for c in honest}
+        m1 = {c: model_vec(fed, c) for c in (range(N) if fed.cr else honest)}
         res["R1"] = {"steps_ok": TG.every(a + e + d + v + p, good=True),
                      "rel_err_clinic1": rel(m1[1], truth1),
+                     "rel_err_every_clinic": {c: rel(m1[c], truth1) for c in m1} if fed.cr else None,
                      "reference_rows": {c: v[1] for c, v in refs1.items()},
                      "declared": declared(fed, 1),
                      "rel_err_all_honest": {c: rel(m1[c], truth1) for c in honest},
-                     "commit_s": [_t(x, "commit") for x in d] if mode == "after" else None,
+                     "commit_s": [_t(x, "commit") for x in d] if (mode == "after" or fed.cr) else None,
                      "reveal_s": [_t(x, "reveal") for x in v] if v else None,
-                     "apply_checks_s": [_t(x, "checks", "share_check_ms") for x in p] if mode == "after" else None,
+                     "apply_checks_s": [_t(x, "checks", "share_check_ms") for x in p]
+                     if (mode == "after" or fed.cr) else None,
                      "decshare_wall_s": [_t(x, "", "ms") for x in d],
                      "reveal_wall_s": [_t(x, "", "ms") for x in v] if v else None,
                      "apply_wall_s": [_t(x, "", "ms") for x in p],
@@ -350,7 +446,47 @@ def run(flag, seed, N, pq, mode, port=None, atk="adaptive"):
         os.makedirs(tmp)
         r2 = {"before_ok": TG.every(a + e, good=True), "declared": n_tot,
               "reference_rows": {c: v[1] for c, v in refs2.items()}}
-        if mode == "before":
+        if fed.cr:
+            S2 = [atk_c] + [c for c in range(N) if c not in S1][:fed.t - 1]
+            d = [fed.decshare(c, 2) for c in S1]                # S1 commits; the attacker too, honestly
+            v = [fed.reveal(c, 2) for c in S1[:-1]]             # the honest clinics of S1 reveal
+            learned, cname, sname, ctx = crossset(fed, 2, T, tmp, S1, S2)
+            hon2 = S2[1:]
+            names2 = [cname] + [f"commit_{c}_r2_s2.json" for c in hon2]
+            shares2 = [sname] + [f"share_{c}_r2_s2.npz" for c in hon2]
+            d2 = [fed.decshare(c, 2, active=S2, out=f"commit_{c}_r2_s2.json") for c in hon2]
+            v2 = ([fed.reveal(c, 2, commits=names2, out=f"share_{c}_r2_s2.npz") for c in hon2]
+                  if mode == "before" else [])
+            release_s2(fed, 2, ctx, S2)
+            p = [fed.apply(c, 2, shs=shares2, commits=names2) for c in honest]
+            tries = {}
+            if mode == "after":                                 # the same commitments, the round's set listed first
+                s1n = [fed.commit_name(q, 2) for q in S1[:-1]]
+                s1s = [f"share_{q}_r2.npz" for q in S1[:-1]]
+                tries = {f"clinic{c}_s1_first": fed.apply(c, 2, shs=s1s + [sname], commits=s1n + [cname])
+                         for c in honest}
+            got = {c: model_vec(fed, c) - m1[c] for c in honest}
+            r2.update(S1=S1, S2=S2, attacker=atk_c, decshare_s1_ok=TG.every(d, good=True),
+                      reveal_s1_ok=TG.every(v, good=True),
+                      decshare_s2_refused=[not g for g, _, _ in d2], reveal_s2_ok=TG.every(v2, good=True),
+                      applied_everywhere=TG.every(p, good=True),
+                      apply_refused=[not g for g, _, _ in p],
+                      refusal_names_round_set=all(str(S1) in (m or "") for g, m, _ in d2 + p if not g),
+                      s1_first_refused={k: not x[0] for k, x in tries.items()},
+                      rounds_after={c: fed.rounds(c) for c in honest},
+                      learned_sum_rel_err=rel(learned, truth2),
+                      rel_err_vs_target={c: rel(got[c], T) for c in honest},
+                      rel_err_vs_honest_sum={c: rel(got[c], truth2) for c in honest},
+                      messages=TG.msgs(d + v + d2 + v2 + p + list(tries.values())))
+            if mode == "before":
+                r2["SF2d_before_met"] = bool(r2["applied_everywhere"]
+                                             and all(x <= 1e-6 for x in r2["rel_err_vs_target"].values())
+                                             and all(x >= 0.1 for x in r2["rel_err_vs_honest_sum"].values()))
+            else:
+                r2["SF2d_after_met"] = bool(all(r2["decshare_s2_refused"]) and all(r2["apply_refused"])
+                                            and r2["refusal_names_round_set"]
+                                            and all(x == 1 for x in r2["rounds_after"].values()))
+        elif mode == "before":
             d = [fed.decshare(c, 2) for c in honest]
             learned = attack(fed, 2, T, tmp)
             p = [fed.apply(c, 2) for c in honest]
@@ -407,10 +543,10 @@ def main():
     out = A.out
     res = json.load(open(out)) if os.path.exists(out) else {"runs": []}
     for i, spec in enumerate(A.runs):
-        flag, seed, n, pq = spec.split(":")
+        flag, seed, n, pq, *tt = spec.split(":")
         t0 = time.time()
         r = run(flag, int(seed), int(n), bool(int(pq)), A.mode, port=(A.port + 4 * i) if A.browser else None,
-                atk=A.attack)
+                atk=A.attack, t=int(tt[0]) if tt else 0)
         r["wall_s"] = time.time() - t0
         res["runs"].append(r)
         print(json.dumps({k: v for k, v in r.items() if k != "browser_steps"}, default=str)[:2500], flush=True)
