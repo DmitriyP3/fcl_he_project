@@ -1,0 +1,43 @@
+{
+ "name": "backbone2",
+ "fixed_at": "2026-12-21 00:00 (local; pushed before any run with this backbone)",
+ "question": "Do the two main results hold with a second frozen backbone: (E) the fixed mixture of the one-shot sums over prompts and LoRA trained on all labelled images (equal-data test), and (L) the prediction of the leakage of decrypted sums before the exchange?",
+ "backbone": "DINO ViT-S/16 (timm vit_small_patch16_224.dino): the architecture and 384-d [CLS] of profile v2, pretrained without labels on ImageNet-1k (profile v2: supervised, ImageNet-21k). experiments/backbone2.py swaps the backbone name, the feature-file suffix (_dino) and the input normalisation (ImageNet mean/std, as DINO was trained); no hashed file is changed.",
+ "seen_before": "Nothing with this backbone: one forward pass of four random images to check the wrapper. All results of profile v2 are known.",
+ "development": "seed 140, organc_n150_noniid, prompts only (logs/bb2_dev.json); the queue stops if it fails; it is a run check, not used in any statistic",
+ "E": {
+  "settings": "group F of the equal-data protocol: organc_n1000 organc_n150_noniid organs_n1000 organs_n150_noniid; --test-set fresh4; 3 tasks; --val-by-group; learning rates of results/deep_prompts/pilot.json (chosen for profile v2, not re-tuned: a handicap for the second backbone, stated in the papers)",
+  "seeds": "141-145 (never used)",
+  "hypotheses": {
+   "BB-E1": "hybrid over prompts - prompts trained on training + validation images",
+   "BB-E2": "hybrid over LoRA - LoRA trained on training + validation images",
+   "BB-E3": "fixed mixture of the sums over prompts+val - prompts+val",
+   "BB-E4": "fixed mixture of the sums over LoRA+val - LoRA+val"
+  },
+  "criterion": "as the equal-data protocol: experiments/equal_data_stats.py, paired bootstrap over seeds and test images, Holm over the four comparisons; supported if Holm p < 0.05 and the pooled difference > 0. Expected from profile v2: E3 and E4 supported, E1 and E2 not; a failure of E3 or E4 is reported as such.",
+  "result": "results/deep_prompts/backbone2_equal_stats.json"
+ },
+ "L": {
+  "settings": "experiments/leakage_law.py unchanged (six datasets tissue, organa, organc, organs, derma, oct; d 384 and 64; the Gram and class-mean grids as coded), features of the same picked training images extracted with DINO (data/decrypt_model/<flag>_train_dino.npz)",
+  "seeds": "7301-7305 (never used)",
+  "hypotheses": {
+   "BB-L1": "as L1: P2 MAE <= 0.02 and upper 95 % bound <= 0.025",
+   "BB-L2": "as L2: P2 more accurate than P0, lower 95 % bound of mean |err P0| - |err P2| > 0",
+   "BB-L3": "as L3: PM MAE <= 0.03 and upper 95 % bound <= 0.035"
+  },
+  "secondary": "L4 (design rule) and P3 as computed by the stats of leakage_law.py",
+  "result": "results/deep_prompts/backbone2_leakage_stats.json"
+ },
+ "queue": "local/paper/queue_backbone2.sh (starts after local/paper/queue_equal_data_s10.sh finishes; at most two GPU processes)",
+ "code_sha256": {
+  "experiments/backbone2.py": "b4ac5cb1d8f71a886b8c5b41a5e8d5dcd4bf78f16b26c9cdc874d2304aaca80e",
+  "experiments/deep_prompts.py": "bfd924325676235d68102f63054be446598f7fdb53d1bdf6701d5ed6aed7eac4",
+  "experiments/l2p_real.py": "6cdbf5c3a23f70c636975b80aa284c27ddce6b037fccb04a9cc96351bc1323b9",
+  "experiments/equal_data_stats.py": "65ff295b40fffbd5a02cd917488b2bcef3642f0b03fcad71e439fb0aa648239d",
+  "experiments/confirm_stats.py": "61d031f1bb4fdf7aaef3959a1f042b755b2e4aa067956ae47d2a77c5470b1d68",
+  "experiments/leakage_law.py": "042aefdf856f528f1fe28ab9c8e684ccff5ab419847d8707b3f9edf56c92cfa0",
+  "experiments/decrypt_model_privacy.py": "0a8731a3f83daadc4483a0c8f32a7c3128a269d8e7ef5f281f848e5c7e3489fc",
+  "core/profile.py": "82cfd47c89e9872f5db74a6e2fda104cacc5406c45da486fbebbde876463e46e",
+  "local/paper/queue_backbone2.sh": "e4931dcb6a5f81ae9632226706e06d23a004f4f4ed013608e49adb41f507f04f"
+ }
+}
