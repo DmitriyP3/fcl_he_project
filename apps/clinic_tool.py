@@ -56,8 +56,12 @@ server uses.
 Each clinic adds all updates itself and issues a decryption share only for that
 sum, after checking signatures, the set of clinics and the round number. With
 --threshold-t t any t clinics can decrypt: after combinekeys every clinic runs
-tshare, then tcombine, and a round needs updates and shares of t clinics
-(decshare ... --active 0 2 3).
+tshare, then tcombine, and a round needs updates and shares of t clinics. A sum has exactly one
+decrypting set: the t lowest-indexed clinics whose updates are in it (decshare computes it;
+--active, if given, must equal it). A clinic in two sets of one sum would learn the sum in the
+first and commit to a forged share in the second, so reveal and apply refuse any other set; if a
+clinic of the set does not release its share, the round fails and the next one is sent with
+--peers excluding it.
 
 Decryption shares are sealed for every clinic (X25519 + AES-GCM), so they can travel
 through the server, which cannot combine them. The server only sees ciphertexts. After
@@ -76,8 +80,10 @@ that every clinic decrypts T, statistics of its choice (mhe/forge). Therefore
     apply ... --commits <the same>  opens every share and refuses the round, naming the clinic, if a share does
               not hash to its author's commitment.
 
-A clinic thus fixes its share before it can see another one. Not covered: a share forged before the sum is known
-(the same as a forged update), and a clinic that sees the others' shares and then withholds its own (the round fails).
+A clinic thus fixes its share before it can see another one, and each released share carries a signed receipt of
+the commitments its clinic verified, so a commitment re-signed after the others revealed is refused and named.
+Not covered: a share forged before the sum is known (the same as a forged update), and a clinic that sees the
+others' shares and then withholds its own (the round fails).
 
 Pairwise masks (default in threshold mode; --no-pairmask at init turns them off). Signatures
 do not stop a deviating clinic from submitting own - (other clinics' ciphertexts): RLWE
@@ -730,6 +736,14 @@ def _check_receipt(a, cons, f, meta, rnd, digest):
     return q, seen
 
 
+def _round_set(cons, metas):
+    """The one decrypting set a sum allows: the t lowest-indexed clinics whose updates are in it (all N with N-of-N).
+    A single set per sum: if a clinic could join a second set of the same sum, it would learn the sum from the first
+    (once the others reveal) and commit to a forged share in the second."""
+    n, t = cons["parties"], _t(cons)
+    return sorted({int(m["party"]) for m in metas})[:t] if t < n else list(range(n))
+
+
 def _plain_share_path(a, rnd):
     return os.path.join(a.state, f"share_plain_round_{rnd}.bin")
 
@@ -786,14 +800,20 @@ def cmd_decshare(a):
     own_round, own_hash = (open(own).read().split() if os.path.exists(own) else (0, ""))
     n, t = cons["parties"], _t(cons)
     extra = []
-    if t < n:
-        if not a.active or len(set(a.active)) != t:
-            raise SystemExit(f"{t}-of-{n} scheme: --active must list exactly {t} clinics")
-        extra = ["-active", ",".join(str(x) for x in sorted(set(a.active)))]
     _blocked(a)
     _auth(a, cons)
     with tempfile.TemporaryDirectory() as tmp:
         sum_ct, metas, digest, rnd, hashes = _sum_auth(a, tmp, a.updates, cons)
+        if t < n:
+            want = _round_set(cons, metas)
+            if a.active and sorted(set(a.active)) != want:
+                raise SystemExit(f"this sum may be decrypted only by clinics {want} (the {t} lowest-indexed clinics "
+                                 f"whose updates are in it), not by {sorted(set(a.active))}; a second decrypting set "
+                                 "of the same sum is refused; no share issued")
+            if _party(a) not in want:
+                raise SystemExit(f"this clinic is not in the decrypting set {want} of this sum; no share issued")
+            a.active = want
+            extra = ["-active", ",".join(map(str, want))]
         if _checks(cons):
             iso = _isolated({m["party"]: _declared(m) for m in metas}, n, cons.get("min_others", 1))
             if iso:
@@ -878,12 +898,14 @@ def cmd_reveal(a):
     _blocked(a)
     _auth(a, cons)
     with tempfile.TemporaryDirectory() as tmp:
-        _, _, digest, rnd, _ = _sum_auth(a, tmp, a.updates, cons)
+        _, metas, digest, rnd, _ = _sum_auth(a, tmp, a.updates, cons)
         if rnd != model["rounds"] + 1:
             raise SystemExit(f"the updates are from round {rnd}, this clinic is at round {model['rounds'] + 1}")
         plain, info = _plain_share_path(a, rnd), _plain_share_path(a, rnd) + ".json"
         if not (os.path.exists(plain) and os.path.exists(info)) or json.load(open(info))["sum_sha256"] != digest:
             raise SystemExit("this clinic has not committed to a share for this sum (run decshare first)")
+        if json.load(open(info))["active"] != _round_set(cons, metas):
+            raise SystemExit(f"this sum may be decrypted only by clinics {_round_set(cons, metas)}; nothing released")
         t0 = time.perf_counter()
         com = _verify_commits(a, cons, a.commits, digest, rnd, json.load(open(info))["active"])
         own = _party(a)
@@ -1139,8 +1161,13 @@ def cmd_apply(a):
                 if not a.commits:
                     raise SystemExit("this consortium commits to decryption shares: apply also needs --commits")
                 t0 = time.perf_counter()
-                com = _verify_commits(a, cons, a.commits, digest, rnd,
-                                      json.load(open(a.commits[0], encoding="utf-8")).get("active"))
+                want = _round_set(cons, metas)
+                given = json.load(open(a.commits[0], encoding="utf-8")).get("active")
+                if given != want:
+                    raise SystemExit(f"commitments of the decrypting set {given}, but this sum may be decrypted only "
+                                     f"by clinics {want} (the {_t(cons)} lowest-indexed clinics whose updates are in "
+                                     "it): a second decrypting set of the same sum; nothing applied")
+                com = _verify_commits(a, cons, a.commits, digest, rnd, want)
                 authors, resigned, witnesses = set(), set(), set()
             for i, f in enumerate(a.shares):
                 bl, sm = hf.load_update(f)

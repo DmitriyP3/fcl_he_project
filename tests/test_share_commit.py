@@ -174,3 +174,46 @@ def test_a_share_without_its_clinics_receipt_is_refused(tmp_path):
     hf.save_update(str(shares[1]), bl, {k: v for k, v in meta.items() if not k.startswith("seen")})
     rc, out = tool("apply", "--dir", cons, "--state", st[0], "--updates", *ups, "--shares", *shares, "--commits", *com)
     assert rc != 0 and "receipt" in out and "clinic 1" in out, out
+
+
+@needs
+def test_a_second_decrypting_set_of_one_sum_is_refused(tmp_path):
+    """t < N: a sum has one decrypting set (the t lowest-indexed clinics of the sum); a clinic in two sets would learn
+    the sum in the first and commit to a forged share in the second."""
+    sys.path.insert(0, os.path.join(ROOT, "apps"))
+    import clinic_tool as CT
+    n = 4
+    cons, st = tmp_path / "cons", [tmp_path / f"s{c}" for c in range(n)]
+    ok("init", "--dir", cons, "--classes", *"abc", "--dim", D, "--scheme", "threshold", "--parties", n,
+       "--threshold-t", 2)
+    fps = [re.search(r"fingerprint ([0-9a-f]+)", ok("keyshare", "--dir", cons, "--state", st[c], "--party", c)).group(1)
+           for c in range(n)]
+    for c in range(n):
+        ok("pin", "--dir", cons, "--state", st[c], "--fingerprints", *fps)
+    ok("combinekeys", "--dir", cons)
+    for step in ("tshare", "tcombine"):
+        for c in range(n):
+            ok(step, "--dir", cons, "--state", st[c])
+    ups = []
+    for c in range(n):
+        X, y = _data(c + 1)
+        np.savez(tmp_path / f"f{c}.npz", X=X, y=y)
+        ups.append(cons / f"u{c}.npz")
+        ok("encrypt", "--dir", cons, "--state", st[c], "--features", tmp_path / f"f{c}.npz", "--out", ups[-1],
+           "--peers", *range(n))
+    rc, out = tool("decshare", "--dir", cons, "--state", st[2], "--updates", *ups, "--active", 1, 2,
+                   "--out", cons / "c2.json")
+    assert rc != 0 and "may be decrypted only by clinics [0, 1]" in out, out
+    ok("decshare", "--dir", cons, "--state", st[1], "--updates", *ups, "--out", cons / "c1.json")
+    assert json.load(open(cons / "c1.json"))["active"] == [0, 1]
+    # clinic 1 signs a commitment for the set {1, 2}; an honest clinic refuses to apply with it
+    rec = json.load(open(cons / "c1.json"))
+    rec["active"] = [1, 2]
+    (tmp_path / "m").write_bytes(CT._commit_message(rec))
+    mhe.run("sign", "-state", st[1], "-in", tmp_path / "m", "-context", CT._commit_context(1, 1), "-out",
+            tmp_path / "s")
+    rec["sig"] = (tmp_path / "s").read_bytes().hex()
+    json.dump(rec, open(cons / "c1b.json", "w"))
+    rc, out = tool("apply", "--dir", cons, "--state", st[3], "--updates", *ups, "--shares", cons / "x.npz",
+                   cons / "y.npz", "--commits", cons / "c1b.json", cons / "c1.json")
+    assert rc != 0 and "second decrypting set" in out, out

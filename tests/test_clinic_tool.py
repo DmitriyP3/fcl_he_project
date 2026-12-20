@@ -634,16 +634,17 @@ def test_a_repeated_round_does_not_isolate_a_clinic(tmp_path):
     att = tmp_path / "s0_copy"                     # the attacker's state before its share for A
     shutil.copytree(st[0], att)
     sh_a = []
-    for c in (0, 3):
+    for c in (0, 1):                               # the one decrypting set of the sum: clinics 0 and 1
         sh_a.append(tmp_path / f"shA{c}.npz")
-        assert tool("decshare", "--dir", cons, "--state", st[c], "--updates", *up_a, "--active", 0, 3,
+        assert tool("decshare", "--dir", cons, "--state", st[c], "--updates", *up_a, "--active", 0, 1,
                     "--out", sh_a[-1])[0] == 0
     assert tool("apply", "--dir", cons, "--state", st[0], "--updates", *up_a, "--shares", *sh_a)[0] == 0
     g_a = np.load(st[0] / "model.npz")["G"]
-    up_b = [tmp_path / f"B{c}.npz" for c in range(4)]
-    for c in range(4):
+    # the repeated round: clinic 1 already issued a share for another sum of this round, so it is left out
+    up_b = [tmp_path / f"B{c}.npz" for c in (0, 2, 3)]
+    for c, u in zip((0, 2, 3), up_b):
         rc, out = tool("encrypt", "--dir", cons, "--state", att if c == 0 else st[c], "--features", files[c],
-                       "--out", up_b[c], "--peers", 0, 1, 2, 3)
+                       "--out", u, "--peers", 0, 2, 3)
         assert rc == 0 and int(re.search(r"encrypted: (\d+) images", out).group(1)) == 0, out
     sh_b = []
     for c, s in ((0, att), (2, st[2])):
@@ -652,7 +653,7 @@ def test_a_repeated_round_does_not_isolate_a_clinic(tmp_path):
                     "--out", sh_b[-1])[0] == 0
     rc, out = tool("decshare", "--dir", cons, "--state", st[3], "--updates", *up_b, "--active", 0, 3,
                    "--out", tmp_path / "shB3.npz")
-    assert rc != 0 and "already issued" in out
+    assert rc != 0 and "may be decrypted only by clinics [0, 2]" in out
     assert tool("apply", "--dir", cons, "--state", att, "--updates", *up_b, "--shares", *sh_b)[0] == 0
     g_b = np.load(att / "model.npz")["G"]
     g = [client_stats(feature_map(_data(c + 1, 40)[0]), _data(c + 1, 40)[1], 3)[0] for c in range(5)]

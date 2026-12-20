@@ -1,0 +1,12 @@
+{
+ "name": "share_forgery_protocol_amendment7",
+ "amends": "share_forgery_protocol.json (+ amendments 1-6)",
+ "fixed_at": "2026-12-20 19:55 (local)",
+ "fix_made": "One decrypting set per sum, as planned in amendment 6: clinic_tool computes the set itself as the t lowest-indexed clinics whose updates are in the sum (all N clinics for N-of-N). decshare refuses any other --active and refuses to issue a share when the clinic is not in that set; reveal refuses a share whose commitment names another set; apply refuses commitments of another set ('a second decrypting set of the same sum'). The browser clinic runs N-of-N only and is unchanged.",
+ "runs": "Not performed. The confirmation runs SF2d-before, SF2d-after and SF3d (seeds 960-964) of amendment 6 are withdrawn: the audit is not extended further. Hypotheses SF2d and SF3d therefore remain untested and must not be reported as results. The fix is covered by unit tests only: tests/test_share_commit.py::test_a_second_decrypting_set_of_one_sum_is_refused and tests/test_clinic_tool.py::test_a_repeated_round_does_not_isolate_a_clinic (adapted to the one-set rule).",
+ "files_after_change_sha256": {
+  "apps/clinic_tool.py": "bcdebb5aa4a3a50ba6d1afb3f091fbd1f51a12ec894d1d25e4693386b1e08d36",
+  "tests/test_clinic_tool.py": "b52ca49db2882eebae6d1a09b6737bcade76935f8a633ea59c46dfebe41335f1",
+  "tests/test_share_commit.py": "fbce7cec72b2d3b2a1481b191fda4551f97f4d28844909e33514557f235213f6"
+ }
+}
