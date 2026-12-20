@@ -1,0 +1,67 @@
+{
+ "computed": "2026-12-20 23:13:34",
+ "runs_started": {
+  "before": [
+   "2026-12-20 23:08:16",
+   "2026-12-20 23:09:36",
+   "2026-12-20 23:10:33",
+   "2026-12-20 23:11:44"
+  ],
+  "after": [
+   "2026-12-20 23:08:16",
+   "2026-12-20 23:09:32",
+   "2026-12-20 23:10:27",
+   "2026-12-20 23:11:36"
+  ]
+ },
+ "runs": [
+  {
+   "dataset": "bloodmnist",
+   "seed": 961,
+   "clinics": 5,
+   "t": 3,
+   "pq": true
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 962,
+   "clinics": 5,
+   "t": 2,
+   "pq": false
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 963,
+   "clinics": 5,
+   "t": 2,
+   "pq": true
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 964,
+   "clinics": 5,
+   "t": 3,
+   "pq": false
+  }
+ ],
+ "SF2d_before": {
+  "supported": true,
+  "met": "4/4",
+  "max_rel_err_vs_target": 1.2650491851397032e-09,
+  "min_rel_err_vs_honest_sum": 0.33977514327538527,
+  "max_learned_sum_rel_err": 8.789856425453955e-10
+ },
+ "SF2d_after": {
+  "supported": true,
+  "met": "4/4",
+  "failure_rate_95_upper": 0.602,
+  "set_named_in_every_refusal": true,
+  "models_stayed_at_round_1": true
+ },
+ "SF3d": {
+  "supported": true,
+  "max_honest_rel_err": 8.837114863464172e-10,
+  "max_added_cost_s": 0.8140000000000001,
+  "mean_added_cost_s": 0.63875
+ }
+}
