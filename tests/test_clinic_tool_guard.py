@@ -12,6 +12,9 @@ import numpy as np
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from share_commit_shim import with_commitments  # noqa: E402
+
 sys.path.insert(0, ROOT)
 from core import he_files as hf  # noqa: E402
 from core import mhe  # noqa: E402
@@ -28,6 +31,9 @@ def tool(*args):
     return r.returncode, r.stdout + r.stderr
 
 
+tool = with_commitments(tool)
+
+
 def ok(*args):
     rc, out = tool(*args)
     assert rc == 0, out
@@ -39,7 +45,7 @@ def _consortium(tmp_path, n=3, *extra):
     ok("init", "--dir", cons, "--classes", *[f"c{k}" for k in range(K)], "--dim", D, "--scheme", "threshold",
        "--parties", n, *extra)
     st = [tmp_path / f"s{c}" for c in range(n)]
-    fps = [re.search(r"fingerprint ([0-9a-f]{16})", ok("keyshare", "--dir", cons, "--state", st[c], "--party", c))
+    fps = [re.search(r"fingerprint ([0-9a-f]{64})", ok("keyshare", "--dir", cons, "--state", st[c], "--party", c))
            .group(1) for c in range(n)]
     for c in range(n):
         ok("pin", "--dir", cons, "--state", st[c], "--fingerprints", *fps)

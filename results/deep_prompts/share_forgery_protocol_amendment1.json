@@ -1,0 +1,63 @@
+{
+ "name": "share_forgery_protocol_amendment1",
+ "amends": "share_forgery_protocol.json",
+ "fixed_at": "2026-12-20 17:16 (local; pushed before any confirmation run)",
+ "seen_before_this_amendment": "development runs only (pathmnist seed 930: native 3 clinics without and with --pq, browser 3 clinics --pq, and the attack on the pre-fix tool natively): SF1-SF4 were met there; added cost native <= 0.58 s, browser 1.20 s. No confirmation dataset or seed was run.",
+ "changes": {
+  "measurement_of_cost": "SF3's added cost per clinic and round = commit (decshare, in-tool time it prints) + reveal (in-tool time it prints) + the share checks of apply (commitment checks, opening and hashing of the shares; in-tool time it prints); in the browser commit_ms + reveal_ms + share_check_ms. Python process start-up is not counted; the wall time of the reveal process is reported (about 0.8-1.0 s natively in development)",
+  "SF2b_cases": "missing: the attacker's commitment left out; earlier_round: the attacker's valid commitment of round 1 in place of round 2's; altered: the attacker's round-2 commitment with share_sha256 changed and its signatures kept. Tried at clinic 1 in native runs and at clinics 0 (browser) and 1 in browser runs",
+  "apply": "apply is run without --holdout in every round (the hold-out rule is not part of SF1-SF3)",
+  "attribution": "apply names the clinic(s) whose commitment no released share matches (not the label of the share), so a forged share labelled as another clinic still names the forger",
+  "SF1_browser": "in browser runs of SF1 the victim clinic 0 is the browser app of the pre-fix commit (served from the worktree)"
+ },
+ "files_after_change_sha256": {
+  "apps/clinic_tool.py": "dd88d79481aeca6e984a796fcf2e66979d18f5febff0eb230cee12b631f6d8af",
+  "mhe/main.go": "874ef09c9f008e8825f18da12d2470f3d1c2cc2ce397770db42ff06e5598d849",
+  "mhe/sig/main.go": "d4c81bcc5d5d8df1b477dd201d190cb85acb0eb5f01969f93f7fffe43f1103c8",
+  "apps/web_clinic/clinic_app.js": "fcd311a618c4a554eb7f96eecaa48f3b41b5ffd2b854fc0f43754f52fc73f742",
+  "scripts/build_helpers.py": "de16604db38b73acdfd161775db7b709b36c0dc8a977be617299ab50ad5cea22",
+  "tests/test_clinic_tool.py": "2e32820ba67abfa64e00c24a07a42e8321f4ce31a8f415a827e2aa05aec452c5",
+  "tests/test_clinic_tool_guard.py": "65ad59022f63a79ec18ef14c164f85920cb6c08022d0a7c7e708f5ee69a896cd",
+  "tests/test_clinic_tool_keys.py": "f719faf61636bee0a38ab243b589633fee723428a9d889ea3fb85f2fd9d06fc8",
+  "tests/test_clinic_tool_sumcheck.py": "c925daf71cf9c480f9d65f1e27204b478645e485af9d081ee2776731679b7516",
+  "tests/test_clinic_masked.py": "5a5dc2a616b79d1fa4eae720be0dd960d160fa734e42185c5c3a3f71debe5378",
+  "tests/test_key_auth.py": "1a63dfe8d41d92a264dccb5ca8bff434c2c9d8db1bcc6f1f07b7872662547034"
+ },
+ "new_files_sha256": {
+  "mhe/forge/main.go": "ec262e1d83f19672443a0caca36af3aa459926792372944a02bc0b0443b38dfa",
+  "experiments/share_forgery.py": "ddc9091b9cc7a16659bba6ce90d6b75b79381315f07ca72e550f5e849b00eb12",
+  "scripts/share_forgery_stats.py": "7faf32bb0eee0172437314c36931ca00be5e7c1012dd05d6de3f93547d81cebe",
+  "tests/share_commit_shim.py": "c379f381cef298f9056c2dde38ea3b4f130213ad8707f001f4f6a68a93df33ad",
+  "tests/test_share_commit.py": "336c0adba6fe678b682bc320ceca6612e110322b00a3bb251e099053e670204c"
+ },
+ "binaries_after_change_sha256": {
+  "mhe/mhe.exe": "65ad675757bfe1639c9682736a67e342c5e662b93d9c84d8b3786f938ee90e67",
+  "mhe/mhe_sig.exe": "be41e805d21d210387474b93c6a9b0a9f293a521a8e6d0a2c2751204f4bac3ae",
+  "mhe/mhe_forge.exe": "0f2cf973df688e9a07252efb01bea7acb29be5f515c4944b4588435162e805f0",
+  "mhe/mhe_pq.exe": "cec99975934194a8d548b931bdfd805670eb5ea7b220a67afd761781c7b055c8",
+  "mhe/mhe_pairmask.exe": "2e90572a796238036d63d8c9c75557466db3461fc0fd0e3108dc1ff86ce51100",
+  "apps/web_clinic/build/mhe.wasm": "dca05bc154ae202ecfebcbc5b066502e53799d643ea5690827ac0d741df48139",
+  "apps/web_clinic/build/sig.wasm": "be97fbb720520eb59fb9136b1e45fd78b64996590b1a631e5aed5bc0561df2c4",
+  "apps/web_clinic/build/pq.wasm": "5e08f9fe994c389ab98c987600342c8db4e5ddeb0542e1acff1c191eb1e73556",
+  "apps/web_clinic/build/pairmask.wasm": "c023d7486c2411044eee0e5b4efe7aca361a87eed183496db542df3c36c36538"
+ },
+ "before_worktree": {
+  "commit": "76c2f03",
+  "path": "a git worktree of 76c2f03 with the binaries and the browser build of that commit copied before any change",
+  "binaries_sha256": {
+   "mhe/mhe.exe": "e9be546ba0aa786f9da540ad3644420a1151339c4543cb572f75f9411c8d44a5",
+   "mhe/mhe_sig.exe": "cfa40d9345d92376936420fa58b5532a8161a4ca8550d064fee925cf3f3b5854",
+   "mhe/mhe_pq.exe": "cec99975934194a8d548b931bdfd805670eb5ea7b220a67afd761781c7b055c8",
+   "mhe/mhe_pairmask.exe": "2e90572a796238036d63d8c9c75557466db3461fc0fd0e3108dc1ff86ce51100",
+   "apps/web_clinic/build/mhe.wasm": "2def1a428538c4f9e6ac3d2d5448977ab14a54fcc7fe9158e5f1cd297d54610a",
+   "apps/web_clinic/build/sig.wasm": "d074767a92d47471f603f58c994401b62c74f491b3fc9d79bb4afc95fc5e39c2"
+  }
+ },
+ "commands": {
+  "before_native": "FCL_PROFILE=v2 python experiments/share_forgery.py --mode before --tool-root <worktree> --runs bloodmnist:931:3:1 organcmnist:932:5:0 octmnist:933:4:1 tissuemnist:934:3:0 --out results/deep_prompts/share_forgery_before.json",
+  "before_browser": "... --mode before --tool-root <worktree> --browser --runs organamnist:935:3:0 dermamnist:936:3:1 --out results/deep_prompts/share_forgery_before_browser.json",
+  "after_native": "... --mode after --runs (the same four) --out results/deep_prompts/share_forgery_after.json",
+  "after_browser": "... --mode after --browser --runs organamnist:935:3:0 dermamnist:936:3:1 --out results/deep_prompts/share_forgery_after_browser.json",
+  "stats": "python scripts/share_forgery_stats.py --before ... --before-browser ... --after ... --after-browser ... --out results/deep_prompts/share_forgery_stats.json"
+ }
+}

@@ -10,6 +10,9 @@ import pytest
 pytest.importorskip("tenseal")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from share_commit_shim import with_commitments  # noqa: E402
+
 from core.analytic import client_stats, feature_map, solve  # noqa: E402
 
 
@@ -20,6 +23,9 @@ def tool(*args):
     return r.returncode, r.stdout + r.stderr
 
 
+tool = with_commitments(tool)
+
+
 def _keyshares(cons, states):
     """keyshare at every clinic, then pin with the fingerprints each one printed (exchanged out of band)."""
     import re
@@ -27,7 +33,7 @@ def _keyshares(cons, states):
     for c, st in enumerate(states):
         rc, out = tool("keyshare", "--dir", cons, "--state", st, "--party", c)
         assert rc == 0, out
-        fps.append(re.search(r"fingerprint ([0-9a-f]{16})", out).group(1))
+        fps.append(re.search(r"fingerprint ([0-9a-f]{64})", out).group(1))
         m = re.search(r"ML-DSA fingerprint ([0-9a-f]+)", out)       # --pq: hybrid signatures
         if m:
             mfps.append(m.group(1))
@@ -162,6 +168,7 @@ def test_threshold_mode_no_party_holds_the_key(tmp_path):
         assert tool("decshare", "--dir", cons, "--state", tmp_path / f"s{c}", "--updates", *ups,
                     "--out", sh)[0] == 0
         shares.append(sh)
+    tool.release(shares)
     # the shares are sealed for the clinics: the server, which relays them and can add the updates itself,
     # cannot combine them without a clinic's private state
     from core import he_files as hf
@@ -433,6 +440,7 @@ def _cancel_attack(tmp_path, cons, tag):
         rc, out = tool("decshare", "--dir", cons, "--state", tmp_path / f"s{c}", "--updates", *ups, "--out", sh)
         assert rc == 0, out
         shares.append(sh)
+    tool.release(shares)
     return ups, shares
 
 

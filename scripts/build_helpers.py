@@ -33,7 +33,7 @@ def main():
     env = dict(os.environ)
     if go.startswith(B.TOOLS):
         env.update(GOPATH=os.path.join(B.TOOLS, "gopath"), GOCACHE=os.path.join(B.TOOLS, "gocache"))
-    for name in ("msolve", "sig"):
+    for name in ("msolve", "sig", "forge"):
         out = os.path.join(B.ROOT, "mhe", f"mhe_{name}" + (".exe" if os.name == "nt" else ""))
         r = subprocess.run([go, "build", "-o", out, f"./{name}"], cwd=os.path.join(B.ROOT, "mhe"), env=env)
         if r.returncode != 0:

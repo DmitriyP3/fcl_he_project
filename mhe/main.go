@@ -605,6 +605,51 @@ func open(privBytes, box []byte) []byte {
 	return msg
 }
 
+// cmdSeal seals a plain decryption share for every clinic (as decshare -seal does), for clinics that commit to
+// their share before they release it (clinic_tool reveal).
+func cmdSeal(args []string) {
+	fs := flag.NewFlagSet("seal", flag.ExitOnError)
+	dir := fs.String("dir", "", "")
+	state := fs.String("state", "", "")
+	in := fs.String("in", "", "")
+	out := fs.String("out", "", "")
+	check(fs.Parse(args))
+	c, _ := loadConfig(*dir)
+	plain, err := os.ReadFile(*in)
+	check(err)
+	n, _ := parseBlobs(plain, *in)
+	if n == sealedMark {
+		die("%s is already sealed", *in)
+	}
+	sealed := make([][]byte, c.Parties)
+	for q := 0; q < c.Parties; q++ {
+		sealed[q] = seal(boxPub(*dir, *state, q), plain)
+	}
+	writeBlobs(*out, sealedMark, sealed)
+	fmt.Printf("share sealed for %d clinics\n", c.Parties)
+}
+
+// cmdOpen opens this clinic's copy of a sealed decryption share.
+func cmdOpen(args []string) {
+	fs := flag.NewFlagSet("open", flag.ExitOnError)
+	state := fs.String("state", "", "")
+	in := fs.String("in", "", "")
+	out := fs.String("out", "", "")
+	check(fs.Parse(args))
+	m, bl := readBlobs(*in)
+	if m != sealedMark {
+		die("%s is not a sealed share", *in)
+	}
+	own := ownParty(*state)
+	if own >= len(bl) {
+		die("%s has no copy for clinic %d", *in, own)
+	}
+	key, err := os.ReadFile(filepath.Join(*state, "mhe_box.key"))
+	check(err)
+	check(os.WriteFile(*out, open(key, bl[own]), 0o644))
+	fmt.Println("share opened")
+}
+
 func cmdTShareGen(args []string) {
 	fs := flag.NewFlagSet("tsharegen", flag.ExitOnError)
 	dir := fs.String("dir", "", "")
@@ -734,9 +779,11 @@ func boxPub(dir, state string, q int) []byte {
 	return pub
 }
 
+// fingerprint is the full SHA-256 of a verification key (256 bits; a truncated fingerprint would let an attacker
+// find a key with the same fingerprint far sooner, 2^64 key generations for 64 bits, 2^32 with Grover).
 func fingerprint(pub []byte) string {
 	h := sha256.Sum256(pub)
-	return hex.EncodeToString(h[:8])
+	return hex.EncodeToString(h[:])
 }
 
 // cmdPin stores the verification keys of all clinics in the clinic's private state. The keys are read from the
@@ -844,12 +891,13 @@ func cmdVerify(args []string) {
 
 func main() {
 	if len(os.Args) < 2 {
-		die("commands: setup keyshare combinekeys tsharegen tsharecombine encrypt add decshare combinedec signkey pin " +
+		die("commands: setup keyshare combinekeys tsharegen tsharecombine encrypt add decshare combinedec seal open signkey pin " +
 			"sign verify gkgshare gkgcombine matmul colmix")
 	}
 	cmds := map[string]func([]string){
 		"setup": cmdSetup, "keyshare": cmdKeyshare, "combinekeys": cmdCombineKeys,
 		"encrypt": cmdEncrypt, "add": cmdAdd, "decshare": cmdDecShare, "combinedec": cmdCombineDec,
+		"seal": cmdSeal, "open": cmdOpen,
 		"signkey": cmdSignKey, "pin": cmdPin, "sign": cmdSign, "verify": cmdVerify,
 		"tsharegen": cmdTShareGen, "tsharecombine": cmdTShareCombine,
 		"gkgshare": cmdGKGShare, "gkgcombine": cmdGKGCombine, "matmul": cmdMatMul, "colmix": cmdColMix,

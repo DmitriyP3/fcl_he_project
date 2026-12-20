@@ -44,9 +44,9 @@ def _keys(base, n, pq=False):
     fps, gps = [], []
     for i, st in enumerate(states):
         out = ok("clinic_masked.py", "keyshare", "--dir", cons, "--state", st, "--party", i)
-        fps.append(re.search(r"fingerprint ([0-9a-f]{16})", out).group(1))
+        fps.append(re.search(r"fingerprint ([0-9a-f]{64})", out).group(1))
         if pq:
-            gps.append(re.search(r"ML-DSA fingerprint ([0-9a-f]{16})", out).group(1))
+            gps.append(re.search(r"ML-DSA fingerprint ([0-9a-f]{64})", out).group(1))
     for st in states:
         ok("clinic_masked.py", "pin", "--dir", cons, "--state", st, "--fingerprints", *fps,
            *(["--mldsa-fingerprints", *gps] if pq else []))

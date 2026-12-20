@@ -58,3 +58,4 @@ mhe/mhe_sig.exe
 
 # Browser clinic build (scripts/build_web.py)
 apps/web_clinic/build/
+mhe/mhe_forge.exe

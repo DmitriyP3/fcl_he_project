@@ -64,6 +64,21 @@ through the server, which cannot combine them. The server only sees ciphertexts.
 decryption a clinic knows the sum of the others' statistics; only DP noise (--dp-eps)
 limits what it can infer from it.
 
+Share commitments (threshold consortia made by init of this version: share_commit in consortium.json). Decryption
+shares are not computed in the open: a clinic that released its share last could open the others' shares (they are
+sealed for every clinic, itself included), decrypt the sum, and release its share plus an encoding of T - sum, so
+that every clinic decrypts T, statistics of its choice (mhe/forge). Therefore
+
+    decshare  keeps the plain share in the clinic's private state and writes only a commitment: the SHA-256 of the
+              share, bound to clinic, round, sum and decrypting set, signed with Ed25519 (and ML-DSA with --pq);
+    reveal --updates ... --commits <the commitments of the whole decrypting set> --out share.npz
+              releases the sealed share only when every clinic of the set has a valid commitment for the same sum;
+    apply ... --commits <the same>  opens every share and refuses the round, naming the clinic, if a share does
+              not hash to its author's commitment.
+
+A clinic thus fixes its share before it can see another one. Not covered: a share forged before the sum is known
+(the same as a forged update), and a clinic that sees the others' shares and then withholds its own (the round fails).
+
 Pairwise masks (default in threshold mode; --no-pairmask at init turns them off). Signatures
 do not stop a deviating clinic from submitting own - (other clinics' ciphertexts): RLWE
 ciphertexts are malleable, the forged update is valid and signed by its sender, every check
@@ -229,6 +244,7 @@ def cmd_init(a):
             "pq": a.scheme == "threshold" and bool(a.pq),
             "pqsig": a.scheme == "threshold" and bool(a.pq),
             "participant_checks": a.scheme == "threshold",
+            "share_commit": a.scheme == "threshold",
             "min_others": a.min_others if a.scheme == "threshold" else None,
             "backbone": f"{BACKBONE} (timm, frozen)", "channels": a.channels,
             "downscale_to_28": bool(a.downscale28),
@@ -651,6 +667,68 @@ def _metas(update_files):
     return [hf.load_update(f)[1] for f in update_files]
 
 
+# ------------------------------------------------------------- commit, then reveal decryption shares (share_commit)
+def _commit_on(cons):
+    return _threshold(cons) and bool(cons.get("share_commit"))
+
+
+def _commit_context(party, rnd):
+    return f"share-commit|party={party}|round={rnd}"
+
+
+def _commit_message(rec):
+    """The signed bytes of a commitment: its fields without the signatures, canonical JSON."""
+    return json.dumps({k: rec[k] for k in ("party", "round", "sum_sha256", "share_sha256", "active")},
+                      sort_keys=True, separators=(",", ":")).encode()
+
+
+def _plain_share_path(a, rnd):
+    return os.path.join(a.state, f"share_plain_round_{rnd}.bin")
+
+
+def _verify_commits(a, cons, files, digest, rnd, active=None):
+    """Signed commitments of the decrypting set for this sum: {clinic: SHA-256 of its plain share}. Every clinic of
+    the set (all clinics, or the t clinics of --active) must have exactly one valid commitment for the same sum and
+    round; a commitment is checked against the committing clinic's pinned Ed25519 key (and ML-DSA key with hybrid
+    signatures)."""
+    n, t = cons["parties"], _t(cons)
+    out, sets = {}, set()
+    with tempfile.TemporaryDirectory() as tmp:
+        for f in files:
+            try:
+                rec = json.load(open(f, encoding="utf-8"))
+                q = rec["party"]
+                msg = _commit_message(rec)
+            except (OSError, ValueError, KeyError, TypeError) as e:
+                raise SystemExit(f"{f}: not a share commitment ({e})") from e
+            if not isinstance(q, int) or not 0 <= q < n or q in out:
+                raise SystemExit(f"{f}: clinic {q} unknown or committed twice")
+            if rec["round"] != rnd or rec["sum_sha256"] != digest:
+                raise SystemExit(f"{f}: commitment of clinic {q} is for another sum or round (round {rec['round']}); "
+                                 "no share is released for this sum")
+            mp, sp = os.path.join(tmp, f"c{q}.msg"), os.path.join(tmp, f"c{q}.sig")
+            with open(mp, "wb") as fh:
+                fh.write(msg)
+            try:
+                with open(sp, "wb") as fh:
+                    fh.write(bytes.fromhex(rec.get("sig", "")))
+                mhe.run("verify", "-dir", a.dir, "-state", a.state, "-party", q, "-in", mp,
+                        "-context", _commit_context(q, rnd), "-sig", sp)
+                if KA.pqsig(cons):
+                    KA.verify_blob(a.dir, a.state, q, mp, "mldsa|" + _commit_context(q, rnd),
+                                   bytes.fromhex(rec.get("mldsa", "")))
+            except (RuntimeError, ValueError) as e:
+                raise SystemExit(f"{f}: INVALID signature on the commitment of clinic {q}; no share is released "
+                                 "for this sum") from e
+            out[q] = rec["share_sha256"]
+            sets.add(tuple(rec["active"]))
+    want = tuple(sorted(active)) if active else tuple(range(n))
+    if len(sets) != 1 or sets.pop() != want or sorted(out) != list(want) or len(out) != (t if t < n else n):
+        raise SystemExit(f"commitments of clinics {sorted(out)}; every clinic of the decrypting set {list(want)} must "
+                         "commit to its share first; no share is released for this sum")
+    return out
+
+
 def cmd_decshare(a):
     cons = _cons(a)
     if not _threshold(cons):
@@ -697,6 +775,9 @@ def cmd_decshare(a):
             raise SystemExit("a share for a DIFFERENT sum was already issued in this round")
         with open(mark, "w") as fh:
             fh.write(digest)
+        if _commit_on(cons):
+            _commit_share(a, cons, sum_ct, digest, rnd, extra)
+            return
         sh = os.path.join(tmp, "share.bin")
         # sealed for every clinic: the server that relays the shares cannot combine them
         if _pqon(cons):
@@ -710,6 +791,67 @@ def cmd_decshare(a):
                                             "created": time.strftime("%Y-%m-%d %H:%M:%S")})
     print(f"decryption share for the sum of {len(a.updates)} clinics -> {a.out} "
           f"({os.path.getsize(a.out) / 1024 ** 2:.2f} MB)")
+
+
+def _commit_share(a, cons, sum_ct, digest, rnd, extra):
+    """share_commit: keep the plain share in the private state, publish only a signed commitment to it."""
+    own = _party(a)
+    active = sorted(set(a.active)) if a.active else list(range(cons["parties"]))
+    plain, info = _plain_share_path(a, rnd), _plain_share_path(a, rnd) + ".json"
+    if not (os.path.exists(plain) and os.path.exists(info) and json.load(open(info))["sum_sha256"] == digest
+            and json.load(open(info))["active"] == active):
+        mhe.run("decshare", "-dir", a.dir, "-state", a.state, "-in", sum_ct, "-out", plain, *extra)
+        with open(info, "w") as fh:
+            json.dump({"sum_sha256": digest, "active": active}, fh)
+    t0 = time.perf_counter()
+    rec = {"kind": "share_commit", "party": own, "round": rnd, "sum_sha256": digest,
+           "share_sha256": hashlib.sha256(_read(plain)).hexdigest(), "active": active}
+    with tempfile.TemporaryDirectory() as tmp:
+        mp, sp = os.path.join(tmp, "c.msg"), os.path.join(tmp, "c.sig")
+        with open(mp, "wb") as fh:
+            fh.write(_commit_message(rec))
+        mhe.run("sign", "-state", a.state, "-in", mp, "-context", _commit_context(own, rnd), "-out", sp)
+        rec["sig"] = _read(sp).hex()
+        if KA.pqsig(cons):
+            rec["mldsa"] = KA.sign_blob(a.state, mp, "mldsa|" + _commit_context(own, rnd)).hex()
+    with open(a.out, "w", encoding="utf-8") as fh:
+        json.dump(rec, fh)
+    print(f"commitment to this clinic's decryption share for the sum of {len(a.updates)} clinics -> {a.out} "
+          f"(commit {time.perf_counter() - t0:.3f} s); run reveal once every clinic of the set has committed")
+
+
+def cmd_reveal(a):
+    """share_commit: release the sealed share only after every clinic of the decrypting set has committed to its
+    share for the same sum, so no clinic can choose its share after seeing the others'."""
+    cons = _cons(a)
+    if not _commit_on(cons):
+        raise SystemExit("reveal is for threshold consortia with share commitments (made by init of this version)")
+    model = _load_model(a, cons)
+    _blocked(a)
+    _auth(a, cons)
+    with tempfile.TemporaryDirectory() as tmp:
+        _, _, digest, rnd, _ = _sum_auth(a, tmp, a.updates, cons)
+        if rnd != model["rounds"] + 1:
+            raise SystemExit(f"the updates are from round {rnd}, this clinic is at round {model['rounds'] + 1}")
+        plain, info = _plain_share_path(a, rnd), _plain_share_path(a, rnd) + ".json"
+        if not (os.path.exists(plain) and os.path.exists(info)) or json.load(open(info))["sum_sha256"] != digest:
+            raise SystemExit("this clinic has not committed to a share for this sum (run decshare first)")
+        t0 = time.perf_counter()
+        com = _verify_commits(a, cons, a.commits, digest, rnd, json.load(open(info))["active"])
+        own = _party(a)
+        if com.get(own) != hashlib.sha256(_read(plain)).hexdigest():
+            raise SystemExit("this clinic's own commitment is missing or differs from its share")
+        sh = os.path.join(tmp, "share.bin")
+        if _pqon(cons):
+            _pq_ready(a, cons)
+            _pq("hseal", "-dir", a.dir, "-state", a.state, "-to", "all", "-in", plain, "-out", sh)
+        else:
+            mhe.run("seal", "-dir", a.dir, "-state", a.state, "-in", plain, "-out", sh)
+        dt = time.perf_counter() - t0
+        hf.save_update(a.out, [_read(sh)], {"scheme": "threshold", "sum_sha256": digest, "pq": _pqon(cons),
+                                            "party": own, "round": rnd,
+                                            "created": time.strftime("%Y-%m-%d %H:%M:%S")})
+    print(f"decryption share released after {len(com)} valid commitments -> {a.out} (reveal {dt:.3f} s)")
 
 
 def cmd_features(a):
@@ -935,6 +1077,14 @@ def cmd_apply(a):
             if len(a.shares) != _t(cons):
                 raise SystemExit(f"exactly {_t(cons)} decryption shares are required, got {len(a.shares)}")
             files = []
+            com = None
+            if _commit_on(cons):
+                if not a.commits:
+                    raise SystemExit("this consortium commits to decryption shares: apply also needs --commits")
+                t0 = time.perf_counter()
+                com = _verify_commits(a, cons, a.commits, digest, rnd,
+                                      json.load(open(a.commits[0], encoding="utf-8")).get("active"))
+                left = dict(com)
             for i, f in enumerate(a.shares):
                 bl, sm = hf.load_update(f)
                 if sm.get("sum_sha256") != digest:
@@ -948,7 +1098,22 @@ def cmd_apply(a):
                 if _pqon(cons):
                     _pq("hopen", "-state", a.state, "-in", files[-1], "-out", files[-1] + ".open")
                     files[-1] += ".open"
-            if _pqon(cons):
+                elif com is not None:
+                    mhe.run("open", "-state", a.state, "-in", files[-1], "-out", files[-1] + ".open")
+                    files[-1] += ".open"
+                if com is not None:
+                    h = hashlib.sha256(_read(files[-1])).hexdigest()
+                    who = [q for q, c in left.items() if c == h]
+                    if who:
+                        del left[who[0]]
+            if com is not None and left:
+                raise SystemExit(f"no released share matches the commitment of clinic(s) {sorted(left)}: that clinic "
+                                 "released a share different from the one it committed to (a forged share) or none; "
+                                 "nothing applied")
+            if com is not None:
+                print(f"shares match the commitments of clinics {sorted(com)} "
+                      f"(checks {time.perf_counter() - t0:.3f} s)")
+            if _pqon(cons) or com is not None:
                 mhe.run("combinedec", "-dir", a.dir, "-in", sum_ct, "-out", os.path.join(tmp, "v.f64"), *files)
             else:
                 mhe.run("combinedec", "-dir", a.dir, "-state", a.state, "-in", sum_ct, "-out",
@@ -1180,6 +1345,10 @@ def main():
     p.add_argument("--active", nargs="+", type=int, default=None,
                    help="clinics taking part in decryption (with --threshold-t)")
     p.add_argument("--out", required=True)
+    p = add("reveal", state=True)
+    p.add_argument("--updates", nargs="+", required=True, help="updates of this round")
+    p.add_argument("--commits", nargs="+", required=True, help="share commitments of the decrypting set")
+    p.add_argument("--out", required=True)
     p = add("features")
     p.add_argument("--images", required=True, help="folder with one sub-folder per class")
     p.add_argument("--out", required=True)
@@ -1207,6 +1376,7 @@ def main():
     p.add_argument("--sum", help="aggregate from the server (single-key mode)")
     p.add_argument("--updates", nargs="+", help="updates of the round (threshold mode)")
     p.add_argument("--shares", nargs="+", help="decryption shares (threshold mode)")
+    p.add_argument("--commits", nargs="+", help="share commitments (consortia with share commitments)")
     p.add_argument("--holdout", default=None,
                    help="labelled features of this clinic's own hold-out images: keep the joint model of the round "
                         "only if it is not worse on them than the model of the clinic's own data (poisoning)")
@@ -1222,7 +1392,7 @@ def main():
     {"init": cmd_init, "keygen": cmd_keygen, "keyshare": cmd_keyshare_auth,
      "combinekeys": cmd_combinekeys, "pin": cmd_pin_auth, "tshare": cmd_tshare_auth, "tcombine": cmd_tcombine_auth,
      "pqkey": cmd_pqkey_auth, "pqpair": cmd_pqpair_auth, "pqopen": cmd_pqopen_auth,
-     "decshare": cmd_decshare, "features": cmd_features, "encrypt": cmd_encrypt,
+     "decshare": cmd_decshare, "reveal": cmd_reveal, "features": cmd_features, "encrypt": cmd_encrypt,
      "aggregate": cmd_aggregate, "apply": cmd_apply, "announce": cmd_announce, "evaluate": cmd_evaluate,
      "predict": cmd_predict}[a.cmd](a)
 

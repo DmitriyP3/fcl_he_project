@@ -35,7 +35,7 @@ def _consortium(tmp_path, n=3):
     ok("init", "--dir", cons, "--classes", *[f"c{k}" for k in range(K)], "--dim", D, "--scheme", "threshold",
        "--parties", n)
     st = [tmp_path / f"s{c}" for c in range(n)]
-    fps = [re.search(r"fingerprint ([0-9a-f]{16})", ok("keyshare", "--dir", cons, "--state", st[c], "--party", c))
+    fps = [re.search(r"fingerprint ([0-9a-f]{64})", ok("keyshare", "--dir", cons, "--state", st[c], "--party", c))
            .group(1) for c in range(n)]
     for c in range(n):
         ok("pin", "--dir", cons, "--state", st[c], "--fingerprints", *fps)

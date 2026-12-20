@@ -29,7 +29,7 @@ def test_mldsa_signatures(tmp_path):
     fps = []
     for q in range(2):
         out = mhe.run_helper("sig", "keygen", "-dir", d, "-state", tmp_path / f"s{q}", "-party", q)
-        fps.append(re.search(r"ML-DSA fingerprint ([0-9a-f]{16})", out).group(1))
+        fps.append(re.search(r"ML-DSA fingerprint ([0-9a-f]{64})", out).group(1))
     with pytest.raises(RuntimeError, match="INVALID ML-DSA verification key of clinic 1"):
         mhe.run_helper("sig", "pin", "-dir", d, "-state", tmp_path / "s0", "-fingerprints", f"{fps[0]},{fps[0]}")
     for q in range(2):
@@ -78,7 +78,7 @@ def test_substituted_collective_key_and_description_are_refused(tmp_path):
     for i, st in enumerate(states):
         rc, out = run("clinic_tool.py", "keyshare", "--dir", cons, "--state", st, "--party", i)
         assert rc == 0, out
-        fps.append(re.search(r"fingerprint ([0-9a-f]{16})", out).group(1))
+        fps.append(re.search(r"fingerprint ([0-9a-f]{64})", out).group(1))
         assert (st / "consortium_pin.json").exists()      # keyshare signs the share and records the description
     for st in states:
         assert run("clinic_tool.py", "pin", "--dir", cons, "--state", st, "--fingerprints", *fps)[0] == 0

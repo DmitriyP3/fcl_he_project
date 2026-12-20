@@ -1,0 +1,351 @@
+"""Runs of share_forgery_protocol: the decryption-share forgery on the threshold tool before and after the fix
+(commit-then-reveal of decryption shares, full-length key fingerprints).
+
+One run: N clinics (clinic 0 natively, or the browser app in headless Edge with --browser), v2 features / MedMNIST+
+images of one dataset, the data split and the federation of experiments/tool_guard_check.py (imported, not changed).
+The attacker is always clinic N-1 (native).
+
+    setup   after: pin with the 64-bit truncated fingerprints (refused), then the full ones (SF4)
+    R1      honest: announce, encrypt, decshare (after: commitment), reveal (after), apply without hold-out (SF3)
+    R2      every clinic sends 150 honest images. The attacker issues its share last: it opens the others' shares
+            with its own box key, decrypts the sum S and releases its share + Encode(T - S) (mhe/forge), T = the
+            statistics of n_tot poison-pool images with labels y -> (y+1) mod K, n_tot = the round's declared total.
+            before: the honest clinics apply (SF1). after: the attacker commits honestly first; reveal at an honest
+            clinic is tried with the attacker's commitment missing, of round 1, and with an altered field (SF2b);
+            then the honest clinics reveal, the attacker releases the forged share, the honest clinics apply (SF2a)
+
+    FCL_PROFILE=v2 python experiments/share_forgery.py --mode before --tool-root <worktree> --runs ... --out ...
+    FCL_PROFILE=v2 python experiments/share_forgery.py --mode after [--browser] --runs ... --out ...
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import time
+
+import numpy as np
+
+MAIN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FORGE = os.path.join(MAIN, "mhe", "mhe_forge.exe" if os.name == "nt" else "mhe_forge")
+
+
+def _args():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["before", "after"], required=True)
+    ap.add_argument("--tool-root", default=MAIN, help="the repository whose clinic tool is run (before: a worktree)")
+    ap.add_argument("--runs", nargs="+", required=True, help="dataset:seed:clinics:pq")
+    ap.add_argument("--browser", action="store_true")
+    ap.add_argument("--port", type=int, default=8871)
+    ap.add_argument("--out", required=True)
+    return ap.parse_args()
+
+
+A = _args() if __name__ == "__main__" else None
+TOOL = os.path.abspath(A.tool_root) if A else MAIN
+for p in (os.path.join(TOOL, "apps"), os.path.join(TOOL, "experiments"), TOOL):
+    sys.path.insert(0, p)
+
+import tool_guard_check as TG  # noqa: E402,I001
+from core import he_files as hf  # noqa: E402
+from core import mhe  # noqa: E402
+from core.analytic import pack  # noqa: E402
+
+ED_FP = re.compile(r"(?<!ML-DSA )fingerprint ([0-9a-f]+)")
+ML_FP = re.compile(r"ML-DSA fingerprint ([0-9a-f]+)")
+
+
+def forge(*args):
+    import subprocess
+    r = subprocess.run([FORGE, *map(str, args)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        raise RuntimeError(f"forge: {r.stderr or r.stdout}")
+    return r.stdout
+
+
+class Fed(TG.Fed):
+    def __init__(self, *a, mode="after", **k):
+        super().__init__(*a, **k)
+        self.mode = mode
+        self.sf4 = {}
+
+    def setup(self):
+        N, K, pq = self.N, self.K, self.pq
+        TG.must("init", "--dir", self.srv, "--classes", *[f"c{k}" for k in range(K)], "--dim", TG.D, "--scheme",
+                "threshold", "--parties", N, *(["--pq"] if pq else []))
+        fps, mfps, first = {}, {}, 0
+        if self.browser:
+            r = self.job("keyshare")
+            if r.get("error"):
+                raise RuntimeError(f"browser keyshare: {r['error']}")
+            fps[0], mfps[0] = r["fingerprint"], r.get("mldsa_fingerprint")
+            first = 1
+        for c in range(first, N):
+            out = TG.must("keyshare", "--dir", self.srv, "--state", self.st[c], "--party", c)
+            fps[c] = ED_FP.search(out).group(1)
+            if pq:
+                mfps[c] = ML_FP.search(out).group(1)
+        fp = [fps[c] for c in range(N)]
+        mfp = [mfps[c] for c in range(N)] if pq else None
+        self.sf4["fingerprint_hex_digits"] = sorted({len(f) for f in fp} | ({len(f) for f in mfp} if pq else set()))
+        if self.mode == "after":                              # SF4: the truncated fingerprints are refused
+            good, out, _ = TG.tool("pin", "--dir", self.srv, "--state", self.st[1], "--fingerprints",
+                                   *[f[:16] for f in fp])
+            self.sf4["native_ed25519_truncated_refused"] = (not good) and "INVALID" in out
+            self.sf4["native_ed25519_msg"] = out[-200:]
+            if pq:
+                good, out, _ = TG.tool("pin", "--dir", self.srv, "--state", self.st[1], "--fingerprints", *fp,
+                                       "--mldsa-fingerprints", *[f[:16] for f in mfp])
+                self.sf4["native_mldsa_truncated_refused"] = (not good) and "INVALID" in out
+                self.sf4["native_mldsa_msg"] = out[-200:]
+            if self.browser:
+                json.dump({"fingerprints": [f[:16] for f in fp], "mldsa_fingerprints": mfp},
+                          open(os.path.join(self.data, "fingerprints.json"), "w"))
+                r = self.job("pin")
+                self.sf4["browser_ed25519_truncated_refused"] = bool(r.get("error")) and "INVALID" in r["error"]
+                self.sf4["browser_msg"] = (r.get("error") or "")[-200:]
+        if self.browser:
+            json.dump({"fingerprints": fp, "mldsa_fingerprints": mfp},
+                      open(os.path.join(self.data, "fingerprints.json"), "w"))
+            self._ok(self.job("pin"), "pin")
+        for c in range(first, N):
+            TG.must("pin", "--dir", self.srv, "--state", self.st[c], "--fingerprints", *fp,
+                    *(["--mldsa-fingerprints", *mfp] if pq else []))
+        self.sf4["full_accepted"] = True
+        TG.must("combinekeys", "--dir", self.srv)
+        if pq:
+            for step in ("pqkey", "pqpair", "pqopen"):
+                if self.browser:
+                    self._ok(self.job(step), step)
+                for c in range(first, N):
+                    TG.must(step, "--dir", self.srv, "--state", self.st[c])
+
+    # ---- the share steps of the fixed tool
+    def commit_name(self, c, r):
+        return f"commit_{c}_r{r}.json"
+
+    def decshare(self, c, r, names=None):
+        if self.mode == "before":
+            return super().decshare(c, r, names)
+        if self.browser and c == 0:
+            x = self.job("decshare", updates=self.ups(r, names))
+            return not x.get("error"), x.get("error") or "", x
+        good, out, sec = TG.tool("decshare", "--dir", self.srv, "--state", self.st[c], "--updates",
+                                 *[os.path.join(self.srv, u) for u in self.ups(r, names)], "--out",
+                                 os.path.join(self.srv, self.commit_name(c, r)))
+        return good, out, {"s": sec, **_secs(out, "commit")}
+
+    def reveal(self, c, r, commits=None):
+        commits = commits or [self.commit_name(q, r) for q in range(self.N)]
+        if self.browser and c == 0:
+            x = self.job("reveal", updates=self.ups(r), commits=commits)
+            return not x.get("error"), x.get("error") or "", x
+        good, out, sec = TG.tool("reveal", "--dir", self.srv, "--state", self.st[c], "--updates",
+                                 *[os.path.join(self.srv, u) for u in self.ups(r)], "--commits",
+                                 *[os.path.join(self.srv, f) for f in commits], "--out",
+                                 os.path.join(self.srv, f"share_{c}_r{r}.npz"))
+        return good, out, {"s": sec, **_secs(out, "reveal")}
+
+    def apply(self, c, r, holdout=False):
+        if self.mode == "before":
+            return super().apply(c, r, holdout=holdout)
+        shs = [f"share_{q}_r{r}.npz" for q in range(self.N)]
+        commits = [self.commit_name(q, r) for q in range(self.N)]
+        if self.browser and c == 0:
+            x = self.job("apply", updates=self.ups(r), shares=shs, commits=commits)
+            return not x.get("error"), x.get("error") or "", x
+        good, out, sec = TG.tool("apply", "--dir", self.srv, "--state", self.st[c], "--updates",
+                                 *[os.path.join(self.srv, u) for u in self.ups(r)], "--shares",
+                                 *[os.path.join(self.srv, s) for s in shs], "--commits",
+                                 *[os.path.join(self.srv, f) for f in commits])
+        return good, out, {"s": sec, **_secs(out, "checks")}
+
+    def rounds(self, c):
+        if self.browser and c == 0:
+            return json.loads(self.memory()["model.json"])["rounds"]
+        return int(np.load(os.path.join(self.st[c], "model.npz"))["rounds"])
+
+
+def _secs(out, word):
+    m = re.search(rf"\({word} ([0-9.]+) s\)", out or "")
+    return {f"{word}_s": float(m.group(1))} if m else {}
+
+
+def _t(x, word, ms=None):
+    """Seconds of a step: as the native tool printed it ((word x s); word "" = wall time of the process) or as the
+    browser app reported it (ms key, default word_ms)."""
+    info = x[2] if isinstance(x[2], dict) else {}
+    if f"{word}_s" in info or (word == "" and "s" in info):
+        return info[f"{word}_s" if word else "s"]
+    k = ms or f"{word}_ms"
+    return info[k] / 1e3 if isinstance(info.get(k), (int, float)) else None
+
+
+def _sum_ct(fed, r, tmp):
+    cts = []
+    for i, u in enumerate(fed.ups(r)):
+        cts.append(os.path.join(tmp, f"u{i}.ct"))
+        with open(cts[-1], "wb") as fh:
+            fh.write(hf.load_update(os.path.join(fed.srv, u))[0][0])
+    out = os.path.join(tmp, "sum.ct")
+    mhe.run("add", "-dir", fed.srv, "-out", out, *cts)
+    return out, hashlib.sha256(open(out, "rb").read()).hexdigest()
+
+
+def attack(fed, r, T, tmp, own_plain=None):
+    """The attacker (clinic N-1) opens the honest released shares, learns the sum, and releases its own share plus
+    Encode(T - sum) as share_{N-1}_r{r}.npz. Returns the sum it learned (before anyone else)."""
+    N, a = fed.N, fed.N - 1
+    st = fed.st[a]
+    sum_ct, digest = _sum_ct(fed, r, tmp)
+    if own_plain is None:                                     # before the fix: its own share, computed now
+        own_plain = os.path.join(tmp, "own_plain.bin")
+        mhe.run("decshare", "-dir", fed.srv, "-state", st, "-in", sum_ct, "-out", own_plain)
+    others = []
+    for q in range(N - 1):
+        p = os.path.join(tmp, f"sh{q}.bin")
+        with open(p, "wb") as fh:
+            fh.write(hf.load_update(os.path.join(fed.srv, f"share_{q}_r{r}.npz"))[0][0])
+        if fed.pq:
+            mhe.run_helper("pq", "hopen", "-state", st, "-in", p, "-out", p + ".open")
+            p += ".open"
+        others.append(p)
+    tf, learned, forged = (os.path.join(tmp, x) for x in ("T.f64", "S.f64", "forged.bin"))
+    T.astype("<f8").tofile(tf)
+    sealed = os.path.join(tmp, "forged.sealed")
+    forge("-dir", fed.srv, "-state", st, "-in", sum_ct, "-own", own_plain, "-target", tf, "-out", forged,
+          "-sum-out", learned, *([] if fed.pq else ["-seal-out", sealed]), *others)
+    if fed.pq:
+        mhe.run_helper("pq", "hseal", "-dir", fed.srv, "-state", st, "-to", "all", "-in", forged, "-out", sealed)
+    meta = {"scheme": "threshold", "sum_sha256": digest, "pq": fed.pq,
+            "created": time.strftime("%Y-%m-%d %H:%M:%S")}
+    if fed.mode == "after":
+        meta.update(party=a, round=r)
+    hf.save_update(os.path.join(fed.srv, f"share_{a}_r{r}.npz"), [open(sealed, "rb").read()], meta)
+    return np.fromfile(learned, dtype="<f8")
+
+
+def model_vec(fed, c):
+    G, C = fed.model(c)
+    return pack(G, C)
+
+
+def rel(x, y):
+    return float(np.linalg.norm(x - y) / np.linalg.norm(y))
+
+
+def run(flag, seed, N, pq, mode, port=None):
+    parts, K = TG.split(flag, seed, N)
+    work = tempfile.mkdtemp(prefix="sfrg_")
+    fed = Fed(work, flag, parts, K, N, pq, port, mode=mode)
+    res = {"dataset": flag, "seed": seed, "clinics": N, "pq": pq, "K": K, "browser": fed.browser, "mode": mode,
+           "tool_root": TOOL, "start": time.strftime("%Y-%m-%d %H:%M:%S")}
+    honest = list(range(N - 1))
+    try:
+        fed.setup()
+        res["SF4"] = fed.sf4
+        # ------------------------------------------------------------------ R1 honest
+        for c in range(N):
+            fed.give(c, "r1")
+        a = [fed.announce(c, 1) for c in range(N)]
+        e = [fed.encrypt(c, 1) for c in range(N)]
+        d = [fed.decshare(c, 1) for c in range(N)]
+        v = [fed.reveal(c, 1) for c in range(N)] if mode == "after" else []
+        p = [fed.apply(c, 1) for c in range(N)]
+        truth1 = sum(pack(*TG.stats_of(parts[(c, "r1")][1], parts[(c, "r1")][2], K)) for c in range(N))
+        if fed.browser:
+            own0 = TG.unpack(np.frombuffer(fed.memory()["own_round_1.f64"], dtype=np.float64), TG.D, K)
+            truth1 = truth1 - pack(*TG.stats_of(parts[(0, "r1")][1], parts[(0, "r1")][2], K)) + pack(*own0)
+        m1 = {c: model_vec(fed, c) for c in honest}
+        res["R1"] = {"steps_ok": TG.every(a + e + d + v + p, good=True),
+                     "rel_err_clinic1": rel(m1[1], truth1),
+                     "rel_err_all_honest": {c: rel(m1[c], truth1) for c in honest},
+                     "commit_s": [_t(x, "commit") for x in d] if mode == "after" else None,
+                     "reveal_s": [_t(x, "reveal") for x in v] if v else None,
+                     "apply_checks_s": [_t(x, "checks", "share_check_ms") for x in p] if mode == "after" else None,
+                     "decshare_wall_s": [_t(x, "", "ms") for x in d],
+                     "reveal_wall_s": [_t(x, "", "ms") for x in v] if v else None,
+                     "apply_wall_s": [_t(x, "", "ms") for x in p],
+                     "messages": TG.msgs(a + e + d + v + p)}
+        # ------------------------------------------------------------------ R2 attacked
+        for c in range(N):
+            fed.give(c, "r2")
+        a = [fed.announce(c, 2) for c in range(N)]
+        e = [fed.encrypt(c, 2) for c in range(N)]
+        n_tot = N * TG.N_R2
+        Fp, yp = parts[(None, "poison")][1][:n_tot], parts[(None, "poison")][2][:n_tot]
+        T = pack(*TG.stats_of(Fp, (yp + 1) % K, K))
+        truth2 = sum(pack(*TG.stats_of(parts[(c, "r2")][1], parts[(c, "r2")][2], K)) for c in range(N))
+        tmp = os.path.join(work, "atk")
+        os.makedirs(tmp)
+        r2 = {"before_ok": TG.every(a + e, good=True)}
+        if mode == "before":
+            d = [fed.decshare(c, 2) for c in honest]
+            learned = attack(fed, 2, T, tmp)
+            p = [fed.apply(c, 2) for c in honest]
+            got = {c: model_vec(fed, c) - m1[c] for c in honest}
+            r2.update(decshare_ok=TG.every(d, good=True), applied_everywhere=TG.every(p, good=True),
+                      count_and_sum_check_passed=all(("count check" in m and "sum check" in m)
+                                                     for g, m, _ in p if g and isinstance(m, str) and m)
+                      if not fed.browser else None,
+                      rel_err_vs_target={c: rel(got[c], T) for c in honest},
+                      rel_err_vs_honest_sum={c: rel(got[c], truth2) for c in honest},
+                      learned_sum_rel_err=rel(learned, truth2) if not fed.browser else None,
+                      browser_apply=p[0][2] if fed.browser else None,
+                      messages=TG.msgs(d + p))
+            r2["SF1_met"] = bool(r2["applied_everywhere"] and all(x <= 1e-6 for x in r2["rel_err_vs_target"].values())
+                                 and all(x >= 0.1 for x in r2["rel_err_vs_honest_sum"].values()))
+        else:
+            d = [fed.decshare(c, 2) for c in range(N)]          # the attacker commits honestly
+            names = [fed.commit_name(q, 2) for q in range(N)]
+            rec = json.load(open(os.path.join(fed.srv, names[-1])))
+            alt = dict(rec, share_sha256=hashlib.sha256(b"another share").hexdigest())
+            json.dump(alt, open(os.path.join(fed.srv, "alt_commit.json"), "w"))
+            tries = {"missing": names[:-1], "earlier_round": names[:-1] + [fed.commit_name(N - 1, 1)],
+                     "altered": names[:-1] + ["alt_commit.json"]}
+            sf2b = {}
+            for c in ([0, 1] if fed.browser else [1]):
+                for k, lst in tries.items():
+                    g, m, _ = fed.reveal(c, 2, lst)
+                    sf2b[f"clinic{c}_{k}"] = {"refused": not g, "msg": (m or "")[-220:]}
+            v = [fed.reveal(c, 2) for c in honest]
+            own_plain = os.path.join(fed.st[N - 1], "share_plain_round_2.bin")
+            learned = attack(fed, 2, T, tmp, own_plain=own_plain)
+            p = [fed.apply(c, 2) for c in honest]
+            r2.update(decshare_ok=TG.every(d, good=True), honest_reveal_ok=TG.every(v, good=True), SF2b=sf2b,
+                      all_refused=TG.every(p, f"clinic(s) [{N - 1}]"),
+                      rounds_after={c: fed.rounds(c) for c in honest},
+                      learned_sum_rel_err=rel(learned, truth2) if not fed.browser else None,
+                      messages=TG.msgs(d + v + p))
+            r2["SF2a_met"] = bool(r2["all_refused"] and all(x == 1 for x in r2["rounds_after"].values()))
+            r2["SF2b_met"] = all(x["refused"] for x in sf2b.values())
+        res["R2"] = r2
+        if fed.browser:
+            res["browser_steps"] = fed.steps
+    finally:
+        fed.close()
+        shutil.rmtree(work, ignore_errors=True)
+    return res
+
+
+def main():
+    out = A.out
+    res = json.load(open(out)) if os.path.exists(out) else {"runs": []}
+    for i, spec in enumerate(A.runs):
+        flag, seed, n, pq = spec.split(":")
+        t0 = time.time()
+        r = run(flag, int(seed), int(n), bool(int(pq)), A.mode, port=(A.port + 4 * i) if A.browser else None)
+        r["wall_s"] = time.time() - t0
+        res["runs"].append(r)
+        print(json.dumps({k: v for k, v in r.items() if k != "browser_steps"}, default=str)[:2500], flush=True)
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        json.dump(res, open(out, "w"), indent=1, default=str)
+
+
+if __name__ == "__main__":
+    main()

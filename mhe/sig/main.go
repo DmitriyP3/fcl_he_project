@@ -64,7 +64,7 @@ func pubName(q int) string { return fmt.Sprintf("mhe_mldsa_%d.pub", q) }
 
 func fingerprint(pub []byte) string {
 	h := sha256.Sum256(pub)
-	return hex.EncodeToString(h[:8])
+	return hex.EncodeToString(h[:]) // full SHA-256 (256 bits)
 }
 
 func cmdKeygen(args []string) {

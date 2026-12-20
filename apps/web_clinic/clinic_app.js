@@ -284,7 +284,7 @@ async function jobKeyshare() {
   for (const n of pub) put("/srv/" + n, rd("/ks/" + n));
   rmdir("/ks");
   await publish(pub, [new RegExp(`^mhe_(ckg|box|sig|mldsa)_${P}\\.(bin|pub|sig)(\\.mldsa)?$`)]);
-  return { published: pub, fingerprint: (out.match(/fingerprint ([0-9a-f]{16})/) || [])[1],
+  return { published: pub, fingerprint: (out.match(/fingerprint ([0-9a-f]{64})/) || [])[1],
            mldsa_fingerprint: (out.match(/ML-DSA fingerprint ([0-9a-f]+)/) || [])[1] };
 }
 
@@ -636,6 +636,7 @@ async function jobDecshare(job) {
   const mark = `/state/share_round_${r}.txt`;
   if (has(mark) && dec.decode(rd(mark)) !== v.digest) refuse("a share for a DIFFERENT sum was already issued in this round");
   put(mark, enc.encode(v.digest));
+  if (c.share_commit) return commitShare(c, v, r);
   if (c.pq) {
     await must("mhe", ["decshare", "-dir", "/srv", "-state", "/state", "-in", "/d/sum.ct", "-out", "/d/plain.bin"]);
     await must("pq", ["hseal", "-dir", "/srv", "-state", "/state", "-to", "all", "-in", "/d/plain.bin", "-out", "/d/sh.bin"]);
@@ -649,22 +650,100 @@ async function jobDecshare(job) {
   return { published: await publish([name], [new RegExp(`^share_${P}_r\\d+\\.npz$`)]), sum_sha256: v.digest };
 }
 
+// ------------------------------------------------------- commit, then reveal decryption shares (as clinic_tool)
+const commitContext = (q, r) => `share-commit|party=${q}|round=${r}`;
+const commitMessage = (x) => enc.encode(JSON.stringify({ active: x.active, party: x.party, round: x.round,
+                                                          share_sha256: x.share_sha256, sum_sha256: x.sum_sha256 }));
+
+async function commitShare(c, v, r) {    // the plain share stays in /state; only a signed commitment is published
+  const plain = `/state/share_plain_round_${r}.bin`, info = plain + ".json";
+  const active = [...Array(c.parties).keys()];
+  if (!(has(plain) && has(info) && rdJSON(info).sum_sha256 === v.digest)) {
+    await must("mhe", ["decshare", "-dir", "/srv", "-state", "/state", "-in", "/d/sum.ct", "-out", plain]);
+    putJSON(info, { sum_sha256: v.digest, active });
+  }
+  const ts = performance.now();
+  const rec = { kind: "share_commit", party: P, round: r, sum_sha256: v.digest, share_sha256: await shaFile(plain), active };
+  put("/d/c.msg", commitMessage(rec));
+  await must("mhe", ["sign", "-state", "/state", "-in", "/d/c.msg", "-context", commitContext(P, r), "-out", "/d/c.sig"]);
+  rec.sig = hex(rd("/d/c.sig"));
+  if (c.pqsig) {
+    await must("sig", ["sign", "-state", "/state", "-in", "/d/c.msg", "-context", "mldsa|" + commitContext(P, r), "-out", "/d/c.mldsa"]);
+    rec.mldsa = hex(rd("/d/c.mldsa"));
+  }
+  const name = `commit_${P}_r${r}.json`;
+  put("/srv/" + name, enc.encode(JSON.stringify(rec)));
+  return { published: await publish([name], [new RegExp(`^commit_${P}_r\\d+\\.json$`)]), sum_sha256: v.digest,
+           commit_ms: performance.now() - ts };
+}
+
+async function verifyCommits(c, files, digest, r, active) {   // {clinic: SHA-256 of its plain share}
+  const out = {}, sets = new Set();
+  if (!Array.isArray(files)) refuse("no share commitments given");
+  for (const f of files) {
+    let rec;
+    try { rec = JSON.parse(dec.decode(rd(srv(f)))); } catch (e) { if (e instanceof Refused) throw e; refuse(`${f}: not a share commitment`); }
+    const q = rec.party;
+    if (!Number.isInteger(q) || q < 0 || q >= c.parties || q in out) refuse(`${f}: clinic ${q} unknown or committed twice`);
+    if (rec.round !== r || rec.sum_sha256 !== digest) refuse(`${f}: commitment of clinic ${q} is for another sum or round (round ${rec.round}); no share is released for this sum`);
+    put(`/d/c${q}.msg`, commitMessage(rec)); put(`/d/c${q}.sig`, unhex(String(rec.sig || "")));
+    let good = (await go("mhe", ["verify", "-dir", "/srv", "-state", "/state", "-party", q, "-in", `/d/c${q}.msg`, "-context", commitContext(q, r), "-sig", `/d/c${q}.sig`])).code === 0;
+    if (good && c.pqsig) {
+      put(`/d/c${q}.mldsa`, unhex(String(rec.mldsa || "")));
+      good = (await go("sig", ["verify", "-dir", "/srv", "-state", "/state", "-party", q, "-in", `/d/c${q}.msg`, "-context", "mldsa|" + commitContext(q, r), "-sig", `/d/c${q}.mldsa`])).code === 0;
+    }
+    if (!good) refuse(`${f}: INVALID signature on the commitment of clinic ${q}; no share is released for this sum`);
+    out[q] = rec.share_sha256; sets.add(JSON.stringify(rec.active));
+  }
+  const want = JSON.stringify(active), got = Object.keys(out).map(Number).sort((a, b) => a - b);
+  if (sets.size !== 1 || [...sets][0] !== want || JSON.stringify(got) !== want)
+    refuse(`commitments of clinics ${got}; every clinic of the decrypting set ${want} must commit to its share first; no share is released for this sum`);
+  return out;
+}
+
+async function jobReveal(job) {   // the sealed share, only after every clinic of the set has committed
+  await syncIn(); notBlocked();
+  const c = await keycheck(), r = model().rounds + 1;
+  if (!c.share_commit) refuse("reveal is for consortia with share commitments");
+  const v = await verifiedSum(c, job.updates, r);
+  const plain = `/state/share_plain_round_${r}.bin`, info = plain + ".json";
+  if (!(has(plain) && has(info)) || rdJSON(info).sum_sha256 !== v.digest) refuse("this clinic has not committed to a share for this sum (decshare first)");
+  const ts = performance.now(), com = await verifyCommits(c, job.commits, v.digest, r, rdJSON(info).active);
+  if (com[P] !== await shaFile(plain)) refuse("this clinic's own commitment is missing or differs from its share");
+  if (c.pq) await must("pq", ["hseal", "-dir", "/srv", "-state", "/state", "-to", "all", "-in", plain, "-out", "/d/sh.bin"]);
+  else await must("mhe", ["seal", "-dir", "/srv", "-state", "/state", "-in", plain, "-out", "/d/sh.bin"]);
+  const reveal_ms = performance.now() - ts, name = `share_${P}_r${r}.npz`;
+  put("/srv/" + name, saveUpdate([rd("/d/sh.bin")], { scheme: "threshold", sum_sha256: v.digest, pq: !!c.pq, party: P, round: r,
+                                                      created: new Date().toISOString().replace("T", " ").substring(0, 19) }));
+  return { published: await publish([name], [new RegExp(`^share_${P}_r\\d+\\.npz$`)]), sum_sha256: v.digest, reveal_ms };
+}
+
 async function jobApply(job) {
   await syncIn(); notBlocked();
   const c = await keycheck(), m = model(), r = m.rounds + 1, d = c.feature_dim, nf = nPacked(c);
   const v = await verifiedSum(c, job.updates, r);
   if (m.applied.includes(v.digest)) refuse("this sum was already applied");
   if (!Array.isArray(job.shares) || job.shares.length !== c.parties) refuse(`exactly ${c.parties} decryption shares are required`);
-  const sh = [];
+  const sh = [], t0 = performance.now();
+  let com = null;
+  if (c.share_commit) com = await verifyCommits(c, job.commits, v.digest, r, [...Array(c.parties).keys()]);
   for (let i = 0; i < job.shares.length; i++) {
     const { blobs, meta } = loadUpdate(rd(srv(job.shares[i])));
     if (meta.sum_sha256 !== v.digest) refuse(`${job.shares[i]}: share issued for a different sum`);
     if (!!meta.pq !== !!c.pq) refuse(`${job.shares[i]}: share with the wrong sealing`);
     put(`/d/s${i}.bin`, blobs[0]);
     if (c.pq) { await must("pq", ["hopen", "-state", "/state", "-in", `/d/s${i}.bin`, "-out", `/d/s${i}.open`]); sh.push(`/d/s${i}.open`); }
+    else if (com) { await must("mhe", ["open", "-state", "/state", "-in", `/d/s${i}.bin`, "-out", `/d/s${i}.open`]); sh.push(`/d/s${i}.open`); }
     else sh.push(`/d/s${i}.bin`);
+    if (com) {
+      const h = await shaFile(sh[sh.length - 1]), who = Object.keys(com).find((q) => com[q] === h);
+      if (who !== undefined) delete com[who];
+    }
   }
-  await must("mhe", ["combinedec", "-dir", "/srv", ...(c.pq ? [] : ["-state", "/state"]), "-in", "/d/sum.ct", "-out", "/p/sum.f64", ...sh]);
+  if (com && Object.keys(com).length)
+    refuse(`no released share matches the commitment of clinic(s) [${Object.keys(com).join(", ")}]: that clinic released a share different from the one it committed to (a forged share) or none; nothing applied`);
+  const share_check_ms = performance.now() - t0;
+  await must("mhe", ["combinedec", "-dir", "/srv", ...(c.pq || c.share_commit ? [] : ["-state", "/state"]), "-in", "/d/sum.ct", "-out", "/p/sum.f64", ...sh]);
   rmdir("/d");
   // the decrypted sum stays in the tab's memory (/p, never persisted or published) until the next apply
   const b = rd("/p/sum.f64"), x = new Float64Array(b.buffer.slice(b.byteOffset, b.byteOffset + 8 * nf));
@@ -673,7 +752,7 @@ async function jobApply(job) {
   if (big > 1e9) fs.unlink("/p/sum.f64", () => {});
   if (big > 1e9) refuse(`the sum does not decrypt to statistics (values up to ${big.toExponential(1)}); nothing applied`);
   const dpVar = v.metas.reduce((s, mt) => s + (mt.dp && mt.dp.sigma ? mt.dp.sigma ** 2 : 0), 0);
-  const res = { round: r, max_abs: big }, tk = performance.now();
+  const res = { round: r, max_abs: big, share_check_ms }, tk = performance.now();
   if (c.participant_checks) {      // trace(G) of a sum of unit-norm features is its number of images
     const tr = traceOf(c, x), tot = v.metas.reduce((s, mt) => s + declared(mt), 0);
     const tol = 1e-6 * tot + 1e-3 + 6 * Math.sqrt(d * dpVar);
@@ -806,6 +885,7 @@ async function doJob(job) {
     else if (job.kind === "announce") Object.assign(res, await jobAnnounce());
     else if (job.kind === "encrypt") Object.assign(res, await jobEncrypt(job));
     else if (job.kind === "decshare") Object.assign(res, await jobDecshare(job));
+    else if (job.kind === "reveal") Object.assign(res, await jobReveal(job));
     else if (job.kind === "apply") Object.assign(res, await jobApply(job));
     else if (job.kind === "backup") Object.assign(res, await jobBackup());
     else if (job.kind === "restore") Object.assign(res, await jobRestore());
