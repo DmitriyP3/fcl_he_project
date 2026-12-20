@@ -1,0 +1,34 @@
+{
+ "name": "share_forgery_protocol_amendment6",
+ "amends": "share_forgery_protocol.json (+ amendments 1-5)",
+ "fixed_at": "2026-12-20 19:43 (local; pushed before the tool or the experiment is changed and before any run)",
+ "seen_before_this_amendment": "All runs of amendments 1-5. Review 20 (an exploratory 2-of-5 run by the reviewer, not in this repository, and reading of the code): every share_forgery run so far was N-of-N (init without --threshold-t). With t < N a clinic that belongs to two decrypting sets of the same sum learns S in the first (after the others of that set reveal) and in the second commits directly to its share + Encode(T - S); no commitment is re-signed, the receipts agree, and every honest clinic applied T (reviewer: 4/4 honest clinics, 4.5e-10 from the target). Commitments bind a revealed share to the committed one, not to a correct partial decryption. Nothing of this was run by us.",
+ "fix_to_make": [
+  "One decrypting set per sum, computed by every clinic from the verified updates of the sum: the t lowest-indexed clinics whose updates are in the sum (with N-of-N: all clinics, unchanged). decshare uses it when --active is omitted and refuses any other --active; reveal and apply refuse commitments of any other set and name the set the round allows. If a clinic of that set does not release its share the round fails (its images count as spent, as before) and the next round is run with --peers excluding it.",
+  "Help text and README of the tool: the rule and why (the last revealer of one set learns the sum and could commit in a second set).",
+  "experiments/share_forgery.py: spec dataset:seed:clinics:pq:t and option --attack crossset: all N clinics send round 2; S1 = the round's set (attacker = its highest-indexed clinic); the clinics of S1 commit honestly, the honest ones reveal, the attacker learns S; S2 = the attacker plus t-1 honest clinics outside S1; the attacker commits to its forged share for S2, the honest clinics of S2 decshare and reveal for S2, the attacker releases its forged share with a consistent receipt; every honest clinic applies with the S2 shares and commitments.",
+  "tests: a second decrypting set of the same sum is refused at decshare and apply."
+ ],
+ "hypotheses": {
+  "SF2d-before": "with the tool at commit b7f9055 every honest clinic applies the forged T (relative error <= 1e-6 to T, >= 0.1 from the honest sum) in 4/4 native runs.",
+  "SF2d-after": "with the fixed tool no honest clinic applies anything from S2: every honest clinic of S2 refuses to commit (decshare) for S2 and every honest clinic refuses apply with the S2 commitments, the refusal naming the round's set; all honest models stay at round 1; 4/4 native runs.",
+  "SF3d": "with the fixed tool the honest round 1 (t < N, the round's set decrypting) decrypts at every clinic with relative error <= 1e-6; added cost (commit + reveal + share checks of apply) <= 1.0 s per clinic and round.",
+  "browser": "not tested: the browser clinic supports only N-of-N (unchanged)."
+ },
+ "runs": {
+  "development": "pathmnist seed 960, 5 clinics, t = 3, ML-KEM",
+  "confirmation_native": [
+   "bloodmnist:961:5:1:3",
+   "organcmnist:962:5:0:2",
+   "octmnist:963:5:1:2",
+   "tissuemnist:964:5:0:3"
+  ],
+  "seeds_new": "960-964 were never used."
+ },
+ "files_before_change_sha256": {
+  "apps/clinic_tool.py": "e7a554119d0d9442151dac1565eb1fc6e0ba523dd515d4fdfcdb61fa3afa94f2",
+  "experiments/share_forgery.py": "7ab25a9e60d32ce8d9e51e760ce07f63f2077da6b216c2be83ae347f644177dd",
+  "tests/test_share_commit.py": "37a1f55a70b2e9c17f6861cb6133cdd005c49620400f6fb29f721945e0bb751d",
+  "tests/test_clinic_tool.py": "2e32820ba67abfa64e00c24a07a42e8321f4ce31a8f415a827e2aa05aec452c5"
+ }
+}
