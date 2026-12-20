@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обучение клиник под гомоморфным шифрованием — демонстрация</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="13" width="26" height="16" rx="4"/><path d="M9 13V9a7 7 0 0 1 14 0v4" fill="none" stroke-width="3"/><path d="M16 17v6M13 20h6" stroke-width="2.6"/></svg>
+    <div>
+      <div class="title">Обучение клиник под гомоморфным шифрованием</div>
+      <div class="subtitle">Федеративное непрерывное обучение · пороговый CKKS · классификатор медицинских снимков</div>
+    </div>
+  </div>
+  <div class="status" id="status"><span class="dot"></span><span id="status-text">Готово к работе</span></div>
+</header>
+
+<div class="layout">
+  <nav class="steps" id="steps">
+    <button class="step active" data-step="1"><span class="n">1</span><span><b>Консорциум и ключи</b><small>клиники, сервер, общий ключ</small></span></button>
+    <button class="step" data-step="2" disabled><span class="n">2</span><span><b>Обучение под шифрованием</b><small>задача за задачей</small></span></button>
+    <button class="step" data-step="3" disabled><span class="n">3</span><span><b>Диагноз</b><small>модель на новых снимках</small></span></button>
+    <button class="step" data-step="4" disabled><span class="n">4</span><span><b>Что видят другие</b><small>сервер и клиника-участник</small></span></button>
+    <button class="step" data-step="5"><span class="n">5</span><span><b>Проверенная защита</b><small>атаки и исправления</small></span></button>
+    <div class="note">Все вычисления настоящие: признаки ViT-Small по снимкам MedMNIST+, пороговый CKKS (Lattigo), классификатор LDA. Снимки не покидают клиник.</div>
+  </nav>
+
+  <main>
+    <!-- ======================== 1 ======================== -->
+    <section class="panel active" id="p1">
+      <h1>Три клиники обучают общую модель, не показывая снимки</h1>
+      <p class="lead">Каждая клиника считает по своим снимкам три суммы и шифрует их. Сервер складывает шифртексты, не имея ключа. Расшифровать можно только общую сумму — и только вместе.</p>
+
+      <div class="card">
+        <h2>Набор данных</h2>
+        <div class="choices" id="ds-choices"></div>
+        <div class="row">
+          <label class="field"><span>Снимков в каждой клинике</span>
+            <div class="seg" id="seg-n"><button data-v="150" class="on">150</button><button data-v="300">300</button><button data-v="600">600</button></div>
+          </label>
+          <label class="field"><span>Сколько клиник нужно для расшифровки</span>
+            <div class="seg" id="seg-t"><button data-v="3" class="on">все 3 из 3</button><button data-v="2">любые 2 из 3</button></div>
+          </label>
+          <button class="primary" id="btn-setup">Создать консорциум</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="setup-result">
+        <div class="grid2">
+          <div>
+            <h2>Кто что хранит</h2>
+            <svg id="arch" viewBox="0 0 560 300" class="arch" role="img" aria-label="Схема: три клиники и сервер"></svg>
+          </div>
+          <div>
+            <h2>Файлы на сервере</h2>
+            <div class="check" id="no-secret"></div>
+            <ul class="files" id="server-files"></ul>
+          </div>
+        </div>
+        <h2>План: новые диагнозы приходят по задачам</h2>
+        <div class="tasks" id="task-plan"></div>
+        <div class="log" id="log1"></div>
+        <div class="next"><button class="primary" data-goto="2">Дальше: обучение →</button></div>
+      </div>
+    </section>
+
+    <!-- ======================== 2 ======================== -->
+    <section class="panel" id="p2">
+      <h1>Обучение под шифрованием</h1>
+      <p class="lead">В каждой задаче клиники видят новые диагнозы. Один обмен на задачу: суммы G = Σ f fᵀ, C = Σ f yᵀ и число снимков n.</p>
+
+      <div class="card">
+        <div class="row between">
+          <div class="taskhead" id="taskhead">Задача 1 из 3</div>
+          <div class="row">
+            <button class="primary" id="btn-task">Запустить задачу 1</button>
+            <button class="ghost" id="btn-all">Все оставшиеся задачи</button>
+          </div>
+        </div>
+        <div class="pipe" id="pipe">
+          <div class="stage" data-s="0"><div class="ico">①</div><b>Суммы в клиниках</b><small>снимки → признаки → G, C, n</small></div>
+          <div class="arrow">→</div>
+          <div class="stage" data-s="1"><div class="ico">②</div><b>Шифрование</b><small>общим публичным ключом</small></div>
+          <div class="arrow">→</div>
+          <div class="stage" data-s="2"><div class="ico">③</div><b>Сложение на сервере</b><small>без секретного ключа</small></div>
+          <div class="arrow">→</div>
+          <div class="stage" data-s="3"><div class="ico">④</div><b>Совместная расшифровка</b><small>только суммы всех клиник</small></div>
+          <div class="arrow">→</div>
+          <div class="stage" data-s="4"><div class="ico">⑤</div><b>Классификатор</b><small>LDA из сумм</small></div>
+        </div>
+        <div class="clinics" id="clinic-cards"></div>
+        <div class="facts" id="task-facts"></div>
+      </div>
+
+      <div class="card hidden" id="acc-card">
+        <div class="grid2 wide-left">
+          <div>
+            <h2>Точность на тестовых снимках изученных диагнозов</h2>
+            <div class="legend" id="acc-legend"></div>
+            <div class="chart" id="acc-chart"></div>
+          </div>
+          <div>
+            <h2>Что это значит</h2>
+            <div class="big" id="acc-big"></div>
+            <p class="muted" id="acc-text"></p>
+            <table class="tbl" id="acc-table"></table>
+          </div>
+        </div>
+        <div class="log" id="log2"></div>
+        <div class="next"><button class="primary" data-goto="3">Дальше: диагноз →</button></div>
+      </div>
+    </section>
+
+    <!-- ======================== 3 ======================== -->
+    <section class="panel" id="p3">
+      <h1>Диагноз на новых снимках</h1>
+      <p class="lead">Тестовые снимки, которых не было ни в одной клинике. Нажмите на снимок: общая модель против модели, которую Клиника 1 обучила бы одна.</p>
+      <div class="grid2 wide-left">
+        <div class="card"><div class="gallery" id="gallery"><div class="muted">Загружаю снимки…</div></div></div>
+        <div class="card" id="pred-card"><div class="muted">Выберите снимок слева.</div></div>
+      </div>
+      <div class="next"><button class="primary" data-goto="4">Дальше: что видят другие →</button></div>
+    </section>
+
+    <!-- ======================== 4 ======================== -->
+    <section class="panel" id="p4">
+      <h1>Что видят сервер и другие клиники</h1>
+      <p class="lead">Шифрование закрывает обмен от сервера. Но клиника-участник расшифровывает общую сумму, вычитает свою часть и получает сумму двух других клиник.</p>
+      <div class="grid2">
+        <div class="card">
+          <h2>Сервер: только шифртексты</h2>
+          <p class="muted">Слева — суммы G Клиники 2, если бы она отправила их открыто: видна структура признаков. Справа — то, что сервер получает на самом деле.</p>
+          <div class="sv" id="server-view"><div class="muted small">Появится после атаки.</div></div>
+          <div class="check ok">Секретного ключа у сервера нет: расшифровка возможна только вместе клиниками.</div>
+        </div>
+        <div class="card">
+          <h2>Клиника-участник: атака по расшифрованной сумме</h2>
+          <p class="muted">Клиника 1 проверяет, был ли снимок в данных двух других клиник. AUC 0.5 — угадывание, 1.0 — узнаёт безошибочно.</p>
+          <div class="row">
+            <label class="field"><span>Регуляризация атаки λ</span>
+              <div class="seg" id="seg-lam"><button data-v="0.01" class="on">0.01</button><button data-v="0.1">0.1</button><button data-v="1">1</button></div>
+            </label>
+            <button class="primary" id="btn-leak">Провести атаку</button>
+          </div>
+          <div class="grid2 tight">
+            <div class="chart" id="roc-chart"></div>
+            <div id="leak-nums"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Вывод</h2>
+        <p id="leak-conclusion" class="muted">Проведите атаку.</p>
+      </div>
+      <div class="next"><button class="primary" data-goto="5">Дальше: проверенная защита →</button></div>
+    </section>
+
+    <!-- ======================== 5 ======================== -->
+    <section class="panel" id="p5">
+      <h1>Атаки на инструмент и исправления</h1>
+      <p class="lead">Атаки измерены в прогонах на инструменте клиники, исправления встроены в него. Числа читаются из файлов результатов.</p>
+      <div class="card"><table class="tbl audit" id="audit"></table><p class="muted small" id="audit-note"></p></div>
+      <div class="card">
+        <h2>Что остаётся открытым</h2>
+        <ul class="plain">
+          <li>Клиника, расшифровавшая сумму, узнаёт снимки других клиник — шифрование это не закрывает.</li>
+          <li>Защита от нечестной клиники частичная: правдоподобные выдуманные суммы и тонкое отравление не ловятся.</li>
+          <li>Проверено на открытых наборах MedMNIST+ и одном компьютере; клинической проверки не было.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
