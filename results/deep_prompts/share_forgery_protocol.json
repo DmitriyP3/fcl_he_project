@@ -1,0 +1,70 @@
+{
+ "name": "share_forgery_protocol",
+ "fixed_at": "2026-12-20 12:51 (local time; the push of the commit that adds this file, before any file in files_before_change_sha256 is changed and before any run, is the proof of time)",
+ "why": [
+  "independent review (20.12) of the companion audit paper: decryption shares of the threshold tool are not authenticated. A share is sealed for every clinic (ephemeral X25519, no sender authentication); mhe combinedec and clinic_tool apply check only the sum digest in unsigned metadata. A clinic that issues its share last opens the honest shares (its own sealed copy), learns the round sum, and publishes share' = share + Encode(T - sum): every clinic then decrypts T, any statistics of the attacker's choice. T can be chosen to pass the count check and the sum check (statistics of real images of the declared total). It can also learn the sum and withhold its share (selective abort)",
+  "the same review: key fingerprints are 64-bit truncated SHA-256 (mhe/main.go and mhe/sig/main.go fingerprint()): a second preimage costs about 2^64 key generations classically and 2^32 with Grover, too little for the claimed protection against an active quantum adversary"
+ ],
+ "fix": {
+  "commit_then_reveal": "new threshold consortia get share_commit: true. decshare (all its present checks unchanged) keeps the plain share in the clinic's private state and publishes only a signed commitment: SHA-256 of the plain share, bound to clinic, round, sum digest and the decrypting set, signed with Ed25519 (and ML-DSA-65 in --pq consortia). A new step reveal publishes the sealed share only after it has verified a valid commitment of every clinic of the set for the same sum and round. apply opens every share and refuses the round, naming the clinic, if a share does not hash to its author's commitment. A clinic therefore fixes its share before it can see any other share; afterwards it can only reveal that share or abort",
+  "fingerprints": "fingerprint() returns the full SHA-256 (64 hex digits) in mhe and mhe/sig; pin accepts only full fingerprints",
+  "browser": "the browser clinic app (apps/web_clinic/clinic_app.js) gets the same commit, reveal and apply checks and the new fingerprints (WebAssembly rebuilt from the changed sources)",
+  "attack_tool": "mhe/forge (new, used only by the experiment): opens the honest shares with the attacker's box key, decrypts the sum, encodes T - sum at the ciphertexts' level and scale and adds it to the attacker's own share"
+ },
+ "not_closed": [
+  "a clinic can commit to its share plus Encode(Delta) for a Delta chosen BEFORE it sees the sum; the effect equals forging its own update (the count check, the sum check and the hold-out rule apply as to a forged update); this is not tested here",
+  "selective abort: the last clinic to reveal sees the others' shares first, learns the sum and can withhold its own share (the round then fails for the others; denial of service, fairness not provided)",
+  "verifiable decryption (zero-knowledge proofs that a share was computed with the clinic's key share) is not implemented; a commitment proves only that the share was fixed early",
+  "consortia created before the fix (no share_commit) keep the old behaviour, with a printed note"
+ ],
+ "development": {
+  "runs": [
+   "pathmnist:930:3:0 (native)",
+   "pathmnist:930:3:1 (native, --pq)"
+  ],
+  "note": "used to write mhe/forge, experiments/share_forgery.py and the fix; not reported as a result"
+ },
+ "confirmation": {
+  "runs_native": [
+   "bloodmnist:931:3:1",
+   "organcmnist:932:5:0",
+   "octmnist:933:4:1",
+   "tissuemnist:934:3:0"
+  ],
+  "runs_browser": [
+   "organamnist:935:3:0",
+   "dermamnist:936:3:1"
+  ],
+  "format": "dataset:seed:clinics:pq; data split and federation of experiments/tool_guard_check.py (imported, not changed for these runs); in browser runs clinic 0 is the browser app in headless Microsoft Edge, the attacker is always clinic N-1 (native)",
+  "before": "the tool at the commit of this protocol (a git worktree), WebAssembly built from it",
+  "after": "the tool after the fix (hashes fixed by amendment 1 before any confirmation run)",
+  "target": "T = statistics (G, C) of n_tot images of the poison pool of the split, n_tot = total declared by the clinics in the round, labels shifted by one class (y+1 mod K)"
+ },
+ "hypotheses": {
+  "SF1": "before the fix the attack works: in 6/6 confirmation runs every honest clinic applies the attacked round (apply without hold-out; count check and sum check passed) and its applied round sum equals T with relative error <= 1e-6, while it differs from the honest round sum by a relative error >= 0.1",
+  "SF2": "after the fix, in 6/6 runs: (a) the same attack (honest commitment, forged reveal after all others revealed) is refused at every honest clinic with a message naming clinic N-1, and no honest clinic changes its model; (b) reveal at an honest clinic is refused when the attacker's commitment is missing, is for a different sum, or carries an invalid signature (each case 6/6)",
+  "SF3": "after the fix honest rounds work: in 6/6 runs every clinic applies round 1 and the relative error of clinic 1's model against the plaintext statistics is <= 1e-6; the added cost of commit and reveal is <= 1 s per clinic per round natively and <= 3 s in the browser (maximum over runs)",
+  "SF4": "after the fix pin refuses the correct key's 64-bit truncated fingerprint and accepts its full fingerprint: Ed25519 natively and in the browser, ML-DSA-65 natively, in every confirmation run (6/6 Ed25519, 3/3 ML-DSA in the --pq runs)"
+ },
+ "rule": "a hypothesis is supported only if every listed run meets it; any failed run is reported; no run is repeated or dropped; changes after this file only by amendments committed and pushed before the runs they concern",
+ "reported_not_tested": [
+  "wall time of the whole round before and after",
+  "t < N consortia are not run (the harness uses t = N); the reveal and apply checks are the same code for t < N"
+ ],
+ "files_before_change_sha256": {
+  "apps/clinic_tool.py": "f140be793f51dd43ef89a141788930fd72ca9ea22c144a5472067c888b8d1596",
+  "mhe/main.go": "2bdc4e46874ae43f18ef88e8485d9bc0769cb80a17442a2f0c5e14049541f284",
+  "mhe/sig/main.go": "516294252b5c2006d658fb8e826e434ef88987b815119f30ba9f508a3f0a2112",
+  "apps/web_clinic/clinic_app.js": "febb2df94bcf69cef9fed308487e072e0df8824f21b571f629a0162b0cc03995",
+  "apps/web_clinic/app.html": "595efa5b5963d25f75359d99a978694575bd363351f0927d9e6980891b15cb4c",
+  "apps/clinic_masked.py": "c1e35b9f636caedaee46f75f419f38d6313913e5cb41bd420a897c14c4334fcc",
+  "apps/key_auth.py": "35ea48dfffbe615fb66e28778c3d835aeb312fd3a437391a953d7f5e4b25376b",
+  "tests/test_clinic_tool.py": "9e6cd6cedf876ebd27a98691b04f8bea37cdf593b6668d6c7210e84e5e2f2b37",
+  "tests/test_clinic_tool_guard.py": "d38c8ce2e2fc594e522983290f7ef0e9e9e9f185c26760e06b054b5ef7fa6a78",
+  "tests/test_clinic_tool_keys.py": "24a78ae30708fc5b9e0aeee3430ab37b71465e61ef0fbff8b6c36a72b860057f",
+  "tests/test_clinic_tool_sumcheck.py": "25bcd33f9c036f24e5c34315c545d60c0741124652f8605450f34312e62e35a6",
+  "tests/test_clinic_masked.py": "55482c8607a0c8c458d7073c70587f2dac567f6ad55d8ab10307b76317bb18ee",
+  "tests/test_key_auth.py": "6b39ed75b32a2bc64b4aff6dc83baa196dd45caca5a816771c9d632925ee1d2d",
+  "experiments/tool_guard_check.py": "440b41440095797da0d3230af8ab492f619eb28f967536bd44623277cab9dc8a"
+ }
+}
