@@ -1,0 +1,98 @@
+{
+ "protocol": "share_forgery_protocol_amendment2.json (repeat; amendment 3 fixes the code hashes)",
+ "stats_written": "2026-12-20 17:36:13",
+ "runs_started": {
+  "before": [
+   "2026-12-20 17:32:57",
+   "2026-12-20 17:33:32",
+   "2026-12-20 17:34:24",
+   "2026-12-20 17:35:12"
+  ],
+  "after": [
+   "2026-12-20 17:32:57",
+   "2026-12-20 17:33:39",
+   "2026-12-20 17:34:42",
+   "2026-12-20 17:35:40"
+  ]
+ },
+ "runs": {
+  "before": [
+   "bloodmnist:941:3:1",
+   "organcmnist:942:5:0",
+   "octmnist:943:4:1",
+   "tissuemnist:944:3:0"
+  ],
+  "after": [
+   "bloodmnist:941:3:1",
+   "organcmnist:942:5:0",
+   "octmnist:943:4:1",
+   "tissuemnist:944:3:0"
+  ]
+ },
+ "declared_vs_reference_rows": {
+  "before": [
+   [
+    450,
+    450
+   ],
+   [
+    750,
+    750
+   ],
+   [
+    600,
+    600
+   ],
+   [
+    450,
+    450
+   ]
+  ],
+  "after": [
+   [
+    450,
+    450
+   ],
+   [
+    750,
+    750
+   ],
+   [
+    600,
+    600
+   ],
+   [
+    450,
+    450
+   ]
+  ]
+ },
+ "SF1-R": {
+  "met_per_run": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "supported": true,
+  "rel_err_vs_target_max": 1.5499622012107163e-16,
+  "rel_err_vs_honest_sum_min": 0.31919027298542696
+ },
+ "SF3-R": {
+  "honest_round_ok_per_run": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "rel_err_all_honest_max": 1.4188972696539026e-09,
+  "added_s_native_max": 0.75,
+  "supported": true
+ },
+ "SF2a_in_repeat": [
+  true,
+  true,
+  true,
+  true
+ ]
+}
