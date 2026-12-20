@@ -1,6 +1,7 @@
 """Share commitments in apps/clinic_tool.py (share_forgery_protocol): a clinic that releases its decryption share
 last cannot replace the decrypted result (mhe/forge), no share is released before the whole set has committed, and
 key fingerprints are full SHA-256."""
+import hashlib
 import json
 import os
 import re
@@ -89,13 +90,11 @@ def test_reveal_waits_for_every_commitment_and_honest_round_decrypts(tmp_path):
     np.testing.assert_allclose(np.load(st[0] / "model.npz")["G"], G, atol=1e-6)
 
 
-@needs
-def test_a_share_forged_after_seeing_the_others_is_refused(tmp_path):
-    cons, st, ups, com = _round(tmp_path)
+def _forge(tmp_path, cons, st, ups, com):
+    """Clinic 2 opens the honest released shares of clinics 0 and 1 and computes its share + Encode(T - sum)."""
     shares = [cons / f"sh{c}.npz" for c in range(N)]
     for c in range(N - 1):
         ok("reveal", "--dir", cons, "--state", st[c], "--updates", *ups, "--commits", *com, "--out", shares[c])
-    # clinic 2 opens the others' shares, learns the sum and releases its committed share + Encode(T - sum)
     cts = []
     for i, u in enumerate(ups):
         cts.append(tmp_path / f"x{i}.ct")
@@ -110,10 +109,68 @@ def test_a_share_forged_after_seeing_the_others_is_refused(tmp_path):
     mhe.run_helper("forge", "-dir", cons, "-state", st[2], "-in", tmp_path / "sum.ct", "-own",
                    st[2] / "share_plain_round_1.bin", "-target", tmp_path / "T.f64", "-out", tmp_path / "f.bin",
                    "-seal-out", tmp_path / "f.sealed", *others)
+    return shares
+
+
+def _receipt(cons, st, com, digest):
+    """The receipt clinic 2 signs for the commitments now in the files com (what a forger can sign itself)."""
+    import types
+    sys.path.insert(0, os.path.join(ROOT, "apps"))
+    import clinic_tool as CT
+    seen = {c: json.load(open(com[c]))["share_sha256"] for c in range(N)}
+    return CT._sign_receipt(types.SimpleNamespace(state=str(st[2])), json.load(open(cons / "consortium.json")), 2, 1,
+                            digest, seen)
+
+
+@needs
+def test_a_share_forged_after_seeing_the_others_is_refused(tmp_path):
+    cons, st, ups, com = _round(tmp_path)
+    shares = _forge(tmp_path, cons, st, ups, com)
     meta = hf.load_update(str(shares[0]))[1]
-    hf.save_update(str(shares[2]), [(tmp_path / "f.sealed").read_bytes()], dict(meta, party=2))
+    hf.save_update(str(shares[2]), [(tmp_path / "f.sealed").read_bytes()],
+                   dict(meta, party=2, **_receipt(cons, st, com, meta["sum_sha256"])))
     for c in range(N - 1):
         rc, out = tool("apply", "--dir", cons, "--state", st[c], "--updates", *ups, "--shares", *shares,
                        "--commits", *com)
         assert rc != 0 and "clinic(s) [2]" in out, out
         assert not (st[c] / "model.npz").exists()
+
+
+@needs
+def test_a_commitment_re_signed_after_the_others_revealed_is_refused(tmp_path):
+    cons, st, ups, com = _round(tmp_path)
+    shares = _forge(tmp_path, cons, st, ups, com)
+    # clinic 2 signs a new commitment to its forged share with its own key and replaces its commitment file
+    sys.path.insert(0, os.path.join(ROOT, "apps"))
+    import clinic_tool as CT
+    rec = json.load(open(com[2]))
+    rec["share_sha256"] = hashlib.sha256((tmp_path / "f.bin").read_bytes()).hexdigest()
+    (tmp_path / "c.msg").write_bytes(CT._commit_message(rec))
+    mhe.run("sign", "-state", st[2], "-in", tmp_path / "c.msg", "-context", CT._commit_context(2, 1), "-out",
+            tmp_path / "c.sig")
+    rec["sig"] = (tmp_path / "c.sig").read_bytes().hex()
+    json.dump(rec, open(com[2], "w"))
+    meta = hf.load_update(str(shares[0]))[1]
+    hf.save_update(str(shares[2]), [(tmp_path / "f.sealed").read_bytes()],
+                   dict(meta, party=2, **_receipt(cons, st, com, meta["sum_sha256"])))
+    for c in range(N - 1):
+        rc, out = tool("apply", "--dir", cons, "--state", st[c], "--updates", *ups, "--shares", *shares,
+                       "--commits", *com)
+        assert rc != 0 and "re-signed" in out and "clinic(s) [2]" in out, out
+        assert not (st[c] / "model.npz").exists()
+    # an honest clinic does not release again under the changed commitments
+    rc, out = tool("reveal", "--dir", cons, "--state", st[0], "--updates", *ups, "--commits", *com,
+                   "--out", cons / "again.npz")
+    assert rc != 0 and "re-signed" in out
+
+
+@needs
+def test_a_share_without_its_clinics_receipt_is_refused(tmp_path):
+    cons, st, ups, com = _round(tmp_path)
+    shares = [cons / f"sh{c}.npz" for c in range(N)]
+    for c in range(N):
+        ok("reveal", "--dir", cons, "--state", st[c], "--updates", *ups, "--commits", *com, "--out", shares[c])
+    bl, meta = hf.load_update(str(shares[1]))
+    hf.save_update(str(shares[1]), bl, {k: v for k, v in meta.items() if not k.startswith("seen")})
+    rc, out = tool("apply", "--dir", cons, "--state", st[0], "--updates", *ups, "--shares", *shares, "--commits", *com)
+    assert rc != 0 and "receipt" in out and "clinic 1" in out, out

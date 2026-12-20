@@ -15,6 +15,10 @@ The attacker is always clinic N-1 (native).
             before: the honest clinics apply (SF1). after: the attacker commits honestly first; reveal at an honest
             clinic is tried with the attacker's commitment missing, of round 1, and with an altered field (SF2b);
             then the honest clinics reveal, the attacker releases the forged share, the honest clinics apply (SF2a)
+            --attack resign (amendment 4): as after, but once the honest clinics have revealed the attacker re-signs
+            its commitment for the forged share (and, with a tool that has reveal receipts, signs a receipt
+            consistent with it), replaces its commitment file and releases the forged share (SF2c, before = the
+            tool of commit 5931273 via --tool-root, after = the fixed tool)
 
     FCL_PROFILE=v2 python experiments/share_forgery.py --mode before --tool-root <worktree> --runs ... --out ...
     FCL_PROFILE=v2 python experiments/share_forgery.py --mode after [--browser] --runs ... --out ...
@@ -43,6 +47,7 @@ def _args():
     ap.add_argument("--tool-root", default=MAIN, help="the repository whose clinic tool is run (before: a worktree)")
     ap.add_argument("--runs", nargs="+", required=True, help="dataset:seed:clinics:pq")
     ap.add_argument("--browser", action="store_true")
+    ap.add_argument("--attack", choices=["adaptive", "resign"], default="adaptive")
     ap.add_argument("--port", type=int, default=8871)
     ap.add_argument("--out", required=True)
     return ap.parse_args()
@@ -199,7 +204,34 @@ def _sum_ct(fed, r, tmp):
     return out, hashlib.sha256(open(out, "rb").read()).hexdigest()
 
 
-def attack(fed, r, T, tmp, own_plain=None):
+def resign(fed, r, tmp, digest, forged_plain):
+    """Amendment 4: the attacker signs a new commitment to its forged share after the honest reveals and replaces
+    its commitment file; with a tool that has reveal receipts it returns a receipt consistent with it."""
+    import types
+
+    import clinic_tool as CT
+    import key_auth as KA
+    a, st = fed.N - 1, fed.st[fed.N - 1]
+    cons = json.load(open(os.path.join(fed.srv, "consortium.json"), encoding="utf-8"))
+    path = os.path.join(fed.srv, fed.commit_name(a, r))
+    rec = json.load(open(path, encoding="utf-8"))
+    rec["share_sha256"] = hashlib.sha256(open(forged_plain, "rb").read()).hexdigest()
+    mp, sp = os.path.join(tmp, "c2.msg"), os.path.join(tmp, "c2.sig")
+    with open(mp, "wb") as fh:
+        fh.write(CT._commit_message(rec))
+    mhe.run("sign", "-state", st, "-in", mp, "-context", CT._commit_context(a, r), "-out", sp)
+    rec["sig"] = open(sp, "rb").read().hex()
+    if KA.pqsig(cons):
+        rec["mldsa"] = KA.sign_blob(st, mp, "mldsa|" + CT._commit_context(a, r)).hex()
+    json.dump(rec, open(path, "w", encoding="utf-8"))
+    if not hasattr(CT, "_sign_receipt"):
+        return {}
+    com = {q: json.load(open(os.path.join(fed.srv, fed.commit_name(q, r)), encoding="utf-8"))["share_sha256"]
+           for q in range(fed.N)}
+    return CT._sign_receipt(types.SimpleNamespace(state=st), cons, a, r, digest, com)
+
+
+def attack(fed, r, T, tmp, own_plain=None, mode="adaptive"):
     """The attacker (clinic N-1) opens the honest released shares, learns the sum, and releases its own share plus
     Encode(T - sum) as share_{N-1}_r{r}.npz. Returns the sum it learned (before anyone else)."""
     N, a = fed.N, fed.N - 1
@@ -228,6 +260,8 @@ def attack(fed, r, T, tmp, own_plain=None):
             "created": time.strftime("%Y-%m-%d %H:%M:%S")}
     if fed.mode == "after":
         meta.update(party=a, round=r)
+    if mode == "resign":
+        meta.update(resign(fed, r, tmp, digest, forged))
     hf.save_update(os.path.join(fed.srv, f"share_{a}_r{r}.npz"), [open(sealed, "rb").read()], meta)
     return np.fromfile(learned, dtype="<f8")
 
@@ -265,12 +299,12 @@ def rel(x, y):
     return float(np.linalg.norm(x - y) / np.linalg.norm(y))
 
 
-def run(flag, seed, N, pq, mode, port=None):
+def run(flag, seed, N, pq, mode, port=None, atk="adaptive"):
     parts, K = TG.split(flag, seed, N)
     work = tempfile.mkdtemp(prefix="sfrg_")
     fed = Fed(work, flag, parts, K, N, pq, port, mode=mode)
     res = {"dataset": flag, "seed": seed, "clinics": N, "pq": pq, "K": K, "browser": fed.browser, "mode": mode,
-           "tool_root": TOOL, "start": time.strftime("%Y-%m-%d %H:%M:%S")}
+           "tool_root": TOOL, "attack": atk, "start": time.strftime("%Y-%m-%d %H:%M:%S")}
     honest = list(range(N - 1))
     try:
         fed.setup()
@@ -347,12 +381,16 @@ def run(flag, seed, N, pq, mode, port=None):
                     sf2b[f"clinic{c}_{k}"] = {"refused": not g, "msg": (m or "")[-220:]}
             v = [fed.reveal(c, 2) for c in honest]
             own_plain = os.path.join(fed.st[N - 1], "share_plain_round_2.bin")
-            learned = attack(fed, 2, T, tmp, own_plain=own_plain)
+            learned = attack(fed, 2, T, tmp, own_plain=own_plain, mode=atk)
             p = [fed.apply(c, 2) for c in honest]
+            got = {c: model_vec(fed, c) - m1[c] for c in honest}
             r2.update(decshare_ok=TG.every(d, good=True), honest_reveal_ok=TG.every(v, good=True), SF2b=sf2b,
                       all_refused=TG.every(p, f"clinic(s) [{N - 1}]"),
                       rounds_after={c: fed.rounds(c) for c in honest},
                       learned_sum_rel_err=rel(learned, truth2) if not fed.browser else None,
+                      applied_everywhere=TG.every(p, good=True),
+                      rel_err_vs_target={c: rel(got[c], T) for c in honest},
+                      rel_err_vs_honest_sum={c: rel(got[c], truth2) for c in honest},
                       messages=TG.msgs(d + v + p))
             r2["SF2a_met"] = bool(r2["all_refused"] and all(x == 1 for x in r2["rounds_after"].values()))
             r2["SF2b_met"] = all(x["refused"] for x in sf2b.values())
@@ -371,7 +409,8 @@ def main():
     for i, spec in enumerate(A.runs):
         flag, seed, n, pq = spec.split(":")
         t0 = time.time()
-        r = run(flag, int(seed), int(n), bool(int(pq)), A.mode, port=(A.port + 4 * i) if A.browser else None)
+        r = run(flag, int(seed), int(n), bool(int(pq)), A.mode, port=(A.port + 4 * i) if A.browser else None,
+                atk=A.attack)
         r["wall_s"] = time.time() - t0
         res["runs"].append(r)
         print(json.dumps({k: v for k, v in r.items() if k != "browser_steps"}, default=str)[:2500], flush=True)

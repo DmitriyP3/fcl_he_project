@@ -701,6 +701,39 @@ async function verifyCommits(c, files, digest, r, active) {   // {clinic: SHA-25
   return out;
 }
 
+// a released share carries a signed receipt of the commitments its clinic verified before releasing it
+const receiptContext = (q, r) => `share-reveal|party=${q}|round=${r}`;
+const receiptSeen = (com) => Object.keys(com).map(Number).sort((a, b) => a - b).map((q) => [q, com[q]]);
+const receiptMessage = (q, r, digest, seen) => enc.encode(JSON.stringify({ party: q, round: r, seen, sum_sha256: digest }));
+
+async function signReceipt(c, r, digest, com) {
+  const seen = receiptSeen(com), out = { seen };
+  put("/d/r.msg", receiptMessage(P, r, digest, seen));
+  await must("mhe", ["sign", "-state", "/state", "-in", "/d/r.msg", "-context", receiptContext(P, r), "-out", "/d/r.sig"]);
+  out.seen_sig = hex(rd("/d/r.sig"));
+  if (c.pqsig) {
+    await must("sig", ["sign", "-state", "/state", "-in", "/d/r.msg", "-context", "mldsa|" + receiptContext(P, r), "-out", "/d/r.mldsa"]);
+    out.seen_mldsa = hex(rd("/d/r.mldsa"));
+  }
+  return out;
+}
+
+async function checkReceipt(c, f, meta, r, digest) {   // [clinic, {clinic: share hash it verified}]
+  const q = meta.party, bad = () => refuse(`${f}: the share of clinic ${q} carries no valid signed receipt of the commitments it verified; nothing applied`);
+  if (!Number.isInteger(q) || q < 0 || q >= c.parties || meta.round !== r) refuse(`${f}: share without a valid clinic and round; nothing applied`);
+  if (!Array.isArray(meta.seen)) bad();
+  const seen = {};
+  for (const x of meta.seen) { if (!Array.isArray(x) || !Number.isInteger(x[0])) bad(); seen[x[0]] = String(x[1]); }
+  put(`/d/r${q}.msg`, receiptMessage(q, r, digest, receiptSeen(seen))); put(`/d/r${q}.sig`, unhex(String(meta.seen_sig || "")));
+  let good = (await go("mhe", ["verify", "-dir", "/srv", "-state", "/state", "-party", q, "-in", `/d/r${q}.msg`, "-context", receiptContext(q, r), "-sig", `/d/r${q}.sig`])).code === 0;
+  if (good && c.pqsig) {
+    put(`/d/r${q}.mldsa`, unhex(String(meta.seen_mldsa || "")));
+    good = (await go("sig", ["verify", "-dir", "/srv", "-state", "/state", "-party", q, "-in", `/d/r${q}.msg`, "-context", "mldsa|" + receiptContext(q, r), "-sig", `/d/r${q}.mldsa`])).code === 0;
+  }
+  if (!good) bad();
+  return [q, seen];
+}
+
 async function jobReveal(job) {   // the sealed share, only after every clinic of the set has committed
   await syncIn(); notBlocked();
   const c = await keycheck(), r = model().rounds + 1;
@@ -710,10 +743,18 @@ async function jobReveal(job) {   // the sealed share, only after every clinic o
   if (!(has(plain) && has(info)) || rdJSON(info).sum_sha256 !== v.digest) refuse("this clinic has not committed to a share for this sum (decshare first)");
   const ts = performance.now(), com = await verifyCommits(c, job.commits, v.digest, r, rdJSON(info).active);
   if (com[P] !== await shaFile(plain)) refuse("this clinic's own commitment is missing or differs from its share");
+  const seenF = plain + ".seen.json";
+  if (has(seenF)) {
+    const old = rdJSON(seenF);
+    if (old.sum_sha256 === v.digest && JSON.stringify(old.seen) !== JSON.stringify(receiptSeen(com)))
+      refuse("this clinic already released its share under other commitments for this sum; a commitment changed after the release (re-signed); nothing released");
+  }
+  const receipt = await signReceipt(c, r, v.digest, com);
+  putJSON(seenF, { sum_sha256: v.digest, seen: receipt.seen });
   if (c.pq) await must("pq", ["hseal", "-dir", "/srv", "-state", "/state", "-to", "all", "-in", plain, "-out", "/d/sh.bin"]);
   else await must("mhe", ["seal", "-dir", "/srv", "-state", "/state", "-in", plain, "-out", "/d/sh.bin"]);
   const reveal_ms = performance.now() - ts, name = `share_${P}_r${r}.npz`;
-  put("/srv/" + name, saveUpdate([rd("/d/sh.bin")], { scheme: "threshold", sum_sha256: v.digest, pq: !!c.pq, party: P, round: r,
+  put("/srv/" + name, saveUpdate([rd("/d/sh.bin")], { scheme: "threshold", sum_sha256: v.digest, pq: !!c.pq, party: P, round: r, ...receipt,
                                                       created: new Date().toISOString().replace("T", " ").substring(0, 19) }));
   return { published: await publish([name], [new RegExp(`^share_${P}_r\\d+\\.npz$`)]), sum_sha256: v.digest, reveal_ms };
 }
@@ -726,6 +767,7 @@ async function jobApply(job) {
   if (!Array.isArray(job.shares) || job.shares.length !== c.parties) refuse(`exactly ${c.parties} decryption shares are required`);
   const sh = [], t0 = performance.now();
   let com = null;
+  const authors = new Set(), resigned = new Set(), witnesses = new Set();
   if (c.share_commit) com = await verifyCommits(c, job.commits, v.digest, r, [...Array(c.parties).keys()]);
   for (let i = 0; i < job.shares.length; i++) {
     const { blobs, meta } = loadUpdate(rd(srv(job.shares[i])));
@@ -736,12 +778,20 @@ async function jobApply(job) {
     else if (com) { await must("mhe", ["open", "-state", "/state", "-in", `/d/s${i}.bin`, "-out", `/d/s${i}.open`]); sh.push(`/d/s${i}.open`); }
     else sh.push(`/d/s${i}.bin`);
     if (com) {
-      const h = await shaFile(sh[sh.length - 1]), who = Object.keys(com).find((q) => com[q] === h);
-      if (who !== undefined) delete com[who];
+      const [q, seen] = await checkReceipt(c, job.shares[i], meta, r, v.digest);
+      if (!(q in com) || authors.has(q)) refuse(`${job.shares[i]}: a share of clinic ${q}, which is not in the decrypting set or released twice; nothing applied`);
+      authors.add(q);
+      const diff = [...new Set([...Object.keys(com), ...Object.keys(seen)])].map(Number).filter((x) => com[x] !== seen[x]);
+      if (diff.length) { diff.forEach((x) => resigned.add(x)); witnesses.add(q); }
+      else if (await shaFile(sh[sh.length - 1]) !== com[q])
+        refuse(`no released share matches the commitment of clinic(s) [${q}]: that clinic released a share different from the one it committed to (a forged share); nothing applied`);
     }
   }
-  if (com && Object.keys(com).length)
-    refuse(`no released share matches the commitment of clinic(s) [${Object.keys(com).join(", ")}]: that clinic released a share different from the one it committed to (a forged share) or none; nothing applied`);
+  const srt = (x) => [...x].sort((a, b) => a - b).join(", ");
+  if (com && resigned.size)
+    refuse(`the commitments of clinic(s) [${srt(resigned)}] differ from the ones clinic(s) [${srt(witnesses)}] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied`);
+  if (com && authors.size !== Object.keys(com).length)
+    refuse(`no released share matches the commitment of clinic(s) [${srt(Object.keys(com).map(Number).filter((x) => !authors.has(x)))}]: that clinic released no share; nothing applied`);
   const share_check_ms = performance.now() - t0;
   await must("mhe", ["combinedec", "-dir", "/srv", ...(c.pq || c.share_commit ? [] : ["-state", "/state"]), "-in", "/d/sum.ct", "-out", "/p/sum.f64", ...sh]);
   rmdir("/d");

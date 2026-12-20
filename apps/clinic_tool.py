@@ -682,6 +682,54 @@ def _commit_message(rec):
                       sort_keys=True, separators=(",", ":")).encode()
 
 
+def _receipt_context(party, rnd):
+    return f"share-reveal|party={party}|round={rnd}"
+
+
+def _receipt_message(party, rnd, digest, com):
+    """The signed bytes of a reveal receipt: the commitments a clinic verified before releasing its share."""
+    return json.dumps({"party": party, "round": rnd, "sum_sha256": digest,
+                       "seen": [[q, com[q]] for q in sorted(com)]}, sort_keys=True, separators=(",", ":")).encode()
+
+
+def _sign_receipt(a, cons, own, rnd, digest, com):
+    """{seen, seen_sig[, seen_mldsa]} for the metadata of the released share."""
+    with tempfile.TemporaryDirectory() as tmp:
+        mp, sp = os.path.join(tmp, "r.msg"), os.path.join(tmp, "r.sig")
+        with open(mp, "wb") as fh:
+            fh.write(_receipt_message(own, rnd, digest, com))
+        mhe.run("sign", "-state", a.state, "-in", mp, "-context", _receipt_context(own, rnd), "-out", sp)
+        out = {"seen": [[q, com[q]] for q in sorted(com)], "seen_sig": _read(sp).hex()}
+        if KA.pqsig(cons):
+            out["seen_mldsa"] = KA.sign_blob(a.state, mp, "mldsa|" + _receipt_context(own, rnd)).hex()
+    return out
+
+
+def _check_receipt(a, cons, f, meta, rnd, digest):
+    """The commitments the releasing clinic verified, {clinic: share hash}, from its signed receipt."""
+    q = meta.get("party")
+    if not isinstance(q, int) or not 0 <= q < cons["parties"] or meta.get("round") != rnd:
+        raise SystemExit(f"{f}: share without a valid clinic and round; nothing applied")
+    try:
+        seen = {int(x): str(h) for x, h in meta["seen"]}
+        msg = _receipt_message(q, rnd, digest, seen)
+        with tempfile.TemporaryDirectory() as tmp:
+            mp, sp = os.path.join(tmp, "r.msg"), os.path.join(tmp, "r.sig")
+            with open(mp, "wb") as fh:
+                fh.write(msg)
+            with open(sp, "wb") as fh:
+                fh.write(bytes.fromhex(meta.get("seen_sig", "")))
+            mhe.run("verify", "-dir", a.dir, "-state", a.state, "-party", q, "-in", mp,
+                    "-context", _receipt_context(q, rnd), "-sig", sp)
+            if KA.pqsig(cons):
+                KA.verify_blob(a.dir, a.state, q, mp, "mldsa|" + _receipt_context(q, rnd),
+                               bytes.fromhex(meta.get("seen_mldsa", "")))
+    except (RuntimeError, ValueError, KeyError, TypeError) as e:
+        raise SystemExit(f"{f}: the share of clinic {q} carries no valid signed receipt of the commitments it "
+                         "verified; nothing applied") from e
+    return q, seen
+
+
 def _plain_share_path(a, rnd):
     return os.path.join(a.state, f"share_plain_round_{rnd}.bin")
 
@@ -841,6 +889,15 @@ def cmd_reveal(a):
         own = _party(a)
         if com.get(own) != hashlib.sha256(_read(plain)).hexdigest():
             raise SystemExit("this clinic's own commitment is missing or differs from its share")
+        seen_f = _plain_share_path(a, rnd) + ".seen.json"
+        if os.path.exists(seen_f):
+            old = json.load(open(seen_f, encoding="utf-8"))
+            if old["sum_sha256"] == digest and {int(q): h for q, h in old["seen"]} != com:
+                raise SystemExit("this clinic already released its share under other commitments for this sum; "
+                                 "a commitment changed after the release (re-signed); nothing released")
+        receipt = _sign_receipt(a, cons, own, rnd, digest, com)
+        with open(seen_f, "w", encoding="utf-8") as fh:
+            json.dump({"sum_sha256": digest, "seen": receipt["seen"]}, fh)
         sh = os.path.join(tmp, "share.bin")
         if _pqon(cons):
             _pq_ready(a, cons)
@@ -849,7 +906,7 @@ def cmd_reveal(a):
             mhe.run("seal", "-dir", a.dir, "-state", a.state, "-in", plain, "-out", sh)
         dt = time.perf_counter() - t0
         hf.save_update(a.out, [_read(sh)], {"scheme": "threshold", "sum_sha256": digest, "pq": _pqon(cons),
-                                            "party": own, "round": rnd,
+                                            "party": own, "round": rnd, **receipt,
                                             "created": time.strftime("%Y-%m-%d %H:%M:%S")})
     print(f"decryption share released after {len(com)} valid commitments -> {a.out} (reveal {dt:.3f} s)")
 
@@ -1084,7 +1141,7 @@ def cmd_apply(a):
                 t0 = time.perf_counter()
                 com = _verify_commits(a, cons, a.commits, digest, rnd,
                                       json.load(open(a.commits[0], encoding="utf-8")).get("active"))
-                left = dict(com)
+                authors, resigned, witnesses = set(), set(), set()
             for i, f in enumerate(a.shares):
                 bl, sm = hf.load_update(f)
                 if sm.get("sum_sha256") != digest:
@@ -1102,14 +1159,26 @@ def cmd_apply(a):
                     mhe.run("open", "-state", a.state, "-in", files[-1], "-out", files[-1] + ".open")
                     files[-1] += ".open"
                 if com is not None:
-                    h = hashlib.sha256(_read(files[-1])).hexdigest()
-                    who = [q for q, c in left.items() if c == h]
-                    if who:
-                        del left[who[0]]
-            if com is not None and left:
-                raise SystemExit(f"no released share matches the commitment of clinic(s) {sorted(left)}: that clinic "
-                                 "released a share different from the one it committed to (a forged share) or none; "
-                                 "nothing applied")
+                    q, seen = _check_receipt(a, cons, f, sm, rnd, digest)
+                    if q not in com or q in authors:
+                        raise SystemExit(f"{f}: a share of clinic {q}, which is not in the decrypting set or released "
+                                         "twice; nothing applied")
+                    authors.add(q)
+                    diff = {x for x in set(com) | set(seen) if com.get(x) != seen.get(x)}
+                    if diff:
+                        resigned |= diff
+                        witnesses.add(q)
+                    elif hashlib.sha256(_read(files[-1])).hexdigest() != com[q]:
+                        raise SystemExit(f"no released share matches the commitment of clinic(s) [{q}]: that clinic "
+                                         "released a share different from the one it committed to (a forged share); "
+                                         "nothing applied")
+            if com is not None and resigned:
+                raise SystemExit(f"the commitments of clinic(s) {sorted(resigned)} differ from the ones clinic(s) "
+                                 f"{sorted(witnesses)} verified before releasing their shares: a commitment was "
+                                 "re-signed after the others revealed; nothing applied")
+            if com is not None and authors != set(com):
+                raise SystemExit(f"no released share matches the commitment of clinic(s) {sorted(set(com) - authors)}: "
+                                 "that clinic released no share; nothing applied")
             if com is not None:
                 print(f"shares match the commitments of clinics {sorted(com)} "
                       f"(checks {time.perf_counter() - t0:.3f} s)")

@@ -1,0 +1,22 @@
+{
+ "name": "share_forgery_protocol_amendment5",
+ "amends": "share_forgery_protocol_amendment4.json",
+ "fixed_at": "2026-12-20 18:39 (local; pushed before any confirmation run)",
+ "seen_before_this_amendment": "development only (pathmnist seed 930, 3 clinics, ML-KEM): the tool of commit 5931273 applied the re-signed forgery (1.5e-16 from the target, 0.33 from the honest sum); the fixed tool refused it natively and in the browser, naming clinic 2; honest round 1.4e-9; added <= 0.66 s native, <= 1.3 s browser. tests/test_share_commit.py: 4 passed. No confirmation seed was run.",
+ "fix_as_made": "reveal signs a receipt {party, round, seen, sum_sha256} under 'share-reveal|party=p|round=r' (+ ML-DSA with hybrid signatures) into the released share's metadata and keeps the set in its state (refuses a second release under other commitments); apply --commits checks each share's receipt against its author's pinned key, requires distinct authors of the decrypting set, names clinics whose commitments differ from the receipts ('re-signed after the others revealed') and matches each share to its own author's commitment. The same in apps/web_clinic/clinic_app.js.",
+ "code_sha256": {
+  "apps/clinic_tool.py": "e7a554119d0d9442151dac1565eb1fc6e0ba523dd515d4fdfcdb61fa3afa94f2",
+  "apps/web_clinic/clinic_app.js": "b2e9497257fdcd14aae3274e79b8efec6bc98ecae11d0df62f9e4b57b614b70d",
+  "experiments/share_forgery.py": "7ab25a9e60d32ce8d9e51e760ce07f63f2077da6b216c2be83ae347f644177dd",
+  "tests/test_share_commit.py": "37a1f55a70b2e9c17f6861cb6133cdd005c49620400f6fb29f721945e0bb751d",
+  "scripts/share_forgery_resign_stats.py": "57d07e7d334cb7dbb0ab5ea3973dccb6b29f1d737b9625e0545d55682ba83872"
+ },
+ "tool_before": "git worktree at 5931273 (+ the mhe binaries of the current build, whose Go code is unchanged)",
+ "commands": [
+  "FCL_PROFILE=v2 python experiments/share_forgery.py --mode after --attack resign --tool-root <worktree 5931273> --runs bloodmnist:951:3:1 organcmnist:952:5:0 octmnist:953:4:1 tissuemnist:954:3:0 --out results/deep_prompts/share_forgery_resign_before.json",
+  "FCL_PROFILE=v2 python experiments/share_forgery.py --mode after --attack resign --runs bloodmnist:951:3:1 organcmnist:952:5:0 octmnist:953:4:1 tissuemnist:954:3:0 --out results/deep_prompts/share_forgery_resign_after.json",
+  "FCL_PROFILE=v2 python experiments/share_forgery.py --mode after --attack resign --browser --runs organamnist:955:3:0 dermamnist:956:3:1 --out results/deep_prompts/share_forgery_resign_after_browser.json",
+  "python scripts/share_forgery_resign_stats.py --before results/deep_prompts/share_forgery_resign_before.json --after results/deep_prompts/share_forgery_resign_after.json --after-browser results/deep_prompts/share_forgery_resign_after_browser.json --out results/deep_prompts/share_forgery_resign_stats.json"
+ ],
+ "criteria_unchanged": "SF2c-before, SF2c-after, SF3c exactly as in amendment 4"
+}
