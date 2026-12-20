@@ -1,0 +1,88 @@
+{
+ "protocol": "share_forgery_protocol_amendment4.json (amendment 5 fixes the code hashes)",
+ "stats_written": "2026-12-20 18:50:25",
+ "runs_started": {
+  "before": [
+   "2026-12-20 18:39:17",
+   "2026-12-20 18:39:59",
+   "2026-12-20 18:41:06",
+   "2026-12-20 18:42:05"
+  ],
+  "after": [
+   "2026-12-20 18:42:40",
+   "2026-12-20 18:43:20",
+   "2026-12-20 18:44:21",
+   "2026-12-20 18:45:17"
+  ],
+  "after_browser": [
+   "2026-12-20 18:46:28",
+   "2026-12-20 18:48:37"
+  ]
+ },
+ "runs": {
+  "before": [
+   "bloodmnist:951:3:1",
+   "organcmnist:952:5:0",
+   "octmnist:953:4:1",
+   "tissuemnist:954:3:0"
+  ],
+  "after": [
+   "bloodmnist:951:3:1",
+   "organcmnist:952:5:0",
+   "octmnist:953:4:1",
+   "tissuemnist:954:3:0"
+  ],
+  "after_browser": [
+   "organamnist:955:3:0",
+   "dermamnist:956:3:1"
+  ]
+ },
+ "tool_root": {
+  "before": [
+   "C:\\Users\\dimas\\AppData\\Local\\Temp\\claude\\s\\023305956726\\scratchpad\\before2"
+  ],
+  "after": [
+   "D:\\Projects\\fcl_he_project"
+  ]
+ },
+ "before": {
+  "accepted": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "rel_err_vs_target_max": 1.5655335840374293e-16,
+  "rel_err_vs_honest_sum_min": 0.3101387254063802,
+  "learned_sum_rel_err_max": 1.3944496588067636e-09
+ },
+ "after": {
+  "refused_native": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "refused_browser": [
+   true,
+   true
+  ],
+  "messages": [
+   "the commitments of clinic(s) [2] differ from the ones clinic(s) [0, 1] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n",
+   "the commitments of clinic(s) [2] differ from the ones clinic(s) [0, 1] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n",
+   "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n",
+   "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+  ],
+  "honest_rel_err_max": 1.533140434197777e-09,
+  "added_s_native_max": 0.9750000000000001,
+  "added_s_browser_max": 1.2032849999666213,
+  "added_s_native_mean": 0.7118,
+  "added_s_browser_mean": 0.7642624999930461
+ },
+ "verdict": {
+  "SF2c-before": true,
+  "SF2c-after": true,
+  "SF3c": true,
+  "SF2-regression": "tests/test_share_commit.py (pytest)"
+ }
+}
