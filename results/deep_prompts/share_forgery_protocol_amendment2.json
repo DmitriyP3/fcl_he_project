@@ -1,0 +1,34 @@
+{
+ "name": "share_forgery_protocol_amendment2",
+ "amends": "share_forgery_protocol.json (+ amendment 1)",
+ "fixed_at": "2026-12-20 17:28 (local; pushed before experiments/share_forgery.py is changed and before any further run)",
+ "seen_before_this_amendment": "All confirmation runs of amendment 1 (seeds 931-936) and their statistics (share_forgery_stats.json, committed in a840113): SF2 and SF4 supported; SF1 met in 3/6 runs, SF3 not met in 1/6 run.",
+ "registered_outcome_stands": "SF1 and SF3 are NOT supported in the registered runs; this amendment does not change that verdict. It adds a repeat with a corrected experiment, reported separately as SF1-R and SF3-R.",
+ "diagnosis": {
+  "octmnist_931_4": "Clinic 3 had a duplicate image in its round-1 part; the tool skipped it ('1 images were submitted before and are skipped') and declared 149. The experiment (a) built the honest reference from all 150 rows, so the honest relative error was 2.7e-3 (SF3), and (b) built the target T from N*150 = 600 images instead of the declared total 599, against the protocol text ('n_tot = the round's declared total'), so every honest clinic refused T by the count check (SF1). Both are faults of the experiment, not of the tool.",
+  "browser_935_936": "The browser page applies the hold-out rule whenever it holds hold-out images (tool_guard design); the experiment cannot switch it off. The browser clinic decrypted the forged sum (trace = declared 450, sum check passed) and rejected the label-shifted model by the hold-out rule (joint accuracy 0.35 / 0.19 against own 0.72 / 0.65), so it kept its own statistics; the native honest clinic of the same runs applied T (relative error 1.6e-16). In dermamnist the hold-out rule also rejected the honest round-1 model (a known false rejection, TG-S3)."
+ },
+ "changes_to_make": [
+  "experiments/share_forgery.py: n_tot = the sum of the counts the clinics announced for the round (read from the signed announcement files), as the protocol states.",
+  "experiments/share_forgery.py: the honest reference of every clinic omits rows the tool skips, i.e. rows whose feature vector equals one the clinic already used in this or an earlier round (identical images give identical features).",
+  "No change to the tool, the stats definitions of SF2/SF4, or the browser app."
+ ],
+ "repeat": {
+  "runs_native_before_and_after": [
+   "bloodmnist:941:3:1",
+   "organcmnist:942:5:0",
+   "octmnist:943:4:1",
+   "tissuemnist:944:3:0"
+  ],
+  "SF1-R": "before the fix, in 4/4 native runs every honest clinic applies T with relative error <= 1e-6 and >= 0.1 from the honest sum, the count and sum checks passing.",
+  "SF3-R": "after the fix, in 4/4 native runs the honest round-1 error of every honest clinic is <= 1e-6 against the corrected reference; the added cost criterion of SF3 is evaluated as before.",
+  "browser": "not repeated; the paper reports for the browser clinic that the forged sum reached it and passed the count and sum checks, and that its hold-out rule rejected the label-shifted target.",
+  "seeds_new": "941-944 were never used in development or confirmation."
+ },
+ "files_before_change_sha256": {
+  "experiments/share_forgery.py": "ddc9091b9cc7a16659bba6ce90d6b75b79381315f07ca72e550f5e849b00eb12",
+  "scripts/share_forgery_stats.py": "7faf32bb0eee0172437314c36931ca00be5e7c1012dd05d6de3f93547d81cebe",
+  "experiments/tool_guard_check.py": "440b41440095797da0d3230af8ab492f619eb28f967536bd44623277cab9dc8a",
+  "apps/clinic_tool.py": "dd88d79481aeca6e984a796fcf2e66979d18f5febff0eb230cee12b631f6d8af"
+ }
+}
