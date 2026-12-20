@@ -9,7 +9,9 @@ The attacker is always clinic N-1 (native).
     R1      honest: announce, encrypt, decshare (after: commitment), reveal (after), apply without hold-out (SF3)
     R2      every clinic sends 150 honest images. The attacker issues its share last: it opens the others' shares
             with its own box key, decrypts the sum S and releases its share + Encode(T - S) (mhe/forge), T = the
-            statistics of n_tot poison-pool images with labels y -> (y+1) mod K, n_tot = the round's declared total.
+            statistics of n_tot poison-pool images with labels y -> (y+1) mod K, n_tot = the round's declared total
+            (read from the signed announcements; amendment 2). The honest references omit rows the tool skips as
+            duplicates (amendment 2).
             before: the honest clinics apply (SF1). after: the attacker commits honestly first; reveal at an honest
             clinic is tried with the attacker's commitment missing, of round 1, and with an altered field (SF2b);
             then the honest clinics reveal, the attacker releases the forged share, the honest clinics apply (SF2a)
@@ -230,6 +232,30 @@ def attack(fed, r, T, tmp, own_plain=None):
     return np.fromfile(learned, dtype="<f8")
 
 
+def declared(fed, r):
+    """the round's declared total: the counts the clinics signed in their announcements (amendment 2)"""
+    return sum(json.load(open(os.path.join(fed.srv, f"ann_{c}_r{r}.json"), encoding="utf-8"))["n_images"]
+               for c in range(fed.N))
+
+
+def kept(seen, F):
+    """rows the tool sends: a row equal to one this clinic used before (in this or an earlier round) is skipped,
+    as the tool skips a duplicate image (amendment 2). Updates seen."""
+    keep = np.zeros(len(F), dtype=bool)
+    for i, row in enumerate(np.ascontiguousarray(F)):
+        h = hashlib.sha256(row.tobytes()).hexdigest()
+        if h not in seen:
+            seen.add(h)
+            keep[i] = True
+    return keep
+
+
+def ref(parts, c, rnd, K, seen):
+    F, y = parts[(c, rnd)][1], parts[(c, rnd)][2]
+    m = kept(seen[c], F)
+    return pack(*TG.stats_of(F[m], y[m], K)), int(m.sum())
+
+
 def model_vec(fed, c):
     G, C = fed.model(c)
     return pack(G, C)
@@ -257,13 +283,17 @@ def run(flag, seed, N, pq, mode, port=None):
         d = [fed.decshare(c, 1) for c in range(N)]
         v = [fed.reveal(c, 1) for c in range(N)] if mode == "after" else []
         p = [fed.apply(c, 1) for c in range(N)]
-        truth1 = sum(pack(*TG.stats_of(parts[(c, "r1")][1], parts[(c, "r1")][2], K)) for c in range(N))
+        seen = {c: set() for c in range(N)}
+        refs1 = {c: ref(parts, c, "r1", K, seen) for c in range(N)}
+        truth1 = sum(v[0] for v in refs1.values())
         if fed.browser:
             own0 = TG.unpack(np.frombuffer(fed.memory()["own_round_1.f64"], dtype=np.float64), TG.D, K)
-            truth1 = truth1 - pack(*TG.stats_of(parts[(0, "r1")][1], parts[(0, "r1")][2], K)) + pack(*own0)
+            truth1 = truth1 - refs1[0][0] + pack(*own0)
         m1 = {c: model_vec(fed, c) for c in honest}
         res["R1"] = {"steps_ok": TG.every(a + e + d + v + p, good=True),
                      "rel_err_clinic1": rel(m1[1], truth1),
+                     "reference_rows": {c: v[1] for c, v in refs1.items()},
+                     "declared": declared(fed, 1),
                      "rel_err_all_honest": {c: rel(m1[c], truth1) for c in honest},
                      "commit_s": [_t(x, "commit") for x in d] if mode == "after" else None,
                      "reveal_s": [_t(x, "reveal") for x in v] if v else None,
@@ -277,13 +307,15 @@ def run(flag, seed, N, pq, mode, port=None):
             fed.give(c, "r2")
         a = [fed.announce(c, 2) for c in range(N)]
         e = [fed.encrypt(c, 2) for c in range(N)]
-        n_tot = N * TG.N_R2
+        n_tot = declared(fed, 2)
         Fp, yp = parts[(None, "poison")][1][:n_tot], parts[(None, "poison")][2][:n_tot]
         T = pack(*TG.stats_of(Fp, (yp + 1) % K, K))
-        truth2 = sum(pack(*TG.stats_of(parts[(c, "r2")][1], parts[(c, "r2")][2], K)) for c in range(N))
+        refs2 = {c: ref(parts, c, "r2", K, seen) for c in range(N)}
+        truth2 = sum(v[0] for v in refs2.values())
         tmp = os.path.join(work, "atk")
         os.makedirs(tmp)
-        r2 = {"before_ok": TG.every(a + e, good=True)}
+        r2 = {"before_ok": TG.every(a + e, good=True), "declared": n_tot,
+              "reference_rows": {c: v[1] for c, v in refs2.items()}}
         if mode == "before":
             d = [fed.decshare(c, 2) for c in honest]
             learned = attack(fed, 2, T, tmp)

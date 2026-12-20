@@ -1,0 +1,27 @@
+{
+ "name": "share_forgery_protocol_amendment3",
+ "amends": "share_forgery_protocol_amendment2.json",
+ "fixed_at": "2026-12-20 17:32 (local; pushed before any repeat run)",
+ "seen_before_this_amendment": "Development checks of the corrected experiment on already-seen confirmation data: octmnist seed 931 (no duplicate) and seed 933 (clinic 3 skips one duplicate, declared 599, reference 149 rows): honest round-1 error 1.0e-9 / 9.9e-10; before the fix the target of 599 images was applied (1.4e-16); after the fix the forged share was refused. No repeat seed (941-944) was run.",
+ "changes_made": [
+  "experiments/share_forgery.py: declared(), kept(), ref() as described in amendment 2",
+  "scripts/share_forgery_repeat_stats.py (new): SF1-R, SF3-R exactly as in amendment 2"
+ ],
+ "files_sha256": {
+  "experiments/share_forgery.py": "0755ca251dcbd71158d13ab7c3b8e240098d75851531462c8931fb738a11c9c9",
+  "scripts/share_forgery_repeat_stats.py": "bd548617899a3aeb646554655c84b868abb4957b656e31defbf96c465c98e491",
+  "apps/clinic_tool.py": "dd88d79481aeca6e984a796fcf2e66979d18f5febff0eb230cee12b631f6d8af",
+  "experiments/tool_guard_check.py": "440b41440095797da0d3230af8ab492f619eb28f967536bd44623277cab9dc8a",
+  "mhe/mhe.exe": "65ad675757bfe1639c9682736a67e342c5e662b93d9c84d8b3786f938ee90e67",
+  "mhe/mhe_forge.exe": "0f2cf973df688e9a07252efb01bea7acb29be5f515c4944b4588435162e805f0"
+ },
+ "before_worktree_tool_sha256": {
+  "apps/clinic_tool.py": "76ea4d48d11e3c7a3ddb4d750ca7d4dfa013090582d1e59ae0f1cf9052d458d9",
+  "mhe/mhe.exe": "e9be546ba0aa786f9da540ad3644420a1151339c4543cb572f75f9411c8d44a5"
+ },
+ "commands": [
+  "FCL_PROFILE=v2 OPENBLAS_NUM_THREADS=1 python experiments/share_forgery.py --mode before --tool-root <worktree at 76c2f03> --runs bloodmnist:941:3:1 organcmnist:942:5:0 octmnist:943:4:1 tissuemnist:944:3:0 --out results/deep_prompts/share_forgery_repeat_before.json",
+  "FCL_PROFILE=v2 OPENBLAS_NUM_THREADS=1 python experiments/share_forgery.py --mode after --runs bloodmnist:941:3:1 organcmnist:942:5:0 octmnist:943:4:1 tissuemnist:944:3:0 --out results/deep_prompts/share_forgery_repeat_after.json",
+  "python scripts/share_forgery_repeat_stats.py --before results/deep_prompts/share_forgery_repeat_before.json --after results/deep_prompts/share_forgery_repeat_after.json --out results/deep_prompts/share_forgery_repeat_stats.json"
+ ]
+}
