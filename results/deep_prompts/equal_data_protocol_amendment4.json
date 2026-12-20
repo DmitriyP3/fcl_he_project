@@ -1,0 +1,21 @@
+{
+ "name": "equal_data_protocol_amendment4",
+ "amends": "results/deep_prompts/equal_data_protocol.json (+ amendments 1-3)",
+ "fixed_at": "2026-12-20 23:55 (local; pushed before the queue starts)",
+ "why": "Amendment 1 ran 3 of the 10 seeds of the protocol because of a deadline; the author asked to close this weakness. The remaining seeds 124-130 are run for groups F and S, with the code unchanged (deep_prompts.py, equal_data_stats.py and confirm_stats.py have the hashes of amendment 1).",
+ "seen_before_this_amendment": "All results of seeds 121-123 of groups F and S (equal_data_stats.json, equal_data_S_stats.json, reported in the papers). Seeds 124-130 were never used in any run.",
+ "change": {
+  "seeds": "124-130 for groups F and S (121-123 kept); group V is not run",
+  "primary_analysis": "E1-E4 for F and S over seeds 121-130, Holm over these eight comparisons (stricter than amendment 3's separate family for S); supported if Holm p < 0.05 and the pooled difference > 0, as in the protocol",
+  "secondary": "the three-seed results stay as reported; the papers report the ten-seed result as the main one and say that seeds 121-123 were seen before this amendment"
+ },
+ "unchanged": "hypotheses, criterion, learning rates (pilot), test images, settings, code",
+ "queue": "local/paper/queue_equal_data_s10.sh",
+ "code_sha256": {
+  "experiments/deep_prompts.py": "bfd924325676235d68102f63054be446598f7fdb53d1bdf6701d5ed6aed7eac4",
+  "experiments/l2p_real.py": "6cdbf5c3a23f70c636975b80aa284c27ddce6b037fccb04a9cc96351bc1323b9",
+  "experiments/equal_data_stats.py": "65ff295b40fffbd5a02cd917488b2bcef3642f0b03fcad71e439fb0aa648239d",
+  "experiments/confirm_stats.py": "61d031f1bb4fdf7aaef3959a1f042b755b2e4aa067956ae47d2a77c5470b1d68",
+  "local/paper/queue_equal_data_s10.sh": "247729e1667661ea4ca65eed8940a2f72d4efd2930e28b54859e5eb34bb7e337"
+ }
+}
