@@ -1,0 +1,152 @@
+{
+ "protocol": "share_forgery_protocol.json (+ amendment 1)",
+ "stats_written": "2026-12-20 17:26:38",
+ "runs_started": {
+  "before": [
+   "2026-12-20 17:16:47",
+   "2026-12-20 17:17:22",
+   "2026-12-20 17:18:13",
+   "2026-12-20 17:19:01",
+   "2026-12-20 17:20:10",
+   "2026-12-20 17:23:15"
+  ],
+  "after": [
+   "2026-12-20 17:16:47",
+   "2026-12-20 17:17:28",
+   "2026-12-20 17:18:33",
+   "2026-12-20 17:19:31",
+   "2026-12-20 17:20:54",
+   "2026-12-20 17:23:53"
+  ]
+ },
+ "runs": {
+  "before": [
+   "bloodmnist:931:3:1",
+   "organcmnist:932:5:0",
+   "octmnist:933:4:1",
+   "tissuemnist:934:3:0",
+   "organamnist:935:3:0 browser",
+   "dermamnist:936:3:1 browser"
+  ],
+  "after": [
+   "bloodmnist:931:3:1",
+   "organcmnist:932:5:0",
+   "octmnist:933:4:1",
+   "tissuemnist:934:3:0",
+   "organamnist:935:3:0 browser",
+   "dermamnist:936:3:1 browser"
+  ]
+ },
+ "SF1": {
+  "met_per_run": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   false
+  ],
+  "supported": false,
+  "rel_err_vs_target_max": 1.0,
+  "rel_err_vs_honest_sum_min": 0.3219709611347943,
+  "count_and_sum_check_passed_native": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "SF2": {
+  "a_met_per_run": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "b_met_per_run": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "supported": true,
+  "b_cases": {
+   "clinic0_altered": [
+    true,
+    true
+   ],
+   "clinic0_earlier_round": [
+    true,
+    true
+   ],
+   "clinic0_missing": [
+    true,
+    true
+   ],
+   "clinic1_altered": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "clinic1_earlier_round": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "clinic1_missing": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "attacker_still_learns_sum_rel_err": [
+   1.1427719979739135e-09,
+   1.3866582045891797e-09,
+   0.0027351437143863957,
+   1.1148591835586442e-09,
+   null,
+   null
+  ]
+ },
+ "SF3": {
+  "honest_round_ok_per_run": [
+   true,
+   true,
+   false,
+   true,
+   true,
+   true
+  ],
+  "rel_err_clinic1_max": 0.0027400623617653067,
+  "added_s_native_max": 0.982,
+  "added_s_browser_max": 1.705300000011921,
+  "added_s_native_median": 0.644,
+  "reveal_process_wall_s_native_max": 1.2385636999970302,
+  "supported": false
+ },
+ "SF4": {
+  "met_per_run": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "supported": true,
+  "mldsa_runs": 3
+ }
+}

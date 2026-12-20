@@ -1,0 +1,940 @@
+{
+ "runs": [
+  {
+   "dataset": "organamnist",
+   "seed": 935,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "browser": true,
+   "mode": "before",
+   "tool_root": "C:\\Users\\dimas\\AppData\\Local\\Temp\\claude\\s\\023305956726\\scratchpad\\before",
+   "start": "2026-12-20 17:20:10",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.5230584782801173e-09,
+    "rel_err_all_honest": {
+     "0": 1.5230584782801173e-09,
+     "1": 1.5230584782801173e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     2.986155000001192,
+     0.9142898000136483,
+     0.8917893000179902
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     21.876469999998807,
+     4.267215800005943,
+     7.862256699998397
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_u9nrrx8q\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_u9nrrx8q\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_u9nrrx8q\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_u9nrrx8q\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_u9nrrx8q\\server\\share_1_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_u9nrrx8q\\server\\share_2_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 379.260, trace(C^T G^-1 C) 427.448, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_u9nrrx8q\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 379.260, trace(C^T G^-1 C) 427.448, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_u9nrrx8q\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": null,
+    "rel_err_vs_target": {
+     "0": 0.6970355461187134,
+     "1": 1.559916675980219e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.6682910968567555,
+     "1": 0.3219709611347943
+    },
+    "learned_sum_rel_err": null,
+    "browser_apply": {
+     "id": 12,
+     "kind": "apply",
+     "round": 2,
+     "max_abs": 43.226923068814514,
+     "trace": 449.9999999990999,
+     "declared": 450,
+     "sum_check": {
+      "ok": true,
+      "psd_ok": true,
+      "tol_eig": 0.00055,
+      "col_norm_sum": 379.89661106349973,
+      "quad": 427.5350719410799,
+      "tol_col_norm": 0.00145,
+      "tol_quad": 0.00145,
+      "declared": 450,
+      "eps": 0.0011
+     },
+     "sum_check_ms": 42.439999997615814,
+     "count_check_ms": 45.19999998807907,
+     "holdout_features_ms": 304.85499998927116,
+     "holdout_acc_joint": 0.35,
+     "holdout_acc_local": 0.72,
+     "tolerance": 0.02,
+     "accepted": false,
+     "holdout_check_ms": 62.94999998807907,
+     "source": "local",
+     "persisted": 21,
+     "ms": 4409.430000007153,
+     "log": [
+      "signature valid",
+      "signature valid",
+      "signature valid",
+      "added 3 files of 20 ciphertexts",
+      "decrypted 78144 values from 3 shares"
+     ],
+     "new_server_files": []
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_u9nrrx8q\\server\\share_1_r2.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 379.897, trace(C^T G^-1 C) 427.535, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_u9nrrx8q\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": false
+   },
+   "browser_steps": [
+    {
+     "kind": "keyshare",
+     "ms": 221.04499998688698,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_box_0.pub",
+      "mhe_box_0.sig",
+      "mhe_ckg_0.bin",
+      "mhe_ckg_0.sig",
+      "mhe_sig_0.pub"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 82.3449999988079,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1463.780000001192,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 17.979999989271164,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 29462.814999997616,
+     "refused": null,
+     "error": null,
+     "check_ms": 43.485000014305115,
+     "features_ms": 26061.60499998927,
+     "key_check_ms": 2.449999988079071,
+     "announcement_check_ms": 41.035000026226044,
+     "images_ms": 387.7549999952316,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 2986.155000001192,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 21876.469999998808,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 38.875,
+     "holdout_check_ms": 78.68500000238419,
+     "holdout_features_ms": 17483.94999998808,
+     "accepted": true,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 916.9600000083447,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 1064.094999998808,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 7085.784999996424,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 17.865000009536743,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 25398.805000007153,
+     "refused": null,
+     "error": null,
+     "check_ms": 32.235000014305115,
+     "features_ms": 22084.57999998331,
+     "key_check_ms": 2.310000002384186,
+     "announcement_check_ms": 29.92500001192093,
+     "images_ms": 843.4050000011921,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3222.580000013113,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 4409.430000007153,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 45.19999998807907,
+     "holdout_check_ms": 62.94999998807907,
+     "holdout_features_ms": 304.85499998927116,
+     "accepted": false,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 238.69999998807907,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    }
+   ],
+   "wall_s": 195.19359731674194
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 936,
+   "clinics": 3,
+   "pq": true,
+   "K": 7,
+   "browser": true,
+   "mode": "before",
+   "tool_root": "C:\\Users\\dimas\\AppData\\Local\\Temp\\claude\\s\\023305956726\\scratchpad\\before",
+   "start": "2026-12-20 17:23:15",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.1657155706570038e-09,
+    "rel_err_all_honest": {
+     "0": 0.6494415000784648,
+     "1": 1.1657155706570038e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     3.163455000013113,
+     1.0714866000053007,
+     1.0701246999960858
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     43.15729500001669,
+     3.6181959999958053,
+     1.6359114000224508
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_rh7z2mcw\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_rh7z2mcw\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_rh7z2mcw\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_rh7z2mcw\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_rh7z2mcw\\server\\share_1_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_rh7z2mcw\\server\\share_2_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 366.635, trace(C^T G^-1 C) 423.461, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_rh7z2mcw\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 366.635, trace(C^T G^-1 C) 423.461, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_rh7z2mcw\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": null,
+    "rel_err_vs_target": {
+     "0": 0.8202722526805551,
+     "1": 1.3643351073187437e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.6795410995690719,
+     "1": 0.8330122068726962
+    },
+    "learned_sum_rel_err": null,
+    "browser_apply": {
+     "id": 15,
+     "kind": "apply",
+     "round": 2,
+     "max_abs": 57.75191057949603,
+     "trace": 449.9999999991,
+     "declared": 450,
+     "sum_check": {
+      "ok": true,
+      "psd_ok": true,
+      "tol_eig": 0.00055,
+      "col_norm_sum": 367.5219466517914,
+      "quad": 424.4464222453349,
+      "tol_col_norm": 0.00145,
+      "tol_quad": 0.00145,
+      "declared": 450,
+      "eps": 0.0011
+     },
+     "sum_check_ms": 34.17500001192093,
+     "count_check_ms": 36.150000005960464,
+     "holdout_features_ms": 293.0149999856949,
+     "holdout_acc_joint": 0.19,
+     "holdout_acc_local": 0.65,
+     "tolerance": 0.02,
+     "accepted": false,
+     "holdout_check_ms": 42.33500000834465,
+     "source": "local",
+     "persisted": 26,
+     "ms": 4030.925000011921,
+     "log": [
+      "signature valid",
+      "ML-DSA signature of clinic 0 valid",
+      "signature valid",
+      "ML-DSA signature of clinic 1 valid",
+      "signature valid",
+      "ML-DSA signature of clinic 2 valid",
+      "added 3 files of 19 ciphertexts",
+      "opened /d/s0.bin",
+      "opened /d/s1.bin",
+      "opened /d/s2.bin",
+      "decrypted 76608 values from 3 shares"
+     ],
+     "new_server_files": []
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_rh7z2mcw\\server\\share_1_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 367.522, trace(C^T G^-1 C) 424.446, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_rh7z2mcw\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": false
+   },
+   "browser_steps": [
+    {
+     "kind": "keyshare",
+     "ms": 326.5149999856949,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_box_0.pub",
+      "mhe_box_0.pub.mldsa",
+      "mhe_box_0.sig",
+      "mhe_ckg_0.bin",
+      "mhe_ckg_0.bin.mldsa",
+      "mhe_ckg_0.sig",
+      "mhe_mldsa_0.pub",
+      "mhe_sig_0.pub",
+      "mhe_sig_0.pub.mldsa"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 109.77499997615814,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqkey",
+     "ms": 149.13499999046326,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_pq_0.pub",
+      "mhe_pq_0.pub.mldsa",
+      "mhe_pq_0.pub.sig"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqpair",
+     "ms": 200.31999999284744,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_pqpair_0_to_1.bin",
+      "mhe_pqpair_0_to_1.bin.mldsa",
+      "mhe_pqpair_0_to_1.bin.sig",
+      "mhe_pqpair_0_to_2.bin",
+      "mhe_pqpair_0_to_2.bin.mldsa",
+      "mhe_pqpair_0_to_2.bin.sig"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqopen",
+     "ms": 29.945000022649765,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1333.0600000023842,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 24.189999997615814,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 28872.384999990463,
+     "refused": null,
+     "error": null,
+     "check_ms": 56.09499999880791,
+     "features_ms": 25345.734999984503,
+     "key_check_ms": 2.3899999856948853,
+     "announcement_check_ms": 53.70500001311302,
+     "images_ms": 456.8400000035763,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3163.455000013113,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 43157.29500001669,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 60.61999997496605,
+     "holdout_check_ms": 82.69499999284744,
+     "holdout_features_ms": 38932.09499999881,
+     "accepted": false,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 177.9849999845028,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 153.62000000476837,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1686.2700000107288,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 25.62999999523163,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 24544.719999998808,
+     "refused": null,
+     "error": null,
+     "check_ms": 67.97500002384186,
+     "features_ms": 20347.514999985695,
+     "key_check_ms": 3.830000013113022,
+     "announcement_check_ms": 64.14500001072884,
+     "images_ms": 1011.3599999845028,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3728.7000000178814,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 4030.925000011921,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 36.150000005960464,
+     "holdout_check_ms": 42.33500000834465,
+     "holdout_features_ms": 293.0149999856949,
+     "accepted": false,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 218.70500001311302,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    }
+   ],
+   "wall_s": 185.10886120796204
+  }
+ ]
+}

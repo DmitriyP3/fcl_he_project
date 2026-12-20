@@ -1,0 +1,1230 @@
+{
+ "runs": [
+  {
+   "dataset": "organamnist",
+   "seed": 935,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "start": "2026-12-20 17:20:54",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint cb05486a0a22211c998089ca520e29b3509b65f87e6c40bfaa2e3bacce836977, expected cb05486a0a22211c\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint cb05486a0a22211c998089ca520e29b3509b65f87e6c40bfaa2e3bacce836977, expected cb05486a0a22211c",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.5263332525869958e-09,
+    "rel_err_all_honest": {
+     "0": 1.5263332525869958e-09,
+     "1": 1.5263332525869958e-09
+    },
+    "commit_s": [
+     0.0905799999833107,
+     0.21,
+     0.036
+    ],
+    "reveal_s": [
+     0.5720100000202656,
+     0.128,
+     0.107
+    ],
+    "apply_checks_s": [
+     0.685324999988079,
+     0.308,
+     0.301
+    ],
+    "decshare_wall_s": [
+     3.4481949999928476,
+     5.6515967000159435,
+     3.839733599976171
+    ],
+    "reveal_wall_s": [
+     1.3733700000047684,
+     0.8463541000091936,
+     0.8333205999806523
+    ],
+    "apply_wall_s": [
+     18.570814999997616,
+     1.7151631999877281,
+     1.7986465000140015
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\commit_1_r1.json (commit 0.210 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\commit_2_r1.json (commit 0.036 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\share_1_r1.npz (reveal 0.128 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\share_2_r1.npz (reveal 0.107 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 379.260, trace(C^T G^-1 C) 427.448, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 379.260, trace(C^T G^-1 C) 427.448, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1; every clinic of the decrypting set [0,1,2] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1]; every clinic of the decrypting set [0, 1, 2] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1
+    },
+    "learned_sum_rel_err": null,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\commit_1_r2.json (commit 0.038 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\commit_2_r2.json (commit 0.037 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6eoewb_5\\server\\share_1_r2.npz (reveal 0.104 s)\n"
+     ],
+     [
+      false,
+      "no released share matches the commitment of clinic(s) [2]: that clinic released a share different from the one it committed to (a forged share) or none; nothing applied"
+     ],
+     [
+      false,
+      "no released share matches the commitment of clinic(s) [2]: that clinic released a share different from the one it committed to (a forged share) or none; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "browser_steps": [
+    {
+     "kind": "keyshare",
+     "ms": 329.330000013113,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_box_0.pub",
+      "mhe_box_0.sig",
+      "mhe_ckg_0.bin",
+      "mhe_ckg_0.sig",
+      "mhe_sig_0.pub"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 107.39999997615814,
+     "refused": true,
+     "error": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint cb05486a0a22211c998089ca520e29b3509b65f87e6c40bfaa2e3bacce836977, expected cb05486a0a22211c",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 37.9200000166893,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 6306.770000010729,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 167.05000001192093,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 27190.32999998331,
+     "refused": null,
+     "error": null,
+     "check_ms": 36.564999997615814,
+     "features_ms": 20348.40000000596,
+     "key_check_ms": 4.069999992847443,
+     "announcement_check_ms": 32.49500000476837,
+     "images_ms": 4050.969999998808,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 3448.1949999928474,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "commit_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "reveal",
+     "ms": 1373.3700000047684,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 18570.814999997616,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 42.71999999880791,
+     "holdout_check_ms": 80.61500000953674,
+     "holdout_features_ms": 14195.34999999404,
+     "accepted": true,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 243.53999999165535,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 205.0600000023842,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1661,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 22.110000014305115,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 25240.875,
+     "refused": null,
+     "error": null,
+     "check_ms": 31.520000010728836,
+     "features_ms": 22054.110000014305,
+     "key_check_ms": 2.4650000035762787,
+     "announcement_check_ms": 29.055000007152557,
+     "images_ms": 723.1499999761581,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 2384.7100000083447,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "commit_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "reveal",
+     "ms": 740.0699999928474,
+     "refused": true,
+     "error": "commitments of clinics 0,1; every clinic of the decrypting set [0,1,2] must commit to its share first; no share is released for this sum",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "reveal",
+     "ms": 738.9399999976158,
+     "refused": true,
+     "error": "commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "reveal",
+     "ms": 715.9699999988079,
+     "refused": true,
+     "error": "alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "reveal",
+     "ms": 1345.3299999833107,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 1366.675000011921,
+     "refused": true,
+     "error": "no released share matches the commitment of clinic(s) [2]: that clinic released a share different from the one it committed to (a forged share) or none; nothing applied",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 314.705000013113,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    }
+   ],
+   "wall_s": 192.29135394096375
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 936,
+   "clinics": 3,
+   "pq": true,
+   "K": 7,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "start": "2026-12-20 17:23:53",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint d24378de804a774ffa2bee32d421102b340c723ee5e2fb017468938cbc6bc489, expected d24378de804a774f\n",
+    "native_mldsa_truncated_refused": true,
+    "native_mldsa_msg": "or r.stdout.strip()}\")\nRuntimeError: mhe_sig: sig: INVALID ML-DSA verification key of clinic 0: fingerprint 786c880c4f630c439e5dad76530f815643499586c7e8e80b32cd5f15ba1c8462, expected 786c880c4f630c43\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint d24378de804a774ffa2bee32d421102b340c723ee5e2fb017468938cbc6bc489, expected d24378de804a774f",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.1668824932896581e-09,
+    "rel_err_all_honest": {
+     "0": 0.6494415000784648,
+     "1": 1.1668824932896581e-09
+    },
+    "commit_s": [
+     0.14646999999880791,
+     0.472,
+     0.538
+    ],
+    "reveal_s": [
+     0.9249850000143052,
+     0.179,
+     0.145
+    ],
+    "apply_checks_s": [
+     0.633844999998808,
+     0.266,
+     0.259
+    ],
+    "decshare_wall_s": [
+     2.9742950000166894,
+     8.831742900016252,
+     7.365292000002228
+    ],
+    "reveal_wall_s": [
+     2.6214099999964238,
+     0.9429495000222232,
+     0.9185126000083983
+    ],
+    "apply_wall_s": [
+     18.734810000002383,
+     1.6512977000093088,
+     1.658748799993191
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\commit_1_r1.json (commit 0.472 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\commit_2_r1.json (commit 0.538 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\share_1_r1.npz (reveal 0.179 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\share_2_r1.npz (reveal 0.145 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 366.635, trace(C^T G^-1 C) 423.461, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 366.635, trace(C^T G^-1 C) 423.461, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1; every clinic of the decrypting set [0,1,2] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1]; every clinic of the decrypting set [0, 1, 2] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1
+    },
+    "learned_sum_rel_err": null,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\commit_1_r2.json (commit 0.051 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\commit_2_r2.json (commit 0.050 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_4jas_5_5\\server\\share_1_r2.npz (reveal 0.140 s)\n"
+     ],
+     [
+      false,
+      "no released share matches the commitment of clinic(s) [2]: that clinic released a share different from the one it committed to (a forged share) or none; nothing applied"
+     ],
+     [
+      false,
+      "no released share matches the commitment of clinic(s) [2]: that clinic released a share different from the one it committed to (a forged share) or none; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "browser_steps": [
+    {
+     "kind": "keyshare",
+     "ms": 332.3700000047684,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_box_0.pub",
+      "mhe_box_0.pub.mldsa",
+      "mhe_box_0.sig",
+      "mhe_ckg_0.bin",
+      "mhe_ckg_0.bin.mldsa",
+      "mhe_ckg_0.sig",
+      "mhe_mldsa_0.pub",
+      "mhe_sig_0.pub",
+      "mhe_sig_0.pub.mldsa"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 206.90000000596046,
+     "refused": true,
+     "error": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint d24378de804a774ffa2bee32d421102b340c723ee5e2fb017468938cbc6bc489, expected d24378de804a774f",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "pin",
+     "ms": 58.189999997615814,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqkey",
+     "ms": 91.60999998450279,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_pq_0.pub",
+      "mhe_pq_0.pub.mldsa",
+      "mhe_pq_0.pub.sig"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqpair",
+     "ms": 187.10000002384186,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "mhe_pqpair_0_to_1.bin",
+      "mhe_pqpair_0_to_1.bin.mldsa",
+      "mhe_pqpair_0_to_1.bin.sig",
+      "mhe_pqpair_0_to_2.bin",
+      "mhe_pqpair_0_to_2.bin.mldsa",
+      "mhe_pqpair_0_to_2.bin.sig"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "pqopen",
+     "ms": 30.09000000357628,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1322.219999998808,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 24.019999980926514,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 46039.510000020266,
+     "refused": null,
+     "error": null,
+     "check_ms": 53.439999997615814,
+     "features_ms": 42475.964999973774,
+     "key_check_ms": 2.395000010728836,
+     "announcement_check_ms": 51.04499998688698,
+     "images_ms": 430.8100000023842,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 2974.2950000166893,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "commit_0_r1.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "reveal",
+     "ms": 2621.4099999964237,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r1.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 18734.810000002384,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": 37.849999994039536,
+     "holdout_check_ms": 77.66499999165535,
+     "holdout_features_ms": 14665.415000021458,
+     "accepted": false,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 217.0949999988079,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 216.6749999821186,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "announce",
+     "ms": 1741.6850000023842,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": 26.530000001192093,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "ann_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "encrypt",
+     "ms": 20906.560000002384,
+     "refused": null,
+     "error": null,
+     "check_ms": 45.75499999523163,
+     "features_ms": 17640.889999985695,
+     "key_check_ms": 2.524999976158142,
+     "announcement_check_ms": 43.230000019073486,
+     "images_ms": 830.9350000023842,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": 150,
+     "new_server_files": [
+      "upd_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "decshare",
+     "ms": 2345.780000001192,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "commit_0_r2.json"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "reveal",
+     "ms": 890.7349999845028,
+     "refused": true,
+     "error": "commitments of clinics 0,1; every clinic of the decrypting set [0,1,2] must commit to its share first; no share is released for this sum",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "reveal",
+     "ms": 835.2400000095367,
+     "refused": true,
+     "error": "commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "reveal",
+     "ms": 903.7800000011921,
+     "refused": true,
+     "error": "alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "reveal",
+     "ms": 1481.1349999904633,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [
+      "share_0_r2.npz"
+     ],
+     "ignored_names": null
+    },
+    {
+     "kind": "apply",
+     "ms": 1490.3900000154972,
+     "refused": true,
+     "error": "no released share matches the commitment of clinic(s) [2]: that clinic released a share different from the one it committed to (a forged share) or none; nothing applied",
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    },
+    {
+     "kind": "memory",
+     "ms": 310.544999986887,
+     "refused": null,
+     "error": null,
+     "check_ms": null,
+     "features_ms": null,
+     "key_check_ms": null,
+     "announcement_check_ms": null,
+     "images_ms": null,
+     "sign_ms": null,
+     "count_check_ms": null,
+     "holdout_check_ms": null,
+     "holdout_features_ms": null,
+     "accepted": null,
+     "images": null,
+     "new_server_files": [],
+     "ignored_names": null
+    }
+   ],
+   "wall_s": 189.6319625377655
+  }
+ ]
+}
