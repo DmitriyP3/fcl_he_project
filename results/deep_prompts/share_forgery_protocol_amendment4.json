@@ -1,0 +1,40 @@
+{
+ "name": "share_forgery_protocol_amendment4",
+ "amends": "share_forgery_protocol.json (+ amendments 1-3)",
+ "fixed_at": "2026-12-20 18:23 (local; pushed before the tool, the page or the experiment is changed and before any run)",
+ "seen_before_this_amendment": "All runs of amendments 1-3 and their statistics. Review 19 (by reading the code, no run) found that the commit-then-reveal fix can be bypassed: reveal does not record which commitments it verified, and apply accepts any validly signed commitment set. After the honest clinics reveal, the attacker learns S, signs a new commitment c2 = H(own share + Encode(T - S)) with its own key and replaces its commitment file; apply then matches the forged share to c2. Also apply matched a share to any unmatched commitment, not to its author's (review 19, N7). Nothing of this was run.",
+ "fix_to_make": [
+  "clinic_tool reveal: the released share carries a signed receipt of the commitments the clinic verified before releasing it: message = canonical JSON {party, round, seen: [[q, share_sha256] sorted by q], sum_sha256}, context 'share-reveal|party=p|round=r', Ed25519 (+ ML-DSA with hybrid signatures), in the share file's metadata; reveal also keeps the set in its state and refuses to release under a different set for the same sum.",
+  "clinic_tool apply --commits: every share must carry a valid receipt of a distinct clinic of the decrypting set; every receipt's set must equal the commitments given; a clinic whose commitment differs from what the receipts recorded is named ('re-signed after the others revealed'); each opened share must match the commitment of its own author (named otherwise).",
+  "apps/web_clinic/clinic_app.js (app.html): the same receipts and checks (N-out-of-N only).",
+  "experiments/share_forgery.py: option --attack resign: after the honest reveals the attacker re-signs its commitment for the forged share (and signs a receipt consistent with it when the tool has receipts) and replaces its commitment file; the honest clinics apply.",
+  "tests: a re-signed commitment is refused and the clinic named; old tests keep passing."
+ ],
+ "hypotheses": {
+  "SF2c-before": "with the tool at commit 5931273 (commitments without receipts), the re-signed attack is applied by every honest clinic, relative error vs T <= 1e-6 and >= 0.1 from the honest sum, in 4/4 native runs.",
+  "SF2c-after": "with the fixed tool every honest clinic refuses the re-signed attack before applying anything and names the attacker (its index appears in the refusal as 'clinic(s) [a]'), models stay at round 1, in 4/4 native and 2/2 browser runs (the browser clinic is clinic 0).",
+  "SF3c": "with the fixed tool the honest round 1 decrypts with relative error <= 1e-6 at every honest clinic; the added cost (commit + reveal + share checks of apply, in-tool) is <= 1.0 s native and <= 3.0 s in the browser, in every run.",
+  "SF2-regression": "the adaptive share under the old commitment (SF-2a of the protocol) is still refused with the attacker named, and the tests of SF-2b still pass (pytest)."
+ },
+ "runs": {
+  "development": "pathmnist seed 930 (as before) only",
+  "confirmation_native": [
+   "bloodmnist:951:3:1",
+   "organcmnist:952:5:0",
+   "octmnist:953:4:1",
+   "tissuemnist:954:3:0"
+  ],
+  "confirmation_browser_after": [
+   "organamnist:955:3:0",
+   "dermamnist:956:3:1"
+  ],
+  "seeds_new": "951-956 were never used."
+ },
+ "files_before_change_sha256": {
+  "apps/clinic_tool.py": "dd88d79481aeca6e984a796fcf2e66979d18f5febff0eb230cee12b631f6d8af",
+  "apps/web_clinic/clinic_app.js": "fcd311a618c4a554eb7f96eecaa48f3b41b5ffd2b854fc0f43754f52fc73f742",
+  "experiments/share_forgery.py": "0755ca251dcbd71158d13ab7c3b8e240098d75851531462c8931fb738a11c9c9",
+  "tests/test_share_commit.py": "336c0adba6fe678b682bc320ceca6612e110322b00a3bb251e099053e670204c",
+  "tests/share_commit_shim.py": "c379f381cef298f9056c2dde38ea3b4f130213ad8707f001f4f6a68a93df33ad"
+ }
+}
