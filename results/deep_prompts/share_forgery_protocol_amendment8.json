@@ -1,0 +1,17 @@
+{
+ "name": "share_forgery_protocol_amendment8",
+ "amends": "share_forgery_protocol.json (+ amendments 1-7)",
+ "fixed_at": "2026-12-20 20:49 (local; pushed before the attack tool or the experiment is changed and before any run)",
+ "seen_before_this_amendment": "Nothing new: no t < N forgery run was ever made by us. Amendment 7 withdrew the runs; the author asked that every statement of the papers be tested by runs.",
+ "change": [
+  "The SF2d-before, SF2d-after and SF3d runs of amendment 6 are reinstated unchanged (hypotheses, seeds 960 development, 961-964 confirmation, datasets, t); amendment 7's withdrawal is void. The fixed tool is the clinic_tool of commit 1cf1fa4 (amendment 7 hashes); the tool before the fix is that of commit b7f9055 (a git worktree), as amendment 6 says.",
+  "mhe/forge/main.go: a new optional flag -own2 <file>: the attacker's own plain share in a second decrypting set; when given, Encode(T - S) is added to it instead of to -own (S is still learned from -own and the shares of the first set). Without -own2 the tool is unchanged.",
+  "experiments/share_forgery.py: run spec dataset:seed:clinics:pq[:t]; init with --threshold-t t and tshare/tcombine when t < N; --attack crossset as planned in amendment 6 (S1 = the round's set, attacker = its highest-indexed clinic; S2 = the attacker plus the t-1 lowest-indexed clinics outside S1). before: every step of S1 and S2 is driven with explicit --active; after: the honest clinics of S2 try decshare --active S2 (refused), the attacker commits and releases for S2 anyway, and every honest clinic tries apply with the S2 shares and commitments (refused). SF3d from the honest round 1 at every clinic.",
+  "scripts/share_forgery_crossset_stats.py: summarises SF2d-before, SF2d-after, SF3d from the run files."
+ ],
+ "files_before_change_sha256": {
+  "mhe/forge/main.go": "ec262e1d83f19672443a0caca36af3aa459926792372944a02bc0b0443b38dfa",
+  "experiments/share_forgery.py": "7ab25a9e60d32ce8d9e51e760ce07f63f2077da6b216c2be83ae347f644177dd",
+  "apps/clinic_tool.py": "bcdebb5aa4a3a50ba6d1afb3f091fbd1f51a12ec894d1d25e4693386b1e08d36"
+ }
+}
