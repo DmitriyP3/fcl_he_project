@@ -1,0 +1,123 @@
+{
+ "protocol": "results/deep_prompts/equal_data_protocol_amendment4.json",
+ "source": "results/deep_prompts/equal_data_s10_stats.json",
+ "runs_started": "2026-12-20T23:55 (resumed 2026-12-21T13:21:39 after a power cut; second resume, one lane)",
+ "seeds": "121-130",
+ "family": "Holm over E1-E4 x {F, S}",
+ "written": "2026-12-21T16:48:16",
+ "comparisons": [
+  {
+   "group": "F",
+   "hypothesis": "E1",
+   "name": "E1 hybrid over prompts vs prompts trained on training + validation images",
+   "diff_pp": 1.0066666666666688,
+   "ci95_pp": [
+    0.33411424894836367,
+    1.6940102633234053
+   ],
+   "p": 0.0044,
+   "settings_won": 4,
+   "p_holm8": 0.0176,
+   "supported": true
+  },
+  {
+   "group": "F",
+   "hypothesis": "E2",
+   "name": "E2 hybrid over LoRA vs LoRA trained on training + validation images",
+   "diff_pp": -0.23833333333333423,
+   "ci95_pp": [
+    -0.8457574298241679,
+    0.354465489420204
+   ],
+   "p": 0.4348,
+   "settings_won": 3,
+   "p_holm8": 0.4348,
+   "supported": false
+  },
+  {
+   "group": "F",
+   "hypothesis": "E3",
+   "name": "E3 fixed mixture over prompts+tv vs prompts+tv",
+   "diff_pp": 2.6144444444444446,
+   "ci95_pp": [
+    2.0305395941158455,
+    3.209849505398403
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "p_holm8": 0.0,
+   "supported": true
+  },
+  {
+   "group": "F",
+   "hypothesis": "E4",
+   "name": "E4 fixed mixture over LoRA+tv vs LoRA+tv",
+   "diff_pp": 1.070555555555553,
+   "ci95_pp": [
+    0.6949174363468712,
+    1.4575669305204668
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "p_holm8": 0.0,
+   "supported": true
+  },
+  {
+   "group": "S",
+   "hypothesis": "E1",
+   "name": "E1 hybrid over prompts vs prompts trained on training + validation images",
+   "diff_pp": 3.003124999999998,
+   "ci95_pp": [
+    1.7621987913005301,
+    4.236651502045628
+   ],
+   "p": 0.0,
+   "settings_won": 3,
+   "p_holm8": 0.0,
+   "supported": true
+  },
+  {
+   "group": "S",
+   "hypothesis": "E2",
+   "name": "E2 hybrid over LoRA vs LoRA trained on training + validation images",
+   "diff_pp": 0.8562499999999966,
+   "ci95_pp": [
+    -0.3625286300254443,
+    2.1057898056666953
+   ],
+   "p": 0.1712,
+   "settings_won": 3,
+   "p_holm8": 0.3424,
+   "supported": false
+  },
+  {
+   "group": "S",
+   "hypothesis": "E3",
+   "name": "E3 fixed mixture over prompts+tv vs prompts+tv",
+   "diff_pp": 3.8249999999999957,
+   "ci95_pp": [
+    3.037177770824168,
+    4.711161463807859
+   ],
+   "p": 0.0,
+   "settings_won": 4,
+   "p_holm8": 0.0,
+   "supported": true
+  },
+  {
+   "group": "S",
+   "hypothesis": "E4",
+   "name": "E4 fixed mixture over LoRA+tv vs LoRA+tv",
+   "diff_pp": 0.6250000000000003,
+   "ci95_pp": [
+    0.16323754871412913,
+    1.1138107316546846
+   ],
+   "p": 0.0068,
+   "settings_won": 2,
+   "p_holm8": 0.0204,
+   "supported": true
+  }
+ ],
+ "supported": 6
+}
