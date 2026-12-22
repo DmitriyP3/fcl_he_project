@@ -1,0 +1,58 @@
+{
+ "name": "attack_repeats",
+ "fixed_at": "2026-12-22 16:49 (local; pushed before any run of this protocol)",
+ "question": "How reliably do the attacks on the clinic tool work before their fixes, and how reliably do the fixes stop them? The earlier protocols had 4-12 runs per attack.",
+ "seen_before": "all results of the earlier protocols (CX, PQ, MT, KA, TG, SC, SF); development runs of this script on pathmnist, seeds 2001-2004 (every outcome as stated below).",
+ "adaptation": "see experiments/attack_repeats.py: no repeated images in the pool, full-length fingerprints, commit-reveal steps for the scripts older than that fix, and a valid receipt signed by the adaptive attacker. The tool itself is unchanged.",
+ "tool_before": {
+  "adaptive": "commit 76c2f03 (built from its own Go sources)",
+  "resign": "commit 5931273 with the current mhe programs (Go sources equal except the attack helper)",
+  "crossset": "commit b7f9055, likewise",
+  "keysub": "commit e37833f (built from its own Go sources)"
+ },
+ "runs": {
+  "adaptive": "bloodmnist:2100:3:0 dermamnist:2101:4:1 octmnist:2102:5:0 organamnist:2103:3:0 organcmnist:2104:4:1 organsmnist:2105:5:0 tissuemnist:2106:3:0 bloodmnist:2107:4:1 dermamnist:2108:5:0 octmnist:2109:3:0 organamnist:2110:4:1 organcmnist:2111:5:0 organsmnist:2112:3:0 tissuemnist:2113:4:1 bloodmnist:2114:5:0 dermamnist:2115:3:0 octmnist:2116:4:1 organamnist:2117:5:0 organcmnist:2118:3:0 organsmnist:2119:4:1 tissuemnist:2120:5:0 bloodmnist:2121:3:0 dermamnist:2122:4:1 octmnist:2123:5:0 organamnist:2124:3:0 organcmnist:2125:4:1 organsmnist:2126:5:0 tissuemnist:2127:3:0 bloodmnist:2128:4:1 dermamnist:2129:5:0",
+  "resign": "bloodmnist:2200:3:0 dermamnist:2201:4:1 octmnist:2202:5:0 organamnist:2203:3:0 organcmnist:2204:4:1 organsmnist:2205:5:0 tissuemnist:2206:3:0 bloodmnist:2207:4:1 dermamnist:2208:5:0 octmnist:2209:3:0 organamnist:2210:4:1 organcmnist:2211:5:0 organsmnist:2212:3:0 tissuemnist:2213:4:1 bloodmnist:2214:5:0 dermamnist:2215:3:0 octmnist:2216:4:1 organamnist:2217:5:0 organcmnist:2218:3:0 organsmnist:2219:4:1 tissuemnist:2220:5:0 bloodmnist:2221:3:0 dermamnist:2222:4:1 octmnist:2223:5:0 organamnist:2224:3:0 organcmnist:2225:4:1 organsmnist:2226:5:0 tissuemnist:2227:3:0 bloodmnist:2228:4:1 dermamnist:2229:5:0",
+  "crossset": "bloodmnist:2300:5:0:3 dermamnist:2301:4:1:2 octmnist:2302:5:0:2 organamnist:2303:3:0:2 organcmnist:2304:5:1:3 organsmnist:2305:4:0:2 tissuemnist:2306:5:0:2 bloodmnist:2307:3:1:2 dermamnist:2308:5:0:3 octmnist:2309:4:0:2 organamnist:2310:5:1:2 organcmnist:2311:3:0:2 organsmnist:2312:5:0:3 tissuemnist:2313:4:1:2 bloodmnist:2314:5:0:2 dermamnist:2315:3:0:2 octmnist:2316:5:1:3 organamnist:2317:4:0:2 organcmnist:2318:5:0:2 organsmnist:2319:3:1:2 tissuemnist:2320:5:0:3 bloodmnist:2321:4:0:2 dermamnist:2322:5:1:2 octmnist:2323:3:0:2 organamnist:2324:5:0:3 organcmnist:2325:4:1:2 organsmnist:2326:5:0:2 tissuemnist:2327:3:0:2 bloodmnist:2328:5:1:3 dermamnist:2329:4:0:2",
+  "keysub": "bloodmnist:2400:3:0 dermamnist:2401:4:0 octmnist:2402:5:0 organamnist:2403:3:0 organcmnist:2404:4:0 organsmnist:2405:5:0 tissuemnist:2406:3:0 bloodmnist:2407:4:0 dermamnist:2408:5:0 octmnist:2409:3:0 organamnist:2410:4:0 organcmnist:2411:5:0 organsmnist:2412:3:0 tissuemnist:2413:4:0 bloodmnist:2414:5:0 dermamnist:2415:3:0 octmnist:2416:4:0 organamnist:2417:5:0 organcmnist:2418:3:0 organsmnist:2419:4:0 tissuemnist:2420:5:0 bloodmnist:2421:3:0 dermamnist:2422:4:0 octmnist:2423:5:0 organamnist:2424:3:0 organcmnist:2425:4:0 organsmnist:2426:5:0 tissuemnist:2427:3:0 bloodmnist:2428:4:0 dermamnist:2429:5:0",
+  "keys": "bloodmnist:2400:3:0 dermamnist:2401:4:1 octmnist:2402:5:0 organamnist:2403:3:0 organcmnist:2404:4:1 organsmnist:2405:5:0 tissuemnist:2406:3:0 bloodmnist:2407:4:1 dermamnist:2408:5:0 octmnist:2409:3:0 organamnist:2410:4:1 organcmnist:2411:5:0 organsmnist:2412:3:0 tissuemnist:2413:4:1 bloodmnist:2414:5:0 dermamnist:2415:3:0 octmnist:2416:4:1 organamnist:2417:5:0 organcmnist:2418:3:0 organsmnist:2419:4:1 tissuemnist:2420:5:0 bloodmnist:2421:3:0 dermamnist:2422:4:1 octmnist:2423:5:0 organamnist:2424:3:0 organcmnist:2425:4:1 organsmnist:2426:5:0 tissuemnist:2427:3:0 bloodmnist:2428:4:1 dermamnist:2429:5:0",
+  "guard": "bloodmnist:2500:3:0 dermamnist:2501:4:1 octmnist:2502:5:0 organamnist:2503:3:0 organcmnist:2504:4:1 organsmnist:2505:5:0 tissuemnist:2506:3:0 bloodmnist:2507:4:1 dermamnist:2508:5:0 octmnist:2509:3:0 organamnist:2510:4:1 organcmnist:2511:5:0 organsmnist:2512:3:0 tissuemnist:2513:4:1 bloodmnist:2514:5:0 dermamnist:2515:3:0 octmnist:2516:4:1 organamnist:2517:5:0 organcmnist:2518:3:0 organsmnist:2519:4:1 tissuemnist:2520:5:0 bloodmnist:2521:3:0 dermamnist:2522:4:1 octmnist:2523:5:0 organamnist:2524:3:0 organcmnist:2525:4:1 organsmnist:2526:5:0 tissuemnist:2527:3:0 bloodmnist:2528:4:1 dermamnist:2529:5:0",
+  "sum": "bloodmnist:2600:3:0 dermamnist:2601:4:1 octmnist:2602:5:0 organamnist:2603:3:0 organcmnist:2604:4:1 organsmnist:2605:5:0 tissuemnist:2606:3:0 bloodmnist:2607:4:1 dermamnist:2608:5:0 octmnist:2609:3:0 organamnist:2610:4:1 organcmnist:2611:5:0 organsmnist:2612:3:0 tissuemnist:2613:4:1 bloodmnist:2614:5:0 dermamnist:2615:3:0 octmnist:2616:4:1 organamnist:2617:5:0 organcmnist:2618:3:0 organsmnist:2619:4:1 tissuemnist:2620:5:0 bloodmnist:2621:3:0 dermamnist:2622:4:1 octmnist:2623:5:0 organamnist:2624:3:0 organcmnist:2625:4:1 organsmnist:2626:5:0 tissuemnist:2627:3:0 bloodmnist:2628:4:1 dermamnist:2629:5:0",
+  "resign_browser": "bloodmnist:2700:3:0 dermamnist:2701:4:1 octmnist:2702:5:0 organamnist:2703:3:0 organcmnist:2704:4:1 organsmnist:2705:5:0 tissuemnist:2706:3:0 bloodmnist:2707:4:1 dermamnist:2708:5:0 octmnist:2709:3:0",
+  "guard_browser": "bloodmnist:2720:3:0 dermamnist:2721:4:1 octmnist:2722:5:0 organamnist:2723:3:0 organcmnist:2724:4:1 organsmnist:2725:5:0 tissuemnist:2726:3:0 bloodmnist:2727:4:1 dermamnist:2728:5:0 octmnist:2729:3:0",
+  "keys_browser": "bloodmnist:2740:3:0 dermamnist:2741:4:1 octmnist:2742:5:0 organamnist:2743:3:0 organcmnist:2744:4:1 organsmnist:2745:5:0 tissuemnist:2746:3:0 bloodmnist:2747:4:1 dermamnist:2748:5:0 octmnist:2749:3:0"
+ },
+ "traffic": "experiments/pq_hndl.py, all six (N, t), seeds 2801-2810, without and with ML-KEM",
+ "hypotheses": {
+  "before a fix (AR1, AR3, AR5, AR7, AR9, AR9t)": "the attack succeeds in every run (relative error <= 1e-6 to the value it aims at)",
+  "after the fix (AR2, AR4, AR4w, AR6, AR8, AR8w, AR10)": "the attack is refused by every honest clinic (or decrypts nothing) in every run",
+  "AR10c": "control: with ML-KEM broken as well every total is decrypted",
+  "checks against a participant (AR11-AR14, w = browser clinic)": "thin rounds postponed, false counts found, poisoned rounds rejected with the hold-out rule, a doubled C refused: by every honest clinic in every run",
+  "AR15": "honest rounds with the full tool are exact (relative error <= 1e-6) at every honest clinic"
+ },
+ "criterion": "supported if the stated outcome occurs in every planned run; the count and the exact 95 % interval of the rate are reported for each hypothesis whatever the outcome. With 30 of 30 the interval is [88.4 %, 100 %], with 10 of 10 [69.2 %, 100 %].",
+ "descriptive": "how often the hold-out rule keeps an honest model, accuracies of the poisoned rounds, relative errors",
+ "not_measured": "costs: the runs share the processor with other work, so the times of the earlier protocols stay the ones reported",
+ "failures": "a run that crashes is repeated once with the same command; a second crash counts as not met",
+ "queue": "local/paper/queue_attack_repeats.sh",
+ "result": "results/deep_prompts/attack_repeats_stats.json",
+ "code_sha256": {
+  "experiments/attack_repeats.py": "627621dd08cd109b24a13c4bfb6766893818eb7234e0615b7660b276120c6189",
+  "experiments/share_forgery.py": "8cbb4aaec5dbc2b189ff95917eaa124ff995b9e304429e9a739eb6e68aae14c7",
+  "experiments/tool_guard_check.py": "440b41440095797da0d3230af8ab492f619eb28f967536bd44623277cab9dc8a",
+  "experiments/sum_check_e2e.py": "d22114cf9552007b49d32835321d8feca0ff930046c8283ca525bbe682167d28",
+  "experiments/masked_tool_check.py": "f145981c7cff404c0c6c204cc0242be5482d992a14ad5cbd23a1053b9c9d592c",
+  "experiments/keyauth_tool_check.py": "2dbd8ded5bc4195543c938196cd812cc5f901d47ac9da6556750ee5172f1d829",
+  "experiments/pq_hndl.py": "f9ae3d2727631d2a20a24e726d95aa7ad5a4fb98b14b012891cc833f2eee7ada",
+  "experiments/web_clinic.py": "482f15667c859d455b8e1a46e92751f2dadf0ae37912c21853f2481ff6cf4474",
+  "tests/share_commit_shim.py": "c379f381cef298f9056c2dde38ea3b4f130213ad8707f001f4f6a68a93df33ad",
+  "scripts/attack_repeats_stats.py": "44fdce9a816b63ea5cd2ada565811652d30a62a1f232fa30780d7c5daaa16e27",
+  "apps/clinic_tool.py": "bcdebb5aa4a3a50ba6d1afb3f091fbd1f51a12ec894d1d25e4693386b1e08d36",
+  "apps/web_clinic/clinic_app.js": "b2e9497257fdcd14aae3274e79b8efec6bc98ecae11d0df62f9e4b57b614b70d",
+  "apps/key_auth.py": "35ea48dfffbe615fb66e28778c3d835aeb312fd3a437391a953d7f5e4b25376b",
+  "core/sumcheck.py": "a31c4a57a97d25dad8e57858d0b5fed9edb4bc2b7991b5c758edf777acf49440",
+  "mhe/main.go": "874ef09c9f008e8825f18da12d2470f3d1c2cc2ce397770db42ff06e5598d849",
+  "mhe/forge/main.go": "685476ca6aaf470305eee595c9f081486c247420fd6f7192779f93b1fd74de25",
+  "local/paper/queue_attack_repeats.sh": "94c96415d5a07cec7b790c442ac564cc1a43bc23db2e221a5eff02eb7fa2323e"
+ }
+}
