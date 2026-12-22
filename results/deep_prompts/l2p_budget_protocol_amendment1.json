@@ -1,0 +1,14 @@
+{
+ "name": "l2p_budget_protocol_amendment1",
+ "amends": "results/deep_prompts/l2p_budget_protocol.json",
+ "fixed_at": "2026-12-22 16:50 (local; committed and pushed before any run with seeds 131-135)",
+ "why": "amendment 1 of equal_data_protocol postponed this test; it is run now",
+ "changes": "only the queue script (local/paper/queue_l2p_budget.sh, after the queue of backbone2_tuned); settings, seeds, learning rates, hypothesis B1, analysis and reporting as fixed in the protocol",
+ "seen_before_fixing": "nothing beyond the small check named in the protocol; no result file exists",
+ "code_sha256": {
+  "experiments/l2p_budget.py": "8bf22225a059b9712448fba2eac5fedfe1b7e363eda2154ff2cdffabaebd16e1",
+  "experiments/l2p_real.py": "6cdbf5c3a23f70c636975b80aa284c27ddce6b037fccb04a9cc96351bc1323b9",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4",
+  "local/paper/queue_l2p_budget.sh": "03b6486c602d10a36700f08d8fc0dd3866a2867f3f909355b091b38a578779f2"
+ }
+}
