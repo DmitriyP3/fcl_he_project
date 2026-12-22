@@ -1,0 +1,37 @@
+{
+ "name": "backbone2_tuned",
+ "fixed_at": "2026-12-22 16:46 (local; pushed before any run of this protocol)",
+ "question": "Does the fixed mixture of the one-shot sums keep its gain with a second frozen backbone whose learning rates are chosen for it, in two groups of settings, and does it beat the sums alone?",
+ "backbone": "DINO ViT-S/16 through experiments/backbone2.py, as in backbone2_protocol.json",
+ "seen_before": "backbone2 results (group F, seeds 141-145, learning rates of the first backbone: BB-E1-E4 supported) and the post hoc comparison of the mixture with the sums alone (equal_data_vs_oneshot_posthoc.json). No group S run and no learning rate other than 0.01 / 0.003 with this backbone.",
+ "learning_rates": "pilot as for the first backbone: blood, path, organ, derma, tissue in the regimes n1000 and n150_noniid, seed 0, validation images only, rates 0.001 0.003 0.01 0.03 for prompts and LoRA; choose_config of experiments/deep_prompts.py (unchanged) takes the best mean validation accuracy per regime and kind. A choice at the edge of the grid is reported.",
+ "settings": {
+  "F": "organc_n1000 organc_n150_noniid organs_n1000 organs_n150_noniid; --test-set fresh4; 3 tasks",
+  "S": "bloodsites_n1000 bloodsitesrev_n1000 bloodsites_n150_noniid bloodsitesrev_n150_noniid; --test-set sites_fresh; 2 tasks"
+ },
+ "seeds": "151-160 (never used); run check: seed 140, group S, not used in any statistic",
+ "test_images": "those of the equal-data test (both groups), seen before with other seeds and with the first backbone",
+ "hypotheses": {
+  "BT-E1": "hybrid over prompts - prompts trained on training + validation images",
+  "BT-E2": "hybrid over LoRA - LoRA trained on training + validation images",
+  "BT-E3": "fixed mixture over prompts+val - prompts+val",
+  "BT-E4": "fixed mixture over LoRA+val - LoRA+val",
+  "BT-O1": "fixed mixture over prompts+val - LDA from the one-shot sums of the same images alone",
+  "BT-O2": "fixed mixture over LoRA+val - LDA from the one-shot sums of the same images alone"
+ },
+ "criterion": "each hypothesis in each group: paired bootstrap over seeds and test images (confirm_stats.compare, 5000 samples), Holm over the twelve comparisons; supported if Holm p < 0.05 and the pooled difference > 0. Every outcome is reported.",
+ "secondary": "R1, R2, D1, D2, X1 of equal_data_stats.py; mean and lowest FAA of every method",
+ "interruption": "the queue skips completed runs; it is restarted with the same command after an interruption",
+ "result": "results/deep_prompts/backbone2_tuned_stats.json",
+ "code_sha256": {
+  "experiments/backbone2.py": "b4ac5cb1d8f71a886b8c5b41a5e8d5dcd4bf78f16b26c9cdc874d2304aaca80e",
+  "experiments/deep_prompts.py": "bfd924325676235d68102f63054be446598f7fdb53d1bdf6701d5ed6aed7eac4",
+  "experiments/l2p_real.py": "6cdbf5c3a23f70c636975b80aa284c27ddce6b037fccb04a9cc96351bc1323b9",
+  "experiments/equal_data_stats.py": "65ff295b40fffbd5a02cd917488b2bcef3642f0b03fcad71e439fb0aa648239d",
+  "experiments/confirm_stats.py": "61d031f1bb4fdf7aaef3959a1f042b755b2e4aa067956ae47d2a77c5470b1d68",
+  "scripts/equal_data_vs_oneshot.py": "9d01962bf8ff3813899cb00697e53fbba5ad538893c2597565c670532e7864a8",
+  "scripts/backbone2_tuned_stats.py": "d9004e4ce9f3640ca8efb2f38decef714369a72c2b31c95071b5c577f6bb28f7",
+  "core/profile.py": "82cfd47c89e9872f5db74a6e2fda104cacc5406c45da486fbebbde876463e46e",
+  "local/paper/queue_backbone2_tuned.sh": "b40673f1dd411c6fdc6e0c7ec436a0c845048c32392e5dc554ee9f81d0e26552"
+ }
+}
