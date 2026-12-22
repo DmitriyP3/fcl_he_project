@@ -1,0 +1,21 @@
+{
+ "name": "attack_repeats_protocol_amendment1",
+ "amends": "results/deep_prompts/attack_repeats_protocol.json",
+ "written": "2026-12-22 19:39 (local; pushed before the runs it covers)",
+ "what_happened": "The native participant-check part (AR11-AR13) stopped after 6 of 30 runs, at tissuemnist:2506:3:0. Clinic 1 rejected the honest joint model of round 1 by its hold-out rule (a known false rejection), so its model held only its own 150 images. native_cost of tool_guard_check.py, which times the checks in process, compares that model with the 450 declared images, and raised SystemExit. The remaining 24 runs did not start. The queue printed 'exit 0' because it read $? after a call of date.",
+ "seen": "6 of 30 native runs, all with the stated outcomes; honest model kept by all clinics in 6 of 6 of them, while the stopped run is a false rejection and is missing from that count. All other parts except AR4w (9 of 10) and the browser participant checks (1 of 10), which are repeated once under the original rule at the same time.",
+ "change": "The timing is skipped (experiments/attack_repeats_a1.py replaces native_cost by an empty result). The protocol does not measure costs. Tool, attacks, datasets, seeds, outcomes, statistics and criterion are unchanged.",
+ "rule_for_the_stopped_run": "tissuemnist:2506:3:0 is repeated with this change instead of with the same command, which would stop at the same line for the same reason. A second crash counts as not met, as before.",
+ "reporting": "the share of runs in which every clinic kept the honest model is reported over all native and browser runs, false rejections included",
+ "code_sha256": {
+  "experiments/attack_repeats_a1.py": "5217a85c8d018cec360a09be9327215f381e6a442255f549d1c950313c939512",
+  "experiments/attack_repeats.py": "627621dd08cd109b24a13c4bfb6766893818eb7234e0615b7660b276120c6189",
+  "experiments/tool_guard_check.py": "440b41440095797da0d3230af8ab492f619eb28f967536bd44623277cab9dc8a",
+  "apps/clinic_tool.py": "bcdebb5aa4a3a50ba6d1afb3f091fbd1f51a12ec894d1d25e4693386b1e08d36",
+  "scripts/attack_repeats_stats.py": "44fdce9a816b63ea5cd2ada565811652d30a62a1f232fa30780d7c5daaa16e27",
+  "local/paper/queue_attack_repeats_a1.sh": "d3ee20428828e821ff5c381fb76a7b74833eb41ac128b26de1d768555df6ad37"
+ },
+ "partial_result_sha256": {
+  "results/deep_prompts/attack_repeats_guard.json": "1fca81aa5b40e3734613012a05787bd75d44a76d8dd8b9f8d39074829d132087"
+ }
+}
