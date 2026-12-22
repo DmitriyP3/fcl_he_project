@@ -438,6 +438,7 @@ and come from:
 | equal labelled data, ten seeds, two groups (ED; Holm over eight comparisons) | `equal_data_s10_stats.json`, `equal_data_s10_holm8.json` (seeds 121–123 alone: `equal_data_stats.json`, `equal_data_S_stats.json`) |
 | second network DINO ViT-S/16: equal data, leakage predictors (BB) | `backbone2_equal_stats.json`; `backbone2_leakage_stats.json` |
 | fixed mixture against the one-shot sums alone; collapsed LoRA runs (post hoc) | `equal_data_vs_oneshot_posthoc.json` (`scripts/equal_data_vs_oneshot.py`) |
+| attacks on the clinic tool before and after each fix, 30 runs each, 10 with a browser clinic (AR) | `attack_repeats_stats.json` |
 | P2 vs P3 with few reference images; patient-level membership | `leakage_mref_stats.json`; `patient_membership_stats.json` |
 
 Plaintext runs of profile v2 (deterministic GPU mode) repeat bit for bit for
