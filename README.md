@@ -355,6 +355,7 @@ versions are in the git history (`git show <commit>:<path>`):
 | `masked_tool_protocol` (+ amendment 1, hashes before the change) | `apps/clinic_tool.py`, `tests/test_key_auth.py`, `tests/test_clinic_tool.py` | 082a1ca (amendment 1: d95e5aa; new versions hashed in amendment 2: 9a45d38) |
 | `masked_tool_protocol_amendment1` / `_amendment2`; `web_clinic_protocol` | `apps/web_clinic/clinic.js`; `app.html`, `clinic_app.js`, `tests/test_clinic_tool_keys.py`, `tests/test_web_app.py` | 9d9efeb (`clinic.js`); 9a45d38 (the others) |
 | `tool_guard_protocol` (hashes before the change) | `apps/clinic_tool.py`, `apps/web_clinic/{app.html,clinic_app.js,clinic.js}`, `tests/test_clinic_tool.py`, `tests/test_clinic_tool_keys.py`, `tests/test_web_app.py` | c984a4e (new versions hashed in amendment 1: 75d1409) |
+| `tool_guard_protocol_amendment1` | `tests/test_web_app.py` (adapted to full-length fingerprints and share commitments; the page and the tool did not change) | 75d1409 |
 | `sum_check_protocol` (hashes before the change); `sum_check_protocol_amendment1` | `apps/clinic_tool.py`, `apps/web_clinic/clinic_app.js`; `experiments/sum_check_stats.py` | a063f38 (new versions hashed in amendment 1: aa73331); aa73331 (fixed in amendment 2: cafdf82) |
 | `sum_check_protocol`, `_amendment1`, `_amendment3` (hashes before the change) | `core/sumcheck.py`, `tests/test_sumcheck.py`, `apps/clinic_tool.py`, `apps/web_clinic/clinic_app.js` | aa73331 (new versions hashed in amendment 4: 73dd57b) |
 
