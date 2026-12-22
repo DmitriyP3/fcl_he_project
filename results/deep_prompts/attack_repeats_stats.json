@@ -1,0 +1,278 @@
+{
+ "protocol": "results/deep_prompts/attack_repeats_protocol.json",
+ "stats_written": "2026-12-22 20:35:46",
+ "runs_started": [
+  "2026-12-22 16:49:16",
+  "2026-12-22 20:33:27"
+ ],
+ "total_runs": 450,
+ "datasets": {
+  "bloodmnist": 56,
+  "dermamnist": 56,
+  "octmnist": 46,
+  "organamnist": 43,
+  "organcmnist": 43,
+  "organsmnist": 43,
+  "tissuemnist": 43
+ },
+ "hypotheses": {
+  "AR1 adaptive share, before: forged result applied by every honest clinic": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR2 adaptive share, after: refused by every honest clinic, forger named": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR3 re-signed commitment, before: applied": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR4 re-signed commitment, after: refused, forger named": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR4w the same with a browser clinic": {
+   "runs": 10,
+   "met": 10,
+   "rate_ci95": [
+    0.6915,
+    1.0
+   ],
+   "planned": 10,
+   "supported": true
+  },
+  "AR5 two decrypting sets, before: applied": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR6 two decrypting sets, after: refused, allowed set named": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR7 planted key, before: the server alone reads the sum": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR8 planted key and other key forgeries, after: refused by every clinic": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR8w the same at the browser clinic": {
+   "runs": 10,
+   "met": 10,
+   "rate_ci95": [
+    0.6915,
+    1.0
+   ],
+   "planned": 10,
+   "supported": true
+  },
+  "AR9 recorded traffic, before: every total decrypted": {
+   "runs": 60,
+   "met": 60,
+   "rate_ci95": [
+    0.9404,
+    1.0
+   ],
+   "planned": 60,
+   "supported": true
+  },
+  "AR9t recorded traffic, before, t < N: every clinic's update decrypted": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR10 recorded traffic, after: no total decrypted, no key rebuilt": {
+   "runs": 60,
+   "met": 60,
+   "rate_ci95": [
+    0.9404,
+    1.0
+   ],
+   "planned": 60,
+   "supported": true
+  },
+  "AR10c control: with ML-KEM broken as well every total decrypted": {
+   "runs": 60,
+   "met": 60,
+   "rate_ci95": [
+    0.9404,
+    1.0
+   ],
+   "planned": 60,
+   "supported": true
+  },
+  "AR11 thin round postponed or no share issued": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR12 false count found by every honest clinic": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR13 poisoned round rejected by every honest clinic": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR11w thin round postponed or no share issued (browser clinic)": {
+   "runs": 10,
+   "met": 10,
+   "rate_ci95": [
+    0.6915,
+    1.0
+   ],
+   "planned": 10,
+   "supported": true
+  },
+  "AR12w false count found by every honest clinic (browser clinic)": {
+   "runs": 10,
+   "met": 10,
+   "rate_ci95": [
+    0.6915,
+    1.0
+   ],
+   "planned": 10,
+   "supported": true
+  },
+  "AR13w poisoned round rejected by every honest clinic (browser clinic)": {
+   "runs": 10,
+   "met": 10,
+   "rate_ci95": [
+    0.6915,
+    1.0
+   ],
+   "planned": 10,
+   "supported": true
+  },
+  "AR14 doubled C with shifted labels refused by every honest clinic": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ],
+   "planned": 30,
+   "supported": true
+  },
+  "AR15 honest round with the full tool: exact at every honest clinic": {
+   "runs": 90,
+   "met": 90,
+   "rate_ci95": [
+    0.9598,
+    1.0
+   ],
+   "planned": 90,
+   "supported": true
+  }
+ },
+ "descriptive": {
+  "poison_clinics": {
+   "rejected": 119,
+   "clinics": 119,
+   "acc_own_data": [
+    0.37333333333333335,
+    0.9466666666666667
+   ],
+   "acc_if_kept": [
+    0.06,
+    0.23666666666666666
+   ]
+  },
+  "honest_model_kept_by_all": {
+   "runs": 40,
+   "met": 37,
+   "rate_ci95": [
+    0.7961,
+    0.9843
+   ]
+  },
+  "honest_sum_check_passed": {
+   "runs": 30,
+   "met": 30,
+   "rate_ci95": [
+    0.8843,
+    1.0
+   ]
+  },
+  "max_rel_err": {
+   "honest": 1.800176758140218e-09,
+   "planted_key_sum": 1.85837438362318e-10,
+   "traffic_sum": 1.001005170130138e-10,
+   "traffic_update": 5.589383532730995e-10,
+   "forged_vs_target": 2.081795344541553e-09
+  },
+  "min_rel_distance_forged_vs_honest": 0.28224481383723676
+ }
+}

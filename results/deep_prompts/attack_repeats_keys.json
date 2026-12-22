@@ -1,0 +1,1508 @@
+{
+ "part": "keys",
+ "attack": "adaptive",
+ "mode": "after",
+ "tool_root": "D:\\Projects\\fcl_he_project",
+ "runs": [
+  {
+   "dataset": "bloodmnist",
+   "seed": 2400,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "key_check_first_s": 0.20631390000016836,
+   "key_check_later_s": 0.008811199999399832,
+   "honest": {
+    "max_rel_err": 2.8554997549160585e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 3,
+    "refused_fresh": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2400,
+   "spec": "bloodmnist:2400:3:0",
+   "start": "2026-12-22 17:52:32",
+   "wall_s": 72.4,
+   "browser_run": false
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2401,
+   "clinics": 4,
+   "pq": true,
+   "K": 7,
+   "key_check_first_s": 0.22848869999870658,
+   "key_check_later_s": 0.011201500001334352,
+   "honest": {
+    "max_rel_err": 2.5231590031381175e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7485516,
+   "mldsa_meta_bytes": 6629,
+   "mldsa_sign_s": 0.037476833333130344,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 4,
+    "refused_fresh": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "e_forged_ed25519": {
+    "ed25519_accepts": true,
+    "refused": 3,
+    "clinics": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "f_update_mldsa": {
+    "missing": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "wrong": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "shares_written": 0
+   },
+   "times_s": {},
+   "seed_used": 2401,
+   "spec": "dermamnist:2401:4:1",
+   "start": "2026-12-22 17:53:45",
+   "wall_s": 100.7,
+   "browser_run": false
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 12402,
+   "clinics": 5,
+   "pq": false,
+   "K": 4,
+   "key_check_first_s": 0.293871300000319,
+   "key_check_later_s": 0.01104710000072373,
+   "honest": {
+    "max_rel_err": 1.8126097587580258e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 5,
+    "refused_fresh": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 12402,
+   "spec": "octmnist:2402:5:0",
+   "start": "2026-12-22 17:55:25",
+   "wall_s": 195.6,
+   "browser_run": false
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 2403,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "key_check_first_s": 0.2269309000002977,
+   "key_check_later_s": 0.009925300000759307,
+   "honest": {
+    "max_rel_err": 2.9113441487742866e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7872460,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 3,
+    "refused_fresh": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2403,
+   "spec": "organamnist:2403:3:0",
+   "start": "2026-12-22 17:58:41",
+   "wall_s": 79.0,
+   "browser_run": false
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 2404,
+   "clinics": 4,
+   "pq": true,
+   "K": 11,
+   "key_check_first_s": 0.2432267000003776,
+   "key_check_later_s": 0.010890800000197487,
+   "honest": {
+    "max_rel_err": 2.5791531045753026e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7879091,
+   "mldsa_meta_bytes": 6629,
+   "mldsa_sign_s": 0.03320923333376413,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 4,
+    "refused_fresh": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "e_forged_ed25519": {
+    "ed25519_accepts": true,
+    "refused": 3,
+    "clinics": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "f_update_mldsa": {
+    "missing": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "wrong": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "shares_written": 0
+   },
+   "times_s": {},
+   "seed_used": 2404,
+   "spec": "organcmnist:2404:4:1",
+   "start": "2026-12-22 18:00:00",
+   "wall_s": 130.0,
+   "browser_run": false
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 2405,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "key_check_first_s": 0.30490810000083,
+   "key_check_later_s": 0.010931499999060179,
+   "honest": {
+    "max_rel_err": 2.2698725457026978e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7872460,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 5,
+    "refused_fresh": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2405,
+   "spec": "organsmnist:2405:5:0",
+   "start": "2026-12-22 18:02:10",
+   "wall_s": 135.6,
+   "browser_run": false
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 2406,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "key_check_first_s": 0.19210040000143636,
+   "key_check_later_s": 0.008525000001100125,
+   "honest": {
+    "max_rel_err": 1.1291562992267795e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 3,
+    "refused_fresh": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2406,
+   "spec": "tissuemnist:2406:3:0",
+   "start": "2026-12-22 18:04:25",
+   "wall_s": 75.8,
+   "browser_run": false
+  },
+  {
+   "dataset": "bloodmnist",
+   "seed": 2407,
+   "clinics": 4,
+   "pq": true,
+   "K": 8,
+   "key_check_first_s": 0.22952559999976074,
+   "key_check_later_s": 0.010250399998767534,
+   "honest": {
+    "max_rel_err": 2.8142738079209594e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7485516,
+   "mldsa_meta_bytes": 6629,
+   "mldsa_sign_s": 0.038145933333604866,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 4,
+    "refused_fresh": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "e_forged_ed25519": {
+    "ed25519_accepts": true,
+    "refused": 3,
+    "clinics": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "f_update_mldsa": {
+    "missing": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "wrong": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "shares_written": 0
+   },
+   "times_s": {},
+   "seed_used": 2407,
+   "spec": "bloodmnist:2407:4:1",
+   "start": "2026-12-22 18:05:41",
+   "wall_s": 133.9,
+   "browser_run": false
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2408,
+   "clinics": 5,
+   "pq": false,
+   "K": 7,
+   "key_check_first_s": 0.315607500000624,
+   "key_check_later_s": 0.010035499999503372,
+   "honest": {
+    "max_rel_err": 2.542533344606534e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 5,
+    "refused_fresh": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2408,
+   "spec": "dermamnist:2408:5:0",
+   "start": "2026-12-22 18:07:55",
+   "wall_s": 108.3,
+   "browser_run": false
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2409,
+   "clinics": 3,
+   "pq": false,
+   "K": 4,
+   "key_check_first_s": 0.1984479000002466,
+   "key_check_later_s": 0.008624300000519725,
+   "honest": {
+    "max_rel_err": 2.7915252548341814e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 3,
+    "refused_fresh": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2409,
+   "spec": "octmnist:2409:3:0",
+   "start": "2026-12-22 18:09:43",
+   "wall_s": 72.2,
+   "browser_run": false
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 2410,
+   "clinics": 4,
+   "pq": true,
+   "K": 11,
+   "key_check_first_s": 0.24603320000096573,
+   "key_check_later_s": 0.010895800000071176,
+   "honest": {
+    "max_rel_err": 2.5394221400877096e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7879091,
+   "mldsa_meta_bytes": 6629,
+   "mldsa_sign_s": 0.03673743333335248,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 4,
+    "refused_fresh": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "e_forged_ed25519": {
+    "ed25519_accepts": true,
+    "refused": 3,
+    "clinics": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "f_update_mldsa": {
+    "missing": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "wrong": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "shares_written": 0
+   },
+   "times_s": {},
+   "seed_used": 2410,
+   "spec": "organamnist:2410:4:1",
+   "start": "2026-12-22 18:10:56",
+   "wall_s": 131.9,
+   "browser_run": false
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 2411,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "key_check_first_s": 0.3250415000002249,
+   "key_check_later_s": 0.011857600000439561,
+   "honest": {
+    "max_rel_err": 2.6139758148709126e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7872460,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 5,
+    "refused_fresh": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2411,
+   "spec": "organcmnist:2411:5:0",
+   "start": "2026-12-22 18:13:08",
+   "wall_s": 132.8,
+   "browser_run": false
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 2412,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "key_check_first_s": 0.24193670000022394,
+   "key_check_later_s": 0.012676000000283238,
+   "honest": {
+    "max_rel_err": 2.8760277227714686e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7872460,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 3,
+    "refused_fresh": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2412,
+   "spec": "organsmnist:2412:3:0",
+   "start": "2026-12-22 18:15:20",
+   "wall_s": 84.1,
+   "browser_run": false
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 2413,
+   "clinics": 4,
+   "pq": true,
+   "K": 8,
+   "key_check_first_s": 0.22660249999898952,
+   "key_check_later_s": 0.009990300000936259,
+   "honest": {
+    "max_rel_err": 9.315604644143068e-11,
+    "clinics_identical": true
+   },
+   "update_bytes": 7485516,
+   "mldsa_meta_bytes": 6629,
+   "mldsa_sign_s": 0.05090873333332032,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 4,
+    "refused_fresh": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "e_forged_ed25519": {
+    "ed25519_accepts": true,
+    "refused": 3,
+    "clinics": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "f_update_mldsa": {
+    "missing": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "wrong": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "shares_written": 0
+   },
+   "times_s": {},
+   "seed_used": 2413,
+   "spec": "tissuemnist:2413:4:1",
+   "start": "2026-12-22 18:16:44",
+   "wall_s": 138.5,
+   "browser_run": false
+  },
+  {
+   "dataset": "bloodmnist",
+   "seed": 2414,
+   "clinics": 5,
+   "pq": false,
+   "K": 8,
+   "key_check_first_s": 0.29597519999879296,
+   "key_check_later_s": 0.011271200000919634,
+   "honest": {
+    "max_rel_err": 2.343463819263127e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 5,
+    "refused_fresh": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2414,
+   "spec": "bloodmnist:2414:5:0",
+   "start": "2026-12-22 18:19:03",
+   "wall_s": 136.3,
+   "browser_run": false
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2415,
+   "clinics": 3,
+   "pq": false,
+   "K": 7,
+   "key_check_first_s": 0.2148975000000064,
+   "key_check_later_s": 0.008145400001012604,
+   "honest": {
+    "max_rel_err": 2.994954056700877e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 3,
+    "refused_fresh": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2415,
+   "spec": "dermamnist:2415:3:0",
+   "start": "2026-12-22 18:21:19",
+   "wall_s": 51.0,
+   "browser_run": false
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 12416,
+   "clinics": 4,
+   "pq": true,
+   "K": 4,
+   "key_check_first_s": 0.22606369999994058,
+   "key_check_later_s": 0.010676600000806502,
+   "honest": {
+    "max_rel_err": 2.2513096017634132e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7485516,
+   "mldsa_meta_bytes": 6629,
+   "mldsa_sign_s": 0.04519826666667844,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 4,
+    "refused_fresh": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "e_forged_ed25519": {
+    "ed25519_accepts": true,
+    "refused": 3,
+    "clinics": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "f_update_mldsa": {
+    "missing": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "wrong": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "shares_written": 0
+   },
+   "times_s": {},
+   "seed_used": 12416,
+   "spec": "octmnist:2416:4:1",
+   "start": "2026-12-22 18:22:10",
+   "wall_s": 206.2,
+   "browser_run": false
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 2417,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "key_check_first_s": 0.5002641999999469,
+   "key_check_later_s": 0.012149700000009034,
+   "honest": {
+    "max_rel_err": 2.3038958389754082e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7872460,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 5,
+    "refused_fresh": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2417,
+   "spec": "organamnist:2417:5:0",
+   "start": "2026-12-22 18:25:37",
+   "wall_s": 140.0,
+   "browser_run": false
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 2418,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "key_check_first_s": 0.22005580000040936,
+   "key_check_later_s": 0.009592200000042794,
+   "honest": {
+    "max_rel_err": 2.7275767003201686e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7872460,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 3,
+    "refused_fresh": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2418,
+   "spec": "organcmnist:2418:3:0",
+   "start": "2026-12-22 18:27:57",
+   "wall_s": 69.3,
+   "browser_run": false
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 2419,
+   "clinics": 4,
+   "pq": true,
+   "K": 11,
+   "key_check_first_s": 0.23729069999899366,
+   "key_check_later_s": 0.0127505000000383,
+   "honest": {
+    "max_rel_err": 1.9477061238723786e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7879091,
+   "mldsa_meta_bytes": 6629,
+   "mldsa_sign_s": 0.03857606666679203,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 4,
+    "refused_fresh": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "e_forged_ed25519": {
+    "ed25519_accepts": true,
+    "refused": 3,
+    "clinics": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "f_update_mldsa": {
+    "missing": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "wrong": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "shares_written": 0
+   },
+   "times_s": {},
+   "seed_used": 2419,
+   "spec": "organsmnist:2419:4:1",
+   "start": "2026-12-22 18:29:06",
+   "wall_s": 131.5,
+   "browser_run": false
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 2420,
+   "clinics": 5,
+   "pq": false,
+   "K": 8,
+   "key_check_first_s": 0.287251899999319,
+   "key_check_later_s": 0.011513800000102492,
+   "honest": {
+    "max_rel_err": 8.891612399311933e-11,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 5,
+    "refused_fresh": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2420,
+   "spec": "tissuemnist:2420:5:0",
+   "start": "2026-12-22 18:31:17",
+   "wall_s": 132.5,
+   "browser_run": false
+  },
+  {
+   "dataset": "bloodmnist",
+   "seed": 2421,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "key_check_first_s": 0.18745900000067195,
+   "key_check_later_s": 0.008635700000013458,
+   "honest": {
+    "max_rel_err": 2.837625905960413e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 3,
+    "refused_fresh": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2421,
+   "spec": "bloodmnist:2421:3:0",
+   "start": "2026-12-22 18:33:30",
+   "wall_s": 86.1,
+   "browser_run": false
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2422,
+   "clinics": 4,
+   "pq": true,
+   "K": 7,
+   "key_check_first_s": 0.23703849999947124,
+   "key_check_later_s": 0.011184000000866945,
+   "honest": {
+    "max_rel_err": 3.198689350448951e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7485516,
+   "mldsa_meta_bytes": 6629,
+   "mldsa_sign_s": 0.036903800000194074,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 4,
+    "refused_fresh": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "e_forged_ed25519": {
+    "ed25519_accepts": true,
+    "refused": 3,
+    "clinics": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "f_update_mldsa": {
+    "missing": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "wrong": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "shares_written": 0
+   },
+   "times_s": {},
+   "seed_used": 2422,
+   "spec": "dermamnist:2422:4:1",
+   "start": "2026-12-22 18:34:56",
+   "wall_s": 99.8,
+   "browser_run": false
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2423,
+   "clinics": 5,
+   "pq": false,
+   "K": 4,
+   "key_check_first_s": 0.2975458000000799,
+   "key_check_later_s": 0.010608700000375393,
+   "honest": {
+    "max_rel_err": 2.4247384877834417e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 5,
+    "refused_fresh": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2423,
+   "spec": "octmnist:2423:5:0",
+   "start": "2026-12-22 18:36:36",
+   "wall_s": 133.0,
+   "browser_run": false
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 2424,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "key_check_first_s": 0.19707989999915299,
+   "key_check_later_s": 0.008876399999280693,
+   "honest": {
+    "max_rel_err": 3.006356424873295e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7872460,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 3,
+    "refused_fresh": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2424,
+   "spec": "organamnist:2424:3:0",
+   "start": "2026-12-22 18:38:49",
+   "wall_s": 77.9,
+   "browser_run": false
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 2425,
+   "clinics": 4,
+   "pq": true,
+   "K": 11,
+   "key_check_first_s": 0.5453202999997302,
+   "key_check_later_s": 0.013540699999794015,
+   "honest": {
+    "max_rel_err": 3.731038101633342e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7879091,
+   "mldsa_meta_bytes": 6629,
+   "mldsa_sign_s": 0.034469999999904154,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 4,
+    "refused_fresh": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "e_forged_ed25519": {
+    "ed25519_accepts": true,
+    "refused": 3,
+    "clinics": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "f_update_mldsa": {
+    "missing": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "wrong": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "shares_written": 0
+   },
+   "times_s": {},
+   "seed_used": 2425,
+   "spec": "organcmnist:2425:4:1",
+   "start": "2026-12-22 18:40:07",
+   "wall_s": 124.8,
+   "browser_run": false
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 2426,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "key_check_first_s": 0.6843718999989505,
+   "key_check_later_s": 0.014343400000143447,
+   "honest": {
+    "max_rel_err": 2.410493030546778e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7872460,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 5,
+    "refused_fresh": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2426,
+   "spec": "organsmnist:2426:5:0",
+   "start": "2026-12-22 18:42:11",
+   "wall_s": 124.2,
+   "browser_run": false
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 2427,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "key_check_first_s": 0.48299060000135796,
+   "key_check_later_s": 0.011196900000868482,
+   "honest": {
+    "max_rel_err": 1.1015673617845982e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 3,
+    "refused_fresh": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2427,
+   "spec": "tissuemnist:2427:3:0",
+   "start": "2026-12-22 18:44:16",
+   "wall_s": 75.8,
+   "browser_run": false
+  },
+  {
+   "dataset": "bloodmnist",
+   "seed": 12428,
+   "clinics": 4,
+   "pq": true,
+   "K": 8,
+   "key_check_first_s": 0.24475060000077065,
+   "key_check_later_s": 0.011948100000154227,
+   "honest": {
+    "max_rel_err": 2.919197252641589e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7485516,
+   "mldsa_meta_bytes": 6629,
+   "mldsa_sign_s": 0.036363900000045156,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 4,
+    "refused_fresh": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 4,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "e_forged_ed25519": {
+    "ed25519_accepts": true,
+    "refused": 3,
+    "clinics": 3,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "f_update_mldsa": {
+    "missing": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "wrong": {
+     "server_refused": true,
+     "clinics_refused": 4,
+     "msgs": []
+    },
+    "shares_written": 0
+   },
+   "times_s": {},
+   "seed_used": 12428,
+   "spec": "bloodmnist:2428:4:1",
+   "start": "2026-12-22 18:45:31",
+   "wall_s": 172.8,
+   "browser_run": false
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2429,
+   "clinics": 5,
+   "pq": false,
+   "K": 7,
+   "key_check_first_s": 0.2925429000006261,
+   "key_check_later_s": 0.009664999999586144,
+   "honest": {
+    "max_rel_err": 2.232974869012837e-10,
+    "clinics_identical": true
+   },
+   "update_bytes": 7478885,
+   "mldsa_meta_bytes": 0,
+   "update_mldsa_signed": true,
+   "a_substituted_cpk": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "b_substituted_share": {
+    "refused_verified_before": 5,
+    "refused_fresh": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "c_description": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "d_no_record": {
+    "refused": 5,
+    "updates_written": 0,
+    "msgs": []
+   },
+   "times_s": {},
+   "seed_used": 2429,
+   "spec": "dermamnist:2429:5:0",
+   "start": "2026-12-22 18:48:24",
+   "wall_s": 92.2,
+   "browser_run": false
+  }
+ ]
+}

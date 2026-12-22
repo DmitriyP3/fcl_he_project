@@ -1,0 +1,5162 @@
+[
+ {
+  "N": 3,
+  "t": 2,
+  "pq": false,
+  "seed": 2801,
+  "honest_rel_err": 8.236486730745745e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.2457883999995829
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 8.236486730745745e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    2.0722931022925189e-10,
+    2.54539565929431e-10,
+    2.4748879713275653e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 2.5608032235128905e-10,
+   "decrypted": true
+  },
+  "seconds": 14.475813300001391
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": true,
+  "seed": 2801,
+  "honest_rel_err": 8.48208439993162e-11,
+  "cost": {
+   "pq_keygen_s": 0.07360619999963092,
+   "pq_pair_s": 0.13966290000280424,
+   "pq_tseal_s": 0.20064490000186197,
+   "pq_topen_s": 0.16527939999832597,
+   "pq_dseal_s": 0.08909200000016426,
+   "pq_dopen_s": 0.0521563000002061,
+   "pq_mask_s": 0.23658379999869794,
+   "x_mask_s": 0.23516389999895182
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 4.0421030800660217e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 8.48208439993162e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 3,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     2.1464728348650785e-10,
+     2.35178091700002e-10,
+     2.618943602072427e-10
+    ]
+   }
+  },
+  "seconds": 12.857947299999068
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": false,
+  "seed": 2801,
+  "honest_rel_err": 5.4232425985267036e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5594057999987854
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 5.4232425985267036e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    2.831582063729983e-10,
+    2.30639465859106e-10,
+    2.3525317178178927e-10,
+    2.577972030293196e-10,
+    3.425713013525228e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 3.256053997852908e-10,
+   "decrypted": true
+  },
+  "seconds": 16.932741700000406
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": true,
+  "seed": 2801,
+  "honest_rel_err": 4.9949872141554723e-11,
+  "cost": {
+   "pq_keygen_s": 0.1272127999982331,
+   "pq_pair_s": 0.2769728000021132,
+   "pq_tseal_s": 0.5969731000022875,
+   "pq_topen_s": 0.4212955000020884,
+   "pq_dseal_s": 0.48522310000043944,
+   "pq_dopen_s": 0.20599629999924218,
+   "pq_mask_s": 0.5808206000019709,
+   "x_mask_s": 0.6503138000007311
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 4.8200162622202907e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 4.9949872141554723e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 5,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     2.793811916477114e-10,
+     2.4016575707330734e-10,
+     2.341825778994258e-10,
+     2.478947351211569e-10,
+     3.376609521089065e-10
+    ]
+   }
+  },
+  "seconds": 26.580347899998742
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": false,
+  "seed": 2801,
+  "honest_rel_err": 3.643085426329888e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 2.2569648000007874
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 3.643085426329888e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.8085807141785964e-10,
+    3.6737846525597845e-10,
+    3.7838321173640174e-10,
+    3.9919466023373107e-10,
+    4.024544438448648e-10,
+    4.2352618031007137e-10,
+    3.120313950403948e-10,
+    2.9965976720612173e-10,
+    3.206481639346011e-10,
+    4.2874046091156967e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 4.141148407521555e-10,
+   "decrypted": true
+  },
+  "seconds": 60.31809919999978
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": true,
+  "seed": 2801,
+  "honest_rel_err": 3.7313008198058785e-11,
+  "cost": {
+   "pq_keygen_s": 0.25066399999923306,
+   "pq_pair_s": 0.8375348000008671,
+   "pq_tseal_s": 2.307040699999561,
+   "pq_topen_s": 1.7738983999952325,
+   "pq_dseal_s": 1.2469609999989189,
+   "pq_dopen_s": 0.23944240000309946,
+   "pq_mask_s": 1.9006357999987813,
+   "x_mask_s": 2.0867183999962435
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.9834168050678513e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 3.7313008198058785e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 10,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.908414674721513e-10,
+     3.9962620392340287e-10,
+     3.592743624155128e-10,
+     3.7000964631960487e-10,
+     3.344485588937148e-10,
+     4.310679844100824e-10,
+     3.025972256855767e-10,
+     3.1933078761903927e-10,
+     3.386467889264455e-10,
+     4.2947094824885565e-10
+    ]
+   }
+  },
+  "seconds": 53.882432000000335
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": false,
+  "seed": 2801,
+  "honest_rel_err": 9.919774367008115e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.23646719999851484
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 9.919774367008115e-11,
+   "stopped_at": ""
+  },
+  "seconds": 5.077144400000179
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": true,
+  "seed": 2801,
+  "honest_rel_err": 1.0558075108635379e-10,
+  "cost": {
+   "pq_keygen_s": 0.08109340000009979,
+   "pq_pair_s": 0.2566211999983352,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.386872899998707,
+   "pq_dopen_s": 0.2262471000012738,
+   "pq_mask_s": 0.28699069999856874,
+   "x_mask_s": 0.3836936000006972
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 1.0558075108635379e-10,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 9.768354800000452
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": false,
+  "seed": 2801,
+  "honest_rel_err": 6.732757501056137e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5596232000007149
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 6.732757501056137e-11,
+   "stopped_at": ""
+  },
+  "seconds": 8.25584329999947
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": true,
+  "seed": 2801,
+  "honest_rel_err": 7.433882415239339e-11,
+  "cost": {
+   "pq_keygen_s": 0.12154190000183007,
+   "pq_pair_s": 0.2703168000007281,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.3249983000023349,
+   "pq_dopen_s": 0.1449678999979369,
+   "pq_mask_s": 0.5720749999982218,
+   "x_mask_s": 0.6321237999982259
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 7.433882415239339e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 9.735384499999782
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": false,
+  "seed": 2801,
+  "honest_rel_err": 4.683643867532789e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 3.7856250000022555
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.683643867532789e-11,
+   "stopped_at": ""
+  },
+  "seconds": 32.46756590000041
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": true,
+  "seed": 2801,
+  "honest_rel_err": 4.828896785895102e-11,
+  "cost": {
+   "pq_keygen_s": 0.2492270999991888,
+   "pq_pair_s": 0.9265806000003067,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 1.3781845999983489,
+   "pq_dopen_s": 0.3527704999978596,
+   "pq_mask_s": 1.9289922999996634,
+   "x_mask_s": 1.9331126999968546
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 4.828896785895102e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 21.501429399999324
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": false,
+  "seed": 2802,
+  "honest_rel_err": 6.185131447415544e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.2431445000001986
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 6.185131447415544e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    1.993106567684969e-10,
+    2.3370911790194713e-10,
+    1.6007982847784439e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 1.7031436330694483e-10,
+   "decrypted": true
+  },
+  "seconds": 10.73958500000117
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": true,
+  "seed": 2802,
+  "honest_rel_err": 6.980184107486697e-11,
+  "cost": {
+   "pq_keygen_s": 0.0748450999999477,
+   "pq_pair_s": 0.13485559999935504,
+   "pq_tseal_s": 0.20754650000344554,
+   "pq_topen_s": 0.15884230000301613,
+   "pq_dseal_s": 0.09632389999933366,
+   "pq_dopen_s": 0.05544950000148674,
+   "pq_mask_s": 0.22929780000231403,
+   "x_mask_s": 0.2447358000008535
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 2.846833432835782e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 6.980184107486697e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 3,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     2.124896766478709e-10,
+     2.0247128048230442e-10,
+     1.6749847852669335e-10
+    ]
+   }
+  },
+  "seconds": 13.188321100000394
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": false,
+  "seed": 2802,
+  "honest_rel_err": 4.7522297912164576e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5588123999987147
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.7522297912164576e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    1.999234505422864e-10,
+    2.6507904461993673e-10,
+    2.6357355980317314e-10,
+    3.217154586210785e-10,
+    2.712752676813245e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 2.8699492987877203e-10,
+   "decrypted": true
+  },
+  "seconds": 17.366165000001274
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": true,
+  "seed": 2802,
+  "honest_rel_err": 4.769854151716422e-11,
+  "cost": {
+   "pq_keygen_s": 0.1323865000031219,
+   "pq_pair_s": 0.28034569999908854,
+   "pq_tseal_s": 0.6861627000016597,
+   "pq_topen_s": 0.4202778999970178,
+   "pq_dseal_s": 0.21777510000174516,
+   "pq_dopen_s": 0.09281099999861908,
+   "pq_mask_s": 0.5571835999980976,
+   "x_mask_s": 0.5560154999984661
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 3.652913419184376e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 4.769854151716422e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 5,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     1.9929095085902726e-10,
+     2.4417563033236117e-10,
+     2.5595149115233337e-10,
+     3.25303841382301e-10,
+     2.607623972717266e-10
+    ]
+   }
+  },
+  "seconds": 24.253492499999993
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": false,
+  "seed": 2802,
+  "honest_rel_err": 4.13288599924263e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 2.0735998999971343
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.13288599924263e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.233052221997671e-10,
+    3.3919395764359095e-10,
+    3.503586210833782e-10,
+    4.5253601938976087e-10,
+    4.395178191303935e-10,
+    3.6261828064075377e-10,
+    3.501028554366213e-10,
+    4.0202958406787557e-10,
+    3.480055286088118e-10,
+    3.358113886171259e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.6120200125160096e-10,
+   "decrypted": true
+  },
+  "seconds": 60.65405809999902
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": true,
+  "seed": 2802,
+  "honest_rel_err": 4.0228423797267636e-11,
+  "cost": {
+   "pq_keygen_s": 0.295807499996954,
+   "pq_pair_s": 0.8801889000023948,
+   "pq_tseal_s": 2.333394799994494,
+   "pq_topen_s": 1.69725730000755,
+   "pq_dseal_s": 0.8221064999979717,
+   "pq_dopen_s": 0.22118459999910556,
+   "pq_mask_s": 1.8907484999981534,
+   "x_mask_s": 1.9226373999990756
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.390142086664958e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 4.0228423797267636e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 10,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.4483115198394756e-10,
+     3.46887712007352e-10,
+     3.503861328064366e-10,
+     5.099148697981529e-10,
+     4.775829916721838e-10,
+     4.2375984740066526e-10,
+     3.7298780928919836e-10,
+     4.125265951060442e-10,
+     3.3780929394762795e-10,
+     3.3956233955586713e-10
+    ]
+   }
+  },
+  "seconds": 55.723818599999504
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": false,
+  "seed": 2802,
+  "honest_rel_err": 8.280681065085041e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.267812000001868
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 8.280681065085041e-11,
+   "stopped_at": ""
+  },
+  "seconds": 4.949091899999985
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": true,
+  "seed": 2802,
+  "honest_rel_err": 8.773383724059902e-11,
+  "cost": {
+   "pq_keygen_s": 0.07362529999954859,
+   "pq_pair_s": 0.129001999999673,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.13248480000038398,
+   "pq_dopen_s": 0.07905509999909555,
+   "pq_mask_s": 0.23780939999778639,
+   "x_mask_s": 0.23519109999870125
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 8.773383724059902e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 5.919473300000391
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": false,
+  "seed": 2802,
+  "honest_rel_err": 6.38793802674207e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5604036000004271
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 6.38793802674207e-11,
+   "stopped_at": ""
+  },
+  "seconds": 7.637430799999493
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": true,
+  "seed": 2802,
+  "honest_rel_err": 6.659985239355298e-11,
+  "cost": {
+   "pq_keygen_s": 0.14033529999869643,
+   "pq_pair_s": 0.4967016999980842,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.3684285999988788,
+   "pq_dopen_s": 0.13570770000114862,
+   "pq_mask_s": 1.0290416999978333,
+   "x_mask_s": 0.9619326000010915
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 6.659985239355298e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 13.211895199998253
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": false,
+  "seed": 2802,
+  "honest_rel_err": 4.4979035880470083e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 2.0969463999990694
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.4979035880470083e-11,
+   "stopped_at": ""
+  },
+  "seconds": 16.768404500000543
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": true,
+  "seed": 2802,
+  "honest_rel_err": 5.5441182841201675e-11,
+  "cost": {
+   "pq_keygen_s": 0.7051836999999068,
+   "pq_pair_s": 2.190025300002162,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 1.4653554000014992,
+   "pq_dopen_s": 0.38806470000236004,
+   "pq_mask_s": 3.6296521999975084,
+   "x_mask_s": 3.7713074999974197
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.5441182841201675e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 35.82024669999919
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": false,
+  "seed": 2803,
+  "honest_rel_err": 7.067179138194508e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.2578718000022491
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 7.067179138194508e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    2.2400959079135965e-10,
+    2.1383524865333706e-10,
+    2.4030417984706505e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 2.1871983236899773e-10,
+   "decrypted": true
+  },
+  "seconds": 10.670422199998939
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": true,
+  "seed": 2803,
+  "honest_rel_err": 7.456937881992568e-11,
+  "cost": {
+   "pq_keygen_s": 0.07803659999990487,
+   "pq_pair_s": 0.14054899999791814,
+   "pq_tseal_s": 0.20462059999772464,
+   "pq_topen_s": 0.14308280000113882,
+   "pq_dseal_s": 0.09280069999840634,
+   "pq_dopen_s": 0.04898499999944761,
+   "pq_mask_s": 0.24050940000051924,
+   "x_mask_s": 0.24462520000088261
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 3.6431707123158047e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 7.456937881992568e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 3,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     2.0536374764196658e-10,
+     2.339249285729586e-10,
+     2.2987692382341823e-10
+    ]
+   }
+  },
+  "seconds": 12.623900000000503
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": false,
+  "seed": 2803,
+  "honest_rel_err": 5.572895140151801e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5595650999948703
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 5.572895140151801e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    2.3962332614178653e-10,
+    2.229445868658549e-10,
+    2.4377928763902863e-10,
+    2.930954106081125e-10,
+    2.7999905061193433e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 2.882949190485817e-10,
+   "decrypted": true
+  },
+  "seconds": 17.687066500000583
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": true,
+  "seed": 2803,
+  "honest_rel_err": 5.6642734773404424e-11,
+  "cost": {
+   "pq_keygen_s": 0.12698470000214002,
+   "pq_pair_s": 0.2900041000029887,
+   "pq_tseal_s": 0.6121422000014718,
+   "pq_topen_s": 0.44021300000349584,
+   "pq_dseal_s": 0.21386140000140585,
+   "pq_dopen_s": 0.08341070000096806,
+   "pq_mask_s": 0.5463467999998102,
+   "x_mask_s": 0.5458969999981491
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 3.822628112991047e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.6642734773404424e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 5,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     2.365867701672065e-10,
+     2.353541983986703e-10,
+     2.2138838969950362e-10,
+     3.044695421709302e-10,
+     2.9394763123580245e-10
+    ]
+   }
+  },
+  "seconds": 21.239083100001153
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": false,
+  "seed": 2803,
+  "honest_rel_err": 4.045732286704525e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 2.119827799997438
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.045732286704525e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    4.4220230323179015e-10,
+    3.811021178122222e-10,
+    4.5855027182758096e-10,
+    3.304208110825139e-10,
+    4.5130789670002805e-10,
+    3.520328713720507e-10,
+    3.440823504255542e-10,
+    3.57912758458534e-10,
+    4.4472442500952054e-10,
+    3.8147347626428363e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.4321229413661647e-10,
+   "decrypted": true
+  },
+  "seconds": 52.59649309999986
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": true,
+  "seed": 2803,
+  "honest_rel_err": 4.402097840479036e-11,
+  "cost": {
+   "pq_keygen_s": 0.6782336000014766,
+   "pq_pair_s": 1.9945086000006995,
+   "pq_tseal_s": 5.944130400017457,
+   "pq_topen_s": 2.8455319999866333,
+   "pq_dseal_s": 0.803162500000326,
+   "pq_dopen_s": 0.21492980000220996,
+   "pq_mask_s": 1.9157760000016424,
+   "x_mask_s": 1.928504300001805
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.66689698897515e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 4.402097840479036e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 10,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     4.528483409516542e-10,
+     4.033971095197285e-10,
+     4.131114871482507e-10,
+     3.155512488511701e-10,
+     4.534990601644673e-10,
+     3.166771368282954e-10,
+     3.2206137667139907e-10,
+     3.836444136084178e-10,
+     4.4656855025454223e-10,
+     3.8343268143892217e-10
+    ]
+   }
+  },
+  "seconds": 66.05571090000012
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": false,
+  "seed": 2803,
+  "honest_rel_err": 9.343262811582302e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.22627270000157296
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 9.343262811582302e-11,
+   "stopped_at": ""
+  },
+  "seconds": 4.8543628999996145
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": true,
+  "seed": 2803,
+  "honest_rel_err": 9.957574424734883e-11,
+  "cost": {
+   "pq_keygen_s": 0.07531229999949574,
+   "pq_pair_s": 0.16120040000168956,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.14789459999883547,
+   "pq_dopen_s": 0.08167079999839189,
+   "pq_mask_s": 0.22403940000003786,
+   "x_mask_s": 0.22920040000099107
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 9.957574424734883e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 5.845095399999991
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": false,
+  "seed": 2803,
+  "honest_rel_err": 6.942821678354062e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5570667000010872
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 6.942821678354062e-11,
+   "stopped_at": ""
+  },
+  "seconds": 7.304942699998719
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": true,
+  "seed": 2803,
+  "honest_rel_err": 7.247601737508935e-11,
+  "cost": {
+   "pq_keygen_s": 0.1361166000024241,
+   "pq_pair_s": 0.2948576000017056,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.3955817999994906,
+   "pq_dopen_s": 0.14148730000488285,
+   "pq_mask_s": 0.6174051000016334,
+   "x_mask_s": 0.538876499998878
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 7.247601737508935e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 9.44315430000097
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": false,
+  "seed": 2803,
+  "honest_rel_err": 5.011821730844271e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 2.8694492999984504
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 5.011821730844271e-11,
+   "stopped_at": ""
+  },
+  "seconds": 20.3605007999995
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": true,
+  "seed": 2803,
+  "honest_rel_err": 5.306387522586272e-11,
+  "cost": {
+   "pq_keygen_s": 0.31714630000169564,
+   "pq_pair_s": 0.7636665999998513,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 3.9710691000000224,
+   "pq_dopen_s": 0.9080607999967469,
+   "pq_mask_s": 2.4777826000045025,
+   "x_mask_s": 2.5973774999984016
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.306387522586272e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 34.33784460000061
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": false,
+  "seed": 2804,
+  "honest_rel_err": 7.077490115134498e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.23797319999903266
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 7.077490115134498e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    2.634781349920905e-10,
+    2.0876204196473994e-10,
+    1.7303229556246564e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 2.015263208835191e-10,
+   "decrypted": true
+  },
+  "seconds": 12.35433120000016
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": true,
+  "seed": 2804,
+  "honest_rel_err": 6.805694896527825e-11,
+  "cost": {
+   "pq_keygen_s": 0.0720750999989832,
+   "pq_pair_s": 0.1533190000009199,
+   "pq_tseal_s": 0.20272959999965678,
+   "pq_topen_s": 0.15994700000373996,
+   "pq_dseal_s": 0.09667999999874155,
+   "pq_dopen_s": 0.05175499999859312,
+   "pq_mask_s": 0.22843459999967308,
+   "x_mask_s": 0.23261599999932514
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 3.2611335659496753e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 6.805694896527825e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 3,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     2.450082720115637e-10,
+     2.1488715321038576e-10,
+     1.844539361318238e-10
+    ]
+   }
+  },
+  "seconds": 12.699050900000657
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": false,
+  "seed": 2804,
+  "honest_rel_err": 6.428416955129568e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5451054999994085
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 6.428416955129568e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.1225759856600246e-10,
+    3.2412899010323694e-10,
+    2.739164070461494e-10,
+    2.905567782901519e-10,
+    2.839592255632119e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 2.8479087837984807e-10,
+   "decrypted": true
+  },
+  "seconds": 17.132783999999447
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": true,
+  "seed": 2804,
+  "honest_rel_err": 6.67049476354575e-11,
+  "cost": {
+   "pq_keygen_s": 0.1450425000002724,
+   "pq_pair_s": 0.5367562999981601,
+   "pq_tseal_s": 0.7764627000033215,
+   "pq_topen_s": 0.4408928000011656,
+   "pq_dseal_s": 0.2111685000018042,
+   "pq_dopen_s": 0.0924713000003976,
+   "pq_mask_s": 0.5446332000010443,
+   "x_mask_s": 0.5500304999986838
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 4.3169779680606204e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 6.67049476354575e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 5,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.1666843137611136e-10,
+     3.006571944156129e-10,
+     2.58546334547455e-10,
+     3.179800722247458e-10,
+     2.878120779897797e-10
+    ]
+   }
+  },
+  "seconds": 21.894841199999064
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": false,
+  "seed": 2804,
+  "honest_rel_err": 3.7740765213866416e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.967537499998798
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 3.7740765213866416e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.8491851372945973e-10,
+    3.928510307698112e-10,
+    3.1083819299866154e-10,
+    3.567441820346357e-10,
+    4.0669602019427485e-10,
+    3.864105627351741e-10,
+    3.7171358992974607e-10,
+    3.656788258951019e-10,
+    3.508137933956241e-10,
+    4.488459515172849e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.9699641768420334e-10,
+   "decrypted": true
+  },
+  "seconds": 46.400257400000555
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": true,
+  "seed": 2804,
+  "honest_rel_err": 3.851248956495604e-11,
+  "cost": {
+   "pq_keygen_s": 0.2338382999987516,
+   "pq_pair_s": 1.3447198000030767,
+   "pq_tseal_s": 4.84681620000265,
+   "pq_topen_s": 5.165277199999764,
+   "pq_dseal_s": 0.8638835999990988,
+   "pq_dopen_s": 0.22867850000147882,
+   "pq_mask_s": 3.1998712999993586,
+   "x_mask_s": 3.555561900000612
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.6256522208699775e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 3.851248956495604e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 10,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.832787237589841e-10,
+     3.7680175235121495e-10,
+     3.3746602857584016e-10,
+     3.882445990214215e-10,
+     3.8655664336140205e-10,
+     3.657117061107461e-10,
+     3.8060767785316113e-10,
+     3.7939481844623685e-10,
+     3.890798547543126e-10,
+     4.2256525611961137e-10
+    ]
+   }
+  },
+  "seconds": 69.68324229999962
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": false,
+  "seed": 2804,
+  "honest_rel_err": 8.022397032395442e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.2964278999988892
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 8.022397032395442e-11,
+   "stopped_at": ""
+  },
+  "seconds": 5.3738479999992705
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": true,
+  "seed": 2804,
+  "honest_rel_err": 8.108887086105687e-11,
+  "cost": {
+   "pq_keygen_s": 0.07225269999798911,
+   "pq_pair_s": 0.13756679999823973,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.14516270000058284,
+   "pq_dopen_s": 0.07509460000073886,
+   "pq_mask_s": 0.22437249999893538,
+   "x_mask_s": 0.24287990000084392
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 8.108887086105687e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 5.78595900000073
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": false,
+  "seed": 2804,
+  "honest_rel_err": 7.814604737487473e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5864497999991727
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 7.814604737487473e-11,
+   "stopped_at": ""
+  },
+  "seconds": 7.33306950000042
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": true,
+  "seed": 2804,
+  "honest_rel_err": 8.392589195621375e-11,
+  "cost": {
+   "pq_keygen_s": 0.12288280000211671,
+   "pq_pair_s": 0.28750130000480567,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.32998659999793745,
+   "pq_dopen_s": 0.14299509999727888,
+   "pq_mask_s": 0.5563858999994409,
+   "x_mask_s": 0.5619747000037023
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 8.392589195621375e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 9.177140600000712
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": false,
+  "seed": 2804,
+  "honest_rel_err": 5.048683351724583e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.948992099998577
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 5.048683351724583e-11,
+   "stopped_at": ""
+  },
+  "seconds": 17.35303340000064
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": true,
+  "seed": 2804,
+  "honest_rel_err": 5.472769246331119e-11,
+  "cost": {
+   "pq_keygen_s": 0.27039109999896027,
+   "pq_pair_s": 1.0457053999889467,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 1.7671634999951493,
+   "pq_dopen_s": 0.40777250000428467,
+   "pq_mask_s": 2.2962212999991607,
+   "x_mask_s": 2.2603170000056707
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.472769246331119e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 27.56350289999864
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": false,
+  "seed": 2805,
+  "honest_rel_err": 6.842708404728255e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.6615180999997392
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 6.842708404728255e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    1.7723179933197553e-10,
+    1.6173949005501444e-10,
+    2.4257429315222014e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 2.2935464603912603e-10,
+   "decrypted": true
+  },
+  "seconds": 23.85884999999871
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": true,
+  "seed": 2805,
+  "honest_rel_err": 6.354102268501117e-11,
+  "cost": {
+   "pq_keygen_s": 0.15733819999877596,
+   "pq_pair_s": 0.5950557999949524,
+   "pq_tseal_s": 0.5494930000004388,
+   "pq_topen_s": 0.18117180000263033,
+   "pq_dseal_s": 0.09469659999922442,
+   "pq_dopen_s": 0.0526795999994647,
+   "pq_mask_s": 0.2314488000010897,
+   "x_mask_s": 0.24629270000150427
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 3.780151814213928e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 6.354102268501117e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 3,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     1.772029016577914e-10,
+     1.6629031267058535e-10,
+     2.400039678107646e-10
+    ]
+   }
+  },
+  "seconds": 14.285935100000643
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": false,
+  "seed": 2805,
+  "honest_rel_err": 4.658055856740985e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.564420999999129
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.658055856740985e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    1.8624209907013812e-10,
+    3.1065667210389785e-10,
+    1.9177845769768886e-10,
+    2.884563310434629e-10,
+    2.858702928440379e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 2.6941817706834834e-10,
+   "decrypted": true
+  },
+  "seconds": 16.496100500000466
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": true,
+  "seed": 2805,
+  "honest_rel_err": 5.138409372325627e-11,
+  "cost": {
+   "pq_keygen_s": 0.11822090000168828,
+   "pq_pair_s": 0.29208590000234835,
+   "pq_tseal_s": 0.5735418000003847,
+   "pq_topen_s": 0.41863069999999425,
+   "pq_dseal_s": 0.19334580000031565,
+   "pq_dopen_s": 0.08541869999862683,
+   "pq_mask_s": 0.5921775999959209,
+   "x_mask_s": 0.6193914000014047
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 3.6036722716854737e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.138409372325627e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 5,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     1.8605778742011182e-10,
+     3.214380314950108e-10,
+     2.27080098118359e-10,
+     2.849566738127862e-10,
+     2.4599046256747037e-10
+    ]
+   }
+  },
+  "seconds": 21.863982400000168
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": false,
+  "seed": 2805,
+  "honest_rel_err": 3.8306845469170396e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.927068799999688
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 3.8306845469170396e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    4.654008895437817e-10,
+    4.5071949011208176e-10,
+    4.410057474757423e-10,
+    3.998594344523099e-10,
+    3.8147216803021767e-10,
+    3.938884808596388e-10,
+    3.172459887383165e-10,
+    3.263404192471156e-10,
+    3.446380460435433e-10,
+    3.8102797587230564e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.8714378813864417e-10,
+   "decrypted": true
+  },
+  "seconds": 44.399954000000434
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": true,
+  "seed": 2805,
+  "honest_rel_err": 4.063973953585616e-11,
+  "cost": {
+   "pq_keygen_s": 0.25868780000200786,
+   "pq_pair_s": 0.9016004000040994,
+   "pq_tseal_s": 3.0010338999891246,
+   "pq_topen_s": 1.7733983999951306,
+   "pq_dseal_s": 2.4056162999986554,
+   "pq_dopen_s": 0.4847917999995843,
+   "pq_mask_s": 2.5354575000019395,
+   "x_mask_s": 2.8455763000019942
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 4.0561411219581995e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 4.063973953585616e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 10,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     4.508614176446102e-10,
+     4.833432108659222e-10,
+     4.01113071646364e-10,
+     3.94593567820678e-10,
+     3.3159253162957113e-10,
+     3.5924715007111726e-10,
+     3.6134784793991535e-10,
+     3.405984651404859e-10,
+     3.609523230902705e-10,
+     4.2433578997802534e-10
+    ]
+   }
+  },
+  "seconds": 69.75979310000002
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": false,
+  "seed": 2805,
+  "honest_rel_err": 7.653870411857302e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.25814639999771316
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 7.653870411857302e-11,
+   "stopped_at": ""
+  },
+  "seconds": 4.8400359999996
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": true,
+  "seed": 2805,
+  "honest_rel_err": 7.284631653930765e-11,
+  "cost": {
+   "pq_keygen_s": 0.06644600000254286,
+   "pq_pair_s": 0.12940180000077817,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.15228939999906288,
+   "pq_dopen_s": 0.07870240000011108,
+   "pq_mask_s": 0.224728099999993,
+   "x_mask_s": 0.23847919999934675
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 7.284631653930765e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 5.837171400000443
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": false,
+  "seed": 2805,
+  "honest_rel_err": 6.99901336121239e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5745581999981368
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 6.99901336121239e-11,
+   "stopped_at": ""
+  },
+  "seconds": 7.897693699998854
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": true,
+  "seed": 2805,
+  "honest_rel_err": 6.616002018264385e-11,
+  "cost": {
+   "pq_keygen_s": 0.11535349999940081,
+   "pq_pair_s": 0.27428779999900144,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.35517389999949955,
+   "pq_dopen_s": 0.16783810000197263,
+   "pq_mask_s": 0.5785074999985227,
+   "x_mask_s": 0.5735526999997091
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 6.616002018264385e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 9.213572200000272
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": false,
+  "seed": 2805,
+  "honest_rel_err": 4.639047275880955e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.9551753000014287
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.639047275880955e-11,
+   "stopped_at": ""
+  },
+  "seconds": 17.473472000001493
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": true,
+  "seed": 2805,
+  "honest_rel_err": 5.5733696508187785e-11,
+  "cost": {
+   "pq_keygen_s": 0.24205019999862998,
+   "pq_pair_s": 0.8242059999938647,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 1.538183000000572,
+   "pq_dopen_s": 0.38112749999891093,
+   "pq_mask_s": 2.803387899997688,
+   "x_mask_s": 2.473535899998751
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.5733696508187785e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 29.295329000000493
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": false,
+  "seed": 2806,
+  "honest_rel_err": 7.483232737174698e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.22593250000136322
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 7.483232737174698e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    2.4573318470635084e-10,
+    1.9523893216418945e-10,
+    2.453086498400518e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 2.3912514243024097e-10,
+   "decrypted": true
+  },
+  "seconds": 14.417560100000628
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": true,
+  "seed": 2806,
+  "honest_rel_err": 8.150849291806613e-11,
+  "cost": {
+   "pq_keygen_s": 0.18151779999789142,
+   "pq_pair_s": 0.4533598999987589,
+   "pq_tseal_s": 0.6131610999982513,
+   "pq_topen_s": 0.5407847000005859,
+   "pq_dseal_s": 0.24649519999911718,
+   "pq_dopen_s": 0.13964620000115247,
+   "pq_mask_s": 0.633949399998528,
+   "x_mask_s": 0.5792474999998376
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 4.2482589663169513e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 8.150849291806613e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 3,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     2.5191917226791393e-10,
+     2.4269135634667563e-10,
+     2.6011890994566585e-10
+    ]
+   }
+  },
+  "seconds": 27.008562500001062
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": false,
+  "seed": 2806,
+  "honest_rel_err": 5.4427879765896594e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5616821999956301
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 5.4427879765896594e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    2.890742364809277e-10,
+    2.584996167737725e-10,
+    3.034507608958075e-10,
+    2.894843223466559e-10,
+    2.6158119153646836e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 2.763270467144051e-10,
+   "decrypted": true
+  },
+  "seconds": 17.12226969999938
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": true,
+  "seed": 2806,
+  "honest_rel_err": 5.897559277851856e-11,
+  "cost": {
+   "pq_keygen_s": 0.11659320000035223,
+   "pq_pair_s": 0.2763162999981432,
+   "pq_tseal_s": 0.633988399991722,
+   "pq_topen_s": 0.4442585999986477,
+   "pq_dseal_s": 0.20364759999938542,
+   "pq_dopen_s": 0.09797010000147566,
+   "pq_mask_s": 0.5971768999988853,
+   "x_mask_s": 0.5581082999997307
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 3.6975785284350585e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.897559277851856e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 5,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.0142098655002353e-10,
+     2.9248933856194257e-10,
+     2.898318300335335e-10,
+     2.927604236813153e-10,
+     2.71727215514708e-10
+    ]
+   }
+  },
+  "seconds": 22.185739500000636
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": false,
+  "seed": 2806,
+  "honest_rel_err": 4.226916287964452e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.9581075000023702
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.226916287964452e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.658549088680907e-10,
+    4.640857583492342e-10,
+    3.762130790230245e-10,
+    4.5042631402480993e-10,
+    3.0575249225832785e-10,
+    3.2210242181807126e-10,
+    4.041145447121795e-10,
+    3.3102569296783457e-10,
+    3.230101112509468e-10,
+    4.965864431617361e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 4.576177070131601e-10,
+   "decrypted": true
+  },
+  "seconds": 41.80910170000061
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": true,
+  "seed": 2806,
+  "honest_rel_err": 3.985304167935331e-11,
+  "cost": {
+   "pq_keygen_s": 0.2820268000014039,
+   "pq_pair_s": 1.7137434999967809,
+   "pq_tseal_s": 2.6924209000080737,
+   "pq_topen_s": 1.6656227000094077,
+   "pq_dseal_s": 0.7996497000003728,
+   "pq_dopen_s": 0.2279597000015201,
+   "pq_mask_s": 1.9683856000028754,
+   "x_mask_s": 2.0318038999994315
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 4.1852525281145096e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 3.985304167935331e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 10,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.665462254708195e-10,
+     4.345562991573452e-10,
+     4.1773207115625155e-10,
+     4.160830902044665e-10,
+     2.796230081631206e-10,
+     3.657941031095143e-10,
+     4.2734629857257633e-10,
+     3.5141789304915516e-10,
+     3.46165921737603e-10,
+     4.467456356540266e-10
+    ]
+   }
+  },
+  "seconds": 74.83537120000074
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": false,
+  "seed": 2806,
+  "honest_rel_err": 9.948142605982942e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.23910830000022543
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 9.948142605982942e-11,
+   "stopped_at": ""
+  },
+  "seconds": 4.958082200000717
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": true,
+  "seed": 2806,
+  "honest_rel_err": 9.191248655689618e-11,
+  "cost": {
+   "pq_keygen_s": 0.08506870000019262,
+   "pq_pair_s": 0.16456649999599904,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.1375396000003093,
+   "pq_dopen_s": 0.08261289999973087,
+   "pq_mask_s": 0.2284657000000152,
+   "x_mask_s": 0.22860529999888968
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 9.191248655689618e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 5.922735800000737
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": false,
+  "seed": 2806,
+  "honest_rel_err": 7.042119307042855e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5446349999983795
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 7.042119307042855e-11,
+   "stopped_at": ""
+  },
+  "seconds": 7.8008045999995375
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": true,
+  "seed": 2806,
+  "honest_rel_err": 7.544479892968563e-11,
+  "cost": {
+   "pq_keygen_s": 0.12262829999963287,
+   "pq_pair_s": 0.28848999999900116,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.3664158999999927,
+   "pq_dopen_s": 0.14303929999914544,
+   "pq_mask_s": 0.5585301999999501,
+   "x_mask_s": 0.6742395000001125
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 7.544479892968563e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 10.151019900000392
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": false,
+  "seed": 2806,
+  "honest_rel_err": 4.955544556795696e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.9627996000017447
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.955544556795696e-11,
+   "stopped_at": ""
+  },
+  "seconds": 15.47470389999944
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": true,
+  "seed": 2806,
+  "honest_rel_err": 4.654981582618128e-11,
+  "cost": {
+   "pq_keygen_s": 0.2522174999976414,
+   "pq_pair_s": 0.8150463000038144,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 1.4605756999990263,
+   "pq_dopen_s": 0.3858790000031149,
+   "pq_mask_s": 1.899100600001475,
+   "x_mask_s": 1.9556801999970048
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 4.654981582618128e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 23.708760699999402
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": false,
+  "seed": 2807,
+  "honest_rel_err": 8.771521335763404e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.2448261999998067
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 8.771521335763404e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    2.292212683018525e-10,
+    2.553528335749985e-10,
+    2.548102262522889e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 2.661817274929312e-10,
+   "decrypted": true
+  },
+  "seconds": 12.856251100000009
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": true,
+  "seed": 2807,
+  "honest_rel_err": 8.022804808553698e-11,
+  "cost": {
+   "pq_keygen_s": 0.07428179999806162,
+   "pq_pair_s": 0.1662953999984893,
+   "pq_tseal_s": 0.2218600999985938,
+   "pq_topen_s": 0.1993088999970496,
+   "pq_dseal_s": 0.14980560000185505,
+   "pq_dopen_s": 0.17423840000083146,
+   "pq_mask_s": 0.22582879999936267,
+   "x_mask_s": 0.22724449999805074
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 4.106134188276004e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 8.022804808553698e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 3,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     2.1368611901307644e-10,
+     2.602933317118573e-10,
+     2.3778567503907056e-10
+    ]
+   }
+  },
+  "seconds": 17.7496656000003
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": false,
+  "seed": 2807,
+  "honest_rel_err": 6.023017168125421e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.425778500000888
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 6.023017168125421e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.2500092299920473e-10,
+    2.8007679162000976e-10,
+    2.947375052353429e-10,
+    2.715902812044725e-10,
+    2.086537197361349e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 2.0806298958037095e-10,
+   "decrypted": true
+  },
+  "seconds": 28.670351400000072
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": true,
+  "seed": 2807,
+  "honest_rel_err": 5.380008774438455e-11,
+  "cost": {
+   "pq_keygen_s": 0.1380542000006244,
+   "pq_pair_s": 0.27357979999760573,
+   "pq_tseal_s": 0.5920651999986148,
+   "pq_topen_s": 0.4355697000046348,
+   "pq_dseal_s": 0.1989567000000534,
+   "pq_dopen_s": 0.09106359999714186,
+   "pq_mask_s": 0.5367891999994754,
+   "x_mask_s": 0.549350700002833
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 3.1612303217200796e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.380008774438455e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 5,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.2712725650001285e-10,
+     2.7136473210069673e-10,
+     3.0877750298770784e-10,
+     2.550309784783116e-10,
+     2.2333829322604762e-10
+    ]
+   }
+  },
+  "seconds": 21.070774300000267
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": false,
+  "seed": 2807,
+  "honest_rel_err": 3.887244004209247e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 2.007125799998903
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 3.887244004209247e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.2291480518942914e-10,
+    2.9519040684045095e-10,
+    3.1615251296542487e-10,
+    4.1249596944200237e-10,
+    3.5078498994423055e-10,
+    3.5648129098825517e-10,
+    4.0053647953897097e-10,
+    3.895462130643068e-10,
+    4.521371067400321e-10,
+    3.667507835124008e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.748388825273412e-10,
+   "decrypted": true
+  },
+  "seconds": 40.790485600000466
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": true,
+  "seed": 2807,
+  "honest_rel_err": 4.570657287632261e-11,
+  "cost": {
+   "pq_keygen_s": 0.3190236999962508,
+   "pq_pair_s": 0.7962846999998874,
+   "pq_tseal_s": 2.333199999993667,
+   "pq_topen_s": 1.7879675999975007,
+   "pq_dseal_s": 1.051517400002922,
+   "pq_dopen_s": 0.23354059999837773,
+   "pq_mask_s": 2.28568990000349,
+   "x_mask_s": 2.4320663000016793
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.339783938386919e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 4.570657287632261e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 10,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.211811208638357e-10,
+     3.6617452950013507e-10,
+     3.637213881931463e-10,
+     3.292302097612776e-10,
+     3.4841219053357205e-10,
+     3.6292307893494147e-10,
+     4.201750980481478e-10,
+     4.0665900424841086e-10,
+     4.3444379012144105e-10,
+     3.5572439859814827e-10
+    ]
+   }
+  },
+  "seconds": 77.50757809999959
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": false,
+  "seed": 2807,
+  "honest_rel_err": 1.001005170130138e-10,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.24250510000092618
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 1.001005170130138e-10,
+   "stopped_at": ""
+  },
+  "seconds": 4.891161999999895
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": true,
+  "seed": 2807,
+  "honest_rel_err": 1.0936690359312368e-10,
+  "cost": {
+   "pq_keygen_s": 0.07471210000039719,
+   "pq_pair_s": 0.15177870000115945,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.13461009999991802,
+   "pq_dopen_s": 0.07605450000119163,
+   "pq_mask_s": 0.23140649999731977,
+   "x_mask_s": 0.2457386999976734
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 1.0936690359312368e-10,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 5.737886499999149
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": false,
+  "seed": 2807,
+  "honest_rel_err": 6.790051285886474e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5758425000003626
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 6.790051285886474e-11,
+   "stopped_at": ""
+  },
+  "seconds": 7.236314799998581
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": true,
+  "seed": 2807,
+  "honest_rel_err": 7.495490842175273e-11,
+  "cost": {
+   "pq_keygen_s": 0.12007309999717108,
+   "pq_pair_s": 0.261064999996961,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.3606287999973574,
+   "pq_dopen_s": 0.14025740000215592,
+   "pq_mask_s": 0.5474379999996017,
+   "x_mask_s": 0.5726730999977008
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 7.495490842175273e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 9.170524999999543
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": false,
+  "seed": 2807,
+  "honest_rel_err": 5.076854606770803e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 2.069770200001585
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 5.076854606770803e-11,
+   "stopped_at": ""
+  },
+  "seconds": 15.866122699999323
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": true,
+  "seed": 2807,
+  "honest_rel_err": 5.192044647270956e-11,
+  "cost": {
+   "pq_keygen_s": 0.237483599994448,
+   "pq_pair_s": 0.8327220999999554,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 1.4421391999985644,
+   "pq_dopen_s": 0.38148569999793835,
+   "pq_mask_s": 1.9278328000000329,
+   "x_mask_s": 1.9114429999990534
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.192044647270956e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 21.79156679999869
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": false,
+  "seed": 2808,
+  "honest_rel_err": 6.37702365660883e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.24044580000008864
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 6.37702365660883e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    1.9841103066076116e-10,
+    1.8993284167656554e-10,
+    2.1417373226928876e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 2.1776383378516843e-10,
+   "decrypted": true
+  },
+  "seconds": 12.610099900000932
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": true,
+  "seed": 2808,
+  "honest_rel_err": 6.90006867930627e-11,
+  "cost": {
+   "pq_keygen_s": 0.08143269999709446,
+   "pq_pair_s": 0.27774199999839766,
+   "pq_tseal_s": 0.5416217999991204,
+   "pq_topen_s": 0.5854923999977473,
+   "pq_dseal_s": 0.09046769999986282,
+   "pq_dopen_s": 0.06519400000070164,
+   "pq_mask_s": 0.24266329999954905,
+   "x_mask_s": 0.2584160000005795
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 3.2985769414063185e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 6.90006867930627e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 3,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     2.0396283991254953e-10,
+     1.9509489579405682e-10,
+     1.977860023749284e-10
+    ]
+   }
+  },
+  "seconds": 15.576642800000627
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": false,
+  "seed": 2808,
+  "honest_rel_err": 5.108129697006802e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.6696821000005002
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 5.108129697006802e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.0227508884816957e-10,
+    2.0084875179478185e-10,
+    1.8450201965640382e-10,
+    2.747170930909977e-10,
+    2.364537444444471e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 2.552109521656463e-10,
+   "decrypted": true
+  },
+  "seconds": 29.937629000000015
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": true,
+  "seed": 2808,
+  "honest_rel_err": 4.5029227753919563e-11,
+  "cost": {
+   "pq_keygen_s": 0.3881872999991174,
+   "pq_pair_s": 0.8759508000021015,
+   "pq_tseal_s": 1.6709488999949826,
+   "pq_topen_s": 1.4190318999953888,
+   "pq_dseal_s": 0.2057239000005211,
+   "pq_dopen_s": 0.08647589999964111,
+   "pq_mask_s": 0.5415819999980158,
+   "x_mask_s": 0.566758299999492
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 3.736853872799424e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 4.5029227753919563e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 5,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.2207919747895273e-10,
+     2.218677586423154e-10,
+     1.8865198292417062e-10,
+     2.827426209828232e-10,
+     3.064658372754615e-10
+    ]
+   }
+  },
+  "seconds": 26.15897910000058
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": false,
+  "seed": 2808,
+  "honest_rel_err": 3.589124928402764e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.9500325999997585
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 3.589124928402764e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    2.7623443532576176e-10,
+    2.954399320425389e-10,
+    2.3124754956444626e-10,
+    4.615912942878844e-10,
+    4.720533256613855e-10,
+    4.128692853456554e-10,
+    2.552891239048169e-10,
+    4.852339212253879e-10,
+    3.4227216150603136e-10,
+    4.3278574866368734e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 4.410236282450712e-10,
+   "decrypted": true
+  },
+  "seconds": 38.465967699999965
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": true,
+  "seed": 2808,
+  "honest_rel_err": 3.312774335953958e-11,
+  "cost": {
+   "pq_keygen_s": 0.20839270000215038,
+   "pq_pair_s": 0.806374700006927,
+   "pq_tseal_s": 2.1459958999930677,
+   "pq_topen_s": 1.5969114999843441,
+   "pq_dseal_s": 0.7061911000018881,
+   "pq_dopen_s": 0.20223930000065593,
+   "pq_mask_s": 1.9615806999991037,
+   "x_mask_s": 1.8946786000033171
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.9225432122532584e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 3.312774335953958e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 10,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     2.956385445975128e-10,
+     2.805548081550948e-10,
+     2.5526464343367924e-10,
+     4.794794786079307e-10,
+     4.80787389398184e-10,
+     4.3694683129226014e-10,
+     2.630774383974153e-10,
+     4.89633899082197e-10,
+     3.6050437635104515e-10,
+     4.0752568831591913e-10
+    ]
+   }
+  },
+  "seconds": 60.58953440000005
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": false,
+  "seed": 2808,
+  "honest_rel_err": 7.708824740165261e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.37644639999962237
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 7.708824740165261e-11,
+   "stopped_at": ""
+  },
+  "seconds": 8.934393399998953
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": true,
+  "seed": 2808,
+  "honest_rel_err": 8.634262370733514e-11,
+  "cost": {
+   "pq_keygen_s": 0.0655386999987968,
+   "pq_pair_s": 0.14967939999769442,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.13501299999916228,
+   "pq_dopen_s": 0.08214050000060524,
+   "pq_mask_s": 0.22347900000022491,
+   "x_mask_s": 0.22771990000182996
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 8.634262370733514e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 5.487830199999735
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": false,
+  "seed": 2808,
+  "honest_rel_err": 6.649702714393395e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5641258000014204
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 6.649702714393395e-11,
+   "stopped_at": ""
+  },
+  "seconds": 7.022848000000522
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": true,
+  "seed": 2808,
+  "honest_rel_err": 6.271638819388414e-11,
+  "cost": {
+   "pq_keygen_s": 0.1045791000015015,
+   "pq_pair_s": 0.27562489999945683,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.3284843000001274,
+   "pq_dopen_s": 0.14689479999833566,
+   "pq_mask_s": 0.5198567999996158,
+   "x_mask_s": 0.5322340000002441
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 6.271638819388414e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 8.724456500000088
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": false,
+  "seed": 2808,
+  "honest_rel_err": 4.2547073063473874e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.8636121000017738
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.2547073063473874e-11,
+   "stopped_at": ""
+  },
+  "seconds": 14.658118900000773
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": true,
+  "seed": 2808,
+  "honest_rel_err": 4.3693537051381034e-11,
+  "cost": {
+   "pq_keygen_s": 0.21652990000620775,
+   "pq_pair_s": 0.8166861999925459,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 1.290460999998686,
+   "pq_dopen_s": 0.35194510000110313,
+   "pq_mask_s": 1.9194786999996722,
+   "x_mask_s": 1.9013088000065181
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 4.3693537051381034e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 19.505071300000054
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": false,
+  "seed": 2809,
+  "honest_rel_err": 7.169730652799866e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.22336010000071838
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 7.169730652799866e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    1.727415432917212e-10,
+    2.532050559560903e-10,
+    2.041898144819572e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 2.045324424673277e-10,
+   "decrypted": true
+  },
+  "seconds": 9.715873900000588
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": true,
+  "seed": 2809,
+  "honest_rel_err": 7.36549065908461e-11,
+  "cost": {
+   "pq_keygen_s": 0.06347499999901629,
+   "pq_pair_s": 0.12487510000210023,
+   "pq_tseal_s": 0.19348990000071353,
+   "pq_topen_s": 0.1433641000003263,
+   "pq_dseal_s": 0.0906713000003947,
+   "pq_dopen_s": 0.05228510000051756,
+   "pq_mask_s": 0.21834820000003674,
+   "x_mask_s": 0.2233808000000863
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 3.757294880137326e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 7.36549065908461e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 3,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     1.905418028219641e-10,
+     2.8546159638996534e-10,
+     2.0147142957780724e-10
+    ]
+   }
+  },
+  "seconds": 11.983225500000117
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": false,
+  "seed": 2809,
+  "honest_rel_err": 4.901125620637046e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.8261319999983243
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.901125620637046e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.24544229874329e-10,
+    3.177634131065633e-10,
+    2.2392375532214755e-10,
+    2.4389068802727065e-10,
+    2.954252409833232e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 3.01713277818373e-10,
+   "decrypted": true
+  },
+  "seconds": 20.180684799999653
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": true,
+  "seed": 2809,
+  "honest_rel_err": 5.74833288738398e-11,
+  "cost": {
+   "pq_keygen_s": 0.10907140000017534,
+   "pq_pair_s": 0.2499883000000409,
+   "pq_tseal_s": 0.5563925000005838,
+   "pq_topen_s": 0.597628600000462,
+   "pq_dseal_s": 0.6231617000012193,
+   "pq_dopen_s": 0.19757269999900018,
+   "pq_mask_s": 0.5207790000040404,
+   "x_mask_s": 0.5298035999985586
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 3.817263613486722e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.74833288738398e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 5,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.135093939505234e-10,
+     2.928734284076647e-10,
+     2.2028406204867334e-10,
+     2.3605373038193544e-10,
+     2.5787910130349025e-10
+    ]
+   }
+  },
+  "seconds": 32.50146059999861
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": false,
+  "seed": 2809,
+  "honest_rel_err": 3.811938054771936e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.889677600000141
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 3.811938054771936e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.550801021525142e-10,
+    5.589383532730995e-10,
+    3.819688604660044e-10,
+    3.6140539599455607e-10,
+    3.109729494112721e-10,
+    3.0968519325996576e-10,
+    3.9683505089755034e-10,
+    3.615497516758108e-10,
+    3.818044134452348e-10,
+    3.655851382938985e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 4.167627553506468e-10,
+   "decrypted": true
+  },
+  "seconds": 38.342429500000435
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": true,
+  "seed": 2809,
+  "honest_rel_err": 3.5365619523795225e-11,
+  "cost": {
+   "pq_keygen_s": 0.22253490000002785,
+   "pq_pair_s": 0.7333615999978065,
+   "pq_tseal_s": 2.1719144000016968,
+   "pq_topen_s": 1.5982449000057386,
+   "pq_dseal_s": 0.8067481000016414,
+   "pq_dopen_s": 0.2145007999988593,
+   "pq_mask_s": 1.9616705000007642,
+   "x_mask_s": 2.008313200001794
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 3.8260941978128877e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 3.5365619523795225e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 10,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     4.090062517065402e-10,
+     4.84242720657396e-10,
+     3.6801809020849316e-10,
+     3.972044552243895e-10,
+     2.91647211431661e-10,
+     3.2937332028470934e-10,
+     3.8138809444989197e-10,
+     4.3502569708924016e-10,
+     3.4927183521925464e-10,
+     4.1437456244075577e-10
+    ]
+   }
+  },
+  "seconds": 56.28280799999993
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": false,
+  "seed": 2809,
+  "honest_rel_err": 8.457131719895745e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.22766419999970822
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 8.457131719895745e-11,
+   "stopped_at": ""
+  },
+  "seconds": 4.995111599999291
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": true,
+  "seed": 2809,
+  "honest_rel_err": 9.00237854084003e-11,
+  "cost": {
+   "pq_keygen_s": 0.0759342999990622,
+   "pq_pair_s": 0.14423010000064096,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.339927600001829,
+   "pq_dopen_s": 0.19209080000291578,
+   "pq_mask_s": 0.2882023999991361,
+   "x_mask_s": 0.2480803000016749
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 9.00237854084003e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 8.710164500000246
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": false,
+  "seed": 2809,
+  "honest_rel_err": 7.085421409992357e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.8713534999988042
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 7.085421409992357e-11,
+   "stopped_at": ""
+  },
+  "seconds": 12.71399129999918
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": true,
+  "seed": 2809,
+  "honest_rel_err": 6.99877461749454e-11,
+  "cost": {
+   "pq_keygen_s": 0.11004489999868383,
+   "pq_pair_s": 0.2542399000012665,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.35052659999928437,
+   "pq_dopen_s": 0.13175310000042373,
+   "pq_mask_s": 0.5088830999993661,
+   "x_mask_s": 0.5600983999975142
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 6.99877461749454e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 8.642435300000216
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": false,
+  "seed": 2809,
+  "honest_rel_err": 5.406046654103868e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.9319867000012891
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 5.406046654103868e-11,
+   "stopped_at": ""
+  },
+  "seconds": 14.304928999999902
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": true,
+  "seed": 2809,
+  "honest_rel_err": 5.397056034407331e-11,
+  "cost": {
+   "pq_keygen_s": 0.21241360000021814,
+   "pq_pair_s": 0.7669563000035851,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 1.488450400001966,
+   "pq_dopen_s": 0.3501308999984758,
+   "pq_mask_s": 1.8517417999937607,
+   "x_mask_s": 1.924982699998509
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.397056034407331e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 19.52883859999929
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": false,
+  "seed": 2810,
+  "honest_rel_err": 7.000585078951443e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.2284096999992471
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 7.000585078951443e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    1.8739611923156108e-10,
+    2.582810343376707e-10,
+    2.1371625685637316e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 1.9711946634357909e-10,
+   "decrypted": true
+  },
+  "seconds": 9.564457000000402
+ },
+ {
+  "N": 3,
+  "t": 2,
+  "pq": true,
+  "seed": 2810,
+  "honest_rel_err": 6.488523737909822e-11,
+  "cost": {
+   "pq_keygen_s": 0.06500690000029863,
+   "pq_pair_s": 0.1266168000001926,
+   "pq_tseal_s": 0.1890514999995503,
+   "pq_topen_s": 0.15008469999884255,
+   "pq_dseal_s": 0.09303520000139542,
+   "pq_dopen_s": 0.04917530000238912,
+   "pq_mask_s": 0.23064420000082464,
+   "x_mask_s": 0.22999449999952049
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 3,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 2,
+   "rel_err": 3.5144717094454796e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 6.488523737909822e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 3,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     1.7981667678154948e-10,
+     2.364305146107526e-10,
+     1.9140383626706896e-10
+    ]
+   }
+  },
+  "seconds": 11.783901099999639
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": false,
+  "seed": 2810,
+  "honest_rel_err": 5.252048754129674e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.5235319999974308
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 5.252048754129674e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.5195752846253e-10,
+    2.9619723827758376e-10,
+    2.8222506109898403e-10,
+    2.343644843009566e-10,
+    2.0505106293478015e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 2.0715782819155732e-10,
+   "decrypted": true
+  },
+  "seconds": 17.629225399999996
+ },
+ {
+  "N": 5,
+  "t": 3,
+  "pq": true,
+  "seed": 2810,
+  "honest_rel_err": 5.013494590238266e-11,
+  "cost": {
+   "pq_keygen_s": 0.16347420000056445,
+   "pq_pair_s": 0.266122600000017,
+   "pq_tseal_s": 0.5086087000017869,
+   "pq_topen_s": 0.37876730000607495,
+   "pq_dseal_s": 0.22519290000127512,
+   "pq_dopen_s": 0.08522659999653115,
+   "pq_mask_s": 0.5033839000006992,
+   "x_mask_s": 0.5343749000021489
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 5,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 4,
+   "rel_err": 2.920022277597554e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 5.013494590238266e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 5,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.3112249558426237e-10,
+     2.7268473910503954e-10,
+     2.7829424126268877e-10,
+     2.3928452275168155e-10,
+     2.1587305722453766e-10
+    ]
+   }
+  },
+  "seconds": 22.59779200000048
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": false,
+  "seed": 2810,
+  "honest_rel_err": 4.151993249427222e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 2.1908549999971
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412,
+   "tshare_file_bytes": 196708
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.151993249427222e-11,
+   "stopped_at": ""
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": true,
+   "stopped_at": "",
+   "rel_err_per_clinic": [
+    3.782396217814151e-10,
+    4.211234150749051e-10,
+    4.842201833943349e-10,
+    3.632725399229729e-10,
+    3.5417457269933117e-10,
+    3.825174402654747e-10,
+    3.349794469587053e-10,
+    3.536992192498722e-10,
+    3.8748241282249294e-10,
+    4.2270236356306556e-10
+   ]
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 4.1370846563341484e-10,
+   "decrypted": true
+  },
+  "seconds": 42.64971080000032
+ },
+ {
+  "N": 10,
+  "t": 6,
+  "pq": true,
+  "seed": 2810,
+  "honest_rel_err": 3.662163086724249e-11,
+  "cost": {
+   "pq_keygen_s": 0.22848039999735192,
+   "pq_pair_s": 0.8240956000045117,
+   "pq_tseal_s": 2.135508099998333,
+   "pq_topen_s": 1.768351900002017,
+   "pq_dseal_s": 1.2536543999976857,
+   "pq_dopen_s": 0.22216219999972964,
+   "pq_mask_s": 1.856043599998884,
+   "x_mask_s": 1.878003499998158
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332,
+   "tshare_file_bytes": 197880
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "update_attack": {
+   "keys_used": 10,
+   "key_rebuilt": false,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong",
+   "rel_err_per_clinic": null
+  },
+  "colluders_attack": {
+   "victim": 9,
+   "rel_err": 4.165287073513478e+24,
+   "decrypted": false
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 3.662163086724249e-11,
+    "stopped_at": ""
+   },
+   "update_attack": {
+    "keys_used": 10,
+    "key_rebuilt": true,
+    "stopped_at": "",
+    "rel_err_per_clinic": [
+     3.690767638090483e-10,
+     3.955113500164059e-10,
+     5.064992036896143e-10,
+     3.5245967255903565e-10,
+     3.7710746667290324e-10,
+     3.8325656217018067e-10,
+     2.956160266071544e-10,
+     3.334856394863501e-10,
+     4.284354115924316e-10,
+     4.12112074789824e-10
+    ]
+   }
+  },
+  "seconds": 53.180835499999375
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": false,
+  "seed": 2810,
+  "honest_rel_err": 9.009405737787504e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.217196800002057
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11799132
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 9.009405737787504e-11,
+   "stopped_at": ""
+  },
+  "seconds": 4.740885900000649
+ },
+ {
+  "N": 3,
+  "t": 3,
+  "pq": true,
+  "seed": 2810,
+  "honest_rel_err": 8.449582504265653e-11,
+  "cost": {
+   "pq_keygen_s": 0.06610050000017509,
+   "pq_pair_s": 0.12066559999948367,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.1339402000012342,
+   "pq_dopen_s": 0.07616179999968153,
+   "pq_mask_s": 0.22205270000267774,
+   "x_mask_s": 0.22613880000062636
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 11802408
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 8.449582504265653e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 5.457572299999811
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": false,
+  "seed": 2810,
+  "honest_rel_err": 7.189104908704707e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 0.7086948000014672
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19665212
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 7.189104908704707e-11,
+   "stopped_at": ""
+  },
+  "seconds": 10.494753000000856
+ },
+ {
+  "N": 5,
+  "t": 5,
+  "pq": true,
+  "seed": 2810,
+  "honest_rel_err": 6.482090344851285e-11,
+  "cost": {
+   "pq_keygen_s": 0.23958570000104373,
+   "pq_pair_s": 0.7609015999969415,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.32274040000083914,
+   "pq_dopen_s": 0.1460127000009379,
+   "pq_mask_s": 0.7449080999995203,
+   "x_mask_s": 0.7376777000008587
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 19670672
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 6.482090344851285e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 12.117621100000179
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": false,
+  "seed": 2810,
+  "honest_rel_err": 4.8231217389747597e-11,
+  "cost": {
+   "pq_keygen_s": 0.0,
+   "pq_pair_s": 0.0,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 0.0,
+   "pq_dopen_s": 0.0,
+   "pq_mask_s": 0.0,
+   "x_mask_s": 1.9072326999976212
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39330412
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": true,
+   "rel_err": 4.8231217389747597e-11,
+   "stopped_at": ""
+  },
+  "seconds": 14.323339200000191
+ },
+ {
+  "N": 10,
+  "t": 10,
+  "pq": true,
+  "seed": 2810,
+  "honest_rel_err": 4.8373302789392537e-11,
+  "cost": {
+   "pq_keygen_s": 0.23683209999580868,
+   "pq_pair_s": 0.7476275999943027,
+   "pq_tseal_s": 0.0,
+   "pq_topen_s": 0.0,
+   "pq_dseal_s": 1.3961986000012985,
+   "pq_dopen_s": 0.3350105000045005,
+   "pq_mask_s": 1.818366800000149,
+   "x_mask_s": 1.8485376999997243
+  },
+  "sizes": {
+   "update_bytes": 7871492,
+   "share_file_bytes": 39341332
+  },
+  "sum_attack": {
+   "keys_used": 1,
+   "decrypted": false,
+   "rel_err": null,
+   "stopped_at": "mhe_pq: pq: cannot open: sealed for another clinic, modified, or a key is wrong"
+  },
+  "control_full_break": {
+   "sum_attack": {
+    "keys_used": 1,
+    "decrypted": true,
+    "rel_err": 4.8373302789392537e-11,
+    "stopped_at": ""
+   }
+  },
+  "seconds": 22.19990119999966
+ }
+]

@@ -1,0 +1,278 @@
+{
+ "part": "keysub",
+ "attack": "adaptive",
+ "mode": "after",
+ "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\keysub",
+ "runs": [
+  {
+   "server_reads_sum_rel_err": 1.8352230220709563e-10,
+   "single_update_max_abs": 9.668230554164947e+25,
+   "values": 76992,
+   "spec": "bloodmnist:2400:3:0",
+   "start": "2026-12-22 17:46:44",
+   "wall_s": 9.7,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 5.82385872988009e-11,
+   "single_update_max_abs": 9.435681025772206e+25,
+   "values": 76608,
+   "spec": "dermamnist:2401:4:0",
+   "start": "2026-12-22 17:46:53",
+   "wall_s": 10.7,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 5.858102216953342e-11,
+   "single_update_max_abs": 9.819309000361308e+25,
+   "values": 75456,
+   "spec": "octmnist:2402:5:0",
+   "start": "2026-12-22 17:47:04",
+   "wall_s": 13.4,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 9.026962426826224e-11,
+   "single_update_max_abs": 1.0612170781131476e+26,
+   "values": 78144,
+   "spec": "organamnist:2403:3:0",
+   "start": "2026-12-22 17:47:17",
+   "wall_s": 8.7,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 1.121212353197585e-10,
+   "single_update_max_abs": 1.1222750386808424e+26,
+   "values": 78144,
+   "spec": "organcmnist:2404:4:0",
+   "start": "2026-12-22 17:47:26",
+   "wall_s": 13.1,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 8.424619446266548e-11,
+   "single_update_max_abs": 9.72484260784507e+25,
+   "values": 78144,
+   "spec": "organsmnist:2405:5:0",
+   "start": "2026-12-22 17:47:39",
+   "wall_s": 13.6,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 6.748882552857565e-11,
+   "single_update_max_abs": 1.03031461126937e+26,
+   "values": 76992,
+   "spec": "tissuemnist:2406:3:0",
+   "start": "2026-12-22 17:47:53",
+   "wall_s": 9.5,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 1.3594756709826986e-10,
+   "single_update_max_abs": 9.530772499180946e+25,
+   "values": 76992,
+   "spec": "bloodmnist:2407:4:0",
+   "start": "2026-12-22 17:48:02",
+   "wall_s": 12.5,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 4.2961019835857537e-11,
+   "single_update_max_abs": 1.0117541879603256e+26,
+   "values": 76608,
+   "spec": "dermamnist:2408:5:0",
+   "start": "2026-12-22 17:48:15",
+   "wall_s": 13.2,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 8.335825797307873e-11,
+   "single_update_max_abs": 9.51349565761781e+25,
+   "values": 75456,
+   "spec": "octmnist:2409:3:0",
+   "start": "2026-12-22 17:48:28",
+   "wall_s": 8.7,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 6.766000855972838e-11,
+   "single_update_max_abs": 9.468248821255802e+25,
+   "values": 78144,
+   "spec": "organamnist:2410:4:0",
+   "start": "2026-12-22 17:48:37",
+   "wall_s": 11.8,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 9.581825887230776e-11,
+   "single_update_max_abs": 9.756604193599277e+25,
+   "values": 78144,
+   "spec": "organcmnist:2411:5:0",
+   "start": "2026-12-22 17:48:48",
+   "wall_s": 15.7,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 1.1279974885837355e-10,
+   "single_update_max_abs": 9.253735759375127e+25,
+   "values": 78144,
+   "spec": "organsmnist:2412:3:0",
+   "start": "2026-12-22 17:49:04",
+   "wall_s": 9.4,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 5.3499861959151696e-11,
+   "single_update_max_abs": 9.375768437752547e+25,
+   "values": 76992,
+   "spec": "tissuemnist:2413:4:0",
+   "start": "2026-12-22 17:49:14",
+   "wall_s": 11.7,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 1.1348580198111709e-10,
+   "single_update_max_abs": 9.611033007160463e+25,
+   "values": 76992,
+   "spec": "bloodmnist:2414:5:0",
+   "start": "2026-12-22 17:49:25",
+   "wall_s": 15.2,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 6.786067407352e-11,
+   "single_update_max_abs": 1.0905329105852536e+26,
+   "values": 76608,
+   "spec": "dermamnist:2415:3:0",
+   "start": "2026-12-22 17:49:41",
+   "wall_s": 8.8,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 7.70406343225548e-11,
+   "single_update_max_abs": 9.306480168804576e+25,
+   "values": 75456,
+   "spec": "octmnist:2416:4:0",
+   "start": "2026-12-22 17:49:49",
+   "wall_s": 11.3,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 5.6950623300188354e-11,
+   "single_update_max_abs": 9.577862419576632e+25,
+   "values": 78144,
+   "spec": "organamnist:2417:5:0",
+   "start": "2026-12-22 17:50:01",
+   "wall_s": 14.2,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 1.3951289038851988e-10,
+   "single_update_max_abs": 1.0368322758647915e+26,
+   "values": 78144,
+   "spec": "organcmnist:2418:3:0",
+   "start": "2026-12-22 17:50:15",
+   "wall_s": 10.3,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 9.955766178889666e-11,
+   "single_update_max_abs": 1.1765993801041714e+26,
+   "values": 78144,
+   "spec": "organsmnist:2419:4:0",
+   "start": "2026-12-22 17:50:25",
+   "wall_s": 10.6,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 3.8161582448955595e-11,
+   "single_update_max_abs": 9.804051731040505e+25,
+   "values": 76992,
+   "spec": "tissuemnist:2420:5:0",
+   "start": "2026-12-22 17:50:36",
+   "wall_s": 13.1,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 1.85837438362318e-10,
+   "single_update_max_abs": 9.477815418864394e+25,
+   "values": 76992,
+   "spec": "bloodmnist:2421:3:0",
+   "start": "2026-12-22 17:50:49",
+   "wall_s": 9.4,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 5.0798268130622117e-11,
+   "single_update_max_abs": 8.902254251201156e+25,
+   "values": 76608,
+   "spec": "dermamnist:2422:4:0",
+   "start": "2026-12-22 17:50:58",
+   "wall_s": 10.5,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 4.825877280339285e-11,
+   "single_update_max_abs": 9.46877943984021e+25,
+   "values": 75456,
+   "spec": "octmnist:2423:5:0",
+   "start": "2026-12-22 17:51:09",
+   "wall_s": 14.6,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 9.699765808249451e-11,
+   "single_update_max_abs": 1.0030032159712598e+26,
+   "values": 78144,
+   "spec": "organamnist:2424:3:0",
+   "start": "2026-12-22 17:51:23",
+   "wall_s": 8.6,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 1.1606471665556848e-10,
+   "single_update_max_abs": 9.212915380882361e+25,
+   "values": 78144,
+   "spec": "organcmnist:2425:4:0",
+   "start": "2026-12-22 17:51:32",
+   "wall_s": 11.5,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 7.416759939288337e-11,
+   "single_update_max_abs": 1.0062413234455599e+26,
+   "values": 78144,
+   "spec": "organsmnist:2426:5:0",
+   "start": "2026-12-22 17:51:43",
+   "wall_s": 13.9,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 6.899531869976917e-11,
+   "single_update_max_abs": 9.923183386625807e+25,
+   "values": 76992,
+   "spec": "tissuemnist:2427:3:0",
+   "start": "2026-12-22 17:51:57",
+   "wall_s": 8.5,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 1.2647449672975e-10,
+   "single_update_max_abs": 8.994030081490693e+25,
+   "values": 76992,
+   "spec": "bloodmnist:2428:4:0",
+   "start": "2026-12-22 17:52:06",
+   "wall_s": 12.5,
+   "browser_run": false
+  },
+  {
+   "server_reads_sum_rel_err": 4.326782398280321e-11,
+   "single_update_max_abs": 1.0491205484796079e+26,
+   "values": 76608,
+   "spec": "dermamnist:2429:5:0",
+   "start": "2026-12-22 17:52:18",
+   "wall_s": 13.2,
+   "browser_run": false
+  }
+ ]
+}

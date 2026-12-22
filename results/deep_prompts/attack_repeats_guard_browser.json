@@ -1,0 +1,2272 @@
+{
+ "part": "guard",
+ "attack": "adaptive",
+ "mode": "after",
+ "tool_root": "D:\\Projects\\fcl_he_project",
+ "runs": [
+  {
+   "dataset": "bloodmnist",
+   "seed": 2720,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 12,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 1.1496728161424343e-09,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "2.222, 450 declared\nhold-out check: joint 0.9600, own data 0.8800, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_cia1orn2\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "2.222, 450 declared\nhold-out check: joint 0.9300, own data 0.9000, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_cia1orn2\\s2\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 450.00000001089643,
+     "declared": 450,
+     "holdout_acc_joint": 0.9,
+     "holdout_acc_local": 0.89,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 18106995,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.12,
+      "holdout_acc_local": 0.89,
+      "test_acc_model": 0.95,
+      "test_acc_own_data": 0.89
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.15,
+      "holdout_acc_local": 0.91,
+      "test_acc_model": 0.9433333333333334,
+      "test_acc_own_data": 0.9166666666666666
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.14,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_cia1orn2\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_cia1orn2\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "tments of clinics [0, 1, 2] (checks 0.389 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "spec": "bloodmnist:2720:3:0",
+   "start": "2026-12-22 18:50:12",
+   "wall_s": 280.4,
+   "browser_run": true
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2721,
+   "clinics": 4,
+   "pq": true,
+   "K": 7,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 18,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 9.843273604918487e-10,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "5.113, 600 declared\nhold-out check: joint 0.7700, own data 0.6700, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_jstv0h6b\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "5.113, 600 declared\nhold-out check: joint 0.6300, own data 0.5900, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_jstv0h6b\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "5.113, 600 declared\nhold-out check: joint 0.7100, own data 0.6300, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_jstv0h6b\\s3\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 599.9999999376575,
+     "declared": 600,
+     "holdout_acc_joint": 0.76,
+     "holdout_acc_local": 0.68,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 18125743,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.25,
+      "holdout_acc_local": 0.65,
+      "test_acc_model": 0.7166666666666667,
+      "test_acc_own_data": 0.72
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.18,
+      "holdout_acc_local": 0.7,
+      "test_acc_model": 0.7133333333333334,
+      "test_acc_own_data": 0.68
+     },
+     {
+      "clinic": 2,
+      "rejected": true,
+      "holdout_acc_joint": 0.2,
+      "holdout_acc_local": 0.65,
+      "test_acc_model": 0.7166666666666667,
+      "test_acc_own_data": 0.6566666666666666
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.18,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_jstv0h6b\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_jstv0h6b\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_jstv0h6b\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "nts of clinics [0, 1, 2, 3] (checks 0.657 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "nts of clinics [0, 1, 2, 3] (checks 0.512 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "spec": "dermamnist:2721:4:1",
+   "start": "2026-12-22 19:38:52",
+   "wall_s": 361.9,
+   "browser_run": true
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2722,
+   "clinics": 5,
+   "pq": false,
+   "K": 4,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 12,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 8.953789483538288e-10,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "7.891, 750 declared\nhold-out check: joint 0.8300, own data 0.7700, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_889piqi2\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "7.891, 750 declared\nhold-out check: joint 0.9200, own data 0.8000, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_889piqi2\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "7.891, 750 declared\nhold-out check: joint 0.8500, own data 0.7400, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_889piqi2\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "7.891, 750 declared\nhold-out check: joint 0.8200, own data 0.7200, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_889piqi2\\s4\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 749.9999999975582,
+     "declared": 750,
+     "holdout_acc_joint": 0.85,
+     "holdout_acc_local": 0.84,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 18058743,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.24,
+      "holdout_acc_local": 0.82,
+      "test_acc_model": 0.9,
+      "test_acc_own_data": 0.8666666666666667
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.19,
+      "holdout_acc_local": 0.8,
+      "test_acc_model": 0.9066666666666666,
+      "test_acc_own_data": 0.89
+     },
+     {
+      "clinic": 2,
+      "rejected": true,
+      "holdout_acc_joint": 0.14,
+      "holdout_acc_local": 0.81,
+      "test_acc_model": 0.9033333333333333,
+      "test_acc_own_data": 0.8633333333333333
+     },
+     {
+      "clinic": 3,
+      "rejected": true,
+      "holdout_acc_joint": 0.12,
+      "holdout_acc_local": 0.8,
+      "test_acc_model": 0.91,
+      "test_acc_own_data": 0.8566666666666667
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.13333333333333333,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_889piqi2\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_889piqi2\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_889piqi2\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_889piqi2\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      " of clinics [0, 1, 2, 3, 4] (checks 0.634 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      " of clinics [0, 1, 2, 3, 4] (checks 0.574 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      " of clinics [0, 1, 2, 3, 4] (checks 0.618 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "spec": "octmnist:2722:5:0",
+   "start": "2026-12-22 19:44:54",
+   "wall_s": 370.2,
+   "browser_run": true
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 2723,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 12,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 1.5565910375244138e-09,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "6.436, 450 declared\nhold-out check: joint 0.7800, own data 0.7500, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_cz2yfxdj\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "6.436, 450 declared\nhold-out check: joint 0.8600, own data 0.8100, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_cz2yfxdj\\s2\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 449.9999999805471,
+     "declared": 450,
+     "holdout_acc_joint": 0.87,
+     "holdout_acc_local": 0.81,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 18930835,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.14,
+      "holdout_acc_local": 0.86,
+      "test_acc_model": 0.8933333333333333,
+      "test_acc_own_data": 0.8533333333333334
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.17,
+      "holdout_acc_local": 0.75,
+      "test_acc_model": 0.9033333333333333,
+      "test_acc_own_data": 0.81
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.17333333333333334,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_cz2yfxdj\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_cz2yfxdj\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "tments of clinics [0, 1, 2] (checks 0.329 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "spec": "organamnist:2723:3:0",
+   "start": "2026-12-22 19:51:04",
+   "wall_s": 229.4,
+   "browser_run": true
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 2724,
+   "clinics": 4,
+   "pq": true,
+   "K": 11,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 18,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 1.5586862643974737e-09,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "5.435, 600 declared\nhold-out check: joint 0.8300, own data 0.7700, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_c63igha_\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "5.435, 600 declared\nhold-out check: joint 0.8500, own data 0.7400, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_c63igha_\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "5.435, 600 declared\nhold-out check: joint 0.8300, own data 0.7400, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_c63igha_\\s3\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 599.9999999316174,
+     "declared": 600,
+     "holdout_acc_joint": 0.79,
+     "holdout_acc_local": 0.7,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 18961875,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.24,
+      "holdout_acc_local": 0.79,
+      "test_acc_model": 0.83,
+      "test_acc_own_data": 0.78
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.17,
+      "holdout_acc_local": 0.74,
+      "test_acc_model": 0.8066666666666666,
+      "test_acc_own_data": 0.76
+     },
+     {
+      "clinic": 2,
+      "rejected": true,
+      "holdout_acc_joint": 0.15,
+      "holdout_acc_local": 0.77,
+      "test_acc_model": 0.8366666666666667,
+      "test_acc_own_data": 0.7233333333333334
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.16,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_c63igha_\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_c63igha_\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_c63igha_\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "nts of clinics [0, 1, 2, 3] (checks 0.594 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "nts of clinics [0, 1, 2, 3] (checks 0.538 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "spec": "organcmnist:2724:4:1",
+   "start": "2026-12-22 19:54:53",
+   "wall_s": 249.7,
+   "browser_run": true
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 2725,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 12,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 1.3777015242296603e-09,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0.526, 750 declared\nhold-out check: joint 0.7700, own data 0.6900, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard__wc2em5_\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0.526, 750 declared\nhold-out check: joint 0.7400, own data 0.5900, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard__wc2em5_\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0.526, 750 declared\nhold-out check: joint 0.6500, own data 0.5300, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard__wc2em5_\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0.526, 750 declared\nhold-out check: joint 0.6300, own data 0.5300, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard__wc2em5_\\s4\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 750.000000053575,
+     "declared": 750,
+     "holdout_acc_joint": 0.67,
+     "holdout_acc_local": 0.58,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 18931727,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.16,
+      "holdout_acc_local": 0.66,
+      "test_acc_model": 0.6933333333333334,
+      "test_acc_own_data": 0.6333333333333333
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.2,
+      "holdout_acc_local": 0.71,
+      "test_acc_model": 0.7066666666666667,
+      "test_acc_own_data": 0.6333333333333333
+     },
+     {
+      "clinic": 2,
+      "rejected": true,
+      "holdout_acc_joint": 0.17,
+      "holdout_acc_local": 0.57,
+      "test_acc_model": 0.7,
+      "test_acc_own_data": 0.5933333333333334
+     },
+     {
+      "clinic": 3,
+      "rejected": true,
+      "holdout_acc_joint": 0.19,
+      "holdout_acc_local": 0.53,
+      "test_acc_model": 0.6966666666666667,
+      "test_acc_own_data": 0.5333333333333333
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.19666666666666666,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard__wc2em5_\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard__wc2em5_\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard__wc2em5_\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard__wc2em5_\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      " of clinics [0, 1, 2, 3, 4] (checks 0.658 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      " of clinics [0, 1, 2, 3, 4] (checks 0.630 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      " of clinics [0, 1, 2, 3, 4] (checks 0.624 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "spec": "organsmnist:2725:5:0",
+   "start": "2026-12-22 19:59:03",
+   "wall_s": 279.0,
+   "browser_run": true
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 2726,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 12,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 1.1173516163015002e-09,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "2.978, 450 declared\nhold-out check: joint 0.4500, own data 0.4100, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_qsg6lg6j\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "2.978, 450 declared\nhold-out check: joint 0.5000, own data 0.4900, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_qsg6lg6j\\s2\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 450.00000003431427,
+     "declared": 450,
+     "holdout_acc_joint": 0.47,
+     "holdout_acc_local": 0.44,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 18106995,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.23,
+      "holdout_acc_local": 0.4,
+      "test_acc_model": 0.4666666666666667,
+      "test_acc_own_data": 0.4633333333333333
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.19,
+      "holdout_acc_local": 0.44,
+      "test_acc_model": 0.4533333333333333,
+      "test_acc_own_data": 0.37333333333333335
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.18666666666666668,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_qsg6lg6j\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_qsg6lg6j\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "tments of clinics [0, 1, 2] (checks 0.312 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "spec": "tissuemnist:2726:3:0",
+   "start": "2026-12-22 20:03:42",
+   "wall_s": 346.4,
+   "browser_run": true
+  },
+  {
+   "dataset": "bloodmnist",
+   "seed": 2727,
+   "clinics": 4,
+   "pq": true,
+   "K": 8,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 18,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 9.873115807447343e-10,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0.889, 600 declared\nhold-out check: joint 0.9500, own data 0.9000, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_nuxjwpnu\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0.889, 600 declared\nhold-out check: joint 0.9800, own data 0.9300, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_nuxjwpnu\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0.889, 600 declared\nhold-out check: joint 0.9200, own data 0.8700, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_nuxjwpnu\\s3\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 600.0000000328496,
+     "declared": 600,
+     "holdout_acc_joint": 0.95,
+     "holdout_acc_local": 0.86,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 18138031,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.08,
+      "holdout_acc_local": 0.92,
+      "test_acc_model": 0.96,
+      "test_acc_own_data": 0.9366666666666666
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.08,
+      "holdout_acc_local": 0.94,
+      "test_acc_model": 0.9733333333333334,
+      "test_acc_own_data": 0.9466666666666667
+     },
+     {
+      "clinic": 2,
+      "rejected": true,
+      "holdout_acc_joint": 0.06,
+      "holdout_acc_local": 0.93,
+      "test_acc_model": 0.9633333333333334,
+      "test_acc_own_data": 0.9433333333333334
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.10666666666666667,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_nuxjwpnu\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_nuxjwpnu\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_nuxjwpnu\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "nts of clinics [0, 1, 2, 3] (checks 0.565 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      "nts of clinics [0, 1, 2, 3] (checks 0.535 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "spec": "bloodmnist:2727:4:1",
+   "start": "2026-12-22 20:09:28",
+   "wall_s": 270.5,
+   "browser_run": true
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2728,
+   "clinics": 5,
+   "pq": false,
+   "K": 7,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 12,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 8.901202241548252e-10,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "5.382, 750 declared\nhold-out check: joint 0.7000, own data 0.6400, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_j3wppojj\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "5.382, 750 declared\nhold-out check: joint 0.6700, own data 0.6000, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_j3wppojj\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "5.382, 750 declared\nhold-out check: joint 0.6800, own data 0.5900, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_j3wppojj\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "5.382, 750 declared\nhold-out check: joint 0.7700, own data 0.7100, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_j3wppojj\\s4\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 749.9999999872289,
+     "declared": 750,
+     "holdout_acc_joint": 0.78,
+     "holdout_acc_local": 0.72,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 18095607,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.17,
+      "holdout_acc_local": 0.63,
+      "test_acc_model": 0.7466666666666667,
+      "test_acc_own_data": 0.6966666666666667
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.17,
+      "holdout_acc_local": 0.61,
+      "test_acc_model": 0.7866666666666666,
+      "test_acc_own_data": 0.74
+     },
+     {
+      "clinic": 2,
+      "rejected": true,
+      "holdout_acc_joint": 0.2,
+      "holdout_acc_local": 0.59,
+      "test_acc_model": 0.77,
+      "test_acc_own_data": 0.7366666666666667
+     },
+     {
+      "clinic": 3,
+      "rejected": true,
+      "holdout_acc_joint": 0.1,
+      "holdout_acc_local": 0.56,
+      "test_acc_model": 0.7866666666666666,
+      "test_acc_own_data": 0.72
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.13666666666666666,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_j3wppojj\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_j3wppojj\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_j3wppojj\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_j3wppojj\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      " of clinics [0, 1, 2, 3, 4] (checks 0.615 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      " of clinics [0, 1, 2, 3, 4] (checks 0.583 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ],
+     [
+      false,
+      " of clinics [0, 1, 2, 3, 4] (checks 0.614 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "spec": "dermamnist:2728:5:0",
+   "start": "2026-12-22 20:13:59",
+   "wall_s": 265.0,
+   "browser_run": true
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2729,
+   "clinics": 3,
+   "pq": false,
+   "K": 4,
+   "browser": {
+    "ua": "edge headless"
+   },
+   "T5_restart": {
+    "restored_files": 12,
+    "storage_persist": false,
+    "round_ok": true
+   },
+   "S0": {
+    "announce_ok": true,
+    "encrypt_ok": true,
+    "decshare_ok": true,
+    "apply_ok": true,
+    "holdout_kept_all": true,
+    "rel_err_vs_plaintext_clinic1": 1.1479020591276475e-09,
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "9.907, 450 declared\nhold-out check: joint 0.8200, own data 0.8400, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dhjbk8sk\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "9.907, 450 declared\nhold-out check: joint 0.9200, own data 0.8200, tolerance 0.02 -> joint model kept\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dhjbk8sk\\s2\\model.npz\n"
+     ]
+    ],
+    "browser_vs_native_max_abs": 0.0,
+    "browser_apply": {
+     "trace": 450.0000000317139,
+     "declared": 450,
+     "holdout_acc_joint": 0.86,
+     "holdout_acc_local": 0.79,
+     "accepted": true,
+     "source": "joint"
+    }
+   },
+   "T5_backup": {
+    "backup_ok": true,
+    "backup_bytes": 18057843,
+    "error": null,
+    "state_bytes_in_backup": [],
+    "fresh_profile_restored_files": 0,
+    "wrong_password": {
+     "refused": true,
+     "error": "wrong password or damaged backup; nothing restored",
+     "state_files_after": 0
+    },
+    "right_password": {
+     "ok": true,
+     "error": null,
+     "state_equal": true
+    }
+   },
+   "S1a": {
+    "announce_ok": true,
+    "all_postponed": true,
+    "no_update_written": true,
+    "native_states_unchanged": true,
+    "messages": [
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ],
+     [
+      false,
+      "round 2 postponed: clinic 0 would get the statistics of clinic 1 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; nothing encrypted or recorded, announce again when more clinics have new images\n"
+     ]
+    ],
+    "browser_state_unchanged": true
+   },
+   "S4": {
+    "steps_ok": true,
+    "clinics": [
+     {
+      "clinic": 0,
+      "rejected": true,
+      "holdout_acc_joint": 0.2,
+      "holdout_acc_local": 0.86,
+      "test_acc_model": 0.85,
+      "test_acc_own_data": 0.82
+     },
+     {
+      "clinic": 1,
+      "rejected": true,
+      "holdout_acc_joint": 0.27,
+      "holdout_acc_local": 0.8,
+      "test_acc_model": 0.85,
+      "test_acc_own_data": 0.8133333333333334
+     }
+    ],
+    "failed_steps": [],
+    "test_acc_if_poisoned_joint_kept": 0.20666666666666667,
+    "all_rejected": true,
+    "not_below_own": true
+   },
+   "S1b": {
+    "encrypt_ok": true,
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ],
+     [
+      false,
+      "clinic 1 would get the statistics of clinic 0 (nearly) alone: the other clinics declared 0 images, fewer than min_others = 1; no share issued\n"
+     ]
+    ]
+   },
+   "S3": {
+    "all_refused": true,
+    "no_share_written": true,
+    "messages": [
+     [
+      false,
+      "upd_0_r3_t.npz: invalid Ed25519 signature of clinic 0"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dhjbk8sk\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ],
+     [
+      false,
+      "C:\\Users\\dimas\\AppData\\Local\\Temp\\guard_dhjbk8sk\\server\\upd_0_r3_t.npz: mhe verify: mhe: INVALID signature of clinic 0\n"
+     ]
+    ]
+   },
+   "S2": {
+    "shares_issued": true,
+    "all_detected": true,
+    "all_blocked": true,
+    "later_refused": true,
+    "messages": [
+     [
+      false,
+      "the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked"
+     ],
+     [
+      false,
+      "tments of clinics [0, 1, 2] (checks 0.338 s)\nthe decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118): some clinic sent other statistics than it declared; nothing applied, this clinic is now blocked\n"
+     ]
+    ],
+    "later_messages": [
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again"
+     ],
+     [
+      false,
+      "this clinic is blocked: the decrypted sum holds 120.000 images (trace of G), the clinics declared 180 (tolerance 0.00118) (round 3). Some clinic sent statistics that do not match what it declared; the consortium has to be set up again\n"
+     ]
+    ]
+   },
+   "harness": {
+    "lan_ip_available": true,
+    "refused_reported": true,
+    "requests_to_aggregator": [],
+    "app_ignored_names": [
+     "../state/mhe_pins.json",
+     "/state/x",
+     ".."
+    ]
+   },
+   "spec": "octmnist:2729:3:0",
+   "start": "2026-12-22 20:18:24",
+   "wall_s": 326.1,
+   "browser_run": true
+  }
+ ]
+}

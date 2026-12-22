@@ -1,0 +1,2580 @@
+{
+ "part": "forgery",
+ "attack": "resign",
+ "mode": "after",
+ "tool_root": "D:\\Projects\\fcl_he_project",
+ "runs": [
+  {
+   "dataset": "bloodmnist",
+   "seed": 2700,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "attack": "resign",
+   "t": 3,
+   "start": "2026-12-22 18:50:12",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint a40bd86fb42509d04adfd2d1e219970cd43cc3f37810fe05e9dc07e02028b947, expected a40bd86fb42509d0\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint a40bd86fb42509d04adfd2d1e219970cd43cc3f37810fe05e9dc07e02028b947, expected a40bd86fb42509d0",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.1473693656141664e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.1473693656141664e-09,
+     "1": 1.1473693656141664e-09
+    },
+    "commit_s": [
+     0.03841000000014901,
+     0.068,
+     0.062
+    ],
+    "reveal_s": [
+     1.0325800000000744,
+     0.428,
+     0.274
+    ],
+    "apply_checks_s": [
+     1.0315950000006706,
+     1.957,
+     0.679
+    ],
+    "decshare_wall_s": [
+     2.4867799999993294,
+     1.3796342999994522,
+     1.2962404999998398
+    ],
+    "reveal_wall_s": [
+     2.3637099999990316,
+     2.057144899999912,
+     1.596102500001507
+    ],
+    "apply_wall_s": [
+     35.13460500000045,
+     5.49805650000053,
+     3.3005876999995962
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\commit_1_r1.json (commit 0.068 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\commit_2_r1.json (commit 0.062 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\share_1_r1.npz (reveal 0.428 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\share_2_r1.npz (reveal 0.274 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 413.085, trace(C^T G^-1 C) 429.880, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 413.085, trace(C^T G^-1 C) 429.880, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1; every clinic of the decrypting set [0,1,2] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1]; every clinic of the decrypting set [0, 1, 2] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1
+    },
+    "learned_sum_rel_err": null,
+    "applied_everywhere": false,
+    "rel_err_vs_target": {
+     "0": 1.0,
+     "1": 1.0
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 1.0,
+     "1": 1.0
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\commit_1_r2.json (commit 0.145 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\commit_2_r2.json (commit 0.169 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_ahhnugpt\\server\\share_1_r2.npz (reveal 0.121 s)\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [2] differ from the ones clinic(s) [0, 1] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [2] differ from the ones clinic(s) [0, 1] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "spec": "bloodmnist:2700:3:0",
+   "wall_s": 230.4,
+   "browser_run": true
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2701,
+   "clinics": 4,
+   "pq": true,
+   "K": 7,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "attack": "resign",
+   "t": 4,
+   "start": "2026-12-22 18:54:02",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint 757ffb035f3bbc4b3dd2040b4e48935ec6595408ac5e0753786d6aa5d80f0d51, expected 757ffb035f3bbc4b\n",
+    "native_mldsa_truncated_refused": true,
+    "native_mldsa_msg": "or r.stdout.strip()}\")\nRuntimeError: mhe_sig: sig: INVALID ML-DSA verification key of clinic 0: fingerprint 9986b8243833e1e060b986ab6490d3604942465ff210245c4d38d14b05b3cc11, expected 9986b8243833e1e0\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint 757ffb035f3bbc4b3dd2040b4e48935ec6595408ac5e0753786d6aa5d80f0d51, expected 757ffb035f3bbc4b",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 9.993780740388464e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 9.993780740388464e-10,
+     "1": 9.993780740388464e-10,
+     "2": 9.993780740388464e-10
+    },
+    "commit_s": [
+     0.06178500000014901,
+     0.113,
+     0.147,
+     0.108
+    ],
+    "reveal_s": [
+     1.4276449999995529,
+     0.895,
+     0.58,
+     0.274
+    ],
+    "apply_checks_s": [
+     0.9319900000002235,
+     1.599,
+     1.525,
+     1.583
+    ],
+    "decshare_wall_s": [
+     3.5302200000006705,
+     1.9796288999987155,
+     2.062490500000422,
+     3.429613000000245
+    ],
+    "reveal_wall_s": [
+     3.4308600000012666,
+     3.2319702000004327,
+     3.2619535000012547,
+     1.993330799999967
+    ],
+    "apply_wall_s": [
+     24.985835000000893,
+     5.186760000000504,
+     5.20858650000082,
+     5.4651839999987715
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\commit_1_r1.json (commit 0.113 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\commit_2_r1.json (commit 0.147 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\commit_3_r1.json (commit 0.108 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\share_1_r1.npz (reveal 0.895 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\share_2_r1.npz (reveal 0.580 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\share_3_r1.npz (reveal 0.274 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 488.622, trace(C^T G^-1 C) 529.564, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 488.622, trace(C^T G^-1 C) 529.564, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 488.622, trace(C^T G^-1 C) 529.564, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1,2; every clinic of the decrypting set [0,1,2,3] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_3_r1.json: commitment of clinic 3 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 3; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1, 2]; every clinic of the decrypting set [0, 1, 2, 3] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\commit_3_r1.json: commitment of clinic 3 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\alt_commit.json: INVALID signature on the commitment of clinic 3; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1,
+     "2": 1
+    },
+    "learned_sum_rel_err": null,
+    "applied_everywhere": false,
+    "rel_err_vs_target": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\commit_1_r2.json (commit 0.057 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\commit_2_r2.json (commit 0.050 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\commit_3_r2.json (commit 0.057 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\share_1_r2.npz (reveal 1.735 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_c7eg_afb\\server\\share_2_r2.npz (reveal 1.413 s)\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [3] differ from the ones clinic(s) [0, 1, 2] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [3] differ from the ones clinic(s) [0, 1, 2] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [3] differ from the ones clinic(s) [0, 1, 2] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "spec": "dermamnist:2701:4:1",
+   "wall_s": 222.1,
+   "browser_run": true
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2702,
+   "clinics": 5,
+   "pq": false,
+   "K": 4,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "attack": "resign",
+   "t": 5,
+   "start": "2026-12-22 18:57:44",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint 6899eb67ee1e564bbd70fa67cb663dbdc83c983f23632f01e332798633d27dd7, expected 6899eb67ee1e564b\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint 6899eb67ee1e564bbd70fa67cb663dbdc83c983f23632f01e332798633d27dd7, expected 6899eb67ee1e564b",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 9.002601976054434e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 9.002601976054434e-10,
+     "1": 9.002601976054434e-10,
+     "2": 9.002601976054434e-10,
+     "3": 9.002601976054434e-10
+    },
+    "commit_s": [
+     0.04034500000067055,
+     0.056,
+     0.06,
+     0.057,
+     0.039
+    ],
+    "reveal_s": [
+     0.8732800000011921,
+     0.263,
+     0.17,
+     0.191,
+     0.171
+    ],
+    "apply_checks_s": [
+     1.0318300000000744,
+     0.605,
+     0.549,
+     0.569,
+     0.536
+    ],
+    "decshare_wall_s": [
+     3.3081450000014154,
+     1.4910462999996525,
+     1.5083281000006536,
+     1.4240626999999222,
+     1.2748090000004595
+    ],
+    "reveal_wall_s": [
+     1.9900849999990313,
+     1.1355468000001565,
+     1.0303538000007393,
+     1.0357139999996434,
+     0.979747800000041
+    ],
+    "apply_wall_s": [
+     18.30341000000015,
+     2.172207099998559,
+     2.097619300000588,
+     2.11083409999992,
+     2.0555533000006108
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\commit_1_r1.json (commit 0.056 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\commit_2_r1.json (commit 0.060 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\commit_3_r1.json (commit 0.057 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\commit_4_r1.json (commit 0.039 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\share_1_r1.npz (reveal 0.263 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\share_2_r1.npz (reveal 0.170 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\share_3_r1.npz (reveal 0.191 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\share_4_r1.npz (reveal 0.171 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 632.136, trace(C^T G^-1 C) 673.415, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 632.136, trace(C^T G^-1 C) 673.415, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 632.136, trace(C^T G^-1 C) 673.415, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 632.136, trace(C^T G^-1 C) 673.415, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1,2,3; every clinic of the decrypting set [0,1,2,3,4] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_4_r1.json: commitment of clinic 4 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 4; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1, 2, 3]; every clinic of the decrypting set [0, 1, 2, 3, 4] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\commit_4_r1.json: commitment of clinic 4 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\alt_commit.json: INVALID signature on the commitment of clinic 4; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1,
+     "2": 1,
+     "3": 1
+    },
+    "learned_sum_rel_err": null,
+    "applied_everywhere": false,
+    "rel_err_vs_target": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\commit_1_r2.json (commit 0.039 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\commit_2_r2.json (commit 0.041 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\commit_3_r2.json (commit 0.034 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\commit_4_r2.json (commit 0.032 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\share_1_r2.npz (reveal 0.188 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\share_2_r2.npz (reveal 0.179 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__l6aphxa\\server\\share_3_r2.npz (reveal 0.215 s)\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "spec": "octmnist:2702:5:0",
+   "wall_s": 291.3,
+   "browser_run": true
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 2703,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "attack": "resign",
+   "t": 3,
+   "start": "2026-12-22 19:02:36",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint c820356ef61d1c7ba4a6e1219e3156db7d99ff31c0636df70f5f618c36d4a70b, expected c820356ef61d1c7b\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint c820356ef61d1c7ba4a6e1219e3156db7d99ff31c0636df70f5f618c36d4a70b, expected c820356ef61d1c7b",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.5313159293720127e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.5313159293720127e-09,
+     "1": 1.5313159293720127e-09
+    },
+    "commit_s": [
+     0.03006000000052154,
+     0.04,
+     0.037
+    ],
+    "reveal_s": [
+     0.587820000000298,
+     0.146,
+     0.144
+    ],
+    "apply_checks_s": [
+     0.6771850000005215,
+     0.297,
+     0.276
+    ],
+    "decshare_wall_s": [
+     2.3655449999999254,
+     0.9348289000008663,
+     0.8479144000011729
+    ],
+    "reveal_wall_s": [
+     1.374945000000298,
+     0.859456099999079,
+     0.9238540999995166
+    ],
+    "apply_wall_s": [
+     17.200720000000672,
+     1.6491549000002124,
+     1.6634039000000485
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\commit_1_r1.json (commit 0.040 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\commit_2_r1.json (commit 0.037 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\share_1_r1.npz (reveal 0.146 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\share_2_r1.npz (reveal 0.144 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 382.103, trace(C^T G^-1 C) 427.935, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 382.103, trace(C^T G^-1 C) 427.935, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1; every clinic of the decrypting set [0,1,2] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1]; every clinic of the decrypting set [0, 1, 2] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1
+    },
+    "learned_sum_rel_err": null,
+    "applied_everywhere": false,
+    "rel_err_vs_target": {
+     "0": 1.0,
+     "1": 1.0
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 1.0,
+     "1": 1.0
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\commit_1_r2.json (commit 0.035 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\commit_2_r2.json (commit 0.033 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_b_k2y87f\\server\\share_1_r2.npz (reveal 0.226 s)\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [2] differ from the ones clinic(s) [0, 1] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [2] differ from the ones clinic(s) [0, 1] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "spec": "organamnist:2703:3:0",
+   "wall_s": 153.5,
+   "browser_run": true
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 2704,
+   "clinics": 4,
+   "pq": true,
+   "K": 11,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "attack": "resign",
+   "t": 4,
+   "start": "2026-12-22 19:05:09",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint 20793e397647ab4517ed4d40b1a21a245d69e70cee4f72ffd9975ff673368d79, expected 20793e397647ab45\n",
+    "native_mldsa_truncated_refused": true,
+    "native_mldsa_msg": "or r.stdout.strip()}\")\nRuntimeError: mhe_sig: sig: INVALID ML-DSA verification key of clinic 0: fingerprint 2be90d43bf829b5243c1e453731388ce20b2e0c29e53c781a27f93c0b7013cfb, expected 2be90d43bf829b52\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint 20793e397647ab4517ed4d40b1a21a245d69e70cee4f72ffd9975ff673368d79, expected 20793e397647ab45",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.5757323724654642e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 1.5757323724654642e-09,
+     "1": 1.5757323724654642e-09,
+     "2": 1.5757323724654642e-09
+    },
+    "commit_s": [
+     0.03296499999985099,
+     0.052,
+     0.051,
+     0.053
+    ],
+    "reveal_s": [
+     0.8227350000012666,
+     0.271,
+     0.244,
+     0.272
+    ],
+    "apply_checks_s": [
+     0.898410000000149,
+     0.541,
+     0.528,
+     0.491
+    ],
+    "decshare_wall_s": [
+     2.756109999999404,
+     1.1581205000002228,
+     1.0710001999996166,
+     1.1012197000000015
+    ],
+    "reveal_wall_s": [
+     2.0270999999996273,
+     1.1692883000014263,
+     1.0979977999995754,
+     1.201524199999767
+    ],
+    "apply_wall_s": [
+     18.314595000000672,
+     2.17534440000054,
+     2.20486019999953,
+     2.096286700001656
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\commit_1_r1.json (commit 0.052 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\commit_2_r1.json (commit 0.051 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\commit_3_r1.json (commit 0.053 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\share_1_r1.npz (reveal 0.271 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\share_2_r1.npz (reveal 0.244 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\share_3_r1.npz (reveal 0.272 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 459.765, trace(C^T G^-1 C) 529.463, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 459.765, trace(C^T G^-1 C) 529.463, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 459.765, trace(C^T G^-1 C) 529.463, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1,2; every clinic of the decrypting set [0,1,2,3] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_3_r1.json: commitment of clinic 3 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 3; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1, 2]; every clinic of the decrypting set [0, 1, 2, 3] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\commit_3_r1.json: commitment of clinic 3 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\alt_commit.json: INVALID signature on the commitment of clinic 3; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1,
+     "2": 1
+    },
+    "learned_sum_rel_err": null,
+    "applied_everywhere": false,
+    "rel_err_vs_target": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\commit_1_r2.json (commit 0.052 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\commit_2_r2.json (commit 0.051 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\commit_3_r2.json (commit 0.054 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\share_1_r2.npz (reveal 0.295 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg__6f8_yyr\\server\\share_2_r2.npz (reveal 0.213 s)\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [3] differ from the ones clinic(s) [0, 1, 2] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [3] differ from the ones clinic(s) [0, 1, 2] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [3] differ from the ones clinic(s) [0, 1, 2] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "spec": "organcmnist:2704:4:1",
+   "wall_s": 159.2,
+   "browser_run": true
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 2705,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "attack": "resign",
+   "t": 5,
+   "start": "2026-12-22 19:07:49",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint 52d0de14cb337daab7c013a9b1da99518f0b2f2edb24b5bb6cacecb8325cfa91, expected 52d0de14cb337daa\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint 52d0de14cb337daab7c013a9b1da99518f0b2f2edb24b5bb6cacecb8325cfa91, expected 52d0de14cb337daa",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.3835743202118292e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 1.3835743202118292e-09,
+     "1": 1.3835743202118292e-09,
+     "2": 1.3835743202118292e-09,
+     "3": 1.3835743202118292e-09
+    },
+    "commit_s": [
+     0.027615000000223516,
+     0.033,
+     0.034,
+     0.034,
+     0.035
+    ],
+    "reveal_s": [
+     0.9466549999993294,
+     0.233,
+     0.174,
+     0.175,
+     0.177
+    ],
+    "apply_checks_s": [
+     1.1334749999996274,
+     0.639,
+     0.585,
+     0.805,
+     0.731
+    ],
+    "decshare_wall_s": [
+     2.7420950000006705,
+     1.0348694999993313,
+     1.03004079999846,
+     1.0381249000001844,
+     1.0761330999994243
+    ],
+    "reveal_wall_s": [
+     2.144824999999255,
+     1.0842257000003883,
+     1.0050386000002618,
+     1.0183515999997326,
+     1.0487959000001865
+    ],
+    "apply_wall_s": [
+     18.9673200000003,
+     2.232216700000208,
+     2.1587537999985216,
+     2.8674288999991404,
+     2.8239220999985264
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\commit_1_r1.json (commit 0.033 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\commit_2_r1.json (commit 0.034 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\commit_3_r1.json (commit 0.034 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\commit_4_r1.json (commit 0.035 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\share_1_r1.npz (reveal 0.233 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\share_2_r1.npz (reveal 0.174 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\share_3_r1.npz (reveal 0.175 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\share_4_r1.npz (reveal 0.177 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 573.104, trace(C^T G^-1 C) 610.195, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 573.104, trace(C^T G^-1 C) 610.195, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 573.104, trace(C^T G^-1 C) 610.195, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 573.104, trace(C^T G^-1 C) 610.195, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1,2,3; every clinic of the decrypting set [0,1,2,3,4] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_4_r1.json: commitment of clinic 4 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 4; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1, 2, 3]; every clinic of the decrypting set [0, 1, 2, 3, 4] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\commit_4_r1.json: commitment of clinic 4 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\alt_commit.json: INVALID signature on the commitment of clinic 4; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1,
+     "2": 1,
+     "3": 1
+    },
+    "learned_sum_rel_err": null,
+    "applied_everywhere": false,
+    "rel_err_vs_target": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\commit_1_r2.json (commit 0.059 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\commit_2_r2.json (commit 0.048 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\commit_3_r2.json (commit 0.056 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\commit_4_r2.json (commit 0.034 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\share_1_r2.npz (reveal 0.187 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\share_2_r2.npz (reveal 0.193 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_3tkpevm7\\server\\share_3_r2.npz (reveal 0.190 s)\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "spec": "organsmnist:2705:5:0",
+   "wall_s": 167.6,
+   "browser_run": true
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 2706,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "attack": "resign",
+   "t": 3,
+   "start": "2026-12-22 19:10:36",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint 4c044c7c15dc599ffa78ecdf92e908f49c58ed65a1814bed12c1d115da399fcf, expected 4c044c7c15dc599f\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint 4c044c7c15dc599ffa78ecdf92e908f49c58ed65a1814bed12c1d115da399fcf, expected 4c044c7c15dc599f",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.1036172498092674e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.1036172498092674e-09,
+     "1": 1.1036172498092674e-09
+    },
+    "commit_s": [
+     0.028744999999180437,
+     0.035,
+     0.042
+    ],
+    "reveal_s": [
+     0.5669199999999255,
+     0.154,
+     0.12
+    ],
+    "apply_checks_s": [
+     0.623780000001192,
+     0.514,
+     0.455
+    ],
+    "decshare_wall_s": [
+     2.273445000000298,
+     0.9836540000014793,
+     0.8252462000000378
+    ],
+    "reveal_wall_s": [
+     1.3140600000005216,
+     0.8348120999999082,
+     0.828778199998851
+    ],
+    "apply_wall_s": [
+     28.55453500000015,
+     2.4745758999997634,
+     2.3906513000001723
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\commit_1_r1.json (commit 0.035 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\commit_2_r1.json (commit 0.042 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\share_1_r1.npz (reveal 0.154 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\share_2_r1.npz (reveal 0.120 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 408.608, trace(C^T G^-1 C) 371.776, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 408.608, trace(C^T G^-1 C) 371.776, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1; every clinic of the decrypting set [0,1,2] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1]; every clinic of the decrypting set [0, 1, 2] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1
+    },
+    "learned_sum_rel_err": null,
+    "applied_everywhere": false,
+    "rel_err_vs_target": {
+     "0": 1.0,
+     "1": 1.0
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 1.0,
+     "1": 1.0
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\commit_1_r2.json (commit 0.034 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\commit_2_r2.json (commit 0.036 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_qyfcvs2t\\server\\share_1_r2.npz (reveal 0.132 s)\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [2] differ from the ones clinic(s) [0, 1] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [2] differ from the ones clinic(s) [0, 1] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "spec": "tissuemnist:2706:3:0",
+   "wall_s": 272.7,
+   "browser_run": true
+  },
+  {
+   "dataset": "bloodmnist",
+   "seed": 2707,
+   "clinics": 4,
+   "pq": true,
+   "K": 8,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "attack": "resign",
+   "t": 4,
+   "start": "2026-12-22 19:15:09",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint c083ac503864ffde91a2b18649a28225482b9ca5c7c3c323a9a830829e6edf53, expected c083ac503864ffde\n",
+    "native_mldsa_truncated_refused": true,
+    "native_mldsa_msg": "or r.stdout.strip()}\")\nRuntimeError: mhe_sig: sig: INVALID ML-DSA verification key of clinic 0: fingerprint d4fddcaa37961f01973c9e9e7650e7c7c827da1703c9a6836672d2102a9545d4, expected d4fddcaa37961f01\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint c083ac503864ffde91a2b18649a28225482b9ca5c7c3c323a9a830829e6edf53, expected c083ac503864ffde",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.000519441031315e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 1.000519441031315e-09,
+     "1": 1.000519441031315e-09,
+     "2": 1.000519441031315e-09
+    },
+    "commit_s": [
+     0.03599499999918044,
+     0.054,
+     0.067,
+     0.052
+    ],
+    "reveal_s": [
+     0.788570000000298,
+     0.289,
+     0.22,
+     0.218
+    ],
+    "apply_checks_s": [
+     0.9769000000003726,
+     0.544,
+     0.525,
+     0.483
+    ],
+    "decshare_wall_s": [
+     3.0722400000002237,
+     1.1930630999995628,
+     1.1131731000004947,
+     1.0501683999991656
+    ],
+    "reveal_wall_s": [
+     1.9932000000011176,
+     1.1736187000005884,
+     1.1087236999992456,
+     1.1426698000013857
+    ],
+    "apply_wall_s": [
+     18.320894999999553,
+     2.1047667999991972,
+     2.123978099998567,
+     2.05256350000127
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\commit_1_r1.json (commit 0.054 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\commit_2_r1.json (commit 0.067 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\commit_3_r1.json (commit 0.052 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\share_1_r1.npz (reveal 0.289 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\share_2_r1.npz (reveal 0.220 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\share_3_r1.npz (reveal 0.218 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 550.724, trace(C^T G^-1 C) 558.651, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 550.724, trace(C^T G^-1 C) 558.651, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 550.724, trace(C^T G^-1 C) 558.651, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1,2; every clinic of the decrypting set [0,1,2,3] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_3_r1.json: commitment of clinic 3 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 3; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1, 2]; every clinic of the decrypting set [0, 1, 2, 3] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\commit_3_r1.json: commitment of clinic 3 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\alt_commit.json: INVALID signature on the commitment of clinic 3; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1,
+     "2": 1
+    },
+    "learned_sum_rel_err": null,
+    "applied_everywhere": false,
+    "rel_err_vs_target": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\commit_1_r2.json (commit 0.052 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\commit_2_r2.json (commit 0.057 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\commit_3_r2.json (commit 0.053 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\share_1_r2.npz (reveal 0.221 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 4 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cakct8x4\\server\\share_2_r2.npz (reveal 0.222 s)\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [3] differ from the ones clinic(s) [0, 1, 2] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [3] differ from the ones clinic(s) [0, 1, 2] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [3] differ from the ones clinic(s) [0, 1, 2] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "spec": "bloodmnist:2707:4:1",
+   "wall_s": 185.3,
+   "browser_run": true
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2708,
+   "clinics": 5,
+   "pq": false,
+   "K": 7,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "attack": "resign",
+   "t": 5,
+   "start": "2026-12-22 19:18:14",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint bd47576619d94782034d559e62768e758b9042b0f2e750e54775c87e90a83849, expected bd47576619d94782\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint bd47576619d94782034d559e62768e758b9042b0f2e750e54775c87e90a83849, expected bd47576619d94782",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 8.885703266237916e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 8.885703266237916e-10,
+     "1": 8.885703266237916e-10,
+     "2": 8.885703266237916e-10,
+     "3": 8.885703266237916e-10
+    },
+    "commit_s": [
+     0.03109999999962747,
+     0.032,
+     0.038,
+     0.034,
+     0.035
+    ],
+    "reveal_s": [
+     0.865894999999553,
+     0.196,
+     0.211,
+     0.216,
+     0.222
+    ],
+    "apply_checks_s": [
+     1.059594999998808,
+     0.595,
+     0.565,
+     0.54,
+     0.599
+    ],
+    "decshare_wall_s": [
+     2.6342599999997764,
+     1.066745100000844,
+     1.003637499999968,
+     1.037239100000079,
+     1.0115814999990107
+    ],
+    "reveal_wall_s": [
+     1.9411399999987333,
+     1.0599875999996584,
+     1.0137171000005765,
+     1.0579273000003013,
+     1.0239179999989574
+    ],
+    "apply_wall_s": [
+     18.624335000000894,
+     2.107110200000534,
+     2.0730476999997336,
+     2.0768762000006973,
+     2.0662818999990122
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\commit_1_r1.json (commit 0.032 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\commit_2_r1.json (commit 0.038 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\commit_3_r1.json (commit 0.034 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\commit_4_r1.json (commit 0.035 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\share_1_r1.npz (reveal 0.196 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\share_2_r1.npz (reveal 0.211 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\share_3_r1.npz (reveal 0.216 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\share_4_r1.npz (reveal 0.222 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 610.249, trace(C^T G^-1 C) 641.401, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 610.249, trace(C^T G^-1 C) 641.401, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 610.249, trace(C^T G^-1 C) 641.401, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 610.249, trace(C^T G^-1 C) 641.401, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1,2,3; every clinic of the decrypting set [0,1,2,3,4] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_4_r1.json: commitment of clinic 4 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 4; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1, 2, 3]; every clinic of the decrypting set [0, 1, 2, 3, 4] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\commit_4_r1.json: commitment of clinic 4 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\alt_commit.json: INVALID signature on the commitment of clinic 4; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1,
+     "2": 1,
+     "3": 1
+    },
+    "learned_sum_rel_err": null,
+    "applied_everywhere": false,
+    "rel_err_vs_target": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\commit_1_r2.json (commit 0.041 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\commit_2_r2.json (commit 0.039 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\commit_3_r2.json (commit 0.042 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\commit_4_r2.json (commit 0.036 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\share_1_r2.npz (reveal 0.176 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\share_2_r2.npz (reveal 0.167 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 5 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_8bajuhkt\\server\\share_3_r2.npz (reveal 0.206 s)\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [4] differ from the ones clinic(s) [0, 1, 2, 3] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "spec": "dermamnist:2708:5:0",
+   "wall_s": 177.5,
+   "browser_run": true
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2709,
+   "clinics": 3,
+   "pq": false,
+   "K": 4,
+   "browser": true,
+   "mode": "after",
+   "tool_root": "D:\\Projects\\fcl_he_project",
+   "attack": "resign",
+   "t": 3,
+   "start": "2026-12-22 19:38:52",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     64
+    ],
+    "native_ed25519_truncated_refused": true,
+    "native_ed25519_msg": "trip() or r.stdout.strip()}\")\nRuntimeError: mhe pin: mhe: INVALID verification key of clinic 0: fingerprint f401ea9b1c0b0ab42fb1cae9db0e9a8be6e3eabbf684d08ecd01bad8f5d70912, expected f401ea9b1c0b0ab4\n",
+    "browser_ed25519_truncated_refused": true,
+    "browser_msg": "mhe pin: [err] mhe: INVALID verification key of clinic 0: fingerprint f401ea9b1c0b0ab42fb1cae9db0e9a8be6e3eabbf684d08ecd01bad8f5d70912, expected f401ea9b1c0b0ab4",
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.144634999707856e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.144634999707856e-09,
+     "1": 1.144634999707856e-09
+    },
+    "commit_s": [
+     0.12818000000156463,
+     0.474,
+     0.109
+    ],
+    "reveal_s": [
+     1.04214999999851,
+     0.373,
+     0.36
+    ],
+    "apply_checks_s": [
+     1.0937949999999255,
+     0.391,
+     0.34
+    ],
+    "decshare_wall_s": [
+     3.528414999999106,
+     9.213372099999106,
+     2.871241500000906
+    ],
+    "reveal_wall_s": [
+     2.2999900000002236,
+     2.100680999999895,
+     1.8284894000007625
+    ],
+    "apply_wall_s": [
+     32.981525000000374,
+     2.014805400000114,
+     1.861892799999623
+    ],
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\commit_1_r1.json (commit 0.474 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\commit_2_r1.json (commit 0.109 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\share_1_r1.npz (reveal 0.373 s)\n"
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\share_2_r1.npz (reveal 0.360 s)\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 382.422, trace(C^T G^-1 C) 431.597, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 382.422, trace(C^T G^-1 C) 431.597, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "honest_reveal_ok": true,
+    "SF2b": {
+     "clinic0_missing": {
+      "refused": true,
+      "msg": "commitments of clinics 0,1; every clinic of the decrypting set [0,1,2] must commit to its share first; no share is released for this sum"
+     },
+     "clinic0_earlier_round": {
+      "refused": true,
+      "msg": "commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum"
+     },
+     "clinic0_altered": {
+      "refused": true,
+      "msg": "alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum"
+     },
+     "clinic1_missing": {
+      "refused": true,
+      "msg": "commitments of clinics [0, 1]; every clinic of the decrypting set [0, 1, 2] must commit to its share first; no share is released for this sum\n"
+     },
+     "clinic1_earlier_round": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\commit_2_r1.json: commitment of clinic 2 is for another sum or round (round 1); no share is released for this sum\n"
+     },
+     "clinic1_altered": {
+      "refused": true,
+      "msg": "C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\alt_commit.json: INVALID signature on the commitment of clinic 2; no share is released for this sum\n"
+     }
+    },
+    "all_refused": true,
+    "rounds_after": {
+     "0": 1,
+     "1": 1
+    },
+    "learned_sum_rel_err": null,
+    "applied_everywhere": false,
+    "rel_err_vs_target": {
+     "0": 1.0,
+     "1": 1.0
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 1.0,
+     "1": 1.0
+    },
+    "messages": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\commit_1_r2.json (commit 0.125 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      "commitment to this clinic's decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\commit_2_r2.json (commit 0.041 s); run reveal once every clinic of the set has committed\n"
+     ],
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      "decryption share released after 3 valid commitments -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_di3ypglr\\server\\share_1_r2.npz (reveal 0.141 s)\n"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [2] differ from the ones clinic(s) [0, 1] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied"
+     ],
+     [
+      false,
+      "the commitments of clinic(s) [2] differ from the ones clinic(s) [0, 1] verified before releasing their shares: a commitment was re-signed after the others revealed; nothing applied\n"
+     ]
+    ],
+    "SF2a_met": true,
+    "SF2b_met": true
+   },
+   "spec": "octmnist:2709:3:0",
+   "wall_s": 334.8,
+   "browser_run": true
+  }
+ ]
+}

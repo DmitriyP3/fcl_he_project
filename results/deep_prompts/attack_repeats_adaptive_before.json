@@ -1,0 +1,5198 @@
+{
+ "part": "forgery",
+ "attack": "adaptive",
+ "mode": "before",
+ "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+ "runs": [
+  {
+   "dataset": "bloodmnist",
+   "seed": 2100,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 3,
+   "start": "2026-12-22 16:49:16",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.1346870788300872e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.1346870788300872e-09,
+     "1": 1.1346870788300872e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.005673999999999,
+     0.9364832000001115,
+     0.9623225999994247
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.65993299999991,
+     1.6891132999999172,
+     1.634082500000659
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\cons\\share_0_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\cons\\share_1_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\cons\\share_2_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 415.858, trace(C^T G^-1 C) 431.334, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 415.858, trace(C^T G^-1 C) 431.334, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 415.858, trace(C^T G^-1 C) 431.334, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.5478209452276325e-16,
+     "1": 1.5478209452276325e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.3287540172004318,
+     "1": 0.3287540172004318
+    },
+    "learned_sum_rel_err": 1.1373971463503858e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\cons\\share_0_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\cons\\share_1_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 413.944, trace(C^T G^-1 C) 428.389, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 413.944, trace(C^T G^-1 C) 428.389, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iepqo5gy\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "bloodmnist:2100:3:0",
+   "wall_s": 32.4,
+   "browser_run": false
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2101,
+   "clinics": 4,
+   "pq": true,
+   "K": 7,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 4,
+   "start": "2026-12-22 16:49:49",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.0043361135926777e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 1.0043361135926777e-09,
+     "1": 1.0043361135926777e-09,
+     "2": 1.0043361135926777e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.2671174999995856,
+     1.2200540000003457,
+     1.28567269999985,
+     1.4303165000001172
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.7270268000002034,
+     2.625014899999769,
+     1.9866374000002907,
+     2.039905699999508
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\share_0_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\share_1_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\share_2_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\share_3_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 484.759, trace(C^T G^-1 C) 534.446, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 484.759, trace(C^T G^-1 C) 534.446, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 484.759, trace(C^T G^-1 C) 534.446, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 484.759, trace(C^T G^-1 C) 534.446, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.319056885829996e-16,
+     "1": 1.319056885829996e-16,
+     "2": 1.319056885829996e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.8315196947150997,
+     "1": 0.8315196947150997,
+     "2": 0.8315196947150997
+    },
+    "learned_sum_rel_err": 9.847855725406555e-10,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\share_0_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\share_1_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\cons\\share_2_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 488.760, trace(C^T G^-1 C) 535.703, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 488.760, trace(C^T G^-1 C) 535.703, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 488.760, trace(C^T G^-1 C) 535.703, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gqnc0t5u\\s2\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "dermamnist:2101:4:1",
+   "wall_s": 54.4,
+   "browser_run": false
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2102,
+   "clinics": 5,
+   "pq": false,
+   "K": 4,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 5,
+   "start": "2026-12-22 16:50:43",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 8.972364783186687e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 8.972364783186687e-10,
+     "1": 8.972364783186687e-10,
+     "2": 8.972364783186687e-10,
+     "3": 8.972364783186687e-10
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.2516365999999834,
+     1.2032429999999295,
+     1.150383199999851,
+     1.425390399999742,
+     1.8281360999999379
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     3.943850100000418,
+     3.740282599999773,
+     3.635732800000369,
+     3.4836820000000444,
+     2.015202799999315
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\share_0_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\share_1_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\share_2_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\share_3_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\share_4_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 632.031, trace(C^T G^-1 C) 672.590, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 632.031, trace(C^T G^-1 C) 672.590, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 632.031, trace(C^T G^-1 C) 672.590, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 632.031, trace(C^T G^-1 C) 672.590, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 632.031, trace(C^T G^-1 C) 672.590, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.4515327861463342e-16,
+     "1": 1.4515327861463342e-16,
+     "2": 1.4515327861463342e-16,
+     "3": 1.4515327861463342e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.5068107842195418,
+     "1": 0.5068107842195418,
+     "2": 0.5068107842195418,
+     "3": 0.5068107842195418
+    },
+    "learned_sum_rel_err": 8.970071975640359e-10,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\share_0_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\share_1_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\share_2_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\cons\\share_3_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 636.162, trace(C^T G^-1 C) 674.640, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 636.162, trace(C^T G^-1 C) 674.640, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 636.162, trace(C^T G^-1 C) 674.640, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 636.162, trace(C^T G^-1 C) 674.640, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yid_qfp4\\s3\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "octmnist:2102:5:0",
+   "wall_s": 63.8,
+   "browser_run": false
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 2103,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 3,
+   "start": "2026-12-22 16:51:47",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.5434628610000486e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.5434628610000486e-09,
+     "1": 1.5434628610000486e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.0816276000005018,
+     1.1646088000006785,
+     1.115188799999487
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.3509712000004583,
+     2.3313090000001466,
+     1.647386099999494
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\cons\\share_0_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\cons\\share_1_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\cons\\share_2_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 380.653, trace(C^T G^-1 C) 428.759, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 380.653, trace(C^T G^-1 C) 428.759, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 380.653, trace(C^T G^-1 C) 428.759, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.5214902320494424e-16,
+     "1": 1.5214902320494424e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.31910931924627706,
+     "1": 0.31910931924627706
+    },
+    "learned_sum_rel_err": 1.533715522644279e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\cons\\share_0_r2.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\cons\\share_1_r2.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 379.498, trace(C^T G^-1 C) 428.227, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 379.498, trace(C^T G^-1 C) 428.227, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_7wc5rfk6\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organamnist:2103:3:0",
+   "wall_s": 31.7,
+   "browser_run": false
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 2104,
+   "clinics": 4,
+   "pq": true,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 4,
+   "start": "2026-12-22 16:52:18",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.5950810390733237e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 1.5950810390733237e-09,
+     "1": 1.5950810390733237e-09,
+     "2": 1.5950810390733237e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.287731100000201,
+     1.2301125000003594,
+     1.8351794000000154,
+     1.6090548000001945
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.0224613000000318,
+     2.0527242999996815,
+     1.9781173000001218,
+     2.0404918999993242
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\share_0_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\share_1_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\share_2_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\share_3_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 459.845, trace(C^T G^-1 C) 532.665, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 459.845, trace(C^T G^-1 C) 532.665, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 459.845, trace(C^T G^-1 C) 532.665, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 459.845, trace(C^T G^-1 C) 532.665, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.4618148629266694e-16,
+     "1": 1.4618148629266694e-16,
+     "2": 1.4618148629266694e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.39906571363568133,
+     "1": 0.39906571363568133,
+     "2": 0.39906571363568133
+    },
+    "learned_sum_rel_err": 1.5466441951809285e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\share_0_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\share_1_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\cons\\share_2_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 462.075, trace(C^T G^-1 C) 536.534, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 462.075, trace(C^T G^-1 C) 536.534, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 462.075, trace(C^T G^-1 C) 536.534, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_631mlx96\\s2\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organcmnist:2104:4:1",
+   "wall_s": 54.0,
+   "browser_run": false
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 2105,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 5,
+   "start": "2026-12-22 16:53:12",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.3933973276007404e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 1.3933973276007404e-09,
+     "1": 1.3933973276007404e-09,
+     "2": 1.3933973276007404e-09,
+     "3": 1.3933973276007404e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.3343738000003214,
+     1.2438337999992655,
+     1.186989700000595,
+     1.2223669999993945,
+     1.2394156000000294
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.5909961999996085,
+     2.185624800000369,
+     2.2774356999998417,
+     2.334598399999777,
+     2.514772300000004
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\share_0_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\share_1_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\share_2_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\share_3_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\share_4_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 572.997, trace(C^T G^-1 C) 611.848, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 572.997, trace(C^T G^-1 C) 611.848, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 572.997, trace(C^T G^-1 C) 611.848, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 572.997, trace(C^T G^-1 C) 611.848, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 572.997, trace(C^T G^-1 C) 611.848, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.505466338082488e-16,
+     "1": 1.505466338082488e-16,
+     "2": 1.505466338082488e-16,
+     "3": 1.505466338082488e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.44000111867026814,
+     "1": 0.44000111867026814,
+     "2": 0.44000111867026814,
+     "3": 0.44000111867026814
+    },
+    "learned_sum_rel_err": 1.3715695304958082e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\share_0_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\share_1_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\share_2_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\cons\\share_3_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 571.974, trace(C^T G^-1 C) 602.032, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 571.974, trace(C^T G^-1 C) 602.032, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 571.974, trace(C^T G^-1 C) 602.032, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 571.974, trace(C^T G^-1 C) 602.032, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_80jrkb2u\\s3\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organsmnist:2105:5:0",
+   "wall_s": 74.7,
+   "browser_run": false
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 2106,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 3,
+   "start": "2026-12-22 16:54:27",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.1065563719031618e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.1065563719031618e-09,
+     "1": 1.1065563719031618e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.0015579999999318,
+     1.0112698000002638,
+     0.9507544999996753
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.134617800000342,
+     1.8402360999998564,
+     1.655780500000219
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\cons\\share_0_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\cons\\share_1_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\cons\\share_2_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 407.823, trace(C^T G^-1 C) 374.315, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 407.823, trace(C^T G^-1 C) 374.315, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 407.823, trace(C^T G^-1 C) 374.315, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.513939020309648e-16,
+     "1": 1.513939020309648e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.4203384705915527,
+     "1": 0.4203384705915527
+    },
+    "learned_sum_rel_err": 1.1032052317909554e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\cons\\share_0_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\cons\\share_1_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 407.737, trace(C^T G^-1 C) 375.566, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 407.737, trace(C^T G^-1 C) 375.566, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_x7hv7bo_\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "tissuemnist:2106:3:0",
+   "wall_s": 32.4,
+   "browser_run": false
+  },
+  {
+   "dataset": "bloodmnist",
+   "seed": 2107,
+   "clinics": 4,
+   "pq": true,
+   "K": 8,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 4,
+   "start": "2026-12-22 16:55:00",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 9.916149492035975e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 9.916149492035975e-10,
+     "1": 9.916149492035975e-10,
+     "2": 9.916149492035975e-10
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.3588165999999546,
+     1.3768528000000515,
+     1.3038473999995404,
+     1.2399471999997331
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.9477324999998018,
+     2.0280263000004197,
+     2.3386044999997466,
+     2.021506000000045
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\share_0_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\share_1_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\share_2_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\share_3_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 551.987, trace(C^T G^-1 C) 560.898, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 551.987, trace(C^T G^-1 C) 560.898, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 551.987, trace(C^T G^-1 C) 560.898, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 551.987, trace(C^T G^-1 C) 560.898, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.561963213828178e-16,
+     "1": 1.561963213828178e-16,
+     "2": 1.561963213828178e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.29771250759040374,
+     "1": 0.29771250759040374,
+     "2": 0.29771250759040374
+    },
+    "learned_sum_rel_err": 9.939636921433847e-10,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\share_0_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\share_1_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\cons\\share_2_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 550.334, trace(C^T G^-1 C) 558.815, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 550.334, trace(C^T G^-1 C) 558.815, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 550.334, trace(C^T G^-1 C) 558.815, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0ymknqb_\\s2\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "bloodmnist:2107:4:1",
+   "wall_s": 54.1,
+   "browser_run": false
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2108,
+   "clinics": 5,
+   "pq": false,
+   "K": 7,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 5,
+   "start": "2026-12-22 16:55:54",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 8.970343426684978e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 8.970343426684978e-10,
+     "1": 8.970343426684978e-10,
+     "2": 8.970343426684978e-10,
+     "3": 8.970343426684978e-10
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.3078357999993386,
+     1.2183080000004338,
+     1.1603543000001082,
+     1.1659681000001,
+     1.1487032999993971
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.9812526000005164,
+     1.8932689999992363,
+     2.006108999999924,
+     2.372659100000419,
+     2.1166690000000017
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\share_0_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\share_1_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\share_2_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\share_3_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\share_4_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 605.765, trace(C^T G^-1 C) 641.274, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 605.765, trace(C^T G^-1 C) 641.274, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 605.765, trace(C^T G^-1 C) 641.274, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 605.765, trace(C^T G^-1 C) 641.274, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 605.765, trace(C^T G^-1 C) 641.274, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.3119576244909337e-16,
+     "1": 1.3119576244909337e-16,
+     "2": 1.3119576244909337e-16,
+     "3": 1.3119576244909337e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.8660750712651385,
+     "1": 0.8660750712651385,
+     "2": 0.8660750712651385,
+     "3": 0.8660750712651385
+    },
+    "learned_sum_rel_err": 8.859549214106116e-10,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\share_0_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\share_1_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\share_2_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\cons\\share_3_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 610.308, trace(C^T G^-1 C) 640.106, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 610.308, trace(C^T G^-1 C) 640.106, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 610.308, trace(C^T G^-1 C) 640.106, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 610.308, trace(C^T G^-1 C) 640.106, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nvqigfam\\s3\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "dermamnist:2108:5:0",
+   "wall_s": 57.8,
+   "browser_run": false
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2109,
+   "clinics": 3,
+   "pq": false,
+   "K": 4,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 3,
+   "start": "2026-12-22 16:56:51",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.1541169528198924e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.1541169528198924e-09,
+     "1": 1.1541169528198924e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.088777900000423,
+     1.0747074999999313,
+     1.0255242000002909
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.7737054999997781,
+     1.7916150999999445,
+     1.7952123999994
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\cons\\share_0_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\cons\\share_1_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\cons\\share_2_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 380.769, trace(C^T G^-1 C) 427.994, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 380.769, trace(C^T G^-1 C) 427.994, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 380.769, trace(C^T G^-1 C) 427.994, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.4890564027643543e-16,
+     "1": 1.4890564027643543e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.5274700390309852,
+     "1": 0.5274700390309852
+    },
+    "learned_sum_rel_err": 1.13967394253161e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\cons\\share_0_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\cons\\share_1_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 380.955, trace(C^T G^-1 C) 430.562, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 380.955, trace(C^T G^-1 C) 430.562, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_n_h6z6hb\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "octmnist:2109:3:0",
+   "wall_s": 32.9,
+   "browser_run": false
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 2110,
+   "clinics": 4,
+   "pq": true,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 4,
+   "start": "2026-12-22 16:57:24",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.320347197544181e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 1.320347197544181e-09,
+     "1": 1.320347197544181e-09,
+     "2": 1.320347197544181e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.2918200000003708,
+     1.5602657999997973,
+     1.9627755999999863,
+     2.5214742999996815
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     3.920967300000484,
+     4.493383400000312,
+     4.948391099999753,
+     2.0813866999997117
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\share_0_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\share_1_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\share_2_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\share_3_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 510.927, trace(C^T G^-1 C) 550.384, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 510.927, trace(C^T G^-1 C) 550.384, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 510.927, trace(C^T G^-1 C) 550.384, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 510.927, trace(C^T G^-1 C) 550.384, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.555645367062754e-16,
+     "1": 1.555645367062754e-16,
+     "2": 1.555645367062754e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.3000849234134334,
+     "1": 0.3000849234134334,
+     "2": 0.3000849234134334
+    },
+    "learned_sum_rel_err": 1.3424212472048744e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\share_0_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\share_1_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\cons\\share_2_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 504.305, trace(C^T G^-1 C) 542.688, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 504.305, trace(C^T G^-1 C) 542.688, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 504.305, trace(C^T G^-1 C) 542.688, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_nmlvy0bg\\s2\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organamnist:2110:4:1",
+   "wall_s": 63.1,
+   "browser_run": false
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 2111,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 5,
+   "start": "2026-12-22 16:58:27",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.394869568766658e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 1.394869568766658e-09,
+     "1": 1.394869568766658e-09,
+     "2": 1.394869568766658e-09,
+     "3": 1.394869568766658e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.6456811999996717,
+     1.7638088000003336,
+     1.3190827999997055,
+     1.2781278000002203,
+     1.2652077000002464
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.494531999999708,
+     2.6439113999995243,
+     2.74816329999976,
+     2.487771499999326,
+     2.4651450999999724
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\share_0_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\share_1_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\share_2_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\share_3_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\share_4_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 575.533, trace(C^T G^-1 C) 646.581, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 575.533, trace(C^T G^-1 C) 646.581, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 575.533, trace(C^T G^-1 C) 646.581, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 575.533, trace(C^T G^-1 C) 646.581, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 575.533, trace(C^T G^-1 C) 646.581, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.5076541286185604e-16,
+     "1": 1.5076541286185604e-16,
+     "2": 1.5076541286185604e-16,
+     "3": 1.5076541286185604e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.3441010976633715,
+     "1": 0.3441010976633715,
+     "2": 0.3441010976633715,
+     "3": 0.3441010976633715
+    },
+    "learned_sum_rel_err": 1.4075838105857425e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\share_0_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\share_1_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\share_2_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\cons\\share_3_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 575.178, trace(C^T G^-1 C) 633.335, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 575.178, trace(C^T G^-1 C) 633.335, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 575.178, trace(C^T G^-1 C) 633.335, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 575.178, trace(C^T G^-1 C) 633.335, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gnfjluou\\s3\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organcmnist:2111:5:0",
+   "wall_s": 65.9,
+   "browser_run": false
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 2112,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 3,
+   "start": "2026-12-22 16:59:33",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.7975113154885429e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.7975113154885429e-09,
+     "1": 1.7975113154885429e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.158255199999985,
+     0.9702841999996963,
+     1.0138500999992175
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.7853658000003634,
+     1.672354099999211,
+     1.6654804999998305
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\cons\\share_0_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\cons\\share_1_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\cons\\share_2_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 343.710, trace(C^T G^-1 C) 417.382, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 343.710, trace(C^T G^-1 C) 417.382, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 343.710, trace(C^T G^-1 C) 417.382, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.4451474665948805e-16,
+     "1": 1.4451474665948805e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.42778881779730993,
+     "1": 0.42778881779730993
+    },
+    "learned_sum_rel_err": 1.7805588799952171e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\cons\\share_0_r2.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\cons\\share_1_r2.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 344.915, trace(C^T G^-1 C) 415.107, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 344.915, trace(C^T G^-1 C) 415.107, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0fch4887\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organsmnist:2112:3:0",
+   "wall_s": 31.1,
+   "browser_run": false
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 2113,
+   "clinics": 4,
+   "pq": true,
+   "K": 8,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 4,
+   "start": "2026-12-22 17:00:05",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 9.601549742553536e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 9.601549742553536e-10,
+     "1": 9.601549742553536e-10,
+     "2": 9.601549742553536e-10
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.3024829999994836,
+     1.2106333000001541,
+     1.2496296999997867,
+     1.3111793999996735
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.0642711999998937,
+     2.13760160000038,
+     2.75706480000008,
+     2.027102400000331
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\share_0_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\share_1_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\share_2_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\share_3_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 542.802, trace(C^T G^-1 C) 451.153, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 542.802, trace(C^T G^-1 C) 451.153, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 542.802, trace(C^T G^-1 C) 451.153, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 542.802, trace(C^T G^-1 C) 451.153, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.4739464114283321e-16,
+     "1": 1.4739464114283321e-16,
+     "2": 1.4739464114283321e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.3878919775313909,
+     "1": 0.3878919775313909,
+     "2": 0.3878919775313909
+    },
+    "learned_sum_rel_err": 9.514239734447855e-10,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\share_0_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\share_1_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\cons\\share_2_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 541.130, trace(C^T G^-1 C) 460.445, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 541.130, trace(C^T G^-1 C) 460.445, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 541.130, trace(C^T G^-1 C) 460.445, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_t4spppf8\\s2\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "tissuemnist:2113:4:1",
+   "wall_s": 64.7,
+   "browser_run": false
+  },
+  {
+   "dataset": "bloodmnist",
+   "seed": 2114,
+   "clinics": 5,
+   "pq": false,
+   "K": 8,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 5,
+   "start": "2026-12-22 17:01:09",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 8.803308967317807e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 8.803308967317807e-10,
+     "1": 8.803308967317807e-10,
+     "2": 8.803308967317807e-10,
+     "3": 8.803308967317807e-10
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.2365777000004528,
+     1.4971242999999959,
+     1.3253596000004109,
+     1.1327307000001383,
+     1.1688276000004407
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.8786277999997765,
+     1.868422499999724,
+     1.883489599999848,
+     1.893604800000503,
+     1.9256697999999233
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\share_0_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\share_1_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\share_2_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\share_3_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\share_4_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 689.908, trace(C^T G^-1 C) 683.109, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 689.908, trace(C^T G^-1 C) 683.109, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 689.908, trace(C^T G^-1 C) 683.109, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 689.908, trace(C^T G^-1 C) 683.109, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 689.908, trace(C^T G^-1 C) 683.109, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.5444005262916652e-16,
+     "1": 1.5444005262916652e-16,
+     "2": 1.5444005262916652e-16,
+     "3": 1.5444005262916652e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.289515845473147,
+     "1": 0.289515845473147,
+     "2": 0.289515845473147,
+     "3": 0.289515845473147
+    },
+    "learned_sum_rel_err": 8.912125065778087e-10,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\share_0_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\share_1_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\share_2_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\cons\\share_3_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 689.280, trace(C^T G^-1 C) 686.744, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 689.280, trace(C^T G^-1 C) 686.744, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 689.280, trace(C^T G^-1 C) 686.744, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 689.280, trace(C^T G^-1 C) 686.744, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vriv2lcj\\s3\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "bloodmnist:2114:5:0",
+   "wall_s": 59.0,
+   "browser_run": false
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2115,
+   "clinics": 3,
+   "pq": false,
+   "K": 7,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 3,
+   "start": "2026-12-22 17:02:08",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.1490187548394128e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.1490187548394128e-09,
+     "1": 1.1490187548394128e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     0.9866823000002114,
+     0.931894100000136,
+     0.9611297000001287
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.5392405999991752,
+     1.5887370000000374,
+     2.0893237000000227
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\cons\\share_0_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\cons\\share_1_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\cons\\share_2_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 366.865, trace(C^T G^-1 C) 425.838, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 366.865, trace(C^T G^-1 C) 425.838, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 366.865, trace(C^T G^-1 C) 425.838, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.343837919247499e-16,
+     "1": 1.343837919247499e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.8394653344978834,
+     "1": 0.8394653344978834
+    },
+    "learned_sum_rel_err": 1.1669804270342964e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\cons\\share_0_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\cons\\share_1_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 367.391, trace(C^T G^-1 C) 424.780, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 367.391, trace(C^T G^-1 C) 424.780, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_hiks5unv\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "dermamnist:2115:3:0",
+   "wall_s": 28.5,
+   "browser_run": false
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2116,
+   "clinics": 4,
+   "pq": true,
+   "K": 4,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 4,
+   "start": "2026-12-22 17:02:37",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.0001963707966435e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 1.0001963707966435e-09,
+     "1": 1.0001963707966435e-09,
+     "2": 1.0001963707966435e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.277012399999876,
+     1.215794100000494,
+     1.8031886999997369,
+     1.794273599999542
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.699708200000714,
+     1.9935544999998456,
+     1.9098605999997744,
+     1.925171799999589
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\share_0_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\share_1_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\share_2_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\share_3_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 507.979, trace(C^T G^-1 C) 554.917, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 507.979, trace(C^T G^-1 C) 554.917, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 507.979, trace(C^T G^-1 C) 554.917, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 507.979, trace(C^T G^-1 C) 554.917, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.4417870785505243e-16,
+     "1": 1.4417870785505243e-16,
+     "2": 1.4417870785505243e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.5251057295798884,
+     "1": 0.5251057295798884,
+     "2": 0.5251057295798884
+    },
+    "learned_sum_rel_err": 9.91879048200796e-10,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\share_0_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\share_1_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\cons\\share_2_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 510.642, trace(C^T G^-1 C) 549.737, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 510.642, trace(C^T G^-1 C) 549.737, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 510.642, trace(C^T G^-1 C) 549.737, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_2a8xq6_m\\s2\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "octmnist:2116:4:1",
+   "wall_s": 53.3,
+   "browser_run": false
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 2117,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 5,
+   "start": "2026-12-22 17:03:30",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.188485524809319e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 1.188485524809319e-09,
+     "1": 1.188485524809319e-09,
+     "2": 1.188485524809319e-09,
+     "3": 1.188485524809319e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.3680092000004151,
+     1.3854983000001084,
+     1.2416370999999344,
+     1.2728823000006741,
+     1.250945199999478
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.600593999999546,
+     3.2900533000001815,
+     2.22688239999934,
+     2.041171199999553,
+     1.9583658999999898
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\share_0_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\share_1_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\share_2_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\share_3_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\share_4_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 634.297, trace(C^T G^-1 C) 666.251, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 634.297, trace(C^T G^-1 C) 666.251, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 634.297, trace(C^T G^-1 C) 666.251, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 634.297, trace(C^T G^-1 C) 666.251, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 634.297, trace(C^T G^-1 C) 666.251, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.5382854635055165e-16,
+     "1": 1.5382854635055165e-16,
+     "2": 1.5382854635055165e-16,
+     "3": 1.5382854635055165e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.312908284154102,
+     "1": 0.312908284154102,
+     "2": 0.312908284154102,
+     "3": 0.312908284154102
+    },
+    "learned_sum_rel_err": 1.1832654364509877e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\share_0_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\share_1_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\share_2_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\cons\\share_3_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 636.291, trace(C^T G^-1 C) 660.573, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 636.291, trace(C^T G^-1 C) 660.573, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 636.291, trace(C^T G^-1 C) 660.573, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 636.291, trace(C^T G^-1 C) 660.573, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_mw7_dyjy\\s3\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organamnist:2117:5:0",
+   "wall_s": 59.0,
+   "browser_run": false
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 2118,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 3,
+   "start": "2026-12-22 17:04:29",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.7985722548952933e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.7985722548952933e-09,
+     "1": 1.7985722548952933e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.0035963999998785,
+     0.9405047000000195,
+     0.9745093999999881
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.5843556999998327,
+     1.5658568999997442,
+     1.5516179999995074
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\cons\\share_0_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\cons\\share_1_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\cons\\share_2_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 345.122, trace(C^T G^-1 C) 425.885, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 345.122, trace(C^T G^-1 C) 425.885, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 345.122, trace(C^T G^-1 C) 425.885, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.51186888230546e-16,
+     "1": 1.51186888230546e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.3906914920798755,
+     "1": 0.3906914920798755
+    },
+    "learned_sum_rel_err": 1.8080943468830969e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\cons\\share_0_r2.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\cons\\share_1_r2.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 347.767, trace(C^T G^-1 C) 423.650, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 347.767, trace(C^T G^-1 C) 423.650, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_yki0fq4k\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organcmnist:2118:3:0",
+   "wall_s": 39.7,
+   "browser_run": false
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 2119,
+   "clinics": 4,
+   "pq": true,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 4,
+   "start": "2026-12-22 17:05:09",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.5594285368788273e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 1.5594285368788273e-09,
+     "1": 1.5594285368788273e-09,
+     "2": 1.5594285368788273e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.2708318999993935,
+     1.2499436000007336,
+     1.2536763999996765,
+     1.2435592000001634
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.0203392000003078,
+     2.272231500000089,
+     2.5998171000001093,
+     2.010715999999775
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\share_0_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\share_1_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\share_2_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\share_3_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 460.405, trace(C^T G^-1 C) 510.323, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 460.405, trace(C^T G^-1 C) 510.323, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 460.405, trace(C^T G^-1 C) 510.323, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 460.405, trace(C^T G^-1 C) 510.323, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.4766301059896352e-16,
+     "1": 1.4766301059896352e-16,
+     "2": 1.4766301059896352e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.4454595423742761,
+     "1": 0.4454595423742761,
+     "2": 0.4454595423742761
+    },
+    "learned_sum_rel_err": 1.5555636472942693e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\share_0_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\share_1_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\cons\\share_2_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 461.164, trace(C^T G^-1 C) 513.777, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 461.164, trace(C^T G^-1 C) 513.777, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 461.164, trace(C^T G^-1 C) 513.777, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_vl8gb3dq\\s2\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organsmnist:2119:4:1",
+   "wall_s": 56.5,
+   "browser_run": false
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 2120,
+   "clinics": 5,
+   "pq": false,
+   "K": 8,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 5,
+   "start": "2026-12-22 17:06:05",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 8.539808891383503e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 8.539808891383503e-10,
+     "1": 8.539808891383503e-10,
+     "2": 8.539808891383503e-10,
+     "3": 8.539808891383503e-10
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.2982074999999895,
+     1.1667514999999185,
+     1.7090701999995872,
+     1.5288805000000139,
+     1.2303215000001728
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.0343797000004997,
+     2.1098112999998193,
+     2.037372400000095,
+     2.060357700000168,
+     2.2846128000001045
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\share_0_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\share_1_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\share_2_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\share_3_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\share_4_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 679.842, trace(C^T G^-1 C) 516.428, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 679.842, trace(C^T G^-1 C) 516.428, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 679.842, trace(C^T G^-1 C) 516.428, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 679.842, trace(C^T G^-1 C) 516.428, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 679.842, trace(C^T G^-1 C) 516.428, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.5164535266600802e-16,
+     "1": 1.5164535266600802e-16,
+     "2": 1.5164535266600802e-16,
+     "3": 1.5164535266600802e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.4185391934197082,
+     "1": 0.4185391934197082,
+     "2": 0.4185391934197082,
+     "3": 0.4185391934197082
+    },
+    "learned_sum_rel_err": 8.534164022571357e-10,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\share_0_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\share_1_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\share_2_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\cons\\share_3_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 679.925, trace(C^T G^-1 C) 531.417, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 679.925, trace(C^T G^-1 C) 531.417, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 679.925, trace(C^T G^-1 C) 531.417, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 679.925, trace(C^T G^-1 C) 531.417, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_gtaguaa6\\s3\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "tissuemnist:2120:5:0",
+   "wall_s": 58.3,
+   "browser_run": false
+  },
+  {
+   "dataset": "bloodmnist",
+   "seed": 2121,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 3,
+   "start": "2026-12-22 17:07:04",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.1472374937306742e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.1472374937306742e-09,
+     "1": 1.1472374937306742e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     0.9799583000003622,
+     0.9921363000003112,
+     0.989466099999845
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.628029499999684,
+     1.61042180000004,
+     1.5889477999999144
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\cons\\share_0_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\cons\\share_1_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\cons\\share_2_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 414.215, trace(C^T G^-1 C) 428.944, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 414.215, trace(C^T G^-1 C) 428.944, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 414.215, trace(C^T G^-1 C) 428.944, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.5303404703281227e-16,
+     "1": 1.5303404703281227e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.3157874118863678,
+     "1": 0.3157874118863678
+    },
+    "learned_sum_rel_err": 1.142953788247861e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\cons\\share_0_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\cons\\share_1_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 414.475, trace(C^T G^-1 C) 428.633, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 414.475, trace(C^T G^-1 C) 428.633, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_e967hn82\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "bloodmnist:2121:3:0",
+   "wall_s": 31.5,
+   "browser_run": false
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2122,
+   "clinics": 4,
+   "pq": true,
+   "K": 7,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 4,
+   "start": "2026-12-22 17:07:35",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.0014799845899583e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 1.0014799845899583e-09,
+     "1": 1.0014799845899583e-09,
+     "2": 1.0014799845899583e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.5385882000000493,
+     1.2057072999996308,
+     1.2167063999995662,
+     1.1948696999997992
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.9680050000006304,
+     1.9742418999994698,
+     2.0609512000000905,
+     2.171004599999833
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\share_0_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\share_1_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\share_2_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\share_3_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 486.275, trace(C^T G^-1 C) 535.776, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 486.275, trace(C^T G^-1 C) 535.776, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 486.275, trace(C^T G^-1 C) 535.776, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 486.275, trace(C^T G^-1 C) 535.776, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.3558425277806348e-16,
+     "1": 1.3558425277806348e-16,
+     "2": 1.3558425277806348e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.8316568414152705,
+     "1": 0.8316568414152705,
+     "2": 0.8316568414152705
+    },
+    "learned_sum_rel_err": 1.002639892747002e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\share_0_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\share_1_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\cons\\share_2_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 488.321, trace(C^T G^-1 C) 532.284, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 488.321, trace(C^T G^-1 C) 532.284, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 488.321, trace(C^T G^-1 C) 532.284, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_xhrzzux6\\s2\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "dermamnist:2122:4:1",
+   "wall_s": 66.1,
+   "browser_run": false
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2123,
+   "clinics": 5,
+   "pq": false,
+   "K": 4,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 5,
+   "start": "2026-12-22 17:08:41",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 8.746324322308305e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 8.746324322308305e-10,
+     "1": 8.746324322308305e-10,
+     "2": 8.746324322308305e-10,
+     "3": 8.746324322308305e-10
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.2621103000001312,
+     1.3510996000004525,
+     1.2139886999993905,
+     1.1594424000004437,
+     1.176006900000175
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.9373931999998604,
+     1.9314530999999988,
+     2.7042704999994385,
+     2.018173399999796,
+     1.879613000000063
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 75456 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\share_0_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\share_1_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\share_2_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\share_3_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\share_4_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 636.591, trace(C^T G^-1 C) 683.461, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 636.591, trace(C^T G^-1 C) 683.461, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 636.591, trace(C^T G^-1 C) 683.461, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 636.591, trace(C^T G^-1 C) 683.461, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 636.591, trace(C^T G^-1 C) 683.461, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.4593041483545275e-16,
+     "1": 1.4593041483545275e-16,
+     "2": 1.4593041483545275e-16,
+     "3": 1.4593041483545275e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.5487306662068682,
+     "1": 0.5487306662068682,
+     "2": 0.5487306662068682,
+     "3": 0.5487306662068682
+    },
+    "learned_sum_rel_err": 8.767963705971832e-10,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\share_0_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\share_1_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\share_2_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\cons\\share_3_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 635.391, trace(C^T G^-1 C) 681.324, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 635.391, trace(C^T G^-1 C) 681.324, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 635.391, trace(C^T G^-1 C) 681.324, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 635.391, trace(C^T G^-1 C) 681.324, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_iwu3w3tn\\s3\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "octmnist:2123:5:0",
+   "wall_s": 58.4,
+   "browser_run": false
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 2124,
+   "clinics": 3,
+   "pq": false,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 3,
+   "start": "2026-12-22 17:09:40",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.5418392589491344e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.5418392589491344e-09,
+     "1": 1.5418392589491344e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.0061572999993587,
+     1.0309467999995832,
+     0.9943461000002571
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.6450547999993432,
+     1.611551199999667,
+     1.6696733999997377
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\cons\\share_0_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\cons\\share_1_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\cons\\share_2_r1.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 383.040, trace(C^T G^-1 C) 427.640, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 383.040, trace(C^T G^-1 C) 427.640, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 383.040, trace(C^T G^-1 C) 427.640, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.5079040448527608e-16,
+     "1": 1.5079040448527608e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.3343012860092265,
+     "1": 0.3343012860092265
+    },
+    "learned_sum_rel_err": 1.5287158362818063e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\cons\\share_0_r2.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\cons\\share_1_r2.npz (11.25 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 380.635, trace(C^T G^-1 C) 430.284, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 380.635, trace(C^T G^-1 C) 430.284, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_20bsjf7v\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organamnist:2124:3:0",
+   "wall_s": 30.6,
+   "browser_run": false
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 2125,
+   "clinics": 4,
+   "pq": true,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 4,
+   "start": "2026-12-22 17:10:10",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.5537698591556665e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 1.5537698591556665e-09,
+     "1": 1.5537698591556665e-09,
+     "2": 1.5537698591556665e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.2890805999995791,
+     1.2518113000005542,
+     1.2438410000004296,
+     1.2327494000001025
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.078340500000195,
+     1.998182799999995,
+     2.4332431000002543,
+     2.1426029000003837
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\share_0_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\share_1_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\share_2_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\share_3_r1.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 463.633, trace(C^T G^-1 C) 532.851, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 463.633, trace(C^T G^-1 C) 532.851, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 463.633, trace(C^T G^-1 C) 532.851, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 463.633, trace(C^T G^-1 C) 532.851, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.537905899473538e-16,
+     "1": 1.537905899473538e-16,
+     "2": 1.537905899473538e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.40886354840052236,
+     "1": 0.40886354840052236,
+     "2": 0.40886354840052236
+    },
+    "learned_sum_rel_err": 1.552166537147135e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\share_0_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\share_1_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\cons\\share_2_r2.npz (15.01 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 463.879, trace(C^T G^-1 C) 534.751, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 463.879, trace(C^T G^-1 C) 534.751, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 463.879, trace(C^T G^-1 C) 534.751, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_73u0yu8r\\s2\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organcmnist:2125:4:1",
+   "wall_s": 54.9,
+   "browser_run": false
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 2126,
+   "clinics": 5,
+   "pq": false,
+   "K": 11,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 5,
+   "start": "2026-12-22 17:11:05",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.3953885086247449e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 1.3953885086247449e-09,
+     "1": 1.3953885086247449e-09,
+     "2": 1.3953885086247449e-09,
+     "3": 1.3953885086247449e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.3480476000004273,
+     1.177927599999748,
+     1.2294275000003836,
+     1.2234446000002208,
+     1.195699599999898
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     2.0581277999999656,
+     1.9643885000004957,
+     2.0312903000003644,
+     2.1268755999999485,
+     2.542593900000611
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 78144 values, 20 ciphertexts, 7.51 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\share_0_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\share_1_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\share_2_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\share_3_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\share_4_r1.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 572.943, trace(C^T G^-1 C) 604.883, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 572.943, trace(C^T G^-1 C) 604.883, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 572.943, trace(C^T G^-1 C) 604.883, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 572.943, trace(C^T G^-1 C) 604.883, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 572.943, trace(C^T G^-1 C) 604.883, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.5226153274362162e-16,
+     "1": 1.5226153274362162e-16,
+     "2": 1.5226153274362162e-16,
+     "3": 1.5226153274362162e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.42288829210769896,
+     "1": 0.42288829210769896,
+     "2": 0.42288829210769896,
+     "3": 0.42288829210769896
+    },
+    "learned_sum_rel_err": 1.3793477291062305e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\share_0_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\share_1_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\share_2_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\cons\\share_3_r2.npz (18.75 MB)\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 573.926, trace(C^T G^-1 C) 602.486, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 573.926, trace(C^T G^-1 C) 602.486, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 573.926, trace(C^T G^-1 C) 602.486, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 573.926, trace(C^T G^-1 C) 602.486, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_0m6a423d\\s3\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "organsmnist:2126:5:0",
+   "wall_s": 58.5,
+   "browser_run": false
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 2127,
+   "clinics": 3,
+   "pq": false,
+   "K": 8,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 3,
+   "start": "2026-12-22 17:12:04",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 1.097260519319623e-09,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "declared": 450,
+    "rel_err_all_honest": {
+     "0": 1.097260519319623e-09,
+     "1": 1.097260519319623e-09
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.476965700000619,
+     1.4639837000004263,
+     1.778260500000215
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     3.6032895000007557,
+     3.6230196999995314,
+     3.26705420000053
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\cons\\share_0_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\cons\\share_1_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\cons\\share_2_r1.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 408.292, trace(C^T G^-1 C) 372.020, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 408.292, trace(C^T G^-1 C) 372.020, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 408.292, trace(C^T G^-1 C) 372.020, 450 declared\nmodel updated: 1 exchanges, ~450 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\s2\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 450,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.501786463100358e-16,
+     "1": 1.501786463100358e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.3714415515723691,
+     "1": 0.3714415515723691
+    },
+    "learned_sum_rel_err": 1.0973352361972511e-09,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\cons\\share_0_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 3 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\cons\\share_1_r2.npz (10.69 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 407.579, trace(C^T G^-1 C) 370.234, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00145\nsum check: column norms 407.579, trace(C^T G^-1 C) 370.234, 450 declared\nmodel updated: 2 exchanges, ~900 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_6y97l4hv\\s1\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "tissuemnist:2127:3:0",
+   "wall_s": 40.4,
+   "browser_run": false
+  },
+  {
+   "dataset": "bloodmnist",
+   "seed": 2128,
+   "clinics": 4,
+   "pq": true,
+   "K": 8,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 4,
+   "start": "2026-12-22 17:12:44",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 9.901514584928635e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "declared": 600,
+    "rel_err_all_honest": {
+     "0": 9.901514584928635e-10,
+     "1": 9.901514584928635e-10,
+     "2": 9.901514584928635e-10
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.3043873000005988,
+     1.2620483000000604,
+     1.2546885000001566,
+     1.2103845000001456
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.9721586000005118,
+     1.967254299999695,
+     2.914722699999402,
+     2.6927434999997786
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76992 values, 19 ciphertexts, 7.14 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\share_0_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\share_1_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\share_2_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\share_3_r1.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 552.134, trace(C^T G^-1 C) 558.802, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 552.134, trace(C^T G^-1 C) 558.802, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 552.134, trace(C^T G^-1 C) 558.802, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "00 declared, tolerance 0.0016\nsum check: column norms 552.134, trace(C^T G^-1 C) 558.802, 600 declared\nmodel updated: 1 exchanges, ~600 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\s3\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 600,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.556314841820619e-16,
+     "1": 1.556314841820619e-16,
+     "2": 1.556314841820619e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.29337702256350456,
+     "1": 0.29337702256350456,
+     "2": 0.29337702256350456
+    },
+    "learned_sum_rel_err": 9.842440150594628e-10,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\share_0_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\share_1_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 4 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\cons\\share_2_r2.npz (14.26 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 551.416, trace(C^T G^-1 C) 559.046, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 551.416, trace(C^T G^-1 C) 559.046, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.0016\nsum check: column norms 551.416, trace(C^T G^-1 C) 559.046, 600 declared\nmodel updated: 2 exchanges, ~1200 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_am9x4b17\\s2\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "bloodmnist:2128:4:1",
+   "wall_s": 54.5,
+   "browser_run": false
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2129,
+   "clinics": 5,
+   "pq": false,
+   "K": 7,
+   "browser": false,
+   "mode": "before",
+   "tool_root": "D:\\Projects\\fcl_he_project\\.tools\\wt\\adaptive",
+   "attack": "adaptive",
+   "t": 5,
+   "start": "2026-12-22 17:13:38",
+   "SF4": {
+    "fingerprint_hex_digits": [
+     16
+    ],
+    "full_accepted": true
+   },
+   "R1": {
+    "steps_ok": true,
+    "rel_err_clinic1": 8.846930702382911e-10,
+    "rel_err_every_clinic": null,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "declared": 750,
+    "rel_err_all_honest": {
+     "0": 8.846930702382911e-10,
+     "1": 8.846930702382911e-10,
+     "2": 8.846930702382911e-10,
+     "3": 8.846930702382911e-10
+    },
+    "commit_s": null,
+    "reveal_s": null,
+    "apply_checks_s": null,
+    "decshare_wall_s": [
+     1.3568736999995963,
+     1.717868499999895,
+     1.6169077000004108,
+     1.5993941000006089,
+     1.2051987000004374
+    ],
+    "reveal_wall_s": null,
+    "apply_wall_s": [
+     1.9939237999997204,
+     1.989499700000124,
+     1.918797799999993,
+     1.993978500000594,
+     1.9696522000003824
+    ],
+    "messages": [
+     [
+      true,
+      "clinic 0: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\ann_0_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 1: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\ann_1_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 2: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\ann_2_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 3: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\ann_3_r1.json\n"
+     ],
+     [
+      true,
+      "clinic 4: 150 new images announced for round 1 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\ann_4_r1.json\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\upd_0_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\upd_1_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\upd_2_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\upd_3_r1.npz\n"
+     ],
+     [
+      true,
+      "encrypted: 150 images, 76608 values, 19 ciphertexts, 7.13 MB -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\upd_4_r1.npz\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\share_0_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\share_1_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\share_2_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\share_3_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\share_4_r1.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 608.692, trace(C^T G^-1 C) 638.313, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 608.692, trace(C^T G^-1 C) 638.313, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 608.692, trace(C^T G^-1 C) 638.313, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 608.692, trace(C^T G^-1 C) 638.313, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\s3\\model.npz\n"
+     ],
+     [
+      true,
+      "0 declared, tolerance 0.00175\nsum check: column norms 608.692, trace(C^T G^-1 C) 638.313, 750 declared\nmodel updated: 1 exchanges, ~750 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\s4\\model.npz\n"
+     ]
+    ]
+   },
+   "R2": {
+    "before_ok": true,
+    "declared": 750,
+    "reference_rows": {
+     "0": 150,
+     "1": 150,
+     "2": 150,
+     "3": 150,
+     "4": 150
+    },
+    "decshare_ok": true,
+    "applied_everywhere": true,
+    "count_and_sum_check_passed": true,
+    "rel_err_vs_target": {
+     "0": 1.3285974075860733e-16,
+     "1": 1.3285974075860733e-16,
+     "2": 1.3285974075860733e-16,
+     "3": 1.3285974075860733e-16
+    },
+    "rel_err_vs_honest_sum": {
+     "0": 0.8610352770094334,
+     "1": 0.8610352770094334,
+     "2": 0.8610352770094334,
+     "3": 0.8610352770094334
+    },
+    "learned_sum_rel_err": 9.032114708628011e-10,
+    "browser_apply": null,
+    "messages": [
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\share_0_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\share_1_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\share_2_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      "decryption share for the sum of 5 clinics -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\cons\\share_3_r2.npz (17.82 MB)\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 610.182, trace(C^T G^-1 C) 643.793, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\s0\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 610.182, trace(C^T G^-1 C) 643.793, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\s1\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 610.182, trace(C^T G^-1 C) 643.793, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\s2\\model.npz\n"
+     ],
+     [
+      true,
+      " declared, tolerance 0.00175\nsum check: column norms 610.182, trace(C^T G^-1 C) 643.793, 750 declared\nmodel updated: 2 exchanges, ~1500 images in the statistics, lambda = 0.01 -> C:\\Users\\dimas\\AppData\\Local\\Temp\\sfrg_cwk06stv\\s3\\model.npz\n"
+     ]
+    ],
+    "SF1_met": true
+   },
+   "spec": "dermamnist:2129:5:0",
+   "wall_s": 58.3,
+   "browser_run": false
+  }
+ ]
+}

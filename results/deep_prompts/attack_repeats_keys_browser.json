@@ -1,0 +1,768 @@
+{
+ "part": "keys",
+ "attack": "adaptive",
+ "mode": "after",
+ "tool_root": "D:\\Projects\\fcl_he_project",
+ "runs": [
+  {
+   "dataset": "bloodmnist",
+   "seed": 2740,
+   "clinics": 3,
+   "pq": false,
+   "native_s": {},
+   "browser": {
+    "party": 0,
+    "app": true,
+    "coi": true,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "compile_ms": 121.55000000074506,
+    "restored_from_indexeddb": 0,
+    "storage_persist": false
+   },
+   "round_browser_s": 31.32419000000134,
+   "encrypt": {
+    "check_ms": 95.875,
+    "features_ms": 21073.88000000082,
+    "crypto_ms": 2447.39999999851,
+    "images": 150,
+    "update_bytes": 7478808
+   },
+   "W2": {
+    "substituted_cpk_first": {
+     "refused": true,
+     "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+     "published": []
+    },
+    "substituted_cpk": {
+     "refused": true,
+     "error": "INVALID collective public key: it changed after this clinic verified it",
+     "published": []
+    },
+    "description": {
+     "refused": true,
+     "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+     "published": []
+    },
+    "outside_protocol": {
+     "refused": true,
+     "published": []
+    },
+    "traversal_names_ignored": [
+     "..",
+     "../state/mhe_pins.json",
+     "/state/x"
+    ]
+   },
+   "browser_stats_vs_python_rel": 0.0016220214144208212,
+   "browser_decrypt_rel_err": 3.123741141263749e-10,
+   "native_decrypt_rel_err": 3.123741141263749e-10,
+   "browser_vs_native_rel": 7.8411007041781e-17,
+   "leak_found": {
+    "mhe_sk.bin": false,
+    "mhe_box.key": false,
+    "mhe_sig.key": false,
+    "own_round_1.f64": false,
+    "share_plain_round_1.bin": false,
+    "model.f64": false,
+    "own_cum.f64": false,
+    "plaintext_sums": false
+   },
+   "control_found": true,
+   "aggregator_served_code": false,
+   "download_mb": 124.992437,
+   "seed_used": 2740,
+   "spec": "bloodmnist:2740:3:0",
+   "start": "2026-12-22 19:24:29",
+   "wall_s": 64.0,
+   "browser_run": true
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2741,
+   "clinics": 4,
+   "pq": true,
+   "native_s": {},
+   "browser": {
+    "party": 0,
+    "app": true,
+    "coi": true,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "compile_ms": 107.01500000059605,
+    "restored_from_indexeddb": 0,
+    "storage_persist": false
+   },
+   "W2_forged_ed25519": {
+    "refused": true,
+    "error": "INVALID mhe_box_1.pub: not signed by clinic 1 (ML-DSA)",
+    "published": []
+   },
+   "round_browser_s": 32.66195499999821,
+   "encrypt": {
+    "check_ms": 114.17500000074506,
+    "features_ms": 21699.984999999404,
+    "crypto_ms": 2676.9150000009686,
+    "images": 150,
+    "update_bytes": 7485437
+   },
+   "W2": {
+    "substituted_cpk_first": {
+     "refused": true,
+     "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+     "published": []
+    },
+    "substituted_cpk": {
+     "refused": true,
+     "error": "INVALID collective public key: it changed after this clinic verified it",
+     "published": []
+    },
+    "description": {
+     "refused": true,
+     "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+     "published": []
+    },
+    "outside_protocol": {
+     "refused": true,
+     "published": []
+    },
+    "traversal_names_ignored": [
+     "..",
+     "../state/mhe_pins.json",
+     "/state/x"
+    ]
+   },
+   "browser_stats_vs_python_rel": 0.000578757195034053,
+   "browser_decrypt_rel_err": 9.428438933479588e-11,
+   "native_decrypt_rel_err": 9.428438933479588e-11,
+   "browser_vs_native_rel": 2.2739891755339004e-17,
+   "leak_found": {
+    "mhe_sk.bin": false,
+    "mhe_box.key": false,
+    "mhe_sig.key": false,
+    "mhe_mldsa.key": false,
+    "mhe_pq.key": false,
+    "mhe_pqpair_1.key": false,
+    "mhe_pqpair_2.key": false,
+    "mhe_pqpair_3.key": false,
+    "own_round_1.f64": false,
+    "share_plain_round_1.bin": false,
+    "model.f64": false,
+    "own_cum.f64": false,
+    "plaintext_sums": false
+   },
+   "control_found": true,
+   "aggregator_served_code": false,
+   "download_mb": 133.00197599999998,
+   "seed_used": 2741,
+   "spec": "dermamnist:2741:4:1",
+   "start": "2026-12-22 19:25:33",
+   "wall_s": 74.0,
+   "browser_run": true
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2742,
+   "clinics": 5,
+   "pq": false,
+   "native_s": {},
+   "browser": {
+    "party": 0,
+    "app": true,
+    "coi": true,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "compile_ms": 258.179999999702,
+    "restored_from_indexeddb": 0,
+    "storage_persist": false
+   },
+   "round_browser_s": 31.332830000001938,
+   "encrypt": {
+    "check_ms": 147.32000000029802,
+    "features_ms": 19994.53500000015,
+    "crypto_ms": 2826.054999999702,
+    "images": 150,
+    "update_bytes": 7478808
+   },
+   "W2": {
+    "substituted_cpk_first": {
+     "refused": true,
+     "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+     "published": []
+    },
+    "substituted_cpk": {
+     "refused": true,
+     "error": "INVALID collective public key: it changed after this clinic verified it",
+     "published": []
+    },
+    "description": {
+     "refused": true,
+     "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+     "published": []
+    },
+    "outside_protocol": {
+     "refused": true,
+     "published": []
+    },
+    "traversal_names_ignored": [
+     "..",
+     "../state/mhe_pins.json",
+     "/state/x"
+    ]
+   },
+   "browser_stats_vs_python_rel": 0.0008333501765071165,
+   "browser_decrypt_rel_err": 1.1655398768966872e-10,
+   "native_decrypt_rel_err": 1.1655398768966872e-10,
+   "browser_vs_native_rel": 4.351476183435839e-17,
+   "leak_found": {
+    "mhe_sk.bin": false,
+    "mhe_box.key": false,
+    "mhe_sig.key": false,
+    "own_round_1.f64": false,
+    "share_plain_round_1.bin": false,
+    "model.f64": false,
+    "own_cum.f64": false,
+    "plaintext_sums": false
+   },
+   "control_found": true,
+   "aggregator_served_code": false,
+   "download_mb": 124.992437,
+   "seed_used": 2742,
+   "spec": "octmnist:2742:5:0",
+   "start": "2026-12-22 19:26:47",
+   "wall_s": 99.7,
+   "browser_run": true
+  },
+  {
+   "dataset": "organamnist",
+   "seed": 2743,
+   "clinics": 3,
+   "pq": false,
+   "native_s": {},
+   "browser": {
+    "party": 0,
+    "app": true,
+    "coi": true,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "compile_ms": 132.45499999821186,
+    "restored_from_indexeddb": 0,
+    "storage_persist": false
+   },
+   "round_browser_s": 30.46111999999918,
+   "encrypt": {
+    "check_ms": 144.84500000067055,
+    "features_ms": 19770.33999999985,
+    "crypto_ms": 2662.8849999997765,
+    "images": 150,
+    "update_bytes": 7872383
+   },
+   "W2": {
+    "substituted_cpk_first": {
+     "refused": true,
+     "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+     "published": []
+    },
+    "substituted_cpk": {
+     "refused": true,
+     "error": "INVALID collective public key: it changed after this clinic verified it",
+     "published": []
+    },
+    "description": {
+     "refused": true,
+     "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+     "published": []
+    },
+    "outside_protocol": {
+     "refused": true,
+     "published": []
+    },
+    "traversal_names_ignored": [
+     "..",
+     "../state/mhe_pins.json",
+     "/state/x"
+    ]
+   },
+   "browser_stats_vs_python_rel": 0.00048220762905258944,
+   "browser_decrypt_rel_err": 1.5244669569361924e-10,
+   "native_decrypt_rel_err": 1.5244669569361924e-10,
+   "browser_vs_native_rel": 8.119039141212281e-17,
+   "leak_found": {
+    "mhe_sk.bin": false,
+    "mhe_box.key": false,
+    "mhe_sig.key": false,
+    "own_round_1.f64": false,
+    "share_plain_round_1.bin": false,
+    "model.f64": false,
+    "own_cum.f64": false,
+    "plaintext_sums": false
+   },
+   "control_found": true,
+   "aggregator_served_code": false,
+   "download_mb": 124.992437,
+   "seed_used": 2743,
+   "spec": "organamnist:2743:3:0",
+   "start": "2026-12-22 19:28:27",
+   "wall_s": 59.9,
+   "browser_run": true
+  },
+  {
+   "dataset": "organcmnist",
+   "seed": 2744,
+   "clinics": 4,
+   "pq": true,
+   "native_s": {},
+   "browser": {
+    "party": 0,
+    "app": true,
+    "coi": true,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "compile_ms": 240.69499999843538,
+    "restored_from_indexeddb": 0,
+    "storage_persist": false
+   },
+   "W2_forged_ed25519": {
+    "refused": true,
+    "error": "INVALID mhe_box_1.pub: not signed by clinic 1 (ML-DSA)",
+    "published": []
+   },
+   "round_browser_s": 31.995164999999105,
+   "encrypt": {
+    "check_ms": 105.7050000000745,
+    "features_ms": 20726.97000000067,
+    "crypto_ms": 2795.9199999999255,
+    "images": 150,
+    "update_bytes": 7879012
+   },
+   "W2": {
+    "substituted_cpk_first": {
+     "refused": true,
+     "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+     "published": []
+    },
+    "substituted_cpk": {
+     "refused": true,
+     "error": "INVALID collective public key: it changed after this clinic verified it",
+     "published": []
+    },
+    "description": {
+     "refused": true,
+     "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+     "published": []
+    },
+    "outside_protocol": {
+     "refused": true,
+     "published": []
+    },
+    "traversal_names_ignored": [
+     "..",
+     "../state/mhe_pins.json",
+     "/state/x"
+    ]
+   },
+   "browser_stats_vs_python_rel": 0.0006239407585064772,
+   "browser_decrypt_rel_err": 2.1527449197295241e-10,
+   "native_decrypt_rel_err": 2.1527449197295241e-10,
+   "browser_vs_native_rel": 4.84873857767817e-17,
+   "leak_found": {
+    "mhe_sk.bin": false,
+    "mhe_box.key": false,
+    "mhe_sig.key": false,
+    "mhe_mldsa.key": false,
+    "mhe_pq.key": false,
+    "mhe_pqpair_1.key": false,
+    "mhe_pqpair_2.key": false,
+    "mhe_pqpair_3.key": false,
+    "own_round_1.f64": false,
+    "share_plain_round_1.bin": false,
+    "model.f64": false,
+    "own_cum.f64": false,
+    "plaintext_sums": false
+   },
+   "control_found": true,
+   "aggregator_served_code": false,
+   "download_mb": 133.00197599999998,
+   "seed_used": 2744,
+   "spec": "organcmnist:2744:4:1",
+   "start": "2026-12-22 19:29:27",
+   "wall_s": 74.3,
+   "browser_run": true
+  },
+  {
+   "dataset": "organsmnist",
+   "seed": 2745,
+   "clinics": 5,
+   "pq": false,
+   "native_s": {},
+   "browser": {
+    "party": 0,
+    "app": true,
+    "coi": true,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "compile_ms": 100.50999999977648,
+    "restored_from_indexeddb": 0,
+    "storage_persist": false
+   },
+   "round_browser_s": 31.934175000000746,
+   "encrypt": {
+    "check_ms": 141.3150000013411,
+    "features_ms": 19684.025000000373,
+    "crypto_ms": 2567.870000001043,
+    "images": 150,
+    "update_bytes": 7872383
+   },
+   "W2": {
+    "substituted_cpk_first": {
+     "refused": true,
+     "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+     "published": []
+    },
+    "substituted_cpk": {
+     "refused": true,
+     "error": "INVALID collective public key: it changed after this clinic verified it",
+     "published": []
+    },
+    "description": {
+     "refused": true,
+     "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+     "published": []
+    },
+    "outside_protocol": {
+     "refused": true,
+     "published": []
+    },
+    "traversal_names_ignored": [
+     "..",
+     "../state/mhe_pins.json",
+     "/state/x"
+    ]
+   },
+   "browser_stats_vs_python_rel": 0.00046195323509777466,
+   "browser_decrypt_rel_err": 1.9805194936318046e-10,
+   "native_decrypt_rel_err": 1.9805194936318046e-10,
+   "browser_vs_native_rel": 6.909910184722897e-17,
+   "leak_found": {
+    "mhe_sk.bin": false,
+    "mhe_box.key": false,
+    "mhe_sig.key": false,
+    "own_round_1.f64": false,
+    "share_plain_round_1.bin": false,
+    "model.f64": false,
+    "own_cum.f64": false,
+    "plaintext_sums": false
+   },
+   "control_found": true,
+   "aggregator_served_code": false,
+   "download_mb": 124.992437,
+   "seed_used": 2745,
+   "spec": "organsmnist:2745:5:0",
+   "start": "2026-12-22 19:30:41",
+   "wall_s": 76.9,
+   "browser_run": true
+  },
+  {
+   "dataset": "tissuemnist",
+   "seed": 2746,
+   "clinics": 3,
+   "pq": false,
+   "native_s": {},
+   "browser": {
+    "party": 0,
+    "app": true,
+    "coi": true,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "compile_ms": 112.875,
+    "restored_from_indexeddb": 0,
+    "storage_persist": false
+   },
+   "round_browser_s": 30.7604450000003,
+   "encrypt": {
+    "check_ms": 124.45000000111759,
+    "features_ms": 21256.884999999776,
+    "crypto_ms": 2367.7249999996275,
+    "images": 150,
+    "update_bytes": 7478808
+   },
+   "W2": {
+    "substituted_cpk_first": {
+     "refused": true,
+     "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+     "published": []
+    },
+    "substituted_cpk": {
+     "refused": true,
+     "error": "INVALID collective public key: it changed after this clinic verified it",
+     "published": []
+    },
+    "description": {
+     "refused": true,
+     "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+     "published": []
+    },
+    "outside_protocol": {
+     "refused": true,
+     "published": []
+    },
+    "traversal_names_ignored": [
+     "..",
+     "../state/mhe_pins.json",
+     "/state/x"
+    ]
+   },
+   "browser_stats_vs_python_rel": 0.001065571047359741,
+   "browser_decrypt_rel_err": 1.1349351172054688e-10,
+   "native_decrypt_rel_err": 1.1349351172054688e-10,
+   "browser_vs_native_rel": 5.750069418099448e-17,
+   "leak_found": {
+    "mhe_sk.bin": false,
+    "mhe_box.key": false,
+    "mhe_sig.key": false,
+    "own_round_1.f64": false,
+    "share_plain_round_1.bin": false,
+    "model.f64": false,
+    "own_cum.f64": false,
+    "plaintext_sums": false
+   },
+   "control_found": true,
+   "aggregator_served_code": false,
+   "download_mb": 124.992437,
+   "seed_used": 2746,
+   "spec": "tissuemnist:2746:3:0",
+   "start": "2026-12-22 19:31:58",
+   "wall_s": 92.1,
+   "browser_run": true
+  },
+  {
+   "dataset": "bloodmnist",
+   "seed": 2747,
+   "clinics": 4,
+   "pq": true,
+   "native_s": {},
+   "browser": {
+    "party": 0,
+    "app": true,
+    "coi": true,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "compile_ms": 107.11500000022352,
+    "restored_from_indexeddb": 0,
+    "storage_persist": false
+   },
+   "W2_forged_ed25519": {
+    "refused": true,
+    "error": "INVALID mhe_box_1.pub: not signed by clinic 1 (ML-DSA)",
+    "published": []
+   },
+   "round_browser_s": 36.414895000001415,
+   "encrypt": {
+    "check_ms": 108.09999999962747,
+    "features_ms": 24760.31000000052,
+    "crypto_ms": 3253.554999999702,
+    "images": 150,
+    "update_bytes": 7485437
+   },
+   "W2": {
+    "substituted_cpk_first": {
+     "refused": true,
+     "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+     "published": []
+    },
+    "substituted_cpk": {
+     "refused": true,
+     "error": "INVALID collective public key: it changed after this clinic verified it",
+     "published": []
+    },
+    "description": {
+     "refused": true,
+     "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+     "published": []
+    },
+    "outside_protocol": {
+     "refused": true,
+     "published": []
+    },
+    "traversal_names_ignored": [
+     "..",
+     "../state/mhe_pins.json",
+     "/state/x"
+    ]
+   },
+   "browser_stats_vs_python_rel": 0.0013065206252051262,
+   "browser_decrypt_rel_err": 2.923928182061817e-10,
+   "native_decrypt_rel_err": 2.923928182061817e-10,
+   "browser_vs_native_rel": 1.1999131465863401e-16,
+   "leak_found": {
+    "mhe_sk.bin": false,
+    "mhe_box.key": false,
+    "mhe_sig.key": false,
+    "mhe_mldsa.key": false,
+    "mhe_pq.key": false,
+    "mhe_pqpair_1.key": false,
+    "mhe_pqpair_2.key": false,
+    "mhe_pqpair_3.key": false,
+    "own_round_1.f64": false,
+    "share_plain_round_1.bin": false,
+    "model.f64": false,
+    "own_cum.f64": false,
+    "plaintext_sums": false
+   },
+   "control_found": true,
+   "aggregator_served_code": false,
+   "download_mb": 133.00197599999998,
+   "seed_used": 2747,
+   "spec": "bloodmnist:2747:4:1",
+   "start": "2026-12-22 19:33:30",
+   "wall_s": 89.1,
+   "browser_run": true
+  },
+  {
+   "dataset": "dermamnist",
+   "seed": 2748,
+   "clinics": 5,
+   "pq": false,
+   "native_s": {},
+   "browser": {
+    "party": 0,
+    "app": true,
+    "coi": true,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "compile_ms": 142.714999999851,
+    "restored_from_indexeddb": 0,
+    "storage_persist": false
+   },
+   "round_browser_s": 31.418245000001043,
+   "encrypt": {
+    "check_ms": 152.92999999970198,
+    "features_ms": 20343.419999999925,
+    "crypto_ms": 2726.734999999404,
+    "images": 150,
+    "update_bytes": 7478808
+   },
+   "W2": {
+    "substituted_cpk_first": {
+     "refused": true,
+     "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+     "published": []
+    },
+    "substituted_cpk": {
+     "refused": true,
+     "error": "INVALID collective public key: it changed after this clinic verified it",
+     "published": []
+    },
+    "description": {
+     "refused": true,
+     "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+     "published": []
+    },
+    "outside_protocol": {
+     "refused": true,
+     "published": []
+    },
+    "traversal_names_ignored": [
+     "..",
+     "../state/mhe_pins.json",
+     "/state/x"
+    ]
+   },
+   "browser_stats_vs_python_rel": 0.0005484568037681557,
+   "browser_decrypt_rel_err": 9.183135171907737e-11,
+   "native_decrypt_rel_err": 9.183135115237452e-11,
+   "browser_vs_native_rel": 3.6268982067522047e-17,
+   "leak_found": {
+    "mhe_sk.bin": false,
+    "mhe_box.key": false,
+    "mhe_sig.key": false,
+    "own_round_1.f64": false,
+    "share_plain_round_1.bin": false,
+    "model.f64": false,
+    "own_cum.f64": false,
+    "plaintext_sums": false
+   },
+   "control_found": true,
+   "aggregator_served_code": false,
+   "download_mb": 124.992437,
+   "seed_used": 2748,
+   "spec": "dermamnist:2748:5:0",
+   "start": "2026-12-22 19:34:59",
+   "wall_s": 75.7,
+   "browser_run": true
+  },
+  {
+   "dataset": "octmnist",
+   "seed": 2749,
+   "clinics": 3,
+   "pq": false,
+   "native_s": {},
+   "browser": {
+    "party": 0,
+    "app": true,
+    "coi": true,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "compile_ms": 153.53999999910593,
+    "restored_from_indexeddb": 0,
+    "storage_persist": false
+   },
+   "round_browser_s": 31.53325,
+   "encrypt": {
+    "check_ms": 123.07000000029802,
+    "features_ms": 20921.265000000596,
+    "crypto_ms": 2809.2550000008196,
+    "images": 150,
+    "update_bytes": 7478808
+   },
+   "W2": {
+    "substituted_cpk_first": {
+     "refused": true,
+     "error": "INVALID collective public key: it is not the combination of the clinics' signed key shares",
+     "published": []
+    },
+    "substituted_cpk": {
+     "refused": true,
+     "error": "INVALID collective public key: it changed after this clinic verified it",
+     "published": []
+    },
+    "description": {
+     "refused": true,
+     "error": "INVALID consortium.json: it changed after this clinic ran keyshare",
+     "published": []
+    },
+    "outside_protocol": {
+     "refused": true,
+     "published": []
+    },
+    "traversal_names_ignored": [
+     "..",
+     "../state/mhe_pins.json",
+     "/state/x"
+    ]
+   },
+   "browser_stats_vs_python_rel": 0.000866569751129731,
+   "browser_decrypt_rel_err": 1.5223297601128102e-10,
+   "native_decrypt_rel_err": 1.5223297601128102e-10,
+   "browser_vs_native_rel": 3.602602201166166e-17,
+   "leak_found": {
+    "mhe_sk.bin": false,
+    "mhe_box.key": false,
+    "mhe_sig.key": false,
+    "own_round_1.f64": false,
+    "share_plain_round_1.bin": false,
+    "model.f64": false,
+    "own_cum.f64": false,
+    "plaintext_sums": false
+   },
+   "control_found": true,
+   "aggregator_served_code": false,
+   "download_mb": 124.992437,
+   "seed_used": 2749,
+   "spec": "octmnist:2749:3:0",
+   "start": "2026-12-22 19:36:15",
+   "wall_s": 89.3,
+   "browser_run": true
+  }
+ ]
+}
