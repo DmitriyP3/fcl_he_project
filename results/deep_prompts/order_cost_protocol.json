@@ -1,0 +1,34 @@
+{
+ "name": "order_cost",
+ "fixed_at": "2026-12-23 03:50 (local; pushed before any run of this protocol)",
+ "question": "How much accuracy does a network trained task after task lose because the images arrive one hospital (or CT plane) after another, and is the fixed mixture with the one-shot sums better than both of its parts in that order? The sums themselves do not depend on the order.",
+ "design": "Paired: the same clinics hold the same images in both orders. Shifted order: one hospital or plane per task. Mixed order: the training images of every clinic shuffled over its tasks (experiments/order_cost.py mixed); task sizes, test images, seeds and training settings unchanged. Training images only: no validation image is used by the network, the sums or the mixture, so all three see equal labelled data.",
+ "fixed_mixture": "log_softmax(LDA from the sums on frozen features) + 0.5 (log_softmax(head) + log_softmax(LDA on the network's features)); no tuned value, as in the equal-data test",
+ "seen_before": "Development check with one seed (118) on development images of the two blood hospitals: the network lost 7 to 13 pp by the order in three of four cases and gained 4 in one; the mixture did not lose less than the network (difference -4.3 to +0.8), so that is not a hypothesis. Shifted runs of group B (seeds 121-130, scores_equal_S) and their gain over the network are known; their mixed runs are not. Group V: the shifted order was seen with seeds 51-55 and, for prompts with 1000 images, 121-123; the mixed order never.",
+ "groups": {
+  "B": "blood cells of two hospitals, both orders, 1000 and 150 (non-IID) images per clinic, 2 tasks, seeds 121-130; shifted runs reused, mixed runs new",
+  "V": "CT organs in three planes, both orders, 1000 and 150 (non-IID), 3 tasks, seeds 171-178 (never used); both orders new; LoRA rate 0.003 (better on validation images in both sizes), prompts 0.01"
+ },
+ "backbone": "ViT-S/16 of profile v2",
+ "hypotheses": {
+  "OC-1": "the network loses accuracy by the shifted order (mixed minus shifted > 0): prompts and LoRA, groups B and V (4 tests)",
+  "OC-2": "group V, shifted order: fixed mixture - network > 0, prompts and LoRA (2 tests)",
+  "OC-3": "group V, shifted order: fixed mixture - sums alone > 0, prompts and LoRA (2 tests)"
+ },
+ "criterion": "paired bootstrap over seeds and test images (5000 samples), Holm over the eight tests; supported if Holm p < 0.05 and the pooled difference > 0. Every outcome is reported.",
+ "secondary": "order cost of the mixture and its difference from the network's; the same differences in the mixed order; gain on earlier tasks and on the newest task; group B: mixture against the network and the sums (seen before)",
+ "test_images": "views_fresh and sites_fresh, seen before with other seeds",
+ "interruption": "the queue skips completed runs; it is restarted with the same command after an interruption",
+ "result": "results/deep_prompts/order_cost_stats.json",
+ "code_sha256": {
+  "experiments/order_cost.py": "afb097ae96dd4b5a4246dd011ddbc27aba6a366e9cfa05a4f63de41161165655",
+  "experiments/deep_prompts.py": "bfd924325676235d68102f63054be446598f7fdb53d1bdf6701d5ed6aed7eac4",
+  "experiments/confirm_stats.py": "61d031f1bb4fdf7aaef3959a1f042b755b2e4aa067956ae47d2a77c5470b1d68",
+  "experiments/hybrid_rules.py": "880b03606b3d92b19e99de6baee70a3b42b5df9a907aa838c4501f8db5ff798b",
+  "experiments/multicentre.py": "361276b61848627e5a74b1ddbe92d83a99f7f367f0d97064f747d921da7d95fe",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4",
+  "core/profile.py": "82cfd47c89e9872f5db74a6e2fda104cacc5406c45da486fbebbde876463e46e",
+  "local/paper/queue_order_cost.sh": "016a893373c34983120c352f5359ba71dfd51d81486c2d2425ab3a44680980a6",
+  "results/deep_prompts/pilot.json": "784ebc9abd969217cc741637f88a5b918a41eaadaaf284d5aa63a6509bf25aba"
+ }
+}
