@@ -1,0 +1,11 @@
+{
+ "name": "size_skew_protocol_amendment3",
+ "amends": "size_skew_protocol.json (commit 932c1cf)",
+ "fixed_at": "2026-12-24 04:04 (local; pushed before the runs)",
+ "status": "post hoc sensitivity check, written after size_skew_stats.json was seen; it does not replace the registered result",
+ "reason": "The registered rule chose learning rate 0.001 for LoRA at 400 images with an even mix (validation 0.9812 against 0.9791 for 0.003), but 0.003 in the other 150- and 400-image cells. In the results LoRA is less accurate at 400 even (82.6 %) than at 400 skewed (84.6 %), so the gain of the mixture there (+3.7 pp) may come from a rate that is too low.",
+ "runs": "LoRA, 400 images, even mix, learning rate 0.003, four settings, seeds 181-188: 32 runs",
+ "statistics": "the unchanged experiments/size_skew.py stats on the same runs, with only the LoRA runs at 400 even replaced",
+ "reported": "gain at 400 even for LoRA with both learning rates, whatever the outcome",
+ "result": "results/deep_prompts/size_skew_lr003_posthoc_stats.json"
+}
