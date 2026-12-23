@@ -1,0 +1,35 @@
+{
+ "name": "size_skew_protocol",
+ "fixed_at": "2026-12-23 14:34 (local; pushed before any run of this protocol)",
+ "question": "In the equal-data tests the clinics with 150 images always had a skewed class mix and those with 1000 an even one. Does the gain of the fixed mixture over the trained model come from few images, from the skew, or from both, and is it still there at 400 images?",
+ "design": "Three clinics; images per clinic over all tasks x class mix: 150 even, 150 skewed, 400 even, 400 skewed, 1000 even. The skewed mix is the Dirichlet(0.3) split of the earlier tests. 1000 skewed is not possible: the 3000 training images hold too few images of the rare classes (about 670 per clinic would be left). At 400 skewed a clinic gets about 360 images on average for the same reason. Trained model and sums both see all labelled images (training + validation), as in tests E3 and E4 of equal_data",
+ "groups": "F: OrganCMNIST, OrganSMNIST, 3 tasks, test set fresh4; S: blood cells of two hospitals in both orders, 2 tasks, test set sites_fresh. All four settings are pooled with equal weight",
+ "seeds": "181-188 (never used); 320 runs: 5 cells x 4 settings x prompts and LoRA x 8 seeds",
+ "backbone": "ViT-S/16 of profile v2",
+ "learning_rates": "150 skewed and 1000 even: chosen by the rule of the earlier protocols from pilot.json. The three new cells: the same rule on a new pilot (OrganAMNIST and BloodMNIST, seed 0, validation accuracy, prompts {0.001, 0.003, 0.01, 0.03}, LoRA {0.001, 0.003, 0.01})",
+ "training": "5 exchanges per task, 10 batches of 64 per exchange in every cell, as in the earlier equal-data tests: the number of training steps does not depend on the clinic size",
+ "gain": "accuracy (FAA) of the fixed mixture minus accuracy of the trained model of the same run",
+ "hypotheses": {
+  "SZ-1": "gain > 0 at 150 images with an even mix (prompts, LoRA)",
+  "SZ-2": "gain > 0 at 400 images with an even mix (prompts, LoRA)",
+  "SZ-3": "size: with an even mix the gain is larger at 150 than at 1000 images (prompts, LoRA)",
+  "SZ-4": "skew: at 150 images the gain is larger with a skewed than with an even mix (prompts, LoRA)"
+ },
+ "criterion": "paired bootstrap over seeds and test images (5000 samples; the two orders of the blood hospitals share the image weights), Holm over the eight tests; supported if Holm p < 0.05 and the difference > 0. Every outcome is reported",
+ "secondary": "skew at 400; size with a skewed mix (150 vs 400); gain at 400 skewed; mixture minus the sums alone in every cell; all values per setting",
+ "seen_before": "equal_data, seeds 121-130: gain at 150 skewed +5.2 (prompts) and +1.6 (LoRA) pp, at 1000 even +1.3 and +0.1 pp. The cells 150 even, 400 even and 400 skewed were never computed for the fixed mixture with equal data; older protocols had 400 even with other rules and unequal data",
+ "test_images": "fresh4 and sites_fresh, seen before with other seeds",
+ "result": "results/deep_prompts/size_skew_stats.json",
+ "interruption": "the queue skips completed runs; it is restarted with the same command",
+ "code_sha256_lf": {
+  "experiments/size_skew.py": "aeb73ce0192dde33f2a5479ba71e992e5f2e4c3eb3f3e1b027edfea2f818e428",
+  "experiments/deep_prompts.py": "bfd924325676235d68102f63054be446598f7fdb53d1bdf6701d5ed6aed7eac4",
+  "experiments/confirm_stats.py": "ab8ba2cfd6c311dfdc09c4f9e5c174c7051de080d68aa9301320196f1f299d9b",
+  "experiments/hybrid_rules.py": "880b03606b3d92b19e99de6baee70a3b42b5df9a907aa838c4501f8db5ff798b",
+  "experiments/multicentre.py": "361276b61848627e5a74b1ddbe92d83a99f7f367f0d97064f747d921da7d95fe",
+  "core/analytic.py": "936fbe8bf42f3ea093dd32a996d226f834649f1bcf5a27f5c14cf19ec54910b4",
+  "core/profile.py": "82cfd47c89e9872f5db74a6e2fda104cacc5406c45da486fbebbde876463e46e",
+  "results/deep_prompts/pilot.json": "0ae1f4593a5c2a5448be1511004ff5168dd94f40f8a7fa865a418fd55c73ac79",
+  "local/paper/queue_size_skew.sh": "c39cf469c7f0eabc6a991cd5d68065e44cc7b18a224686ef60eac55de6970781"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "name": "l2p_shared_head_protocol",
+ "fixed_at": "2026-12-23 14:34 (local; pushed before any run of this protocol)",
+ "question": "In l2p_budget only the prompt pool was exchanged and every clinic kept its own classifier head, while the one-shot sums pool what all clinics know about the classes. Is LDA from the sums still ahead when L2P also exchanges its head?",
+ "design": "As l2p_budget_protocol.json, with two changes in favour of L2P: pool and head are both averaged in every exchange, and the number of exchanges per task {1, 2, 5, 15, 30} is chosen together with the learning rate {0.01, 0.003, 0.001} by validation accuracy on 20 % of every clinic's training images (rate 0.03 was never chosen in the 15 runs of l2p_budget); the chosen pair is trained again on all training images and tested once. Settings path_n1000, path_n150_noniid, blood_n150_noniid; seeds 161-165 (never used in this scenario); 10 batches of 64 per exchange, plaintext averaging (encryption changes no accuracy here)",
+ "hypothesis": {
+  "LB2-1": "LDA from the one-shot sums is above the tuned L2P with a shared head in every seed of every setting (15 of 15)"
+ },
+ "reported_not_tested": "mean accuracy per setting and the difference from the local-head runs of l2p_budget (other seeds)",
+ "seen_before": "development, seed 139, rate 0.003. Path 150 non-IID, 30 exchanges: head local 0.314, head shared 0.401, all images in one clinic 0.475, LDA 0.862. Blood 150 non-IID: head local 30 exchanges 0.451, head shared 2 exchanges 0.537 (validation: 2 exchanges 0.618, 5 exchanges 0.443), LDA 0.932",
+ "analysis": "_summary and _verdict of the result file",
+ "result": "results/l2p_real/l2p_shared_head.json",
+ "reporting": "whatever the outcome; if L2P with a shared head is better than with local heads, the paper reports the shared-head numbers",
+ "interruption": "the queue skips completed runs; it is restarted with the same command",
+ "code_sha256_lf": {
+  "experiments/l2p_shared_head.py": "a56d4e8100d45ccaddc7a4b9534ad46530eeddb0c704a8d1a29fbd9320b39996",
+  "experiments/l2p_budget.py": "8bf22225a059b9712448fba2eac5fedfe1b7e363eda2154ff2cdffabaebd16e1",
+  "experiments/l2p_real.py": "6cdbf5c3a23f70c636975b80aa284c27ddce6b037fccb04a9cc96351bc1323b9",
+  "local/paper/queue_size_skew.sh": "c39cf469c7f0eabc6a991cd5d68065e44cc7b18a224686ef60eac55de6970781"
+ }
+}
