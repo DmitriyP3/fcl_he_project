@@ -1,0 +1,1936 @@
+{
+ "protocol": "results/deep_prompts/backbone2_tuned_protocol.json",
+ "runs_started": "2026-12-22T16:46:21",
+ "stats_written": "2026-12-23T05:17:15",
+ "groups": {
+  "F": {
+   "settings": [
+    "organc_n1000",
+    "organc_n150_noniid",
+    "organs_n1000",
+    "organs_n150_noniid"
+   ],
+   "seeds": "151-160",
+   "n_boot": 5000,
+   "seeds_per_setting": {
+    "organc_n1000": {
+     "deep+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "deep": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ]
+    },
+    "organc_n150_noniid": {
+     "deep+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "deep": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ]
+    },
+    "organs_n1000": {
+     "deep+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "deep": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ]
+    },
+    "organs_n150_noniid": {
+     "deep+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "deep": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ]
+    }
+   },
+   "primary": {
+    "E1 hybrid over prompts vs prompts trained on training + validation images": {
+     "pooled": {
+      "diff_pp": 1.7994444444444444,
+      "ci95_pp": [
+       1.1158912321991028,
+       2.514022077262396
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.08444444444444477,
+       "seeds_won": 6,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.7420576104572147,
+        0.9161981353649564
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 3.039999999999999,
+       "seeds_won": 8,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        1.3241205722782974,
+        4.735113429971386
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 1.0911111111111116,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        0.046972515583464484,
+        2.1478583134638445
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 2.982222222222223,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        1.4628501318860654,
+        4.775820337479501
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 32,
+      "negative": 8,
+      "p": 0.0001821658297558315
+     }
+    },
+    "E2 hybrid over LoRA vs LoRA trained on training + validation images": {
+     "pooled": {
+      "diff_pp": 1.887777777777777,
+      "ci95_pp": [
+       1.2905665320950663,
+       2.492216060981696
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.11111111111110848,
+       "seeds_won": 6,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.6768986438644758,
+        0.8563852948233629
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 2.8777777777777755,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        1.7061791422420898,
+        4.033941461094812
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 0.5800000000000005,
+       "seeds_won": 6,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.3798268850443799,
+        1.5934719600057723
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 3.982222222222224,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        2.435568518919891,
+        5.625108445205643
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 32,
+      "negative": 8,
+      "p": 0.0001821658297558315
+     }
+    },
+    "E3 fixed mixture over prompts+tv vs prompts+tv": {
+     "pooled": {
+      "diff_pp": 2.0749999999999993,
+      "ci95_pp": [
+       1.3967649072754174,
+       2.788960930435829
+      ],
+      "p": 0.0,
+      "settings_won": 3,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": -0.05555555555555424,
+       "seeds_won": 5,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.8894335720259109,
+        0.7892209732238022
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 3.9955555555555535,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        2.5562693720378395,
+        5.35937204042961
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 0.1333333333333342,
+       "seeds_won": 5,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.9585708211749885,
+        1.2273781054668602
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 4.226666666666664,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        2.5958938445942024,
+        6.242562799049603
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 30,
+      "negative": 9,
+      "p": 0.0010650196345523
+     }
+    },
+    "E4 fixed mixture over LoRA+tv vs LoRA+tv": {
+     "pooled": {
+      "diff_pp": 3.2205555555555545,
+      "ci95_pp": [
+       2.657293530410491,
+       3.809809147871272
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.7244444444444453,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        0.2442014427699797,
+        1.1961502519279885
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 4.971111111111111,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        3.909877085213508,
+        6.116888481628443
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 0.764444444444442,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.09440281308716345,
+        1.5858526868307279
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 6.42222222222222,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        4.742456365900064,
+        8.117742510217672
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 40,
+      "negative": 0,
+      "p": 1.8189894035458565e-12
+     }
+    },
+    "O1 fixed mixture over prompts+tv vs sums alone": {
+     "pooled": {
+      "diff_pp": 1.5605555555555557,
+      "ci95_pp": [
+       1.1351423275651389,
+       1.9931809045853375
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 2.417777777777781,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        1.503774588891196,
+        3.384638595182713
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 1.295555555555552,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        0.6131735921987281,
+        1.9752178167435366
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 1.4933333333333354,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        0.6168101328207721,
+        2.3793733636137846
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 1.035555555555554,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        0.24857344001843906,
+        1.857193265397202
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 39,
+      "negative": 1,
+      "p": 7.457856554538012e-11
+     }
+    },
+    "O2 fixed mixture over LoRA+tv vs sums alone": {
+     "pooled": {
+      "diff_pp": 3.7033333333333336,
+      "ci95_pp": [
+       3.034544289405055,
+       4.387199863470291
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 4.6044444444444474,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        3.442333653072533,
+        5.844566785778201
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 3.5399999999999987,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        2.4350084828485654,
+        4.686404414507588
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 3.8977777777777756,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        2.571618295065131,
+        5.255555140774168
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 2.771111111111112,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        1.4828629165873846,
+        4.159669398244524
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 40,
+      "negative": 0,
+      "p": 1.8189894035458565e-12
+     }
+    }
+   },
+   "secondary": {
+    "R1 hybrid over prompts vs prompts (replication of F1/V1/S1 on new seeds)": {
+     "pooled": {
+      "diff_pp": 2.247777777777776,
+      "ci95_pp": [
+       1.7009018150237218,
+       2.852313841953927
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.20222222222222144,
+       "seeds_won": 7,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.5806241453783967,
+        0.9638015635028752
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 3.4599999999999986,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        2.366474226381466,
+        4.463621855408462
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 1.282222222222219,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        0.5700846863844955,
+        2.0171075899978144
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 4.046666666666665,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        2.5687314825605285,
+        5.769140914747785
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 37,
+      "negative": 3,
+      "p": 1.946500560734421e-08
+     }
+    },
+    "R2 hybrid over LoRA vs LoRA (replication of F4/V2/S2 on new seeds)": {
+     "pooled": {
+      "diff_pp": 2.7872222222222223,
+      "ci95_pp": [
+       2.2224024819071975,
+       3.382619874186498
+      ],
+      "p": 0.0,
+      "settings_won": 3,
+      "settings": 4
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": -0.08666666666666933,
+       "seeds_won": 4,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.7692953506534895,
+        0.5394060263057444
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 5.155555555555553,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        3.951940122903502,
+        6.4524863159853325
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 0.686666666666671,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        0.16071617151552417,
+        1.3093526258804404
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 5.393333333333334,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        3.8389757991194213,
+        7.159082664473824
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 33,
+      "negative": 7,
+      "p": 4.2277022657799534e-05
+     }
+    },
+    "D1 prompts on training + validation vs prompts": {
+     "pooled": {
+      "diff_pp": 0.4483333333333314,
+      "ci95_pp": [
+       -0.07875956791125682,
+       0.9682378604187651
+      ],
+      "p": 0.0928,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.11777777777777665,
+       "seeds_won": 7,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.43128508098752955,
+        0.725719917994124
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 0.41999999999999926,
+       "seeds_won": 6,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.8978126517148686,
+        1.7301725716157548
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 0.19111111111110746,
+       "seeds_won": 5,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.7641723426697613,
+        1.103035062174685
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 1.0644444444444423,
+       "seeds_won": 8,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.18658071905577983,
+        2.365786835965304
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 26,
+      "negative": 14,
+      "p": 0.0806904677519924
+     }
+    },
+    "D2 LoRA on training + validation vs LoRA": {
+     "pooled": {
+      "diff_pp": 0.8994444444444453,
+      "ci95_pp": [
+       0.31800639937087405,
+       1.4898665540003702
+      ],
+      "p": 0.0008,
+      "settings_won": 3,
+      "settings": 4
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": -0.19777777777777783,
+       "seeds_won": 4,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.7494053978792871,
+        0.3803707857877617
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 2.2777777777777777,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        1.0738973951913267,
+        3.510508270891692
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 0.10666666666667046,
+       "seeds_won": 6,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.799816675639437,
+        0.9714176123704333
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 1.4111111111111108,
+       "seeds_won": 7,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.2919059503360854,
+        3.1280984703472727
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 26,
+      "negative": 14,
+      "p": 0.0806904677519924
+     }
+    },
+    "X1 hybrid over prompts vs LoRA trained on training + validation images": {
+     "pooled": {
+      "diff_pp": 0.8022222222222218,
+      "ci95_pp": [
+       0.0528013618931691,
+       1.5796365969958492
+      ],
+      "p": 0.034,
+      "settings_won": 2,
+      "settings": 4
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": -1.3222222222222224,
+       "seeds_won": 0,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -2.3292918040551833,
+        -0.37679353219511663
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 1.7711111111111102,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        0.3899717440494908,
+        3.1918043517185213
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": -0.6822222222222207,
+       "seeds_won": 3,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -1.9157967989549445,
+        0.5711639236555138
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 3.4422222222222203,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        1.5325600458751394,
+        5.466611024085326
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 21,
+      "negative": 19,
+      "p": 0.8746293123804207
+     }
+    }
+   },
+   "mean_faa": {
+    "organc_n1000": {
+     "sums alone": 0.8905333333333333,
+     "prompts": 0.9140888888888888,
+     "prompts+tv": 0.9152666666666669,
+     "fixed mixture over prompts+tv": 0.9147111111111113,
+     "LoRA": 0.9313111111111111,
+     "LoRA+tv": 0.9293333333333333,
+     "fixed mixture over LoRA+tv": 0.9365777777777777
+    },
+    "organc_n150_noniid": {
+     "sums alone": 0.8191333333333333,
+     "prompts": 0.7879333333333334,
+     "prompts+tv": 0.7921333333333334,
+     "fixed mixture over prompts+tv": 0.8320888888888888,
+     "LoRA": 0.7820444444444444,
+     "LoRA+tv": 0.8048222222222222,
+     "fixed mixture over LoRA+tv": 0.8545333333333334
+    },
+    "organs_n1000": {
+     "sums alone": 0.7738222222222222,
+     "prompts": 0.7855111111111112,
+     "prompts+tv": 0.7874222222222224,
+     "fixed mixture over prompts+tv": 0.7887555555555557,
+     "LoRA": 0.8040888888888889,
+     "LoRA+tv": 0.8051555555555556,
+     "fixed mixture over LoRA+tv": 0.8128
+    },
+    "organs_n150_noniid": {
+     "sums alone": 0.6867333333333333,
+     "prompts": 0.6441777777777778,
+     "prompts+tv": 0.6548222222222222,
+     "fixed mixture over prompts+tv": 0.697088888888889,
+     "LoRA": 0.6361111111111111,
+     "LoRA+tv": 0.6502222222222223,
+     "fixed mixture over LoRA+tv": 0.7144444444444444
+    }
+   },
+   "min_faa": {
+    "organc_n1000": {
+     "sums alone": 0.8875555555555557,
+     "prompts": 0.9051111111111112,
+     "prompts+tv": 0.9042222222222223,
+     "fixed mixture over prompts+tv": 0.9057777777777779,
+     "LoRA": 0.924,
+     "LoRA+tv": 0.9211111111111112,
+     "fixed mixture over LoRA+tv": 0.9291111111111111
+    },
+    "organc_n150_noniid": {
+     "sums alone": 0.8008888888888889,
+     "prompts": 0.7546666666666666,
+     "prompts+tv": 0.7628888888888888,
+     "fixed mixture over prompts+tv": 0.8153333333333334,
+     "LoRA": 0.7355555555555555,
+     "LoRA+tv": 0.7526666666666667,
+     "fixed mixture over LoRA+tv": 0.8284444444444445
+    },
+    "organs_n1000": {
+     "sums alone": 0.7695555555555555,
+     "prompts": 0.7740000000000001,
+     "prompts+tv": 0.7768888888888887,
+     "fixed mixture over prompts+tv": 0.7835555555555556,
+     "LoRA": 0.7915555555555556,
+     "LoRA+tv": 0.7877777777777778,
+     "fixed mixture over LoRA+tv": 0.8024444444444444
+    },
+    "organs_n150_noniid": {
+     "sums alone": 0.6426666666666666,
+     "prompts": 0.5775555555555556,
+     "prompts+tv": 0.5837777777777777,
+     "fixed mixture over prompts+tv": 0.6491111111111111,
+     "LoRA": 0.57,
+     "LoRA+tv": 0.5993333333333334,
+     "fixed mixture over LoRA+tv": 0.6893333333333334
+    }
+   }
+  },
+  "S": {
+   "settings": [
+    "bloodsites_n1000",
+    "bloodsites_n150_noniid",
+    "bloodsitesrev_n1000",
+    "bloodsitesrev_n150_noniid"
+   ],
+   "seeds": "151-160",
+   "n_boot": 5000,
+   "seeds_per_setting": {
+    "bloodsites_n1000": {
+     "deep+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "deep": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ]
+    },
+    "bloodsites_n150_noniid": {
+     "deep+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "deep": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ]
+    },
+    "bloodsitesrev_n1000": {
+     "deep+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "deep": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ]
+    },
+    "bloodsitesrev_n150_noniid": {
+     "deep+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "deep": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora+tv": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ],
+     "lora": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160
+     ]
+    }
+   },
+   "primary": {
+    "E1 hybrid over prompts vs prompts trained on training + validation images": {
+     "pooled": {
+      "diff_pp": 4.228124999999998,
+      "ci95_pp": [
+       2.1629170069807566,
+       7.176701769123192
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 0.249999999999998,
+       "seeds_won": 5,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -1.0269585539565698,
+        1.555973067701307
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 8.124999999999995,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        1.4959586171001258,
+        19.283852436438185
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 3.2124999999999995,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        1.4492382344177788,
+        5.0942503199361395
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 5.325,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        2.6260934853286684,
+        8.060884535507368
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 32,
+      "negative": 8,
+      "p": 0.0001821658297558315
+     }
+    },
+    "E2 hybrid over LoRA vs LoRA trained on training + validation images": {
+     "pooled": {
+      "diff_pp": 3.934375000000001,
+      "ci95_pp": [
+       2.6813717651731546,
+       5.147692721471507
+      ],
+      "p": 0.0,
+      "settings_won": 3,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": -1.2124999999999941,
+       "seeds_won": 2,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -2.610879802453574,
+        0.11966551447844245
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 5.237499999999999,
+       "seeds_won": 8,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        2.1400526835424856,
+        8.138182800176146
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 3.2874999999999988,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        1.4804537270810336,
+        5.139856680355537
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 8.425,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        5.598318534055361,
+        11.353575088071235
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 29,
+      "negative": 11,
+      "p": 0.006426576095691416
+     }
+    },
+    "E3 fixed mixture over prompts+tv vs prompts+tv": {
+     "pooled": {
+      "diff_pp": 4.662499999999998,
+      "ci95_pp": [
+       2.8003979236011083,
+       7.5223111441604695
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 0.024999999999998357,
+       "seeds_won": 5,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.9620120167423795,
+        0.9588257951057358
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 9.574999999999992,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        3.4844878180104955,
+        20.21366285413094
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 1.7125000000000001,
+       "seeds_won": 8,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        0.3990759758638502,
+        3.0765479250867758
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 7.337500000000001,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        5.152083282038239,
+        9.605206929134575
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 33,
+      "negative": 7,
+      "p": 4.2277022657799534e-05
+     }
+    },
+    "E4 fixed mixture over LoRA+tv vs LoRA+tv": {
+     "pooled": {
+      "diff_pp": 4.518749999999999,
+      "ci95_pp": [
+       3.5410460931631533,
+       5.580482192767504
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 0.6625000000000036,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        0.05427811506947695,
+        1.3719861755665042
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 6.237499999999997,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        3.914150113605856,
+        8.741295556265989
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 1.6874999999999962,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        0.8039118125375668,
+        2.7252750532293026
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 9.487499999999999,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        6.688311811204185,
+        12.541615804840772
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 38,
+      "negative": 2,
+      "p": 1.4933903003111482e-09
+     }
+    },
+    "O1 fixed mixture over prompts+tv vs sums alone": {
+     "pooled": {
+      "diff_pp": 1.0593750000000006,
+      "ci95_pp": [
+       0.48925449559502987,
+       1.613826268182307
+      ],
+      "p": 0.0004,
+      "settings_won": 3,
+      "settings": 4,
+      "p_holm": 0.0004,
+      "supported": true
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 2.3375000000000012,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        1.2338789350948722,
+        3.5399696584684643
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 1.5499999999999947,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        0.7102928107117743,
+        2.4771274110313213
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": -0.2124999999999988,
+       "seeds_won": 5,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        -1.4793460235775522,
+        0.9791948471710497
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 0.5625000000000047,
+       "seeds_won": 8,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        -0.4218991572159876,
+        1.5338138104413988
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 32,
+      "negative": 8,
+      "p": 0.0001821658297558315
+     }
+    },
+    "O2 fixed mixture over LoRA+tv vs sums alone": {
+     "pooled": {
+      "diff_pp": 1.8156249999999992,
+      "ci95_pp": [
+       0.852374368904559,
+       2.7463251282387953
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 5.5625,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        3.9664810902228016,
+        7.22995482255291
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 0.9749999999999991,
+       "seeds_won": 6,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        -0.8486993950194502,
+        2.7086748219013446
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 0.5249999999999966,
+       "seeds_won": 5,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        -1.1208991888439677,
+        2.182036380970187
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 0.20000000000000132,
+       "seeds_won": 6,
+       "seeds": 10,
+       "reference": "lda_trval",
+       "ci95_pp": [
+        -1.9426721662386275,
+        2.0615331260096768
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 27,
+      "negative": 12,
+      "p": 0.023702702470473014
+     }
+    }
+   },
+   "secondary": {
+    "R1 hybrid over prompts vs prompts (replication of F1/V1/S1 on new seeds)": {
+     "pooled": {
+      "diff_pp": 5.481249999999998,
+      "ci95_pp": [
+       4.20581261273711,
+       6.890725835565818
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 3.8749999999999973,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        2.203951539447008,
+        5.601669249290707
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 8.112499999999995,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        4.218447916560125,
+        12.423396006590464
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 4.787500000000002,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        3.4354347012291946,
+        6.189378620073309
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 5.15,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        3.3743322339387802,
+        7.061758221947452
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 40,
+      "negative": 0,
+      "p": 1.8189894035458565e-12
+     }
+    },
+    "R2 hybrid over LoRA vs LoRA (replication of F4/V2/S2 on new seeds)": {
+     "pooled": {
+      "diff_pp": 8.043750000000003,
+      "ci95_pp": [
+       6.4262847986053595,
+       9.721839385835418
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 7.650000000000007,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        4.80446631034842,
+        10.765590515233061
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 11.149999999999997,
+       "seeds_won": 9,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        7.215831107828693,
+        14.883399274114332
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 3.5750000000000037,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        2.23749314173573,
+        4.93527417847361
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 9.799999999999999,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        5.9706999251216315,
+        14.220008945447024
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 39,
+      "negative": 1,
+      "p": 7.457856554538012e-11
+     }
+    },
+    "D1 prompts on training + validation vs prompts": {
+     "pooled": {
+      "diff_pp": 1.253125000000001,
+      "ci95_pp": [
+       -1.438232734413078,
+       3.4013623824456554
+      ],
+      "p": 0.3212,
+      "settings_won": 2,
+      "settings": 4
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 3.624999999999999,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        1.8887765683282969,
+        5.551408114279238
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": -0.012499999999999178,
+       "seeds_won": 7,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -10.506724457000736,
+        7.865522561811663
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 1.575000000000003,
+       "seeds_won": 8,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        0.31829816525889393,
+        3.02086039064728
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": -0.1749999999999996,
+       "seeds_won": 6,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -2.8654374510543232,
+        2.3883233128919144
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 31,
+      "negative": 9,
+      "p": 0.0006795482549932785
+     }
+    },
+    "D2 LoRA on training + validation vs LoRA": {
+     "pooled": {
+      "diff_pp": 4.109375000000001,
+      "ci95_pp": [
+       2.6766605412859716,
+       5.677107987631564
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": 8.8625,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        5.574901542666378,
+        12.283909762341507
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 5.9125,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        2.648997971586485,
+        9.90370042600708
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 0.287500000000005,
+       "seeds_won": 7,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -2.0569533245481773,
+        2.388267464426055
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 1.3749999999999984,
+       "seeds_won": 6,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -0.8049165035219754,
+        3.9471549186218646
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 33,
+      "negative": 7,
+      "p": 4.2277022657799534e-05
+     }
+    },
+    "X1 hybrid over prompts vs LoRA trained on training + validation images": {
+     "pooled": {
+      "diff_pp": 3.328125,
+      "ci95_pp": [
+       2.116642757749844,
+       4.479684728255569
+      ],
+      "p": 0.0,
+      "settings_won": 3,
+      "settings": 4
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "diff_pp": -2.337499999999996,
+       "seeds_won": 2,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        -3.998866132453812,
+        -0.7362055448198416
+       ]
+      },
+      "bloodsites_n150_noniid": {
+       "diff_pp": 5.362499999999995,
+       "seeds_won": 8,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        2.006754750167778,
+        8.448333896301758
+       ]
+      },
+      "bloodsitesrev_n1000": {
+       "diff_pp": 2.45,
+       "seeds_won": 8,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        0.9201836297781938,
+        3.9061389223780787
+       ]
+      },
+      "bloodsitesrev_n150_noniid": {
+       "diff_pp": 7.8375,
+       "seeds_won": 10,
+       "seeds": 10,
+       "reference": "head",
+       "ci95_pp": [
+        5.311932673410263,
+        10.463966888966889
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 40,
+      "positive": 28,
+      "negative": 12,
+      "p": 0.01658900337497471
+     }
+    }
+   },
+   "mean_faa": {
+    "bloodsites_n1000": {
+     "sums alone": 0.9026249999999999,
+     "prompts": 0.8895,
+     "prompts+tv": 0.9257500000000001,
+     "fixed mixture over prompts+tv": 0.9259999999999999,
+     "LoRA": 0.8629999999999999,
+     "LoRA+tv": 0.9516249999999999,
+     "fixed mixture over LoRA+tv": 0.9582499999999999
+    },
+    "bloodsites_n150_noniid": {
+     "sums alone": 0.9189999999999999,
+     "prompts": 0.838875,
+     "prompts+tv": 0.8387499999999999,
+     "fixed mixture over prompts+tv": 0.9344999999999999,
+     "LoRA": 0.8072500000000001,
+     "LoRA+tv": 0.866375,
+     "fixed mixture over LoRA+tv": 0.92875
+    },
+    "bloodsitesrev_n1000": {
+     "sums alone": 0.904875,
+     "prompts": 0.8698750000000001,
+     "prompts+tv": 0.8856250000000001,
+     "fixed mixture over prompts+tv": 0.9027500000000002,
+     "LoRA": 0.890375,
+     "LoRA+tv": 0.8932499999999999,
+     "fixed mixture over LoRA+tv": 0.9101250000000001
+    },
+    "bloodsitesrev_n150_noniid": {
+     "sums alone": 0.917375,
+     "prompts": 0.851375,
+     "prompts+tv": 0.849625,
+     "fixed mixture over prompts+tv": 0.9229999999999998,
+     "LoRA": 0.81075,
+     "LoRA+tv": 0.8245000000000001,
+     "fixed mixture over LoRA+tv": 0.9193750000000002
+    }
+   },
+   "min_faa": {
+    "bloodsites_n1000": {
+     "sums alone": 0.895,
+     "prompts": 0.8587500000000001,
+     "prompts+tv": 0.9125000000000001,
+     "fixed mixture over prompts+tv": 0.9100000000000001,
+     "LoRA": 0.765,
+     "LoRA+tv": 0.9237500000000001,
+     "fixed mixture over LoRA+tv": 0.9474999999999999
+    },
+    "bloodsites_n150_noniid": {
+     "sums alone": 0.89125,
+     "prompts": 0.72125,
+     "prompts+tv": 0.37875,
+     "fixed mixture over prompts+tv": 0.9,
+     "LoRA": 0.69,
+     "LoRA+tv": 0.7925,
+     "fixed mixture over LoRA+tv": 0.8949999999999999
+    },
+    "bloodsitesrev_n1000": {
+     "sums alone": 0.89875,
+     "prompts": 0.8537499999999999,
+     "prompts+tv": 0.8537500000000001,
+     "fixed mixture over prompts+tv": 0.8875000000000001,
+     "LoRA": 0.8562500000000001,
+     "LoRA+tv": 0.8725,
+     "fixed mixture over LoRA+tv": 0.88625
+    },
+    "bloodsitesrev_n150_noniid": {
+     "sums alone": 0.8925000000000001,
+     "prompts": 0.8137500000000001,
+     "prompts+tv": 0.815,
+     "fixed mixture over prompts+tv": 0.89875,
+     "LoRA": 0.65625,
+     "LoRA+tv": 0.75375,
+     "fixed mixture over LoRA+tv": 0.87
+    }
+   }
+  }
+ },
+ "family": 12
+}
