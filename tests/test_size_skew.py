@@ -4,6 +4,7 @@ import os
 import sys
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "experiments"))
 import size_skew as S
@@ -42,6 +43,7 @@ def test_effects_have_the_right_sign(tmp_path):
 
 
 def test_every_cell_of_the_queue_is_registered():
+    pytest.importorskip("torch")
     dp = S.register()
     for s in S.SETS:
         for reg in S.CELLS.values():

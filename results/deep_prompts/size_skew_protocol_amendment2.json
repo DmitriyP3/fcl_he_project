@@ -1,0 +1,9 @@
+{
+ "name": "size_skew_protocol_amendment2",
+ "amends": "size_skew_protocol_amendment1.json (commit 8ff559e)",
+ "fixed_at": "2026-12-24 01:46 (local)",
+ "change": "The unit test of the registered cells is skipped where PyTorch is not installed (the GitHub test machines). No experiment code changes.",
+ "code_sha256_lf": {
+  "tests/test_size_skew.py": "4629f3a04cae687714e74c95ad1a8d3d027c8760cc5799ecb3f8368db7fa3f3a"
+ }
+}
