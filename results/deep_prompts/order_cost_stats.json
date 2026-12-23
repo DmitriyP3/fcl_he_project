@@ -1,0 +1,841 @@
+{
+ "protocol": "results/deep_prompts/order_cost_protocol.json",
+ "runs_started": "2026-12-23T03:50:26",
+ "stats_written": "2026-12-23T10:20:43",
+ "groups": {
+  "B": {
+   "seeds": "121-130",
+   "n_boot": 5000,
+   "setups": [
+    "bloodsites_n1000",
+    "bloodsitesrev_n1000",
+    "bloodsites_n150_noniid",
+    "bloodsitesrev_n150_noniid"
+   ],
+   "units": {
+    "prompts": {
+     "pooled": {
+      "order_cost_network": {
+       "pp": 7.2406250000000005,
+       "ci95_pp": [
+        5.47806765114803,
+        9.073050525468128
+       ],
+       "p": 0.0
+      },
+      "order_cost_mixture": {
+       "pp": 3.768750000000001,
+       "ci95_pp": [
+        2.660363874323514,
+        4.868555829559602
+       ],
+       "p": 0.0
+      },
+      "order_cost_saved": {
+       "pp": 3.471875,
+       "ci95_pp": [
+        2.155711155113691,
+        4.889348873818701
+       ],
+       "p": 0.0
+      },
+      "gain_shift": {
+       "pp": 5.821875,
+       "ci95_pp": [
+        4.643053444811836,
+        7.13118404340659
+       ],
+       "p": 0.0
+      },
+      "gain_mixed": {
+       "pp": 2.3500000000000005,
+       "ci95_pp": [
+        1.6474364590508648,
+        3.0717266354381714
+       ],
+       "p": 0.0
+      },
+      "gain_old_tasks": {
+       "pp": 9.337500000000002,
+       "ci95_pp": [
+        7.209669979830403,
+        11.684635241023397
+       ],
+       "p": 0.0
+      },
+      "gain_newest_task": {
+       "pp": 2.30625,
+       "ci95_pp": [
+        1.2884245460170232,
+        3.396574363052931
+       ],
+       "p": 0.0
+      },
+      "mixture_minus_sums_shift": {
+       "pp": 0.2593749999999987,
+       "ci95_pp": [
+        -0.8843369535870569,
+        1.4442284372454228
+       ],
+       "p": 0.6516
+      },
+      "mixture_minus_sums_mixed": {
+       "pp": 4.028125,
+       "ci95_pp": [
+        3.1749993510553782,
+        4.881582160188219
+       ],
+       "p": 0.0
+      },
+      "acc_shift_network": {
+       "pp": 82.25,
+       "ci95_pp": [
+        80.28275429668886,
+        84.19995921313517
+       ],
+       "p": 0.0
+      },
+      "acc_shift_sums": {
+       "pp": 87.8125,
+       "ci95_pp": [
+        86.62137427286527,
+        88.96645796141615
+       ],
+       "p": 0.0
+      },
+      "acc_shift_mixture": {
+       "pp": 88.071875,
+       "ci95_pp": [
+        86.62224990758726,
+        89.47375228986635
+       ],
+       "p": 0.0
+      },
+      "acc_mixed_network": {
+       "pp": 89.490625,
+       "ci95_pp": [
+        88.02252673143303,
+        90.92008384017937
+       ],
+       "p": 0.0
+      },
+      "acc_mixed_mixture": {
+       "pp": 91.840625,
+       "ci95_pp": [
+        90.65384060655988,
+        92.9612138090736
+       ],
+       "p": 0.0
+      }
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "order_cost_network": 5.474999999999999,
+       "order_cost_mixture": 1.5625000000000036,
+       "order_cost_saved": 3.912499999999995,
+       "gain_shift": 3.7624999999999997,
+       "gain_mixed": -0.1499999999999957,
+       "gain_old_tasks": 8.375000000000005,
+       "gain_newest_task": -0.8499999999999974,
+       "mixture_minus_sums_shift": 3.6624999999999948,
+       "mixture_minus_sums_mixed": 5.224999999999999,
+       "acc_shift_network": 86.15,
+       "acc_shift_sums": 86.25000000000001,
+       "acc_shift_mixture": 89.9125,
+       "acc_mixed_network": 91.62500000000001,
+       "acc_mixed_mixture": 91.47500000000001
+      },
+      "bloodsitesrev_n1000": {
+       "order_cost_network": 9.675000000000002,
+       "order_cost_mixture": 6.350000000000007,
+       "order_cost_saved": 3.3249999999999966,
+       "gain_shift": 3.662499999999998,
+       "gain_mixed": 0.3375000000000006,
+       "gain_old_tasks": 6.074999999999998,
+       "gain_newest_task": 1.2500000000000056,
+       "mixture_minus_sums_shift": -0.11250000000000761,
+       "mixture_minus_sums_mixed": 6.237499999999999,
+       "acc_shift_network": 82.35,
+       "acc_shift_sums": 86.125,
+       "acc_shift_mixture": 86.0125,
+       "acc_mixed_network": 92.025,
+       "acc_mixed_mixture": 92.3625
+      },
+      "bloodsites_n150_noniid": {
+       "order_cost_network": 5.287500000000002,
+       "order_cost_mixture": 1.200000000000001,
+       "order_cost_saved": 4.087500000000001,
+       "gain_shift": 8.675,
+       "gain_mixed": 4.587499999999999,
+       "gain_old_tasks": 12.9,
+       "gain_newest_task": 4.450000000000002,
+       "mixture_minus_sums_shift": 1.549999999999997,
+       "mixture_minus_sums_mixed": 2.749999999999998,
+       "acc_shift_network": 81.77499999999999,
+       "acc_shift_sums": 88.89999999999999,
+       "acc_shift_mixture": 90.45,
+       "acc_mixed_network": 87.06250000000001,
+       "acc_mixed_mixture": 91.64999999999999
+      },
+      "bloodsitesrev_n150_noniid": {
+       "order_cost_network": 8.524999999999999,
+       "order_cost_mixture": 5.962499999999994,
+       "order_cost_saved": 2.5625000000000053,
+       "gain_shift": 7.187500000000005,
+       "gain_mixed": 4.625,
+       "gain_old_tasks": 10.0,
+       "gain_newest_task": 4.37499999999999,
+       "mixture_minus_sums_shift": -4.062499999999989,
+       "mixture_minus_sums_mixed": 1.9000000000000052,
+       "acc_shift_network": 78.725,
+       "acc_shift_sums": 89.97500000000001,
+       "acc_shift_mixture": 85.91250000000001,
+       "acc_mixed_network": 87.25,
+       "acc_mixed_mixture": 91.875
+      }
+     }
+    },
+    "LoRA": {
+     "pooled": {
+      "order_cost_network": {
+       "pp": 5.949999999999999,
+       "ci95_pp": [
+        4.462396493785939,
+        7.458152683959161
+       ],
+       "p": 0.0
+      },
+      "order_cost_mixture": {
+       "pp": 4.696874999999999,
+       "ci95_pp": [
+        3.3674388529609787,
+        6.045091478621102
+       ],
+       "p": 0.0
+      },
+      "order_cost_saved": {
+       "pp": 1.2531250000000012,
+       "ci95_pp": [
+        0.5371146313475608,
+        1.9649765934545638
+       ],
+       "p": 0.0
+      },
+      "gain_shift": {
+       "pp": 1.8062499999999995,
+       "ci95_pp": [
+        1.204608807175726,
+        2.394936307713349
+       ],
+       "p": 0.0
+      },
+      "gain_mixed": {
+       "pp": 0.5531249999999988,
+       "ci95_pp": [
+        0.1283039341626469,
+        0.9898156357639336
+       ],
+       "p": 0.0108
+      },
+      "gain_old_tasks": {
+       "pp": 2.849999999999998,
+       "ci95_pp": [
+        1.71236973843404,
+        4.012345958540106
+       ],
+       "p": 0.0
+      },
+      "gain_newest_task": {
+       "pp": 0.7625000000000026,
+       "ci95_pp": [
+        0.2630589605160021,
+        1.2705030051452428
+       ],
+       "p": 0.004
+      },
+      "mixture_minus_sums_shift": {
+       "pp": -0.8750000000000022,
+       "ci95_pp": [
+        -2.2686366561184585,
+        0.5628134844746897
+       ],
+       "p": 0.2404
+      },
+      "mixture_minus_sums_mixed": {
+       "pp": 3.821874999999997,
+       "ci95_pp": [
+        2.817333652141336,
+        4.860865748307731
+       ],
+       "p": 0.0
+      },
+      "acc_shift_network": {
+       "pp": 85.13125,
+       "ci95_pp": [
+        83.39086894178116,
+        86.85024066010541
+       ],
+       "p": 0.0
+      },
+      "acc_shift_sums": {
+       "pp": 87.8125,
+       "ci95_pp": [
+        86.63318178368249,
+        88.94619456396184
+       ],
+       "p": 0.0
+      },
+      "acc_shift_mixture": {
+       "pp": 86.93749999999997,
+       "ci95_pp": [
+        85.42016041426196,
+        88.43872264741621
+       ],
+       "p": 0.0
+      },
+      "acc_mixed_network": {
+       "pp": 91.08125,
+       "ci95_pp": [
+        89.86642879800026,
+        92.24024387209023
+       ],
+       "p": 0.0
+      },
+      "acc_mixed_mixture": {
+       "pp": 91.634375,
+       "ci95_pp": [
+        90.4570297464517,
+        92.72583596828086
+       ],
+       "p": 0.0
+      }
+     },
+     "per_setting": {
+      "bloodsites_n1000": {
+       "order_cost_network": 8.1625,
+       "order_cost_mixture": 5.137500000000002,
+       "order_cost_saved": 3.0249999999999977,
+       "gain_shift": 2.7874999999999974,
+       "gain_mixed": -0.23750000000000046,
+       "gain_old_tasks": 5.399999999999997,
+       "gain_newest_task": 0.17500000000000515,
+       "mixture_minus_sums_shift": 2.374999999999994,
+       "mixture_minus_sums_mixed": 7.512499999999996,
+       "acc_shift_network": 85.8375,
+       "acc_shift_sums": 86.25000000000001,
+       "acc_shift_mixture": 88.62499999999999,
+       "acc_mixed_network": 94.0,
+       "acc_mixed_mixture": 93.76249999999999
+      },
+      "bloodsitesrev_n1000": {
+       "order_cost_network": 6.562499999999997,
+       "order_cost_mixture": 5.999999999999998,
+       "order_cost_saved": 0.5624999999999991,
+       "gain_shift": 0.3375000000000017,
+       "gain_mixed": -0.22499999999999742,
+       "gain_old_tasks": 0.5749999999999944,
+       "gain_newest_task": 0.1000000000000012,
+       "mixture_minus_sums_shift": 1.8624999999999992,
+       "mixture_minus_sums_mixed": 7.862499999999997,
+       "acc_shift_network": 87.64999999999998,
+       "acc_shift_sums": 86.125,
+       "acc_shift_mixture": 87.9875,
+       "acc_mixed_network": 94.21249999999999,
+       "acc_mixed_mixture": 93.9875
+      },
+      "bloodsites_n150_noniid": {
+       "order_cost_network": 3.9375000000000027,
+       "order_cost_mixture": 3.662499999999998,
+       "order_cost_saved": 0.27500000000000524,
+       "gain_shift": 2.1125000000000007,
+       "gain_mixed": 1.8374999999999955,
+       "gain_old_tasks": 2.925,
+       "gain_newest_task": 1.3000000000000023,
+       "mixture_minus_sums_shift": -2.8000000000000047,
+       "mixture_minus_sums_mixed": 0.8624999999999928,
+       "acc_shift_network": 83.9875,
+       "acc_shift_sums": 88.89999999999999,
+       "acc_shift_mixture": 86.1,
+       "acc_mixed_network": 87.92500000000001,
+       "acc_mixed_mixture": 89.7625
+      },
+      "bloodsitesrev_n150_noniid": {
+       "order_cost_network": 5.137499999999999,
+       "order_cost_mixture": 3.987499999999997,
+       "order_cost_saved": 1.1500000000000021,
+       "gain_shift": 1.9874999999999996,
+       "gain_mixed": 0.8374999999999976,
+       "gain_old_tasks": 2.5,
+       "gain_newest_task": 1.4750000000000019,
+       "mixture_minus_sums_shift": -4.9374999999999964,
+       "mixture_minus_sums_mixed": -0.9499999999999998,
+       "acc_shift_network": 83.04999999999998,
+       "acc_shift_sums": 89.97500000000001,
+       "acc_shift_mixture": 85.0375,
+       "acc_mixed_network": 88.1875,
+       "acc_mixed_mixture": 89.025
+      }
+     }
+    }
+   }
+  },
+  "V": {
+   "seeds": "171-178",
+   "n_boot": 5000,
+   "setups": [
+    "organviews_n1000",
+    "organviewsrev_n1000",
+    "organviews_n150_noniid",
+    "organviewsrev_n150_noniid"
+   ],
+   "units": {
+    "prompts": {
+     "pooled": {
+      "order_cost_network": {
+       "pp": 2.493489583333332,
+       "ci95_pp": [
+        1.711422271388284,
+        3.260461591720258
+       ],
+       "p": 0.0
+      },
+      "order_cost_mixture": {
+       "pp": 0.4622395833333327,
+       "ci95_pp": [
+        -0.05167811622218219,
+        0.9881431125288278
+       ],
+       "p": 0.0792
+      },
+      "order_cost_saved": {
+       "pp": 2.0312499999999996,
+       "ci95_pp": [
+        1.3496497511522485,
+        2.7245926625811805
+       ],
+       "p": 0.0
+      },
+      "gain_shift": {
+       "pp": 3.8723958333333317,
+       "ci95_pp": [
+        3.1548142521244507,
+        4.5622362072569835
+       ],
+       "p": 0.0
+      },
+      "gain_mixed": {
+       "pp": 1.8411458333333321,
+       "ci95_pp": [
+        1.1071556349388132,
+        2.555030326716441
+       ],
+       "p": 0.0
+      },
+      "gain_old_tasks": {
+       "pp": 5.267578125,
+       "ci95_pp": [
+        4.333722773369518,
+        6.188236610405828
+       ],
+       "p": 0.0
+      },
+      "gain_newest_task": {
+       "pp": 1.0820312500000013,
+       "ci95_pp": [
+        0.1191158087044102,
+        2.040903871045813
+       ],
+       "p": 0.0224
+      },
+      "mixture_minus_sums_shift": {
+       "pp": 4.529947916666666,
+       "ci95_pp": [
+        3.894547974015127,
+        5.162884730349444
+       ],
+       "p": 0.0
+      },
+      "mixture_minus_sums_mixed": {
+       "pp": 4.992187499999997,
+       "ci95_pp": [
+        4.450877937004617,
+        5.536528751737263
+       ],
+       "p": 0.0
+      },
+      "acc_shift_network": {
+       "pp": 71.64062500000001,
+       "ci95_pp": [
+        70.54245922255072,
+        72.74918468661603
+       ],
+       "p": 0.0
+      },
+      "acc_shift_sums": {
+       "pp": 70.98307291666666,
+       "ci95_pp": [
+        69.79491574647494,
+        72.1281995713887
+       ],
+       "p": 0.0
+      },
+      "acc_shift_mixture": {
+       "pp": 75.51302083333333,
+       "ci95_pp": [
+        74.37515468929256,
+        76.59361729036982
+       ],
+       "p": 0.0
+      },
+      "acc_mixed_network": {
+       "pp": 74.13411458333331,
+       "ci95_pp": [
+        73.15188482911856,
+        75.12435558522226
+       ],
+       "p": 0.0
+      },
+      "acc_mixed_mixture": {
+       "pp": 75.97526041666667,
+       "ci95_pp": [
+        74.92233828698551,
+        76.9636081078937
+       ],
+       "p": 0.0
+      }
+     },
+     "per_setting": {
+      "organviews_n1000": {
+       "order_cost_network": 5.583333333333333,
+       "order_cost_mixture": 1.614583333333329,
+       "order_cost_saved": 3.9687500000000044,
+       "gain_shift": 5.203125000000003,
+       "gain_mixed": 1.2343749999999987,
+       "gain_old_tasks": 7.343750000000003,
+       "gain_newest_task": 0.9218749999999998,
+       "mixture_minus_sums_shift": 3.234374999999998,
+       "mixture_minus_sums_mixed": 4.848958333333327,
+       "acc_shift_network": 76.06770833333331,
+       "acc_shift_sums": 78.03645833333334,
+       "acc_shift_mixture": 81.27083333333333,
+       "acc_mixed_network": 81.65104166666666,
+       "acc_mixed_mixture": 82.88541666666667
+      },
+      "organviewsrev_n1000": {
+       "order_cost_network": 3.5208333333333313,
+       "order_cost_mixture": 0.84375,
+       "order_cost_saved": 2.6770833333333313,
+       "gain_shift": 4.369791666666665,
+       "gain_mixed": 1.6927083333333344,
+       "gain_old_tasks": 5.914062499999997,
+       "gain_newest_task": 1.281250000000006,
+       "mixture_minus_sums_shift": 4.109374999999998,
+       "mixture_minus_sums_mixed": 4.953124999999998,
+       "acc_shift_network": 77.76041666666667,
+       "acc_shift_sums": 78.02083333333333,
+       "acc_shift_mixture": 82.13020833333333,
+       "acc_mixed_network": 81.28125,
+       "acc_mixed_mixture": 82.97395833333333
+      },
+      "organviews_n150_noniid": {
+       "order_cost_network": 1.4375000000000027,
+       "order_cost_mixture": 0.8020833333333297,
+       "order_cost_saved": 0.635416666666673,
+       "gain_shift": 3.380208333333333,
+       "gain_mixed": 2.74479166666666,
+       "gain_old_tasks": 4.617187499999999,
+       "gain_newest_task": 0.9062500000000016,
+       "mixture_minus_sums_shift": 4.3489583333333375,
+       "mixture_minus_sums_mixed": 5.151041666666667,
+       "acc_shift_network": 64.90104166666669,
+       "acc_shift_sums": 63.932291666666664,
+       "acc_shift_mixture": 68.28125,
+       "acc_mixed_network": 66.33854166666667,
+       "acc_mixed_mixture": 69.08333333333334
+      },
+      "organviewsrev_n150_noniid": {
+       "order_cost_network": -0.5677083333333388,
+       "order_cost_mixture": -1.4114583333333277,
+       "order_cost_saved": 0.8437499999999889,
+       "gain_shift": 2.5364583333333246,
+       "gain_mixed": 1.6927083333333357,
+       "gain_old_tasks": 3.195312500000004,
+       "gain_newest_task": 1.2187499999999976,
+       "mixture_minus_sums_shift": 6.427083333333328,
+       "mixture_minus_sums_mixed": 5.015625,
+       "acc_shift_network": 67.83333333333334,
+       "acc_shift_sums": 63.94270833333333,
+       "acc_shift_mixture": 70.36979166666666,
+       "acc_mixed_network": 67.265625,
+       "acc_mixed_mixture": 68.95833333333334
+      }
+     }
+    },
+    "LoRA": {
+     "pooled": {
+      "order_cost_network": {
+       "pp": 1.8984375000000027,
+       "ci95_pp": [
+        1.1376338444882395,
+        2.7085753578442575
+       ],
+       "p": 0.0
+      },
+      "order_cost_mixture": {
+       "pp": 1.6341145833333348,
+       "ci95_pp": [
+        1.00873176427189,
+        2.275867094718448
+       ],
+       "p": 0.0
+      },
+      "order_cost_saved": {
+       "pp": 0.26432291666666774,
+       "ci95_pp": [
+        -0.3147736988734948,
+        0.8509408300132316
+       ],
+       "p": 0.3616
+      },
+      "gain_shift": {
+       "pp": 1.6132812500000013,
+       "ci95_pp": [
+        1.1561852909732735,
+        2.077840806971475
+       ],
+       "p": 0.0
+      },
+      "gain_mixed": {
+       "pp": 1.3489583333333337,
+       "ci95_pp": [
+        0.8689079923577807,
+        1.810200406654592
+       ],
+       "p": 0.0
+      },
+      "gain_old_tasks": {
+       "pp": 2.2832031249999987,
+       "ci95_pp": [
+        1.7057038915438145,
+        2.8797833133385757
+       ],
+       "p": 0.0
+      },
+      "gain_newest_task": {
+       "pp": 0.2734375000000008,
+       "ci95_pp": [
+        -0.4116387183837822,
+        0.9689939369583331
+       ],
+       "p": 0.4376
+      },
+      "mixture_minus_sums_shift": {
+       "pp": 4.791666666666666,
+       "ci95_pp": [
+        3.988278522867522,
+        5.58111173882172
+       ],
+       "p": 0.0
+      },
+      "mixture_minus_sums_mixed": {
+       "pp": 6.425781250000001,
+       "ci95_pp": [
+        5.632536980855367,
+        7.21316335200579
+       ],
+       "p": 0.0
+      },
+      "acc_shift_network": {
+       "pp": 74.16145833333334,
+       "ci95_pp": [
+        73.10602359927785,
+        75.17161453071256
+       ],
+       "p": 0.0
+      },
+      "acc_shift_sums": {
+       "pp": 70.98307291666666,
+       "ci95_pp": [
+        69.81074717532238,
+        72.13518715477072
+       ],
+       "p": 0.0
+      },
+      "acc_shift_mixture": {
+       "pp": 75.77473958333334,
+       "ci95_pp": [
+        74.78191129736325,
+        76.76858725813457
+       ],
+       "p": 0.0
+      },
+      "acc_mixed_network": {
+       "pp": 76.05989583333333,
+       "ci95_pp": [
+        75.06721723915226,
+        77.01113121996553
+       ],
+       "p": 0.0
+      },
+      "acc_mixed_mixture": {
+       "pp": 77.40885416666666,
+       "ci95_pp": [
+        76.4182431893468,
+        78.34004771231193
+       ],
+       "p": 0.0
+      }
+     },
+     "per_setting": {
+      "organviews_n1000": {
+       "order_cost_network": 6.458333333333337,
+       "order_cost_mixture": 4.666666666666669,
+       "order_cost_saved": 1.7916666666666679,
+       "gain_shift": 3.2187499999999996,
+       "gain_mixed": 1.4270833333333317,
+       "gain_old_tasks": 4.624999999999997,
+       "gain_newest_task": 0.40625000000000244,
+       "mixture_minus_sums_shift": 1.9687499999999956,
+       "mixture_minus_sums_mixed": 6.635416666666664,
+       "acc_shift_network": 76.78645833333333,
+       "acc_shift_sums": 78.03645833333334,
+       "acc_shift_mixture": 80.00520833333333,
+       "acc_mixed_network": 83.24479166666666,
+       "acc_mixed_mixture": 84.671875
+      },
+      "organviewsrev_n1000": {
+       "order_cost_network": 1.9791666666666694,
+       "order_cost_mixture": 1.1979166666666679,
+       "order_cost_saved": 0.7812500000000013,
+       "gain_shift": 2.375000000000001,
+       "gain_mixed": 1.5937499999999993,
+       "gain_old_tasks": 2.8593749999999973,
+       "gain_newest_task": 1.4062500000000004,
+       "mixture_minus_sums_shift": 5.005208333333331,
+       "mixture_minus_sums_mixed": 6.203125,
+       "acc_shift_network": 80.65104166666669,
+       "acc_shift_sums": 78.02083333333333,
+       "acc_shift_mixture": 83.02604166666666,
+       "acc_mixed_network": 82.63020833333333,
+       "acc_mixed_mixture": 84.22395833333334
+      },
+      "organviews_n150_noniid": {
+       "order_cost_network": 0.5416666666666667,
+       "order_cost_mixture": 1.3750000000000027,
+       "order_cost_saved": -0.8333333333333359,
+       "gain_shift": 0.6406250000000016,
+       "gain_mixed": 1.4739583333333375,
+       "gain_old_tasks": 1.4531250000000009,
+       "gain_newest_task": -0.9843749999999984,
+       "mixture_minus_sums_shift": 5.020833333333338,
+       "mixture_minus_sums_mixed": 6.395833333333341,
+       "acc_shift_network": 68.3125,
+       "acc_shift_sums": 63.932291666666664,
+       "acc_shift_mixture": 68.953125,
+       "acc_mixed_network": 68.85416666666666,
+       "acc_mixed_mixture": 70.328125
+      },
+      "organviewsrev_n150_noniid": {
+       "order_cost_network": -1.3854166666666625,
+       "order_cost_mixture": -0.7031250000000002,
+       "order_cost_saved": -0.6822916666666623,
+       "gain_shift": 0.21875000000000366,
+       "gain_mixed": 0.901041666666666,
+       "gain_old_tasks": 0.1953125,
+       "gain_newest_task": 0.2656249999999985,
+       "mixture_minus_sums_shift": 7.171875000000001,
+       "mixture_minus_sums_mixed": 6.468750000000001,
+       "acc_shift_network": 70.89583333333334,
+       "acc_shift_sums": 63.94270833333333,
+       "acc_shift_mixture": 71.11458333333334,
+       "acc_mixed_network": 69.51041666666666,
+       "acc_mixed_mixture": 70.41145833333334
+      }
+     }
+    }
+   }
+  }
+ },
+ "primary": {
+  "B|prompts|order_cost_network": {
+   "pp": 7.2406250000000005,
+   "ci95_pp": [
+    5.47806765114803,
+    9.073050525468128
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "supported": true
+  },
+  "B|LoRA|order_cost_network": {
+   "pp": 5.949999999999999,
+   "ci95_pp": [
+    4.462396493785939,
+    7.458152683959161
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "supported": true
+  },
+  "V|prompts|order_cost_network": {
+   "pp": 2.493489583333332,
+   "ci95_pp": [
+    1.711422271388284,
+    3.260461591720258
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "supported": true
+  },
+  "V|prompts|gain_shift": {
+   "pp": 3.8723958333333317,
+   "ci95_pp": [
+    3.1548142521244507,
+    4.5622362072569835
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "supported": true
+  },
+  "V|prompts|mixture_minus_sums_shift": {
+   "pp": 4.529947916666666,
+   "ci95_pp": [
+    3.894547974015127,
+    5.162884730349444
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "supported": true
+  },
+  "V|LoRA|order_cost_network": {
+   "pp": 1.8984375000000027,
+   "ci95_pp": [
+    1.1376338444882395,
+    2.7085753578442575
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "supported": true
+  },
+  "V|LoRA|gain_shift": {
+   "pp": 1.6132812500000013,
+   "ci95_pp": [
+    1.1561852909732735,
+    2.077840806971475
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "supported": true
+  },
+  "V|LoRA|mixture_minus_sums_shift": {
+   "pp": 4.791666666666666,
+   "ci95_pp": [
+    3.988278522867522,
+    5.58111173882172
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "supported": true
+  }
+ }
+}
