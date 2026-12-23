@@ -1,0 +1,15 @@
+{
+ "name": "size_skew_protocol_amendment1",
+ "amends": "size_skew_protocol.json (commit 932c1cf)",
+ "fixed_at": "2026-12-23 22:57 (local; pushed before any run of the cells it concerns)",
+ "reason": "The setting '400 images, even class mix' of the two orders of the blood hospitals was not registered in experiments/size_skew.py. The two queue steps 'blood, new sizes' (LoRA 19:01, prompts 22:52) therefore stopped while reading their arguments, before any training.",
+ "change": "One entry is added to EXTRA. Settings that already existed are not changed (setdefault). A unit test checks that every cell is registered.",
+ "affected_runs": "blood hospitals, both orders, 150 even, 400 even, 400 skewed, LoRA and prompts, seeds 181-188: 96 runs, none of them started before this amendment",
+ "unchanged": "hypotheses, seeds, learning-rate rule, statistics, criterion; the statistics are computed only when all 320 runs exist",
+ "seen": "no accuracy of the confirmation cells was compared before this amendment; the fault shows in the exit codes of the queue",
+ "procedure": "after the running queue ends, the same queue script is started again: it skips completed runs",
+ "code_sha256_lf": {
+  "experiments/size_skew.py": "c04268688c774427e367a958c56d04397bc19d55e33bc4b3099cea8b43698129",
+  "tests/test_size_skew.py": "0feb3b80b6f4eed34ed540cad7f7e65405e8a8074cb18a6397a74ee4e7c2f2f7"
+ }
+}

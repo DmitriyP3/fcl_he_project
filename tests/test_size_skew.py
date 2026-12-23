@@ -39,3 +39,11 @@ def test_effects_have_the_right_sign(tmp_path):
     assert abs(e["gain 150 even"]["pp"] - (acc["150 even"]["mixture"] - acc["150 even"]["network"])) < 1e-9
     assert abs(e["size_at_even_mix"]["pp"] - (e["gain 150 even"]["pp"] - e["gain 1000 even"]["pp"])) < 1e-9
     assert e["skew_at_150"]["pp"] > 0 and abs(acc["400 even"]["sums"] - 100) < 1e-9
+
+
+def test_every_cell_of_the_queue_is_registered():
+    dp = S.register()
+    for s in S.SETS:
+        for reg in S.CELLS.values():
+            assert f"{s}_{reg}" in dp.SETUPS
+    assert dp.SETUPS["bloodsites_n400"]["n"] == 400 and dp.SETUPS["bloodsites_n400"]["alpha"] is None

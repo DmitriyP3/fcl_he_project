@@ -19,7 +19,7 @@ from datetime import datetime
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-EXTRA = {"n150": (150, None), "n400_noniid": (400, 0.3)}
+EXTRA = {"n150": (150, None), "n400_noniid": (400, 0.3), "n400": (400, None)}   # n400: missing for the hospitals
 DATASETS = ("organc", "organs", "bloodsites", "bloodsitesrev", "organ", "blood")
 SETS = DATASETS[:4]
 CELLS = {"150 even": "n150", "150 skewed": "n150_noniid", "400 even": "n400", "400 skewed": "n400_noniid",
