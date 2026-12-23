@@ -441,6 +441,7 @@ and come from:
 | DINO with its own learning rates, ten seeds, two groups; mixture against the sums alone (BT; Holm over twelve comparisons) | `backbone2_tuned_stats.json` |
 | fixed mixture against the one-shot sums alone; collapsed LoRA runs (post hoc) | `equal_data_vs_oneshot_posthoc.json` (`scripts/equal_data_vs_oneshot.py`) |
 | same images one hospital (CT plane) after another and mixed; fixed mixture against both of its parts (OC; Holm over eight tests) | `order_cost_stats.json` |
+| what each part of the fixed mixture adds (post hoc) | `mixture_parts_posthoc.json` (`scripts/mixture_parts.py`) |
 | attacks on the clinic tool before and after each fix, 30 runs each, 10 with a browser clinic (AR) | `attack_repeats_stats.json` |
 | P2 vs P3 with few reference images; patient-level membership | `leakage_mref_stats.json`; `patient_membership_stats.json` |
 
