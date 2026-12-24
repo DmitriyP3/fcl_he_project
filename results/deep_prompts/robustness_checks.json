@@ -1,0 +1,156 @@
+{
+ "status": "post hoc",
+ "written": "2026-12-24T11:28:51",
+ "equal_data_seeds_124_130": [
+  {
+   "group": "F",
+   "hypothesis": "E1",
+   "diff_pp": 1.1968253968253988,
+   "ci95_pp": [
+    0.41812185148419917,
+    1.9696050314519191
+   ],
+   "p": 0.0036,
+   "p_holm8": 0.0144,
+   "supported": true
+  },
+  {
+   "group": "F",
+   "hypothesis": "E2",
+   "diff_pp": -0.039682539682538764,
+   "ci95_pp": [
+    -0.696446940196091,
+    0.5823280092229074
+   ],
+   "p": 0.8948,
+   "p_holm8": 0.8948,
+   "supported": false
+  },
+  {
+   "group": "F",
+   "hypothesis": "E3",
+   "diff_pp": 2.7142857142857144,
+   "ci95_pp": [
+    2.0833231525511398,
+    3.333410517414038
+   ],
+   "p": 0.0,
+   "p_holm8": 0.0,
+   "supported": true
+  },
+  {
+   "group": "F",
+   "hypothesis": "E4",
+   "diff_pp": 1.075396825396825,
+   "ci95_pp": [
+    0.6500397736895669,
+    1.5265286524626398
+   ],
+   "p": 0.0,
+   "p_holm8": 0.0,
+   "supported": true
+  },
+  {
+   "group": "S",
+   "hypothesis": "E1",
+   "diff_pp": 2.973214285714285,
+   "ci95_pp": [
+    1.5651431990122453,
+    4.468140962269582
+   ],
+   "p": 0.0,
+   "p_holm8": 0.0,
+   "supported": true
+  },
+  {
+   "group": "S",
+   "hypothesis": "E2",
+   "diff_pp": 0.9642857142857104,
+   "ci95_pp": [
+    -0.5050366283407727,
+    2.5032805623307173
+   ],
+   "p": 0.1932,
+   "p_holm8": 0.3864,
+   "supported": false
+  },
+  {
+   "group": "S",
+   "hypothesis": "E3",
+   "diff_pp": 3.732142857142853,
+   "ci95_pp": [
+    2.817751704106796,
+    4.746862852720629
+   ],
+   "p": 0.0,
+   "p_holm8": 0.0,
+   "supported": true
+  },
+  {
+   "group": "S",
+   "hypothesis": "E4",
+   "diff_pp": 0.5937499999999984,
+   "ci95_pp": [
+    0.003719942514905311,
+    1.230341350375495
+   ],
+   "p": 0.0484,
+   "p_holm8": 0.1452,
+   "supported": false
+  }
+ ],
+ "new_classes_by_dataset": {
+  "nine": {
+   "proto_fed": {
+    "datasets": 9,
+    "ahead": 9,
+    "mean_pp": 6.591039554725417,
+    "p": 0.00390625
+   },
+   "ridge_fed": {
+    "datasets": 9,
+    "ahead": 9,
+    "mean_pp": 3.1675237176579913,
+    "p": 0.00390625
+   },
+   "aligned_fed": {
+    "datasets": 9,
+    "ahead": 6,
+    "mean_pp": 1.2648662977572869,
+    "p": 0.1640625
+   },
+   "lda_local": {
+    "datasets": 9,
+    "ahead": 9,
+    "mean_pp": 6.576061567434158,
+    "p": 0.00390625
+   }
+  },
+  "seven": {
+   "proto_fed": {
+    "datasets": 7,
+    "ahead": 7,
+    "mean_pp": 6.090415491784894,
+    "p": 0.015625
+   },
+   "ridge_fed": {
+    "datasets": 7,
+    "ahead": 7,
+    "mean_pp": 3.8993868646992524,
+    "p": 0.015625
+   },
+   "aligned_fed": {
+    "datasets": 7,
+    "ahead": 4,
+    "mean_pp": 0.9749402845035446,
+    "p": 0.296875
+   },
+   "lda_local": {
+    "datasets": 7,
+    "ahead": 7,
+    "mean_pp": 7.332490744664407,
+    "p": 0.015625
+   }
+  }
+ }
+}

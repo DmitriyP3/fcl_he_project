@@ -1,0 +1,1265 @@
+{
+ "protocol": "results/deep_prompts/equal_data_protocol.json",
+ "seeds": "124-130",
+ "n_boot": 5000,
+ "runs_started": "",
+ "stats_written": "2026-12-24T11:23:25",
+ "groups": {
+  "F": {
+   "settings": [
+    "organc_n1000",
+    "organc_n150_noniid",
+    "organs_n1000",
+    "organs_n150_noniid"
+   ],
+   "seeds_per_setting": {
+    "organc_n1000": {
+     "deep+tv": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "deep": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "lora+tv": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "lora": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ]
+    },
+    "organc_n150_noniid": {
+     "deep+tv": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "deep": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "lora+tv": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "lora": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ]
+    },
+    "organs_n1000": {
+     "deep+tv": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "deep": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "lora+tv": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "lora": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ]
+    },
+    "organs_n150_noniid": {
+     "deep+tv": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "deep": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "lora+tv": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ],
+     "lora": [
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+     ]
+    }
+   },
+   "primary": {
+    "E1 hybrid over prompts vs prompts trained on training + validation images": {
+     "pooled": {
+      "diff_pp": 1.1968253968253988,
+      "ci95_pp": [
+       0.41812185148419917,
+       1.9696050314519191
+      ],
+      "p": 0.0036,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0072,
+      "supported": true
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.6761904761904779,
+       "seeds_won": 5,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.25471523000648405,
+        1.6296845140631868
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 1.5650793650793675,
+       "seeds_won": 4,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.3618175527054004,
+        3.6050132811132922
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 0.8000000000000038,
+       "seeds_won": 6,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.4377775166539529,
+        1.9612252870772815
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 1.746031746031746,
+       "seeds_won": 5,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.0873536587383847,
+        3.638860756349723
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 28,
+      "positive": 20,
+      "negative": 8,
+      "p": 0.03569813817739487
+     }
+    },
+    "E2 hybrid over LoRA vs LoRA trained on training + validation images": {
+     "pooled": {
+      "diff_pp": -0.039682539682538764,
+      "ci95_pp": [
+       -0.696446940196091,
+       0.5823280092229074
+      ],
+      "p": 0.8948,
+      "settings_won": 2,
+      "settings": 4,
+      "p_holm": 0.8948,
+      "supported": false
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.29523809523809447,
+       "seeds_won": 4,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.7634987385334976,
+        1.2933677568339785
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": -1.0539682539682516,
+       "seeds_won": 2,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -2.5022821213279154,
+        0.3371278660927506
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": -0.01904761904761695,
+       "seeds_won": 4,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -1.1290379613341215,
+        1.0864074805339092
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 0.6190476190476191,
+       "seeds_won": 5,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.9625676503400651,
+        2.1667071352769374
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 28,
+      "positive": 15,
+      "negative": 13,
+      "p": 0.8505540192127228
+     }
+    },
+    "E3 fixed mixture over prompts+tv vs prompts+tv": {
+     "pooled": {
+      "diff_pp": 2.7142857142857144,
+      "ci95_pp": [
+       2.0833231525511398,
+       3.333410517414038
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.6603174603174595,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.14919477799500766,
+        1.4857943430545117
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 4.593650793650792,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        3.2644427797956523,
+        5.953675319043192
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 1.1714285714285708,
+       "seeds_won": 6,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.00020512198269850425,
+        2.323284103406302
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 4.431746031746035,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        2.9223351744280825,
+        6.013378977334015
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 28,
+      "positive": 27,
+      "negative": 1,
+      "p": 2.1606683731079102e-07
+     }
+    },
+    "E4 fixed mixture over LoRA+tv vs LoRA+tv": {
+     "pooled": {
+      "diff_pp": 1.075396825396825,
+      "ci95_pp": [
+       0.6500397736895669,
+       1.5265286524626398
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4,
+      "p_holm": 0.0,
+      "supported": true
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.35873015873015995,
+       "seeds_won": 5,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.16306064940549855,
+        0.8992864415759074
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 1.7650793650793677,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.9676144837891467,
+        2.611090071807004
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 0.27936507936507926,
+       "seeds_won": 5,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.48964258409572053,
+        1.0818533769988417
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 1.898412698412693,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.7015850040466995,
+        3.104791013600685
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 28,
+      "positive": 24,
+      "negative": 3,
+      "p": 4.9233436584472656e-05
+     }
+    }
+   },
+   "secondary": {
+    "R1 hybrid over prompts vs prompts (replication of F1/V1/S1 on new seeds)": {
+     "pooled": {
+      "diff_pp": 2.751587301587305,
+      "ci95_pp": [
+       2.0215368483394673,
+       3.551759386436896
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.8253968253968291,
+       "seeds_won": 6,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.20292088287538054,
+        1.5305850279232174
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 4.330158730158733,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        2.56821920621514,
+        6.6959591265998615
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 1.6666666666666736,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.8727820645017622,
+        2.53918835059877
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 4.1841269841269835,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        2.285500527750518,
+        6.250484480206571
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 28,
+      "positive": 27,
+      "negative": 0,
+      "p": 1.4901161193847656e-08
+     }
+    },
+    "R2 hybrid over LoRA vs LoRA (replication of F4/V2/S2 on new seeds)": {
+     "pooled": {
+      "diff_pp": 1.1285714285714303,
+      "ci95_pp": [
+       0.7091790000123149,
+       1.5581791651425374
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.507936507936508,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.10563301565523463,
+        0.934720405235596
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 1.1777777777777807,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.38368467988945437,
+        1.972104576041553
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 0.5904761904761936,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.028629511712783877,
+        1.1481256817065684
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 2.238095238095239,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.935928524716138,
+        3.5902661024466647
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 28,
+      "positive": 28,
+      "negative": 0,
+      "p": 7.450580596923828e-09
+     }
+    },
+    "D1 prompts on training + validation vs prompts": {
+     "pooled": {
+      "diff_pp": 1.554761904761906,
+      "ci95_pp": [
+       0.6767151410640316,
+       2.4222541708442997
+      ],
+      "p": 0.0,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.14920634920635129,
+       "seeds_won": 4,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.8560833554656693,
+        1.1864418568317336
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 2.7650793650793655,
+       "seeds_won": 6,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.5638423684984278,
+        4.8868387912407725
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 0.8666666666666696,
+       "seeds_won": 6,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.23460961108273398,
+        2.0543682860617287
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 2.4380952380952374,
+       "seeds_won": 5,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.0206047980547788,
+        4.627583561607422
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 28,
+      "positive": 21,
+      "negative": 7,
+      "p": 0.012540951371192932
+     }
+    },
+    "D2 LoRA on training + validation vs LoRA": {
+     "pooled": {
+      "diff_pp": 1.168253968253969,
+      "ci95_pp": [
+       0.5181532047008007,
+       1.8099815145467297
+      ],
+      "p": 0.0004,
+      "settings_won": 4,
+      "settings": 4
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": 0.2126984126984136,
+       "seeds_won": 4,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.8318115712869651,
+        1.2117371693956018
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": 2.2317460317460323,
+       "seeds_won": 7,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        1.0694224604008993,
+        3.403105821362235
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": 0.6095238095238106,
+       "seeds_won": 4,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -0.6553344612568027,
+        1.8572953106555206
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 1.61904761904762,
+       "seeds_won": 6,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        0.01968805911561928,
+        3.1892389058210258
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 28,
+      "positive": 21,
+      "negative": 7,
+      "p": 0.012540951371192932
+     }
+    },
+    "X1 hybrid over prompts vs LoRA trained on training + validation images": {
+     "pooled": {
+      "diff_pp": -1.4341269841269826,
+      "ci95_pp": [
+       -2.337911762213376,
+       -0.5109710848630213
+      ],
+      "p": 0.002,
+      "settings_won": 1,
+      "settings": 4
+     },
+     "per_setting": {
+      "organc_n1000": {
+       "diff_pp": -1.533333333333331,
+       "seeds_won": 1,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -2.681610616706553,
+        -0.36720868119031813
+       ]
+      },
+      "organc_n150_noniid": {
+       "diff_pp": -2.488888888888885,
+       "seeds_won": 2,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -4.66319181630158,
+        -0.3854598257005318
+       ]
+      },
+      "organs_n1000": {
+       "diff_pp": -1.8698412698412659,
+       "seeds_won": 1,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -3.2879765024904852,
+        -0.4331780327179978
+       ]
+      },
+      "organs_n150_noniid": {
+       "diff_pp": 0.15555555555555164,
+       "seeds_won": 3,
+       "seeds": 7,
+       "reference": "head",
+       "ci95_pp": [
+        -2.008447532202916,
+        2.3759905956621803
+       ]
+      }
+     },
+     "sign_test": {
+      "pairs": 28,
+      "positive": 7,
+      "negative": 21,
+      "p": 0.012540951371192932
+     }
+    }
+   }
+  }
+ },
+ "all_groups": {
+  "E1 hybrid over prompts vs prompts trained on training + validation images": {
+   "pooled": {
+    "diff_pp": 1.1968253968253988,
+    "ci95_pp": [
+     0.3992673736338024,
+     2.002991392907919
+    ],
+    "p": 0.0036,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "organc_n1000": {
+     "diff_pp": 0.6761904761904779,
+     "seeds_won": 5,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.23671698451786516,
+      1.672718097728566
+     ]
+    },
+    "organc_n150_noniid": {
+     "diff_pp": 1.5650793650793675,
+     "seeds_won": 4,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.3481221439005497,
+      3.5730540310397374
+     ]
+    },
+    "organs_n1000": {
+     "diff_pp": 0.8000000000000038,
+     "seeds_won": 6,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.37430148346837766,
+      1.9645848343793026
+     ]
+    },
+    "organs_n150_noniid": {
+     "diff_pp": 1.746031746031746,
+     "seeds_won": 5,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.1895763206484633,
+      3.7410416698484306
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 28,
+    "positive": 20,
+    "negative": 8,
+    "p": 0.03569813817739487
+   }
+  },
+  "E2 hybrid over LoRA vs LoRA trained on training + validation images": {
+   "pooled": {
+    "diff_pp": -0.039682539682538764,
+    "ci95_pp": [
+     -0.6908090257768251,
+     0.6259835765939412
+    ],
+    "p": 0.9064,
+    "settings_won": 2,
+    "settings": 4
+   },
+   "per_setting": {
+    "organc_n1000": {
+     "diff_pp": 0.29523809523809447,
+     "seeds_won": 4,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6933194558726127,
+      1.3561359054683821
+     ]
+    },
+    "organc_n150_noniid": {
+     "diff_pp": -1.0539682539682516,
+     "seeds_won": 2,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -2.5315876900748404,
+      0.3338886444004884
+     ]
+    },
+    "organs_n1000": {
+     "diff_pp": -0.01904761904761695,
+     "seeds_won": 4,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -1.2162631862157678,
+      1.1015471972721613
+     ]
+    },
+    "organs_n150_noniid": {
+     "diff_pp": 0.6190476190476191,
+     "seeds_won": 5,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.9098846448372196,
+      2.2246035841555294
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 28,
+    "positive": 15,
+    "negative": 13,
+    "p": 0.8505540192127228
+   }
+  },
+  "E3 fixed mixture over prompts+tv vs prompts+tv": {
+   "pooled": {
+    "diff_pp": 2.7142857142857144,
+    "ci95_pp": [
+     2.0649400716911375,
+     3.376594398859948
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "organc_n1000": {
+     "diff_pp": 0.6603174603174595,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.14860586471248585,
+      1.493706682235695
+     ]
+    },
+    "organc_n150_noniid": {
+     "diff_pp": 4.593650793650792,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      3.2302195088447805,
+      6.002054568081684
+     ]
+    },
+    "organs_n1000": {
+     "diff_pp": 1.1714285714285708,
+     "seeds_won": 6,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      0.04717943136469129,
+      2.3440284006533716
+     ]
+    },
+    "organs_n150_noniid": {
+     "diff_pp": 4.431746031746035,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      2.8778908865453534,
+      6.001062255167425
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 28,
+    "positive": 27,
+    "negative": 1,
+    "p": 2.1606683731079102e-07
+   }
+  },
+  "E4 fixed mixture over LoRA+tv vs LoRA+tv": {
+   "pooled": {
+    "diff_pp": 1.075396825396825,
+    "ci95_pp": [
+     0.6390050574443301,
+     1.5219982756365151
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "organc_n1000": {
+     "diff_pp": 0.35873015873015995,
+     "seeds_won": 5,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.16738570870947084,
+      0.8908637491265599
+     ]
+    },
+    "organc_n150_noniid": {
+     "diff_pp": 1.7650793650793677,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      0.992076290440645,
+      2.6428504208567913
+     ]
+    },
+    "organs_n1000": {
+     "diff_pp": 0.27936507936507926,
+     "seeds_won": 5,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.5037536689823234,
+      1.0827187792318
+     ]
+    },
+    "organs_n150_noniid": {
+     "diff_pp": 1.898412698412693,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      0.7536082215612147,
+      3.072336352698191
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 28,
+    "positive": 24,
+    "negative": 3,
+    "p": 4.9233436584472656e-05
+   }
+  },
+  "R1 hybrid over prompts vs prompts (replication of F1/V1/S1 on new seeds)": {
+   "pooled": {
+    "diff_pp": 2.751587301587305,
+    "ci95_pp": [
+     2.0238480957139036,
+     3.566387991263134
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "organc_n1000": {
+     "diff_pp": 0.8253968253968291,
+     "seeds_won": 6,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      0.1930319069684989,
+      1.5020281322483484
+     ]
+    },
+    "organc_n150_noniid": {
+     "diff_pp": 4.330158730158733,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      2.5922925234582985,
+      6.677657664238145
+     ]
+    },
+    "organs_n1000": {
+     "diff_pp": 1.6666666666666736,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      0.8891124430806789,
+      2.553796354795296
+     ]
+    },
+    "organs_n150_noniid": {
+     "diff_pp": 4.1841269841269835,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      2.262504753419535,
+      6.356345146448564
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 28,
+    "positive": 27,
+    "negative": 0,
+    "p": 1.4901161193847656e-08
+   }
+  },
+  "R2 hybrid over LoRA vs LoRA (replication of F4/V2/S2 on new seeds)": {
+   "pooled": {
+    "diff_pp": 1.1285714285714303,
+    "ci95_pp": [
+     0.7105640000408845,
+     1.5606844435710223
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "organc_n1000": {
+     "diff_pp": 0.507936507936508,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      0.10657084956833067,
+      0.9244534894157177
+     ]
+    },
+    "organc_n150_noniid": {
+     "diff_pp": 1.1777777777777807,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      0.33534782841741917,
+      1.9787475959729395
+     ]
+    },
+    "organs_n1000": {
+     "diff_pp": 0.5904761904761936,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      0.03077307092432702,
+      1.1570847716079415
+     ]
+    },
+    "organs_n150_noniid": {
+     "diff_pp": 2.238095238095239,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      0.9680067884150604,
+      3.5340900332210436
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 28,
+    "positive": 28,
+    "negative": 0,
+    "p": 7.450580596923828e-09
+   }
+  },
+  "D1 prompts on training + validation vs prompts": {
+   "pooled": {
+    "diff_pp": 1.554761904761906,
+    "ci95_pp": [
+     0.6477113452414749,
+     2.444486064821048
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "organc_n1000": {
+     "diff_pp": 0.14920634920635129,
+     "seeds_won": 4,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.8591878208310653,
+      1.1617153288768864
+     ]
+    },
+    "organc_n150_noniid": {
+     "diff_pp": 2.7650793650793655,
+     "seeds_won": 6,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      0.5630533672968766,
+      4.891364269071893
+     ]
+    },
+    "organs_n1000": {
+     "diff_pp": 0.8666666666666696,
+     "seeds_won": 6,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.1932636100365589,
+      2.1008581259447703
+     ]
+    },
+    "organs_n150_noniid": {
+     "diff_pp": 2.4380952380952374,
+     "seeds_won": 5,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      0.05986634984098588,
+      4.637969926760477
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 28,
+    "positive": 21,
+    "negative": 7,
+    "p": 0.012540951371192932
+   }
+  },
+  "D2 LoRA on training + validation vs LoRA": {
+   "pooled": {
+    "diff_pp": 1.168253968253969,
+    "ci95_pp": [
+     0.5309773032439626,
+     1.811859184844206
+    ],
+    "p": 0.0,
+    "settings_won": 4,
+    "settings": 4
+   },
+   "per_setting": {
+    "organc_n1000": {
+     "diff_pp": 0.2126984126984136,
+     "seeds_won": 4,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.8564661785674726,
+      1.2338432335282243
+     ]
+    },
+    "organc_n150_noniid": {
+     "diff_pp": 2.2317460317460323,
+     "seeds_won": 7,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      1.085930935888228,
+      3.4291416795530383
+     ]
+    },
+    "organs_n1000": {
+     "diff_pp": 0.6095238095238106,
+     "seeds_won": 4,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.6369052550411887,
+      1.9637153393313636
+     ]
+    },
+    "organs_n150_noniid": {
+     "diff_pp": 1.61904761904762,
+     "seeds_won": 6,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -0.01930999074698775,
+      3.163902304965252
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 28,
+    "positive": 21,
+    "negative": 7,
+    "p": 0.012540951371192932
+   }
+  },
+  "X1 hybrid over prompts vs LoRA trained on training + validation images": {
+   "pooled": {
+    "diff_pp": -1.4341269841269826,
+    "ci95_pp": [
+     -2.316599111554007,
+     -0.5258721673042586
+    ],
+    "p": 0.0024,
+    "settings_won": 1,
+    "settings": 4
+   },
+   "per_setting": {
+    "organc_n1000": {
+     "diff_pp": -1.533333333333331,
+     "seeds_won": 1,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -2.6857141493402232,
+      -0.3515180735650315
+     ]
+    },
+    "organc_n150_noniid": {
+     "diff_pp": -2.488888888888885,
+     "seeds_won": 2,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -4.6562483305181805,
+      -0.42278875948284206
+     ]
+    },
+    "organs_n1000": {
+     "diff_pp": -1.8698412698412659,
+     "seeds_won": 1,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -3.2409873964445315,
+      -0.3616722617365651
+     ]
+    },
+    "organs_n150_noniid": {
+     "diff_pp": 0.15555555555555164,
+     "seeds_won": 3,
+     "seeds": 7,
+     "reference": "head",
+     "ci95_pp": [
+      -1.9890659242778002,
+      2.4885385149492305
+     ]
+    }
+   },
+   "sign_test": {
+    "pairs": 28,
+    "positive": 7,
+    "negative": 21,
+    "p": 0.012540951371192932
+   }
+  }
+ }
+}
