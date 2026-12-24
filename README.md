@@ -443,6 +443,7 @@ and come from:
 | fixed mixture against the one-shot sums alone; collapsed LoRA runs (post hoc) | `equal_data_vs_oneshot_posthoc.json` (`scripts/equal_data_vs_oneshot.py`) |
 | same images one hospital (CT plane) after another and mixed; fixed mixture against both of its parts (OC; Holm over eight tests) | `order_cost_stats.json` |
 | gain of the fixed mixture by clinic size and class skew (SZ, seeds 181–188); LoRA at 400 images with learning rate 0.003 (post hoc) | `size_skew_stats.json`; `size_skew_lr003_posthoc_stats.json` |
+| the same gain with learning rates 0.003 and 0.01 for every clinic size (SR, seeds 181–184) | `size_skew_rates_posthoc_stats.json` |
 | what each part of the fixed mixture adds (post hoc) | `mixture_parts_posthoc.json` (`scripts/mixture_parts.py`) |
 | attacks on the clinic tool before and after each fix, 30 runs each, 10 with a browser clinic (AR) | `attack_repeats_stats.json` |
 | P2 vs P3 with few reference images; patient-level membership | `leakage_mref_stats.json`; `patient_membership_stats.json` |
