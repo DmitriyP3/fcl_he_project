@@ -1,0 +1,19 @@
+{
+ "name": "size_skew_protocol_amendment4",
+ "amends": "size_skew_protocol.json (commit 932c1cf)",
+ "fixed_at": "2026-12-24 05:13 (local; pushed before the runs)",
+ "status": "post hoc sensitivity check; written after size_skew_stats.json and size_skew_lr003_posthoc_stats.json were seen; it does not replace the registered result",
+ "seen": "with learning rate 0.003 instead of 0.001 LoRA at 400 even rose from 82.6 to 85.8 % and the gain of the mixture fell from +3.70 to +1.29 pp",
+ "question": "Is the gain of the fixed mixture there only because the trained model has a badly chosen learning rate?",
+ "runs": "both rates 0.003 and 0.01 for all five cells, prompts and LoRA, four settings, seeds 181-184; 160 runs are new, the other 160 exist",
+ "primary": "SR: for each of the eight cells with 150 or 400 images, gain of the mixture at the rate at which the trained model is the more accurate on the test images (a choice in favour of the trained model, repeated in every bootstrap sample) > 0; Holm over the eight",
+ "secondary": "1000 even; gain at every rate; best mixture minus best trained model",
+ "reported": "every cell, whatever the outcome; if a cell fails, the texts say that the gain there depends on the learning rate",
+ "four_seeds": "a sensitivity check of an effect measured with eight seeds; four keep it to one night",
+ "result": "results/deep_prompts/size_skew_rates_posthoc_stats.json",
+ "code_sha256_lf": {
+  "experiments/rate_sensitivity.py": "d3605673156d91f9986474b9f851de6970e4e467cef86bdbc04d1eeab193f139",
+  "experiments/size_skew.py": "c04268688c774427e367a958c56d04397bc19d55e33bc4b3099cea8b43698129",
+  "local/paper/queue_size_skew_rates.sh": "479944cd5b0245e2c90f19df49635fde5efe9c5579b7c9816652ea36feb10cf8"
+ }
+}

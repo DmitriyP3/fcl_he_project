@@ -432,7 +432,8 @@ and come from:
 | DP-SGD of prompts: attack ≤ 0.57, BloodMNIST FAA 92.2 → 40.0 % | `results/deep_prompts/privacy_confirm.json` (Blood 150 non-IID, ε = 8, `lr0.03` rows) |
 | new classes: LDA 78.0 %, vs prototypes / ridge / SLCA / clinic alone (+6.1, +3.9, +1.0, +7.3; SLCA best on test −0.4, 9/21) | `results/analytic/analytic_results.json` (part L) |
 | L2P 42.3–56.8 % against LDA 86.8–93.4 % (15 rounds) | `results/l2p_real/l2p_real.json` |
-| L2P with 30 rounds per task and tuned learning rates against LDA (LB, seeds 131–135) | `results/l2p_real/l2p_budget.json` |
+| L2P with 30 rounds per task and tuned learning rates, own heads, against LDA (LB, seeds 131–135) | `results/l2p_real/l2p_budget.json` |
+| L2P with pool and head exchanged, rounds and learning rate tuned, against LDA (LB2, seeds 161–165) | `results/l2p_real/l2p_shared_head.json` |
 | traffic (6.0 / 23.7 / 30.0 / 8361.8 MiB; 5291 ciphertexts for ViT-Small) | ciphertext counts in `results/deep_prompts/confirm*.json` (`ciphertexts_per_client_per_round`) × the ciphertext size in `results/comm/comm_compare.json` |
 | CKKS = plaintext in 270 of 270 runs; hybrid's FAA changes 0.61 pp against plaintext twins | `results/analytic/analytic_results.json`; `results/deep_prompts/confirm*_plain.json` against `confirm*.json` |
 | Table 3 (new patients) | `confirm2_stats.json`, `confirm3_stats.json`, `confirm_views_stats.json`, `confirm4_stats.json`, `confirm_sites_blood_stats.json`, `confirm_sites_histo_stats.json` |
@@ -441,6 +442,7 @@ and come from:
 | DINO with its own learning rates, ten seeds, two groups; mixture against the sums alone (BT; Holm over twelve comparisons) | `backbone2_tuned_stats.json` |
 | fixed mixture against the one-shot sums alone; collapsed LoRA runs (post hoc) | `equal_data_vs_oneshot_posthoc.json` (`scripts/equal_data_vs_oneshot.py`) |
 | same images one hospital (CT plane) after another and mixed; fixed mixture against both of its parts (OC; Holm over eight tests) | `order_cost_stats.json` |
+| gain of the fixed mixture by clinic size and class skew (SZ, seeds 181–188); LoRA at 400 images with learning rate 0.003 (post hoc) | `size_skew_stats.json`; `size_skew_lr003_posthoc_stats.json` |
 | what each part of the fixed mixture adds (post hoc) | `mixture_parts_posthoc.json` (`scripts/mixture_parts.py`) |
 | attacks on the clinic tool before and after each fix, 30 runs each, 10 with a browser clinic (AR) | `attack_repeats_stats.json` |
 | P2 vs P3 with few reference images; patient-level membership | `leakage_mref_stats.json`; `patient_membership_stats.json` |
